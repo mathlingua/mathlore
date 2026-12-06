@@ -1,25 +1,9 @@
-Title: "Set Theory: Axioms"
+Title: "Set Theory"
 Id: "4b9a150c-46bd-49da-83b4-b106f402c3a4"
 
 
-Text: "The entirety of classical mathematics can be systematically constructed
-       from a single primitive notion—the *set*—and a single primitive binary
-       relation—*membership*, denoted by $\in$. Numbers, algebraic structures,
-       geometric spaces, and continuous functions are not independent
-       ontological primitives; rather, each is formally realized as a set
-       equipped with relations that are themselves collections of ordered pairs.
-       This chapter establishes the axiomatic foundation of this universe, known
-       as Zermelo--Fraenkel set theory (ZF), and introduces the fundamental
-       operations that govern set formation."
+Text: "Zermelo-Fraenkel set theory (ZF) is used as a foundation of mathematics."
 Id: "a5b9d42b-f22f-4fd4-a867-29de537158c3"
-
-
-Text: "In formal axiomatic set theory, the notion of a set is taken as an
-       undefined primitive. We do not define what a set 'is' in terms of simpler
-       components; instead, its behavior is entirely characterized by the
-       membership relation $\in$, under which every element of a set is itself a
-       set. We declare this foundational entity:"
-Id: "cbc6feb5-4f5e-41ef-bf59-342c981aa217"
 
 
 [\set]
@@ -40,21 +24,12 @@ Enables:
   capability: x_ "in" X :<->: x_ memberOf Y
 Appendix:
 . called: "set"
-. description: "The primitive ontological entity in Zermelo--Fraenkel set
-                theory. A pure set contains only other sets, completely
-                identified by its membership relation via extensionality,
-                providing the universal canvas for constructing mathematical
-                objects."
+. description: "A set is the fundamental entity of ZF set theory with a single
+                operation, set membership, written $x \in X$."
 . references:
   . $enderton.set.theory:page{17}
   . $halmos.set.theory:page{1}
 Id: "a0759217-e1f6-412c-982a-0038cd17a3a1"
-
-
-Text: "Complementary to membership is the assertion that an object fails to
-       belong to a given collection. By classical bivalence, non-membership is
-       the direct negation of the membership predicate:"
-Id: "48b22b9f-2acc-4e80-9148-667489d48ee1"
 
 
 [x \.not.in./ X]
@@ -67,8 +42,7 @@ that:
 Appendix:
 . written: "x? \notin X?"
 . description: "The negation of membership: $x \notin X$ asserts that the set
-                $x$ is not an element of the set $X$. It is shorthand for the
-                statement that $x \in X$ fails to hold."
+                $x$ is not an element of the set $X$."
 Id: "756e0f48-1c0e-4e05-b97a-9c4fcd577603"
 
 
@@ -76,12 +50,35 @@ SectionTitle: "The Empty Set"
 Id: "8dc697a3-2ef0-4af9-8852-a994bdd8882d"
 
 
-Text: "To construct a universe of sets, the deductive machinery requires an
-       initial seed upon which subsequent operations can act. The simplest
-       imaginable set is the one having no members whatsoever, serving as the
-       base layer $V_0$ of the cumulative hierarchy from which all higher sets
-       are generated:"
-Id: "7a54c26a-ea2e-4e38-ac69-3426f651c4d4"
+[\axiom.of.empty.set]
+Axiom:
+then:
+. exists: X is \set
+  suchThat:
+  . forAll: Z is \set
+    then: Z \.not.in./ X
+Appendix:
+. called: "Axiom of Empty Set"
+. references:
+  . $enderton.set.theory:page{17}
+  . $halmos.set.theory:page{1}
+Id: "f2180719-568d-4084-982b-a71c5f195bf6"
+
+
+Text: "The {:\axiom.of.empty.set:} provides the existence of a set with no
+       elements, and the next theorem there is only one such set."
+Id: "088582cd-1cc1-46cd-843c-4f6ab8b3f9b5"
+
+
+Theorem:
+given: X, Y is \set
+where:
+. forAll: Z is \set
+  then:
+  . Z \.not.in./ X
+  . Z \.not.in./ Y
+then: X = Y
+Id: "7ad337a6-6a22-4dec-8e82-8346d3e2e5c2"
 
 
 [\empty.set]
@@ -93,21 +90,11 @@ expresses:
 Appendix:
 . called: "empty set"
 . written: "\emptyset"
-. description: "The unique bottom element $\emptyset = \varnothing$ of the
-                subset lattice possessing no members. Serves as the base layer
-                $V_0$ of the von Neumann universe and represents the natural
-                number $0$."
+. description: "Now we define the unique set with no elements as the empty set."
 . references:
   . $enderton.set.theory:page{17}
   . $halmos.set.theory:page{1}
 Id: "96908ddf-5fc5-455d-9cfd-eaf0fd6ada38"
-
-
-Text: "In contrast to the empty set, many mathematical constructions require the
-       presence of at least one element: choice functions cannot select from
-       empty sets, and algebraic structures require identity elements. We
-       distinguish this condition as a refinement:"
-Id: "6a19c255-0426-440b-a2e3-c97b1fe06bc4"
 
 
 [\(nonempty)::set]
@@ -115,37 +102,13 @@ Refines: X
 satisfies: X != \empty.set
 Appendix:
 . adjective: "nonempty"
+. description: "A set is said to be non-empty if it contains at least one
+                element."
 Id: "616950f0-7d70-48ff-a5ac-9d5d49272150"
 
 
 SectionTitle: "The Core Axioms"
 Id: "f2e995e5-7f69-49c8-90bc-46d8f77811f1"
-
-
-Text: "The cumulative hierarchy of sets is governed by the axiomatic postulates
-       of Zermelo--Fraenkel theory. To ensure that our formal universe is not
-       trivial, the first axiom guarantees the existence of at least one set,
-       namely a set with no members:"
-Id: "287b3b2f-e440-43b5-98be-b7310daf6aaf"
-
-
-[\axiom.of.empty.set]
-Axiom:
-then:
-. exists: X is \set
-  suchThat:
-  . forAll: Z is \set
-    then:
-    . not: Z "in"? X
-Appendix:
-. called: "Axiom of Empty Set"
-. description: "There is a set having no members: for every set $Z$, $Z \notin
-                X$. Extensionality makes this set unique, so any construction
-                with no members denotes the same empty set."
-. references:
-  . $enderton.set.theory:page{17}
-  . $halmos.set.theory:page{1}
-Id: "f2180719-568d-4084-982b-a71c5f195bf6"
 
 
 Text: "Having secured the existence of a set, we require an identity criterion
@@ -406,8 +369,8 @@ Appendix:
 Id: "d3ee9362-d0be-47f0-bf0e-ecea7416d100"
 
 
-[A \.union./ B]
-Defines: C := A \.set.union:in{U}./ B
+[A \.set.union./ B]
+Defines: C := A \.bounded.set.union:in{U}./ B
 using: U is \set
 when: A, B is \set
 assuming:
@@ -419,7 +382,7 @@ Appendix:
 Id: "418d61d1-d7e8-416e-b62c-05a51e645326"
 
 
-[A \.set.union:?in{U}./ B]
+[A \.bounded.set.union:?in{U}./ B]
 Defines: C := \set@{c_ : c_ "in" U | (.c_ "in"? A.) \.or./ (.c_ "in"? B.)}
 when:
 . U is \set
@@ -431,8 +394,21 @@ Appendix:
 Id: "16a2306d-79ab-453d-94e3-7119fe6d52a4"
 
 
-[A \.set.intersect:?in{U}./ B]
-Defines: C := \set@{c_ : x_ "in" U | (.c_ "in"? A.) \.and./ (.c_ "in"? B.)}
+[A \.set.intersect./ B]
+Defines: C := A \.bounded.set.intersect:in{U}./ B
+using: U is \set
+when: A, B is \set
+assuming:
+. A \:subset?:/ U
+. B \:subset?:/ U
+Appendix:
+. called: "Intersection of $A?$ and $B$"
+. written: "A? \cap B?"
+Id: "a4ac9437-47ca-4c5f-998e-12edb8968d60"
+
+
+[A \.bounded.set.intersect:?in{U}./ B]
+Defines: C := \set@{c_ : c_ "in" U | (.c_ "in"? A.) \.and./ (.c_ "in"? B.)}
 when:
 . U is \set
 . A \:subset:/ U
@@ -450,7 +426,9 @@ expresses:
 . let: A is \\anything
   then:
   . have: A "in"? Y
-    iff: A = X...
+    iff:
+    . exists: j is \\index
+      suchThat: X[j] = A
 Appendix:
 . written: "\left \{ X?{...,...} \right \}"
 Id: "aadaac08-969e-417d-a507-e664c5816204"
@@ -463,3 +441,13 @@ Appendix:
 . called: "set successor of $X?$"
 . written: "X? \cup \{X?\}"
 Id: "ea0af5a7-12b5-49b2-94a0-8578ec0b3758"
+
+
+[X \.set.cross./ Y]
+Defines: Z := \set@{(x_, y) : x_ "in" X; y "in" Y}
+when: X, Y is \set
+Appendix:
+. called: "Cartesian product of $X?$ and $Y?$"
+. written: "X? \times Y?"
+Id: "fcc3492e-7cc0-4899-9560-cffd90ac29c3"
+

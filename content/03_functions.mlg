@@ -1,0 +1,206 @@
+Title: "Functions"
+Id: "40c5a61d-19e7-4856-8fb0-57d09ac6a6ed"
+
+
+[\function:?on{A}:?to{B}]
+Declares: f(x__) ::= y_
+when: A, B is \set
+specifies:
+. x__ "in" A
+. y_ "in" B
+satisfies:
+. forAll: x "in" A
+  then:
+  . existsUnique: y "in" B
+    suchThat: f(x) = y
+Appendix:
+. called: "function@[A]{ on $A?$}@[B]{ to $B?$}"
+. written: "@[A, B]{f? \: : \: A? \rightarrow B?}"
+. description: "A function $f : A \rightarrow B$ assigns to each element $x$ of
+                the domain $A$ exactly one element $f(x)$ of the codomain $B$.
+                The defining requirement is existence and uniqueness of the
+                output: for every $x \in A$ there is one and only one $y \in B$
+                with $f(x) = y$."
+. references:
+  . $enderton.set.theory:page{42}
+  . $halmos.set.theory:page{28}
+Id: "1e0cb28d-bc8f-42db-bcfa-86a215e88c7a"
+
+
+[\(injective)::function:?on{A}:?to{B}]
+Refines: f(x__)
+satisfies:
+. forAll: x1, x2 "in" A
+  then:
+  . if: f(x1) = f(x2)
+    then: x1 = x2
+Appendix:
+. adjective:
+  . "injective"
+  . "one-to-one"
+. references:
+  . $enderton.set.theory:page{42}
+  . $halmos.set.theory:page{28}
+Id: "c33dd972-b742-4aed-8bbc-797ecdb2b5af"
+
+
+[\(surjective)::function:?on{A}:?to{B}]
+Refines: f(x__)
+satisfies:
+. forAll: y "in" B
+  then:
+  . exists: x "in" A
+    suchThat: f(x) = y
+Appendix:
+. adjective:
+  . "surjective"
+  . "onto"
+. references:
+  . $enderton.set.theory:page{42}
+  . $halmos.set.theory:page{28}
+Id: "be68a628-8ca8-49c8-8780-bd7aa7401ef4"
+
+
+[\(bijective)::function:?on{A}:?to{B}]
+Refines: f
+specifies: f is \(injective, surjective)::function:on{A}:to{B}
+Appendix:
+. adjective: "bijective"
+. references:
+  . $enderton.set.theory:page{42}
+  . $halmos.set.theory:page{28}
+Id: "554dad1c-22e4-47ae-9d4f-b0fb088de488"
+
+
+SectionTitle: "Identity, Composition, and Inverses"
+Id: "63269ec1-05b2-4389-8448-8596fd9f1c08"
+
+
+[\identity.function:on{A}]
+Defines: f is \function:on{A}:to{A}
+when: A is \set
+expresses: f(x__) := x__
+Appendix:
+. called: "identity function on $A?$"
+. written: "\text{id}_{A?}"
+Id: "be488ff3-1570-44a8-8be0-2bc9cbcdd791"
+
+
+[g(y__) \.function.compose./ f(x__)]
+Defines: h(x__) is \function:on{A}:to{C}
+when:
+. f is \function:on{A?}:to{B?}
+. g is \function:on{B}:to{C?}
+expresses: h(x__) := g(f(x__))
+Appendix:
+. called: "composition of $g?$ and $f?$"
+. written: "g? \circ f?"
+. references:
+  . $enderton.set.theory:page{42}
+  . $halmos.set.theory:page{28}
+Id: "a5c4b516-227b-4893-aa18-5f04c1f005a4"
+
+
+[\inverse.function:of{f(x__)}]
+Defines: g(y__) is \function:on{B}:to{A}
+using: A, B is \set
+when: f is \(bijective)::function:on{A}:to{B}
+expresses:
+. forAll: x "in" A
+  then: g(f(x)) = x
+. forAll: y "in" B
+  then: f(g(y)) = y
+Appendix:
+. called: "inverse function of $f?$"
+. written: "f+?^{-1}"
+. references:
+  . $enderton.set.theory:page{42}
+  . $halmos.set.theory:page{28}
+Id: "894fbbc8-5e3d-4fb0-b8c7-124bc834ebcf"
+
+
+[\function.image:of{f(x__)}:on{X}]
+Defines: Y := \set@{f(x__) : x__ "in" X}
+when:
+. f is \function:on{A?}:to{B?}
+. X \:subset:/ A
+Appendix:
+. called: "image of $X?$ under $f?$"
+. written: "f?[X?]"
+Id: "70ff3a00-b34b-4e76-9bbe-5f3325a59f55"
+
+
+[\function.preimage:of{f(x__)}:on{Y}]
+Defines: X := \set@{x__ : x__ "in" A | f(x__) "in"? Y}
+when:
+. f is \function:on{A?}:to{B?}
+. Y \:subset:/ B
+Appendix:
+. called: "preimage of $Y?$ under $f?$"
+. written: "f+?^{-1}[Y?]"
+Id: "d2bd7f7c-06f3-4aff-a5e1-3399e5392f20"
+
+
+SectionTitle: "Operations and Restrictions"
+Id: "e2677e08-e77f-4228-8afc-5280b38b5241"
+
+
+[\unary.operation:on{X}]
+Declares: u(x__) is \function:on{X}:to{X}
+when: X is \set
+Appendix:
+. called: "unary operation on $X?$"
+Id: "3e224a1e-0519-4e11-b080-e748b38de02a"
+
+
+[\binary.operation:on{X}]
+Declares: x_ * y_ is \function:on{X \.set.cross./ X}:to{X}
+when: X is \set
+Appendix:
+. called: "binary operation on $X?$"
+Id: "82c8948a-c30d-464b-8ab0-1c7bdb2ed770"
+
+
+[\(associative)::binary.operation:on{X}]
+Refines: x_ * y_
+when: X is \set
+satisfies:
+. forAll: a, b, c "in" X
+  then: (a * b) * c = a * (b * c)
+Appendix:
+. adjective: "associative"
+Id: "e23d5d7d-eed8-4efc-bdda-d316af89684e"
+
+
+[\(commutative)::binary.operation:on{X}]
+Refines: x_ * y_
+when: X is \set
+satisfies:
+. forAll: x, y "in" X
+  then: x * y = y * x
+Appendix:
+. adjective: "commutative"
+Id: "fc0223f8-7053-44ae-a251-94b6c35bc31d"
+
+
+[\restriction:of{g(x__)}:on{X}]
+Defines: f is \function:on{X}:to{B}
+when:
+. g is \function:on{A?}:to{B?}
+. X \:subset:/ A
+expresses: f(x__) := g(x__)
+Appendix:
+. called: "restriction of $g?$ on $X?$"
+. written: "g?\big |_{X?}"
+Id: "ea7eab01-792c-427f-91dc-a75f43513b38"
+
+
+[\fiber:of{f(x__)}:over{y}]
+Defines: X := \set@{x_ : x_ "in" A | f(x_) = y}
+when:
+. f is \function:on{A?}:to{B?}
+. y "in" B
+Appendix:
+. called: "fiber of $f?$ over $y?$"
+. written: "f+?^{-1}[\{y?\}]"
+Id: "e10a2ceb-8649-480a-9ab4-651ca4345f74"
