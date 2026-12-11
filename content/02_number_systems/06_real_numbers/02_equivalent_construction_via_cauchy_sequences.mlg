@@ -1,0 +1,48 @@
+Title: "Equivalent Construction via Cauchy Sequences"
+Id: "f673fa40-0ad2-4145-be42-102c43c6d67d"
+
+
+Text: "**Definition 6.8 (Cauchy and Null Sequences in $\mathbb{Q}$).** *A
+       sequence $(q_n)_{n \in \mathbb{N}} \in \mathbb{Q}^{\mathbb{N}}$ is a
+       **Cauchy sequence** if*
+
+       $$
+       \forall \varepsilon \in \mathbb{Q}_{>0}\,\exists N \in \mathbb{N}\,\forall m, n \ge N,\quad |q_m - q_n| < \varepsilon.
+       $$
+
+       *Let $\mathcal{C}(\mathbb{Q})$ denote the set of all Cauchy sequences in
+       $\mathbb{Q}$, equipped with termwise addition and multiplication. A
+       sequence $(q_n) \in \mathcal{C}(\mathbb{Q})$ is **null** if
+       $\forall \varepsilon \in \mathbb{Q}_{>0}\,\exists N \in \mathbb{N}\,\forall n \ge N\,(|q_n| < \varepsilon)$;
+       let $\mathcal{N} \subseteq \mathcal{C}(\mathbb{Q})$ denote the set of
+       null sequences.*
+
+       *References:* [Enderton 1977, Ch. 5]; [Hewitt–Stromberg 1965, Ch. I];
+       [Lang 2002, Ch. XII]."
+Id: "cbe72a5d-6be2-4852-875a-b1c507cde475"
+
+
+Text: "**Theorem 6.9 (Cantor's Construction of $\mathbb{R}$).** *The ring
+       $\mathcal{C}(\mathbb{Q})$ is a commutative ring with unity, $\mathcal{N}$
+       is a maximal ideal of $\mathcal{C}(\mathbb{Q})$, and the quotient field
+       $\mathbb{R}_C := \mathcal{C}(\mathbb{Q}) / \mathcal{N}$—ordered by
+       declaring
+       $[(q_n)] > 0 \iff \exists \delta \in \mathbb{Q}_{>0}\,\exists N \in \mathbb{N}\,\forall n \ge N\,(q_n \ge \delta)$—is
+       a complete ordered field. By Theorem 6.12 below, $\mathbb{R}_C$ is
+       canonically isomorphic to the Dedekind reals $\mathbb{R}$.*
+
+       *Proof outline.* Every Cauchy sequence in $\mathbb{Q}$ is bounded, so
+       $\mathcal{C}(\mathbb{Q})$ is closed under termwise products and
+       $\mathcal{N}$ is an ideal. If
+       $(q_n) \in \mathcal{C}(\mathbb{Q}) \setminus \mathcal{N}$, then $|q_n|$
+       is eventually bounded below by some $\delta \in \mathbb{Q}_{>0}$, so
+       modifying finitely many terms produces a Cauchy sequence $(r_n)$ with
+       $(q_n)(r_n) - (1) \in \mathcal{N}$; thus $\mathcal{N}$ is maximal and
+       $\mathcal{C}(\mathbb{Q})/\mathcal{N}$ is a field. Order compatibility and
+       Archimedean completeness (every Cauchy sequence of equivalence classes
+       converges, and bounded monotone sequences converge) follow by diagonal
+       extraction of rational approximations. $\square$
+
+       *References:* [Enderton 1977, Ch. 5]; [Apostol 1974, Ch. 1]; [Rudin 1976,
+       Ch. 3]."
+Id: "31e845fa-0594-49fe-a2bc-b3fd3acf2f6b"

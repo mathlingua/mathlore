@@ -1,0 +1,143 @@
+Title: "The Lebesgue Integral and Convergence Theorems"
+Id: "cfe683b6-8b38-465d-8276-ba51816b46a4"
+
+
+Text: "**Definition 18.12 (The Lebesgue Integral).** *Let
+       $(X, \mathcal{M}, \mu)$ be a measure space.*
+
+       1. *For a nonnegative simple function
+          $\varphi = \sum_{k=1}^m c_k \mathbf{1}_{E_k}$ ($c_k \ge 0$), define
+          $\int_X \varphi \, d\mu := \sum_{k=1}^m c_k \mu(E_k) \in [0, \infty]$
+          (with convention $0 \cdot \infty := 0$).*
+       2. *For any measurable $f : X \to [0, \infty]$, define*
+
+       $$
+       \int_X f \, d\mu := \sup\left\{\int_X \varphi \, d\mu : 0 \le \varphi \le f,\; \varphi \text{ simple}\right\} \in [0, \infty].
+       $$
+
+       3. *A measurable function $f : X \to \mathbb{R}$ is **integrable**
+          ($f \in L^1(\mu)$) if $\int_X |f| \, d\mu < \infty$, in which case
+          $\int_X f \, d\mu := \int_X f^+ \, d\mu - \int_X f^- \, d\mu$ where
+          $f^\pm := \max(\pm f, 0)$; for $f : X \to \mathbb{C}$,
+          $f \in L^1(\mu)$ iff $\int_X |f| \, d\mu < \infty$, with
+          $\int_X f \, d\mu := \int_X \operatorname{Re}(f)\,d\mu + i \int_X \operatorname{Im}(f)\,d\mu$.*
+
+       *References:* [Folland 1999, Ch. 2, §§2.2–2.3]; [Rudin 1987, Ch. 1,
+       §§1.23–1.31]; [Stein–Shakarchi 2005, Ch. 2]."
+Id: "0c7ef277-4d84-4fed-96c7-6f18d3e3f017"
+
+
+Text: "**Theorem 18.13 (Monotone Convergence Theorem, Beppo Levi).** *Let
+       $(f_n)$ be a sequence of measurable functions $X \to [0, \infty]$ such
+       that $0 \le f_1 \le f_2 \le \dots$ pointwise (or $\mu$-a.e.) and
+       $f(x) := \lim_{n \to \infty} f_n(x)$. Then*
+
+       $$
+       \lim_{n \to \infty} \int_X f_n \, d\mu = \int_X f \, d\mu.
+       $$
+
+       *Consequently, for any sequence $(g_n)$ of nonnegative measurable
+       functions,
+       $\int_X \sum_{n=1}^\infty g_n \, d\mu = \sum_{n=1}^\infty \int_X g_n \, d\mu$.*
+
+       *Proof.* Monotonicity gives $\lim \int f_n \le \int f$. For the reverse
+       inequality, fix any simple function $0 \le \varphi \le f$ and any
+       $c \in (0, 1)$, and set $E_n := \{x \in X : f_n(x) \ge c\varphi(x)\}$.
+       Then $E_1 \subseteq E_2 \subseteq \dots$ and
+       $\bigcup_{n=1}^\infty E_n = X$. Continuity of the measure
+       $E \mapsto \int_E \varphi \, d\mu$ from below yields
+
+       $$
+       \lim_{n \to \infty} \int_X f_n \, d\mu \ge \lim_{n \to \infty} \int_{E_n} c\varphi \, d\mu = c \int_X \varphi \, d\mu.
+       $$
+
+       Letting $c \to 1^-$ and taking the supremum over all simple
+       $0 \le \varphi \le f$ gives $\lim \int f_n \ge \int f$. $\square$
+
+       *References:* [Folland 1999, Ch. 2, Theorem 2.14]; [Rudin 1987, Ch. 1,
+       Theorem 1.26]; [Stein–Shakarchi 2005, Ch. 2, §1]."
+Id: "df3f63e4-f12c-4f59-bae8-e7d624d24fe8"
+
+
+Text: "**Lemma 18.14 (Fatou's Lemma).** *For any sequence $(f_n)$ of measurable
+       functions $X \to [0, \infty]$,*
+
+       $$
+       \int_X \left(\liminf_{n \to \infty} f_n\right) d\mu \le \liminf_{n \to \infty} \int_X f_n \, d\mu.
+       $$
+
+       *Proof.* Set $g_k := \inf_{n \ge k} f_n \ge 0$. Then
+       $g_k \uparrow \liminf_{n \to \infty} f_n$, and $g_k \le f_n$ for all
+       $n \ge k$, so $\int g_k \, d\mu \le \inf_{n \ge k} \int f_n \, d\mu$.
+       Applying Theorem 18.13 to $(g_k)$ yields
+       $\int (\liminf f_n)\,d\mu = \lim_{k \to \infty} \int g_k \, d\mu \le \liminf_{n \to \infty} \int f_n \, d\mu$.
+       $\square$
+
+       *References:* [Folland 1999, Ch. 2, Lemma 2.18]; [Rudin 1987, Ch. 1,
+       Lemma 1.28]; [Stein–Shakarchi 2005, Ch. 2, §1]."
+Id: "691916ee-4577-4dae-a91f-79fdcb94c6f2"
+
+
+Text: "**Theorem 18.15 (Lebesgue's Dominated Convergence Theorem).** *Let
+       $(f_n)$ be a sequence of measurable complex-valued functions on
+       $(X, \mathcal{M}, \mu)$ such that $f_n \to f$ $\mu$-a.e., and suppose
+       there exists a nonnegative integrable dominating function
+       $g \in L^1(\mu)$ such that $|f_n| \le g$ $\mu$-a.e. for every $n \ge 1$.
+       Then $f \in L^1(\mu)$, $\lim_{n \to \infty} \int_X |f_n - f|\,d\mu = 0$,
+       and*
+
+       $$
+       \lim_{n \to \infty} \int_X f_n \, d\mu = \int_X f \, d\mu.
+       $$
+
+       *Proof.* Clearly $|f| \le g$ $\mu$-a.e., so $f \in L^1(\mu)$ and
+       $2g - |f_n - f| \ge 0$ $\mu$-a.e. Applying Fatou's Lemma (Lemma 18.14) to
+       $2g - |f_n - f|$ yields
+
+       $$
+       \int_X 2g \, d\mu \le \liminf_{n \to \infty} \int_X (2g - |f_n - f|)\,d\mu = \int_X 2g \, d\mu - \limsup_{n \to \infty} \int_X |f_n - f|\,d\mu.
+       $$
+
+       Because $\int 2g \, d\mu < \infty$, subtracting it gives
+       $\limsup \int |f_n - f|\,d\mu \le 0$, hence $\int |f_n - f|\,d\mu \to 0$
+       and $\bigl|\int f_n - \int f\bigr| \le \int |f_n - f| \to 0$. $\square$
+
+       *References:* [Folland 1999, Ch. 2, Theorem 2.24]; [Rudin 1987, Ch. 1,
+       Theorem 1.34]; [Stein–Shakarchi 2005, Ch. 2, §1]."
+Id: "f1fb9401-5403-4b28-ac08-ffcef39a2d7a"
+
+
+Text: "Furthermore, every Riemann integrable function
+       $f \in \mathcal{R}([a, b])$ belongs to $L^1([a, b], m)$ and its Riemann
+       and Lebesgue integrals coincide (proved by applying Dominated Convergence
+       to the step functions from upper and lower Darboux partitions)."
+Id: "73ca0e82-9414-4675-ac03-d33b9ae16cb9"
+
+
+Text: "**Theorem 18.16 (Fubini–Tonelli Theorem).** *Let $(X, \mathcal{M}, \mu)$
+       and $(Y, \mathcal{N}, \nu)$ be $\sigma$-finite measure spaces, and let
+       $\mu \times \nu$ be the unique product measure on
+       $(X \times Y, \mathcal{M} \otimes \mathcal{N})$ satisfying
+       $(\mu \times \nu)(A \times B) = \mu(A)\nu(B)$.*
+
+       1. *(Tonelli's Theorem)* *If $f : X \times Y \to [0, \infty]$ is
+          $\mathcal{M} \otimes \mathcal{N}$-measurable, then
+          $x \mapsto \int_Y f(x, y)\,d\nu(y)$ is $\mathcal{M}$-measurable,
+          $y \mapsto \int_X f(x, y)\,d\mu(x)$ is $\mathcal{N}$-measurable, and*
+
+       $$
+       \int_{X \times Y} f \, d(\mu \times \nu) = \int_X \left(\int_Y f(x, y)\,d\nu(y)\right) d\mu(x) = \int_Y \left(\int_X f(x, y)\,d\mu(x)\right) d\nu(y).
+       $$
+
+       2. *(Fubini's Theorem)* *If $f \in L^1(\mu \times \nu)$ is
+          complex-valued, then $f(x, \cdot) \in L^1(\nu)$ for $\mu$-a.e. $x$,
+          $f(\cdot, y) \in L^1(\mu)$ for $\nu$-a.e. $y$, the iterated integrals
+          define functions in $L^1(\mu)$ and $L^1(\nu)$ respectively, and the
+          same double equality of integrals holds.*
+       *(Analogous statements hold for the completed product measure, in
+       particular for Lebesgue measure on
+       $\mathbb{R}^{n+m} = \mathbb{R}^n \times \mathbb{R}^m$.)*
+
+       *References:* [Folland 1999, Ch. 2, Theorem 2.37]; [Rudin 1987, Ch. 8,
+       Theorem 8.8]; [Stein–Shakarchi 2005, Ch. 2, Theorems 3.1–3.2]."
+Id: "eeafd19b-eea8-4ce9-aa44-f5037768a573"

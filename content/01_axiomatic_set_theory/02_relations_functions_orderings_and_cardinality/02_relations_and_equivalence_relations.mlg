@@ -1,0 +1,61 @@
+Title: "Relations and Equivalence Relations"
+Id: "35560320-994d-4e99-8483-9f1bcd6248e1"
+
+
+Text: "**Definition 2.4 (Binary Relation).** *A **binary relation** from $A$ to
+       $B$ is a subset $R \subseteq A \times B$. When $A = B$, $R$ is a binary
+       relation on $A$. We write $a \mathrel{R} b$ for $(a, b) \in R$. The
+       **domain** of $R$ is
+       $\operatorname{dom}(R) := \{a \in A : \exists b \in B\,(a \mathrel{R} b)\}$,
+       the **range** is
+       $\operatorname{ran}(R) := \{b \in B : \exists a \in A\,(a \mathrel{R} b)\}$,
+       and the **inverse relation** is
+       $R^{-1} := \{(b, a) \in B \times A : (a, b) \in R\}$.*
+
+       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §7]."
+Id: "b8b43da3-6d25-4ece-b385-01c486425901"
+
+
+Text: "**Definition 2.5 (Equivalence Relation, Equivalence Class, and Quotient
+       Set).** *A binary relation $\sim$ on a set $A$ is an **equivalence
+       relation** if for all $a, b, c \in A$:*
+
+       1. *(Reflexivity)* $a \sim a$;
+       2. *(Symmetry)* $a \sim b \implies b \sim a$;
+       3. *(Transitivity)* $(a \sim b \land b \sim c) \implies a \sim c$.
+
+       *For $a \in A$, the **equivalence class** of $a$ is
+       $[a]_\sim := \{x \in A : x \sim a\} \in \mathcal{P}(A)$. The **quotient
+       set** is
+       $A / {\sim} := \{[a]_\sim : a \in A\} \subseteq \mathcal{P}(A)$.*
+
+       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §7]; [Dummit–Foote
+       2004, §0.1]."
+Id: "562fb667-d2b1-4fc2-aac2-a7e0ada4669e"
+
+
+Text: "**Definition 2.6 (Partition).** *A **partition** of a set $A$ is a set
+       $\Pi \subseteq \mathcal{P}(A)$ of nonempty, pairwise disjoint subsets of
+       $A$ such that $\bigcup \Pi = A$.*
+
+       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §7]."
+Id: "c6e1a364-acf2-4489-acf2-241dbf10fbd8"
+
+
+Text: "**Theorem 2.7 (Fundamental Theorem of Equivalence Relations).** *Let $A$
+       be a set. The assignment $\sim \;\mapsto\; A/{\sim}$ establishes a
+       bijection between the set of all equivalence relations on $A$ and the set
+       of all partitions of $A$. Its inverse sends a partition $\Pi$ to the
+       relation $a \sim_\Pi b \iff \exists P \in \Pi\,(a \in P \land b \in P)$.*
+
+       *Proof.* Reflexivity ensures $a \in [a]_\sim$, so classes are nonempty
+       and cover $A$. If $z \in [a]_\sim \cap [b]_\sim$, symmetry and
+       transitivity yield $a \sim b$ and hence $[a]_\sim = [b]_\sim$; thus
+       $A/{\sim}$ is a partition. Conversely, for any partition $\Pi$,
+       $\sim_\Pi$ is readily seen to be an equivalence relation whose classes
+       are precisely the blocks of $\Pi$, and the two assignments are mutual
+       inverses. $\square$
+
+       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §7]; [Dummit–Foote
+       2004, §0.1, Proposition 2]."
+Id: "09f33e63-1ac4-40b8-9e3d-2a77e6027fa1"

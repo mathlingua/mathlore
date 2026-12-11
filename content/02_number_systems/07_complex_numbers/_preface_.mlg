@@ -1,0 +1,5 @@
+Text: "While $\mathbb{R}$ is order-complete, it is not algebraically closed: the
+       polynomial $x^2 + 1$ has no real root because $x^2 \ge 0$ for all
+       $x \in \mathbb{R}$. Following Hamilton (1833), we construct $\mathbb{C}$
+       on $\mathbb{R} \times \mathbb{R}$."
+Id: "448827fc-2882-469c-9d30-719f9f178e47"

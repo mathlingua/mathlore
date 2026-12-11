@@ -1,0 +1,40 @@
+Title: "Elementary Set Operations"
+Id: "0595b948-3754-4e0a-b60a-238419e05ccb"
+
+
+Text: "**Definition 1.13 (Intersection, Relative Complement, and Symmetric
+       Difference).** *Let $A, B$ be sets and let $\mathcal{F}$ be a nonempty
+       set of sets.*
+
+       1. *The **intersection** of $\mathcal{F}$ is
+          $\bigcap \mathcal{F} := \{x \in A_0 : \forall A \in \mathcal{F}\,(x \in A)\}$
+          for any fixed $A_0 \in \mathcal{F}$ (independent of $A_0$ by
+          Extensionality). For two sets,
+          $A \cap B := \bigcap \{A, B\} = \{x \in A : x \in B\}$.*
+       2. *The **relative complement** (set difference) of $B$ in $A$ is
+          $A \setminus B := \{x \in A : x \notin B\}$.*
+       3. *The **symmetric difference** of $A$ and $B$ is
+          $A \triangle B := (A \setminus B) \cup (B \setminus A)$.*
+       4. *Two sets $A$ and $B$ are **disjoint** if $A \cap B = \emptyset$.*
+
+       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §§4–5]."
+Id: "b97fb8f2-5b3c-419b-8010-0102c8782716"
+
+
+Text: "**Proposition 1.14 (Boolean Algebra Laws and De Morgan's Laws).** *For
+       all sets $A, B, C$ and every nonempty family $\mathcal{F}$:*
+
+       1. *(Distributivity)* $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$
+          *and* $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$.
+       2. *(Generalized De Morgan's Laws)*
+
+       $$
+       C \setminus \bigcup_{A \in \mathcal{F}} A = \bigcap_{A \in \mathcal{F}} (C \setminus A), \qquad C \setminus \bigcap_{A \in \mathcal{F}} A = \bigcup_{A \in \mathcal{F}} (C \setminus A).
+       $$
+
+       *Proof.* Each identity follows directly from Extensionality (Axiom 1.1)
+       and the propositional/first-order tautologies governing $\land$, $\lor$,
+       $\neg$, $\forall$, and $\exists$. $\square$
+
+       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §5]."
+Id: "87d18dec-62a3-4eb2-88f5-f191d33554fb"

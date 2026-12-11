@@ -1,0 +1,104 @@
+Title: "Mean Value Theorems, Darboux's Theorem, and L'Hôpital's Rule"
+Id: "f39f016a-df8d-4978-a94d-ec515d33fe19"
+
+
+Text: "**Theorem 14.5 (Fermat's Interior Extremum Theorem).** *If
+       $f : [a, b] \to \mathbb{R}$ attains a local maximum or minimum at an
+       interior point $c \in (a, b)$ and $f'(c)$ exists, then $f'(c) = 0$.*
+
+       *Proof.* If $c$ is a local maximum, then $\frac{f(c+h) - f(c)}{h} \le 0$
+       for small $h > 0$ and $\ge 0$ for small $h < 0$; letting $h \to 0^\pm$
+       forces $0 \le f'(c) \le 0$. $\square$
+
+       *References:* [Rudin 1976, Ch. 5, Theorem 5.8]; [Apostol 1974, Ch. 5,
+       Theorem 5.9]."
+Id: "314f53dc-6b36-4c48-8f14-20d9d638f2f8"
+
+
+Text: "**Theorem 14.6 (Rolle's Theorem).** *If $f : [a, b] \to \mathbb{R}$ is
+       continuous on $[a, b]$, differentiable on $(a, b)$, and satisfies
+       $f(a) = f(b)$, then there exists $c \in (a, b)$ such that $f'(c) = 0$.*
+
+       *Proof.* By the Extreme Value Theorem (Theorem 13.10), $f$ attains both a
+       maximum $M$ and minimum $m$ on $[a, b]$. If $M = m$, $f$ is constant and
+       $f' \equiv 0$. Otherwise at least one of $M, m$ differs from
+       $f(a) = f(b)$, hence is attained at an interior point $c \in (a, b)$,
+       where $f'(c) = 0$ by Theorem 14.5. $\square$
+
+       *References:* [Apostol 1974, Ch. 5, Theorem 5.10]; [Rudin 1976, Ch. 5]."
+Id: "ad21df21-366a-43d6-a15a-e6d78a1ae369"
+
+
+Text: "**Theorem 14.7 (Cauchy's and Lagrange's Mean Value Theorems).** *Let
+       $f, g : [a, b] \to \mathbb{R}$ be continuous on $[a, b]$ and
+       differentiable on $(a, b)$.*
+
+       1. *(Cauchy's Generalized Mean Value Theorem)* *There exists
+          $c \in (a, b)$ such that*
+
+       $$
+       \bigl(f(b) - f(a)\bigr) g'(c) = \bigl(g(b) - g(a)\bigr) f'(c).
+       $$
+
+       2. *(Lagrange's Mean Value Theorem)* *Taking $g(x) = x$, there exists
+          $c \in (a, b)$ such that*
+
+       $$
+       f(b) - f(a) = f'(c)(b - a).
+       $$
+
+       *In particular, if $f' \equiv 0$ on $(a, b)$ then $f$ is constant, and if
+       $f' \ge 0$ (resp. $f' > 0$) on $(a, b)$ then $f$ is nondecreasing (resp.
+       strictly increasing).*
+
+       *Proof.* Apply Rolle's Theorem (Theorem 14.6) to
+       $h(x) := (f(b) - f(a))g(x) - (g(b) - g(a))f(x)$, which satisfies
+       $h(a) = f(b)g(a) - g(b)f(a) = h(b)$. $\square$
+
+       *References:* [Rudin 1976, Ch. 5, Theorems 5.9–5.11]; [Apostol 1974, Ch.
+       5, Theorems 5.11–5.12]."
+Id: "51774f7a-b0af-45fa-bc09-50cb89efd678"
+
+
+Text: "**Theorem 14.8 (Darboux's Theorem).** *If $f : [a, b] \to \mathbb{R}$ is
+       differentiable on $[a, b]$ and $\lambda$ lies strictly between $f'(a)$
+       and $f'(b)$, then there exists $c \in (a, b)$ such that
+       $f'(c) = \lambda$. (Thus derivatives satisfy the intermediate value
+       property even when not continuous.)*
+
+       *Proof.* Assuming without loss of generality $f'(a) < \lambda < f'(b)$,
+       set $g(x) := f(x) - \lambda x$. Then $g'(a) < 0$ and $g'(b) > 0$, so $g$
+       decreases immediately to the right of $a$ and increases immediately to
+       the left of $b$. Hence the global minimum of the continuous function $g$
+       on $[a, b]$ occurs at an interior point $c \in (a, b)$, where
+       $0 = g'(c) = f'(c) - \lambda$ by Theorem 14.5. $\square$
+
+       *References:* [Rudin 1976, Ch. 5, Theorem 5.12]; [Apostol 1974, Ch. 5,
+       Theorem 5.16]."
+Id: "4f2549c6-7f32-4929-9373-adacacd46d96"
+
+
+Text: "**Theorem 14.9 (L'Hôpital's Rule).** *Let $f, g$ be differentiable on
+       $(a, b)$ ($-\infty \le a < b \le +\infty$) with $g'(x) \neq 0$ for all
+       $x \in (a, b)$, and suppose
+       $\lim_{x \to a^+} \frac{f'(x)}{g'(x)} = L \in \overline{\mathbb{R}}$. If
+       either:*
+
+       - *(Case $0/0$)* $\lim_{x \to a^+} f(x) = 0$ *and*
+         $\lim_{x \to a^+} g(x) = 0$, *or*
+       - *(Case $\cdot / \infty$)* $\lim_{x \to a^+} |g(x)| = \infty$,
+
+       *then $\lim_{x \to a^+} \frac{f(x)}{g(x)} = L$. (Analogous statements
+       hold for $x \to b^-$ and $x \to \pm\infty$.)*
+
+       *Proof outline.* For any $q > L$, choose $c \in (a, b)$ so
+       $f'(t)/g'(t) < q$ on $(a, c)$. For $a < x < y < c$, Cauchy's Mean Value
+       Theorem (Theorem 14.7(1)) yields $t \in (x, y)$ with
+       $\frac{f(x) - f(y)}{g(x) - g(y)} = \frac{f'(t)}{g'(t)} < q$. In Case
+       $0/0$, let $x \to a^+$ (or $y \to a^+$) directly; in Case $\cdot/\infty$,
+       divide numerator and denominator by $g(x)$ and let $x \to a^+$ with $y$
+       fixed to obtain $\limsup_{x \to a^+} f(x)/g(x) \le q$. Applying the
+       symmetric bound for $p < L$ gives $\lim f/g = L$. $\square$
+
+       *References:* [Rudin 1976, Ch. 5, Theorem 5.13]; [Apostol 1974, Ch. 5]."
+Id: "aec9c46f-5a68-45e5-8363-af5a63220f43"

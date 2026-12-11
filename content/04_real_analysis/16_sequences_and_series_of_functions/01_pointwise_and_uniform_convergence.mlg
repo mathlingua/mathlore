@@ -1,0 +1,108 @@
+Title: "Pointwise and Uniform Convergence"
+Id: "fd125681-c600-4a2d-a575-2851c0945bdb"
+
+
+Text: "**Definition 16.1 (Pointwise Convergence, Uniform Convergence, Supremum
+       Norm).** *Let $E$ be a set and let $f, f_n : E \to \mathbb{R}$ (or
+       $\mathbb{C}$, or a metric space $(Y, d)$) for $n \in \mathbb{N}_{>0}$.*
+
+       1. *$(f_n)$ converges **pointwise** to $f$ on $E$ if
+          $\lim_{n \to \infty} f_n(x) = f(x)$ for every $x \in E$.*
+       2. *$(f_n)$ converges **uniformly** to $f$ on $E$ if*
+
+       $$
+       \lim_{n \to \infty} \sup_{x \in E} |f_n(x) - f(x)| = 0,
+       $$
+
+       *i.e.,
+       $\forall \varepsilon > 0\,\exists N \in \mathbb{N}\,\forall n \ge N\,\forall x \in E\,(|f_n(x) - f(x)| < \varepsilon)$.
+       On the space $B(E)$ of bounded scalar functions on $E$,
+       $\|f\|_\infty := \sup_{x \in E} |f(x)|$ defines the **uniform (supremum)
+       norm**, and uniform convergence is convergence in
+       $(B(E), \|\cdot\|_\infty)$.*
+
+       *References:* [Rudin 1976, Ch. 7, Definitions 7.1 & 7.7]; [Apostol 1974,
+       Ch. 9]; [Folland 1999, Ch. 0]."
+Id: "6f2574ef-4fa8-43ab-a815-d16289bd322c"
+
+
+Text: "**Theorem 16.2 (Uniform Cauchy Criterion and Weierstrass $M$-Test).**
+
+       1. *(Uniform Cauchy Criterion)* *A sequence $(f_n)$ of scalar (or
+          complete-metric-space-valued) functions on $E$ converges uniformly on
+          $E$ if and only if
+          $\forall \varepsilon > 0\,\exists N\,\forall m, n \ge N\,\forall x \in E\,(|f_m(x) - f_n(x)| < \varepsilon)$.
+          In particular, $(B(E), \|\cdot\|_\infty)$ and
+          $(C_b(E), \|\cdot\|_\infty)$ are complete metric spaces (Banach
+          spaces).*
+       2. *(Weierstrass $M$-Test)* *If $f_n : E \to \mathbb{C}$ satisfy
+          $|f_n(x)| \le M_n$ for all $x \in E$ and
+          $\sum_{n=1}^{\infty} M_n < \infty$, then $\sum_{n=1}^{\infty} f_n$
+          converges uniformly and absolutely on $E$.*
+
+       *Proof.* (1) Completeness of $\mathbb{R}$ (or $\mathbb{C}$) yields a
+       pointwise limit $f(x) := \lim_{n \to \infty} f_n(x)$; letting
+       $m \to \infty$ in $|f_m(x) - f_n(x)| < \varepsilon$ gives
+       $|f(x) - f_n(x)| \le \varepsilon$ uniformly for all $x \in E$. (2)
+       Immediate from (1) since
+       $\bigl|\sum_{k=n+1}^m f_k(x)\bigr| \le \sum_{k=n+1}^m M_k \to 0$.
+       $\square$
+
+       *References:* [Rudin 1976, Ch. 7, Theorems 7.8, 7.10, 7.15]; [Apostol
+       1974, Ch. 9, Theorems 9.4 & 9.6]."
+Id: "a20ca57f-30c7-4628-ba99-cdd4cd719169"
+
+
+Text: "**Theorem 16.3 (Uniform Convergence and Continuity, Integration, and
+       Differentiation).** *Let $f_n : [a, b] \to \mathbb{R}$.*
+
+       1. *(Preservation of Continuity)* *If each $f_n$ is continuous on a
+          metric space $X$ and $f_n \to f$ uniformly on $X$, then $f$ is
+          continuous on $X$.*
+       2. *(Term-by-Term Integration)* *If $f_n \in \mathcal{R}([a, b])$ and
+          $f_n \to f$ uniformly on $[a, b]$, then $f \in \mathcal{R}([a, b])$
+          and*
+
+       $$
+       \lim_{n \to \infty} \int_a^b f_n(x)\,dx = \int_a^b f(x)\,dx.
+       $$
+
+       3. *(Term-by-Term Differentiation)* *Suppose each $f_n$ is differentiable
+          on $[a, b]$, the sequence $(f_n(x_0))$ converges for at least one
+          point $x_0 \in [a, b]$, and $(f_n')$ converges uniformly on $[a, b]$
+          to a function $g$. Then $(f_n)$ converges uniformly on $[a, b]$ to a
+          differentiable function $f$, and
+          $f'(x) = g(x) = \lim_{n \to \infty} f_n'(x)$ for all $x \in [a, b]$.*
+
+       *Proof outline.* (1) The classic $\varepsilon/3$ estimate:
+       $|f(x) - f(x_0)| \le |f(x) - f_N(x)| + |f_N(x) - f_N(x_0)| + |f_N(x_0) - f(x_0)|$.
+       (2) Set $\varepsilon_n := \|f_n - f\|_\infty \to 0$; then
+       $f_n - \varepsilon_n \le f \le f_n + \varepsilon_n$, giving
+       $0 \le \overline{\int} f - \underline{\int} f \le 2\varepsilon_n(b - a) \to 0$
+       and $\bigl|\int f_n - \int f\bigr| \le \varepsilon_n(b - a) \to 0$. (3)
+       Apply Lagrange's MVT (Theorem 14.7(2)) to $f_m - f_n$ to show $(f_n)$ is
+       uniformly Cauchy, and apply the MVT again to $(f_m - f_n)$ on $[x, t]$ to
+       control the difference quotients uniformly in $t \neq x$. $\square$
+
+       *References:* [Rudin 1976, Ch. 7, Theorems 7.12, 7.16, 7.17]; [Apostol
+       1974, Ch. 9, Theorems 9.2, 9.8, 9.13]."
+Id: "c4c4c7df-e789-4a84-93c1-3685a858d20b"
+
+
+Text: "**Theorem 16.4 (Dini's Theorem).** *Let $K$ be a compact metric space and
+       let $(f_n)$ be a monotone sequence in $C(K, \mathbb{R})$ (i.e.,
+       $f_n(x) \ge f_{n+1}(x)$ for all $n, x$, or $f_n \le f_{n+1}$) converging
+       pointwise to a continuous function $f \in C(K, \mathbb{R})$. Then
+       $f_n \to f$ uniformly on $K$.*
+
+       *Proof.* Replacing $f_n$ by $|f_n - f|$, assume $f_n \downarrow 0$
+       pointwise. Given $\varepsilon > 0$, the sets
+       $K_n := \{x \in K : f_n(x) \ge \varepsilon\}$ are closed (hence compact),
+       satisfy $K_{n+1} \subseteq K_n$, and have
+       $\bigcap_{n=1}^{\infty} K_n = \emptyset$. By the finite intersection
+       property of compact sets, $K_N = \emptyset$ for some $N$, so
+       $0 \le f_n(x) < \varepsilon$ for all $n \ge N$ and $x \in K$. $\square$
+
+       *References:* [Rudin 1976, Ch. 7, Theorem 7.13]; [Apostol 1974, Ch. 9,
+       Theorem 9.11]."
+Id: "3bbcb6fe-5f3a-4292-a052-69ff479a6eea"

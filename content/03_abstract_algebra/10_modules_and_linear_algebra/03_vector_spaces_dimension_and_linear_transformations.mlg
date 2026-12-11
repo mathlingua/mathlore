@@ -1,0 +1,98 @@
+Title: "Vector Spaces, Dimension, and Linear Transformations"
+Id: "206d9172-a7cf-4840-a8bb-ea3714229884"
+
+
+Text: "**Definition 10.7 (Vector Space, Linear Independence, Basis,
+       Dimension).** *Let $V$ be a vector space over a field $F$. A subset
+       $S \subseteq V$ is **linearly independent** if every finite linear
+       combination $\sum_{i=1}^k c_i v_i = 0$ ($c_i \in F$, distinct
+       $v_i \in S$) forces $c_1 = \dots = c_k = 0$. The **span**
+       $\operatorname{span}_F(S)$ is the set of all finite $F$-linear
+       combinations of elements of $S$. A **(Hamel) basis** of $V$ is a linearly
+       independent spanning set.*
+
+       *References:* [Hoffman–Kunze 1971, Ch. 2]; [Axler 2015, Ch. 2];
+       [Dummit–Foote 2004, §11.1]."
+Id: "5464c186-53ea-4593-bea1-3e0f871208c6"
+
+
+Text: "**Theorem 10.8 (Existence of Bases and Invariance of Dimension).** *Every
+       vector space $V$ over a field $F$ admits a basis (assuming $\mathsf{AC}$
+       / Zorn's Lemma). More precisely, every linearly independent subset
+       $I \subseteq V$ can be extended to a basis contained in any spanning set
+       $S \supseteq I$. Moreover, any two bases of $V$ have the same
+       cardinality, called the **dimension** $\dim_F(V)$.*
+
+       *Proof outline.* Apply Zorn's Lemma (Theorem 2.15) to the poset of
+       linearly independent subsets $B$ with $I \subseteq B \subseteq S$ ordered
+       by $\subseteq$: a maximal such set necessarily spans $S$ and hence $V$.
+       For finite-dimensional spaces, the **Steinitz Exchange Lemma** shows that
+       if $S$ spans $V$ with $|S| = n$ and $I$ is linearly independent, then
+       $|I| \le n$, yielding invariance of dimension. For infinite bases
+       $B_1, B_2$, each $b \in B_1$ uses a finite subset $S_b \subseteq B_2$,
+       and $\bigcup_{b \in B_1} S_b = B_2$, giving
+       $|B_2| \le |B_1| \cdot \aleph_0 = |B_1|$ and symmetrically
+       $|B_1| \le |B_2|$. $\square$
+
+       *References:* [Lang 2002, Ch. III, §5]; [Hoffman–Kunze 1971, Ch. 2,
+       §2.3]; [Dummit–Foote 2004, §11.1]."
+Id: "48c6a039-2c6c-4f53-9d5e-95ce7f411d44"
+
+
+Text: "**Theorem 10.9 (Rank–Nullity Theorem).** *Let $T : V \to W$ be a linear
+       transformation between $F$-vector spaces with $\dim_F(V) < \infty$. Then*
+
+       $$
+       \dim_F(V) = \dim_F(\ker T) + \dim_F(\operatorname{im} T).
+       $$
+
+       *Proof.* Let $\{u_1, \dots, u_k\}$ be a basis of $\ker T$, and extend it
+       to a basis $\{u_1, \dots, u_k, v_1, \dots, v_r\}$ of $V$. One immediately
+       verifies that $\{T(v_1), \dots, T(v_r)\}$ is a basis of
+       $\operatorname{im} T$, whence
+       $\dim V = k + r = \dim(\ker T) + \dim(\operatorname{im} T)$. (More
+       generally, by the First Isomorphism Theorem,
+       $V/\ker T \cong \operatorname{im} T$.) $\square$
+
+       *References:* [Hoffman–Kunze 1971, Ch. 3, Theorem 2]; [Axler 2015, Ch. 3,
+       Theorem 3.22]; [Dummit–Foote 2004, §11.1]."
+Id: "56b4815d-fe34-4a34-b0d1-dd1e8c8826e0"
+
+
+Text: "**Definition 10.10 (Dual Space and Inner Product Space).** *For an
+       $F$-vector space $V$, its **dual space** is
+       $V^* := \operatorname{Hom}_F(V, F)$; when $\dim V < \infty$,
+       $\dim V^* = \dim V$ and the evaluation map $V \to V^{**}$,
+       $v \mapsto (\varphi \mapsto \varphi(v))$, is a canonical isomorphism.
+       Over $F \in \{\mathbb{R}, \mathbb{C}\}$, an **inner product** on $V$ is a
+       map $\langle \cdot, \cdot \rangle : V \times V \to F$ that is linear in
+       the first argument, conjugate-symmetric
+       ($\langle y, x \rangle = \overline{\langle x, y \rangle}$), and
+       positive-definite ($\langle x, x \rangle > 0$ for $x \neq 0$), inducing
+       the norm $\|x\| := \sqrt{\langle x, x \rangle}$.*
+
+       *References:* [Hoffman–Kunze 1971, Ch. 3, §3.5 & Ch. 8]; [Axler 2015, Ch.
+       3 & Ch. 6]."
+Id: "578f331a-5bb4-47d7-a9b6-c1dc4103c2c5"
+
+
+Text: "**Theorem 10.11 (Gram–Schmidt Orthonormalization and Finite-Dimensional
+       Riesz Representation).** *Let $V$ be a finite-dimensional inner product
+       space over $\mathbb{R}$ or $\mathbb{C}$.*
+
+       1. *(Gram–Schmidt)* *Every linearly independent tuple $(v_1, \dots, v_k)$
+          in $V$ can be transformed inductively into an orthonormal tuple
+          $(e_1, \dots, e_k)$ with
+          $\operatorname{span}(e_1, \dots, e_j) = \operatorname{span}(v_1, \dots, v_j)$
+          for all $1 \le j \le k$. In particular, $V$ admits an orthonormal
+          basis.*
+       2. *(Riesz Representation)* *For every linear functional
+          $\varphi \in V^*$, there exists a unique $w \in V$ such that
+          $\varphi(v) = \langle v, w \rangle$ for all $v \in V$. Consequently,
+          every linear operator $T : V \to V$ has a unique **adjoint**
+          $T^* : V \to V$ satisfying
+          $\langle Tv, w \rangle = \langle v, T^*w \rangle$.*
+
+       *References:* [Hoffman–Kunze 1971, Ch. 8, §§8.2–8.3]; [Axler 2015, Ch. 6,
+       Theorems 6.31 & 6.42]."
+Id: "64afd629-18ea-44a4-b88e-d34323e14764"

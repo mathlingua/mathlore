@@ -1,0 +1,59 @@
+Title: "Power Series"
+Id: "8c7d61bf-e516-4d63-812a-a3d5b229a016"
+
+
+Text: "**Theorem 16.8 (Cauchy–Hadamard Theorem and Analyticity of Power
+       Series).** *Consider a formal power series
+       $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ ($c_n, z_0 \in \mathbb{C}$) and
+       define its **radius of convergence** $R \in [0, \infty]$ by*
+
+       $$
+       \frac{1}{R} := \limsup_{n \to \infty} |c_n|^{1/n}
+       $$
+
+       *(with $1/0 := \infty$ and $1/\infty := 0$). Then:*
+
+       1. *The series converges absolutely for $|z - z_0| < R$, diverges for
+          $|z - z_0| > R$, and converges uniformly on every closed disk
+          $\overline{B}_r(z_0)$ with $0 < r < R$.*
+       2. *On the open interval $(x_0 - R, x_0 + R)$ (for real $c_n, x_0$),
+          $f(x) := \sum_{n=0}^{\infty} c_n(x - x_0)^n$ is infinitely
+          differentiable ($C^\infty$), its term-by-term derivative
+          $f'(x) = \sum_{n=1}^{\infty} n c_n(x - x_0)^{n-1}$ has the exact same
+          radius of convergence $R$, and $c_n = f^{(n)}(x_0)/n!$.*
+       3. *(Identity Theorem for Power Series)* *If
+          $\sum a_n(x - x_0)^n = \sum b_n(x - x_0)^n$ on a set having $x_0$ as a
+          limit point, then $a_n = b_n$ for all $n \ge 0$.*
+
+       *Proof outline.* (1) Direct application of Cauchy's Root Test (Theorem
+       13.5(3)) and the Weierstrass $M$-Test (Theorem 16.2(2)). (2) Since
+       $n^{1/n} \to 1$, $\limsup |n c_n|^{1/n} = 1/R$, so Theorem 16.3(3)
+       applies inductively on every compact subinterval $[x_0 - r, x_0 + r]$.
+       $\square$
+
+       *References:* [Rudin 1976, Ch. 3, Theorem 3.39 & Ch. 8, Theorems 8.1,
+       8.5]; [Apostol 1974, Ch. 9]; [Ahlfors 1979, Ch. 2, §2.1]."
+Id: "7bb2087e-3e97-4a59-b13d-aa53ccacac77"
+
+
+Text: "**Theorem 16.9 (Abel's Limit Theorem).** *If $\sum_{n=0}^{\infty} c_n$
+       converges (to $s \in \mathbb{C}$), then
+       $f(x) := \sum_{n=0}^{\infty} c_n x^n$ converges uniformly on $[0, 1]$; in
+       particular,*
+
+       $$
+       \lim_{x \to 1^-} \sum_{n=0}^{\infty} c_n x^n = \sum_{n=0}^{\infty} c_n.
+       $$
+
+       *Proof.* Set $s_{-1} := 0$ and $s_n := \sum_{k=0}^n c_k$. For
+       $0 \le x < 1$, summation by parts gives
+       $\sum_{n=0}^{\infty} c_n x^n = (1 - x) \sum_{n=0}^{\infty} s_n x^n$.
+       Since $(1 - x)\sum_{n=0}^\infty x^n = 1$, we have
+       $f(x) - s = (1 - x)\sum_{n=0}^\infty (s_n - s)x^n$. Choosing $N$ so
+       $|s_n - s| < \varepsilon/2$ for $n > N$, the tail is bounded by
+       $\varepsilon/2$ while the finite sum $\sum_{n=0}^N |s_n - s|$ is
+       multiplied by $(1 - x) \to 0$ as $x \to 1^-$. $\square$
+
+       *References:* [Rudin 1976, Ch. 8, Theorem 8.2]; [Apostol 1974, Ch. 9,
+       Theorem 9.21]."
+Id: "deb74810-7b27-4827-9a60-2885ad0133e1"

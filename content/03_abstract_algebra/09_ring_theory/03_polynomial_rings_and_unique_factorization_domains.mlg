@@ -1,0 +1,127 @@
+Title: "Polynomial Rings and Unique Factorization Domains"
+Id: "4f8bd76c-a7a4-4277-938e-ce256ea8c01d"
+
+
+Text: "**Definition 9.9 (Polynomial Ring $R[x]$).** *For a commutative unital
+       ring $R$, the **polynomial ring** $R[x]$ consists of all formal sequences
+       $(a_0, a_1, a_2, \dots) \in R^{\mathbb{N}}$ with $a_n = 0$ for all but
+       finitely many $n$, written $\sum_{k=0}^d a_k x^k$, with termwise addition
+       and Cauchy convolution product
+       $(\sum a_i x^i)(\sum b_j x^j) := \sum_k (\sum_{i+j=k} a_i b_j)x^k$. The
+       **degree** of a nonzero $f = \sum_{k=0}^d a_k x^k$ ($a_d \neq 0$) is
+       $\deg(f) := d$ (and $\deg(0) := -\infty$). For any ring homomorphism
+       $\varphi : R \to S$ and element $\alpha \in S$, there is a unique ring
+       homomorphism $\operatorname{ev}_\alpha : R[x] \to S$ extending $\varphi$
+       with $\operatorname{ev}_\alpha(x) = \alpha$.*
+
+       *References:* [Dummit–Foote 2004, §9.1]; [Lang 2002, Ch. IV, §1]."
+Id: "9872a91f-e6c0-4fb6-bd79-113cbeead5a0"
+
+
+Text: "**Theorem 9.10 (Division Algorithm in $R[x]$).** *Let $R$ be a
+       commutative unital ring and $f, g \in R[x]$ with $g$ **monic** (or having
+       a unit leading coefficient, e.g., any nonzero $g$ when $R$ is a field).
+       Then there exist unique $q, r \in R[x]$ such that $f = gq + r$ and
+       $\deg(r) < \deg(g)$. In particular, if $R$ is a field, $\alpha \in R$ is
+       a root of $f$ iff $(x - \alpha) \mid f$, and a nonzero polynomial of
+       degree $d$ over an integral domain has at most $d$ roots.*
+
+       *References:* [Dummit–Foote 2004, §9.2]; [Lang 2002, Ch. IV, §1, Theorem
+       1.1]."
+Id: "cdee0388-0761-4155-8468-1f81649a1678"
+
+
+Text: "**Definition 9.11 (Irreducibles, Primes, ED, PID, UFD).** *Let $R$ be an
+       integral domain, and let $a \in R \setminus (R^\times \cup \{0\})$.*
+
+       - *$a$ is **irreducible** if
+         $a = bc \implies (b \in R^\times \lor c \in R^\times)$.*
+       - *$a$ is **prime** if $(a)$ is a prime ideal, i.e.,
+         $a \mid bc \implies (a \mid b \lor a \mid c)$. Every prime element is
+         irreducible.*
+       - *$R$ is a **Euclidean Domain (ED)** if there exists a norm
+         $N : R \setminus \{0\} \to \mathbb{N}$ such that
+         $\forall a \in R\,\forall b \in R \setminus \{0\}\,\exists q, r \in R\,(a = bq + r \land (r = 0 \lor N(r) < N(b)))$.*
+       - *$R$ is a **Principal Ideal Domain (PID)** if every ideal of $R$ is
+         principal.*
+       - *$R$ is a **Unique Factorization Domain (UFD)** if every nonzero
+         non-unit $a \in R$ factors into finitely many irreducibles
+         $a = p_1 \cdots p_k$, uniquely up to ordering and multiplication by
+         units (associates).*
+
+       *References:* [Dummit–Foote 2004, §§8.1–8.3]; [Lang 2002, Ch. II, §5]."
+Id: "050f2be2-a299-4300-83a7-25aa482d9daf"
+
+
+Text: "**Theorem 9.12 (Hierarchy of Factorization Domains).** *For integral
+       domains, the strict inclusions of classes hold:*
+
+       $$
+       \text{Field} \implies \text{Euclidean Domain} \implies \text{PID} \implies \text{UFD}.
+       $$
+
+       *Moreover, in a UFD an element is irreducible if and only if it is prime;
+       in a PID, every nonzero prime ideal is maximal, and $F[x]$ is a Euclidean
+       domain (hence PID and UFD) for every field $F$.*
+
+       *Proof outline.* (ED $\implies$ PID): Given a nonzero ideal
+       $I \trianglelefteq R$, choose $d \in I \setminus \{0\}$ minimizing
+       $N(d)$; Euclidean division forces $I = (d)$. (PID $\implies$ UFD): First,
+       every ascending chain of ideals $(a_1) \subseteq (a_2) \subseteq \dots$
+       stabilizes because $\bigcup_n (a_n) = (a)$ for some $a \in (a_N)$; this
+       yields existence of irreducible factorizations (if $a$ had no
+       factorization, one builds a strictly ascending chain of principal
+       ideals). Second, if $p$ is irreducible in a PID, then $(p)$ is maximal
+       (hence prime), so every irreducible is prime, which yields uniqueness
+       identically to Theorem 4.9. Strictness is witnessed by $\mathbb{Z}$ (ED,
+       not field), $\mathbb{Z}[\frac{1+\sqrt{-19}}{2}]$ (PID, not ED),
+       $\mathbb{Z}[x]$ (UFD, not PID), and $\mathbb{Z}[\sqrt{-5}]$ (domain, not
+       UFD: $6 = 2\cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})$). $\square$
+
+       *References:* [Dummit–Foote 2004, §§8.1–8.3]; [Lang 2002, Ch. II, §5]."
+Id: "56a1f910-7445-468b-95a1-cc76fb80d847"
+
+
+Text: "**Theorem 9.13 (Gauss's Lemma and Persistence of UFD to $R[x]$).** *Let
+       $R$ be a UFD with field of fractions $F = \operatorname{Frac}(R)$.*
+
+       1. *(Gauss's Lemma)* *If $f \in R[x]$ is reducible in $F[x]$, then $f$
+          factors in $R[x]$ into two polynomials of the same degrees.
+          Equivalently, a **primitive** polynomial (one whose coefficients have
+          $\gcd = 1$) in $R[x]$ is irreducible in $R[x]$ iff it is irreducible
+          in $F[x]$.*
+       2. *(Gauss's Theorem)* *If $R$ is a UFD, then $R[x]$ is a UFD (and
+          inductively $R[x_1, \dots, x_n]$ is a UFD).*
+
+       *Proof outline.* Define the *content* $c(f) \in R$ (up to units) as the
+       $\gcd$ of the coefficients of $f \in R[x]$. If $g, h \in R[x]$ are
+       primitive, then $gh$ is primitive: otherwise some prime $p \in R$ divides
+       all coefficients of $gh$, so $\bar{g}\bar{h} = 0$ in $(R/(p))[x]$,
+       contradicting that $R/(p)$ is an integral domain. Hence
+       $c(gh) = c(g)c(h)$ up to units, which yields (1) and lifts unique
+       factorization from $F[x]$ and $R$ to $R[x]$. $\square$
+
+       *References:* [Dummit–Foote 2004, §9.3, Proposition 5 & Theorem 7]; [Lang
+       2002, Ch. IV, §2, Theorems 2.1–2.3]."
+Id: "b15751f2-4ae7-40bb-802d-f148ac3de85b"
+
+
+Text: "**Theorem 9.14 (Eisenstein's Irreducibility Criterion).** *Let $R$ be an
+       integral domain, $P \trianglelefteq R$ a prime ideal, and
+       $f(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_0 \in R[x]$ ($n \ge 1$) such
+       that $a_n \notin P$, $a_i \in P$ for all $0 \le i < n$, and
+       $a_0 \notin P^2$. Then $f(x)$ cannot factor as $f(x) = g(x)h(x)$ in
+       $R[x]$ with $\deg g, \deg h \ge 1$. In particular, if $R$ is a UFD and
+       $f$ is primitive (e.g., monic), then $f$ is irreducible in both $R[x]$
+       and $\operatorname{Frac}(R)[x]$.*
+
+       *Proof.* Suppose $f = gh$ with $\deg g = r \ge 1, \deg h = s \ge 1$.
+       Reducing modulo $P$ in the integral domain $(R/P)[x]$ yields
+       $\bar{a}_n x^n = \bar{g}(x)\bar{h}(x)$ with $\bar{a}_n \neq 0$. Since
+       $R/P$ is a domain, $\bar{g}(x) = \bar{b}_r x^r$ and
+       $\bar{h}(x) = \bar{c}_s x^s$, so the constant terms $b_0, c_0$ of $g, h$
+       both lie in $P$. Thus $a_0 = b_0 c_0 \in P^2$, a contradiction. $\square$
+
+       *References:* [Dummit–Foote 2004, §9.4, Proposition 13]; [Lang 2002, Ch.
+       IV, §3, Theorem 3.1]."
+Id: "b81b8e05-77d0-40be-b7a0-33f43ade0640"

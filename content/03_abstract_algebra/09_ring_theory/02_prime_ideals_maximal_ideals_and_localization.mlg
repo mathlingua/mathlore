@@ -1,0 +1,71 @@
+Title: "Prime Ideals, Maximal Ideals, and Localization"
+Id: "acb143a1-4765-44f3-a032-71f9218336c1"
+
+
+Text: "**Definition 9.5 (Prime and Maximal Ideals).** *Let $R$ be a commutative
+       unital ring and $I \subsetneq R$ a proper ideal.*
+
+       1. *$I$ is a **prime ideal** if
+          $\forall a, b \in R\,(ab \in I \implies a \in I \lor b \in I)$.*
+       2. *$I$ is a **maximal ideal** if there is no ideal $J$ with
+          $I \subsetneq J \subsetneq R$.*
+
+       *References:* [Dummit–Foote 2004, §7.4]; [Lang 2002, Ch. II, §2]."
+Id: "a1e1f438-d69c-42f7-814b-a47cf25d4a53"
+
+
+Text: "**Proposition 9.6 (Quotient Characterization of Prime and Maximal
+       Ideals).** *Let $R$ be a commutative ring with $1 \neq 0$ and
+       $I \subsetneq R$ an ideal.*
+
+       1. *$I$ is prime if and only if $R/I$ is an integral domain.*
+       2. *$I$ is maximal if and only if $R/I$ is a field.* *In particular,
+          every maximal ideal is prime.*
+
+       *Proof.* (1) $(a + I)(b + I) = 0 + I \iff ab \in I$, which directly
+       translates to absence of zero divisors in $R/I$. (2) By the
+       Correspondence Theorem (Theorem 9.3(4)), $I$ is maximal iff $R/I$ has
+       exactly two ideals ($\{0\}$ and $R/I$). A nonzero commutative ring $S$
+       has only trivial ideals iff every nonzero $x \in S$ satisfies $(x) = S$,
+       i.e., $x$ is a unit—precisely the definition of a field. $\square$
+
+       *References:* [Dummit–Foote 2004, §7.4, Propositions 12–13]; [Lang 2002,
+       Ch. II, §2]."
+Id: "08255418-9927-45a1-9418-786dbb8e5ba4"
+
+
+Text: "**Theorem 9.7 (Krull's Theorem).** *In any nonzero ring $R$ with unity,
+       every proper ideal $I \subsetneq R$ is contained in at least one maximal
+       ideal of $R$.*
+
+       *Proof.* Let $\mathcal{P}$ be the poset of all proper ideals
+       $J \trianglelefteq R$ containing $I$, ordered by $\subseteq$. Since
+       $I \in \mathcal{P}$, $\mathcal{P} \neq \emptyset$. For any nonempty chain
+       $\mathcal{C} \subseteq \mathcal{P}$, the union $U := \bigcup \mathcal{C}$
+       is an ideal containing $I$, and $1 \notin U$ because $1 \notin J$ for
+       every $J \in \mathcal{C}$; hence $U \in \mathcal{P}$ is an upper bound of
+       $\mathcal{C}$. By Zorn's Lemma (Theorem 2.15), $\mathcal{P}$ has a
+       maximal element, which is a maximal ideal of $R$ containing $I$.
+       $\square$
+
+       *References:* [Dummit–Foote 2004, §7.4, Proposition 11]; [Lang 2002, Ch.
+       II, §2, Theorem 2.2]."
+Id: "02ec4f66-ada3-4df9-a13c-74c72feef6b1"
+
+
+Text: "**Theorem 9.8 (Localization and Field of Fractions).** *Let $R$ be a
+       commutative unital ring and $S \subseteq R$ a **multiplicatively closed
+       subset** ($1 \in S$ and $s, t \in S \implies st \in S$). Define
+       $(r, s) \sim (r', s') \iff \exists u \in S\,(u(rs' - r's) = 0)$ on
+       $R \times S$. The quotient $S^{-1}R := (R \times S)/{\sim}$ is a
+       commutative unital ring (the **localization** of $R$ at $S$) with
+       canonical homomorphism $\iota : R \to S^{-1}R$, $r \mapsto r/1$,
+       satisfying the universal property that any ring homomorphism
+       $\varphi : R \to T$ with $\varphi(S) \subseteq T^\times$ factors uniquely
+       through $\iota$. When $R$ is an integral domain and
+       $S = R \setminus \{0\}$, $S^{-1}R =: \operatorname{Frac}(R)$ is a field
+       into which $R$ embeds—the **field of fractions** of $R$ (generalizing
+       $\mathbb{Q} = \operatorname{Frac}(\mathbb{Z})$ in Chapter 5).*
+
+       *References:* [Dummit–Foote 2004, §§7.5, 15.4]; [Lang 2002, Ch. II, §4]."
+Id: "2096712e-d1fb-4f58-a8e6-29bb9608f594"

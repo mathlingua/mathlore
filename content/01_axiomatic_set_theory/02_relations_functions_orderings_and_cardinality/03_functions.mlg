@@ -1,0 +1,74 @@
+Title: "Functions"
+Id: "0669c95a-5fb5-41c9-8629-36f22a9a042a"
+
+
+Text: "**Definition 2.8 (Function).** *A **function** (or **map**) $f : A \to B$
+       is a binary relation $f \subseteq A \times B$ such that for every
+       $a \in A$ there exists a unique $b \in B$ with $(a, b) \in f$; this
+       unique $b$ is denoted $f(a)$. The set $A$ is the **domain**, $B$ is the
+       **codomain**, and $f(A) := \{f(a) : a \in A\}$ is the **image** (or
+       **range**) of $f$. The set of all functions from $A$ to $B$ is denoted
+       $B^A \subseteq \mathcal{P}(A \times B)$.*
+
+       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §8]; [Lang 2002, Ch.
+       I, §1]."
+Id: "a9f10596-72fa-4016-af2f-f746e6d143de"
+
+
+Text: "**Definition 2.9 (Composition, Identity, Injectivity, Surjectivity,
+       Bijectivity).** *Let $f : A \to B$ and $g : B \to C$ be functions.*
+
+       1. *The **composition** $g \circ f : A \to C$ is defined by
+          $(g \circ f)(a) := g(f(a))$.*
+       2. *The **identity map** $\operatorname{id}_A : A \to A$ is defined by
+          $\operatorname{id}_A(a) := a$.*
+       3. *$f$ is **injective** (one-to-one) if
+          $\forall a_1, a_2 \in A\,(f(a_1) = f(a_2) \implies a_1 = a_2)$.*
+       4. *$f$ is **surjective** (onto) if
+          $\forall b \in B\,\exists a \in A\,(f(a) = b)$.*
+       5. *$f$ is **bijective** if it is both injective and surjective.*
+       6. *For $S \subseteq A$ and $T \subseteq B$, the **direct image** is
+          $f[S] := \{f(s) : s \in S\}$ and the **preimage** is
+          $f^{-1}[T] := \{a \in A : f(a) \in T\}$.*
+
+       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §§8–10];
+       [Dummit–Foote 2004, §0.1]."
+Id: "33063deb-8108-4c15-bcb0-40d52bd754e7"
+
+
+Text: "**Proposition 2.10 (Characterization of Inverses).** *Let $f : A \to B$
+       be a function with $A \neq \emptyset$.*
+
+       1. *$f$ is injective if and only if $f$ has a left inverse $g : B \to A$
+          satisfying $g \circ f = \operatorname{id}_A$.*
+       2. *(Assuming $\mathsf{AC}$) $f$ is surjective if and only if $f$ has a
+          right inverse $h : B \to A$ satisfying
+          $f \circ h = \operatorname{id}_B$.*
+       3. *$f$ is bijective if and only if $f$ has a unique two-sided inverse
+          $f^{-1} : B \to A$ satisfying $f^{-1} \circ f = \operatorname{id}_A$
+          and $f \circ f^{-1} = \operatorname{id}_B$ (and no choice axiom is
+          needed for (3)).*
+
+       *Proof.* (1) Fix $a_0 \in A$; if $f$ is injective, define $g(b) = a$ when
+       $b = f(a)$ and $g(b) = a_0$ otherwise. (2) If $f$ is surjective, the
+       fibers $\{f^{-1}[\{b\}]\}_{b \in B}$ are nonempty; $\mathsf{AC}$ yields a
+       choice function $h(b) \in f^{-1}[\{b\}]$. (3) If $f$ is bijective, its
+       inverse relation $f^{-1}$ is itself a function satisfying both
+       identities; uniqueness follows from
+       $g = g \circ (f \circ h) = (g \circ f) \circ h = h$. $\square$
+
+       *References:* [Enderton 1977, Ch. 3 & Ch. 6]; [Bourbaki 1989, Set Theory
+       Ch. II]; [Dummit–Foote 2004, §0.1, Proposition 1]."
+Id: "a1f85e4d-98ae-4074-b9c3-37f546004fbc"
+
+
+Text: "**Definition 2.11 (Indexed Product).** *Given an index set $I$ and a
+       family of sets $\{A_i\}_{i \in I}$, the **generalized Cartesian product**
+       is*
+
+       $$
+       \prod_{i \in I} A_i := \Bigl\{f : I \to \bigcup_{i \in I} A_i \;\Big|\; \forall i \in I\,(f(i) \in A_i)\Bigr\}.
+       $$
+
+       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §9]."
+Id: "e37390ea-42e6-48e5-85dc-d8e26c3d0245"

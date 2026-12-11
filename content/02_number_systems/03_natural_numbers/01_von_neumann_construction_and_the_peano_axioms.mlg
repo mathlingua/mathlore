@@ -1,0 +1,131 @@
+Title: "Von Neumann Construction and the Peano Axioms"
+Id: "90b6a5b3-8535-431f-a06d-6ad192c5d3b3"
+
+
+Text: "**Definition 3.1 (Successor and Inductive Set).** *For any set $x$, the
+       **successor** of $x$ is the set*
+
+       $$
+       x^+ := x \cup \{x\}.
+       $$
+
+       *A set $I$ is **inductive** if $\emptyset \in I$ and
+       $\forall x\,(x \in I \implies x^+ \in I)$.*
+
+       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §11]; [Jech 2003, Ch.
+       1]."
+Id: "7d92aa0b-b787-4783-bd4e-2aef543f2cde"
+
+
+Text: "By the Axiom of Infinity (Axiom 1.9), at least one inductive set $I_0$
+       exists."
+Id: "e23903cb-0126-479b-9e08-bca4fac24c9f"
+
+
+Text: "**Definition 3.2 (The Set of Natural Numbers $\mathbb{N}$).** *Fix an
+       inductive set $I_0$. The set of **natural numbers** (also denoted
+       $\omega$ in set theory) is the intersection of all inductive subsets of
+       $I_0$:*
+
+       $$
+       \mathbb{N} := \bigl\{n \in I_0 : \forall I\,(I \text{ is inductive} \implies n \in I)\bigr\}.
+       $$
+
+       *This set exists by Separation (Axiom 1.5) and is independent of the
+       choice of $I_0$: for any inductive set $J$, $I_0 \cap J$ is inductive and
+       contained in $I_0$, so $\mathbb{N} \subseteq J$. We denote the initial
+       von Neumann numerals by*
+
+       $$
+       0 := \emptyset, \quad 1 := 0^+ = \{0\}, \quad 2 := 1^+ = \{0, 1\}, \quad 3 := 2^+ = \{0, 1, 2\}, \quad \dots
+       $$
+
+       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §11]; [Kunen 1980,
+       Ch. I, §7]."
+Id: "a3425634-5824-4e25-84b1-1a7231121a49"
+
+
+Text: "By construction, $\mathbb{N}$ is the unique smallest inductive set: it is
+       inductive, and any inductive subset $S \subseteq \mathbb{N}$ satisfies
+       $S = \mathbb{N}$."
+Id: "c12fa881-162d-42bf-83ad-0cbc74206b62"
+
+
+Text: "**Lemma 3.3 (Transitivity of Natural Numbers).** *A set $T$ is
+       **transitive** if
+       $\forall x\,\forall y\,(x \in y \land y \in T \implies x \in T)$
+       (equivalently, $\forall y \in T\,(y \subseteq T)$). Every natural number
+       $n \in \mathbb{N}$ is a transitive set, and $\mathbb{N}$ itself is
+       transitive.*
+
+       *Proof.* Let $S := \{n \in \mathbb{N} : n \text{ is transitive}\}$.
+       Vacuously $0 = \emptyset \in S$. If $n \in S$ and
+       $y \in n^+ = n \cup \{n\}$, then either $y \in n$ (so
+       $y \subseteq n \subseteq n^+$ by hypothesis) or $y = n$ (so
+       $y \subseteq n^+$); hence $n^+ \in S$. Because $S$ is inductive,
+       $S = \mathbb{N}$. Similarly,
+       $\{n \in \mathbb{N} : n \subseteq \mathbb{N}\}$ contains $0$ and is
+       closed under successor, so $\mathbb{N}$ is transitive. $\square$
+
+       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §12]."
+Id: "22b6ffc1-87ee-49f0-92b4-bebb5c7d4fc9"
+
+
+Text: "**Theorem 3.4 (Peano Axioms).** *Let $S : \mathbb{N} \to \mathbb{N}$
+       denote the successor function $S(n) := n^+$. Then the triple
+       $(\mathbb{N}, 0, S)$ satisfies the Peano Axioms:*
+
+       1. *(P1)* $0 \in \mathbb{N}$.
+       2. *(P2)* $\forall n \in \mathbb{N}\,(S(n) \in \mathbb{N})$.
+       3. *(P3)* $\forall n \in \mathbb{N}\,(S(n) \neq 0)$.
+       4. *(P4)* *(Injectivity of Successor)*
+          $\forall m, n \in \mathbb{N}\,(S(m) = S(n) \implies m = n)$.
+       5. *(P5)* *(Principle of Mathematical Induction)* *For every subset
+          $A \subseteq \mathbb{N}$, if $0 \in A$ and
+          $\forall n \in \mathbb{N}\,(n \in A \implies S(n) \in A)$, then
+          $A = \mathbb{N}$.*
+
+       *Proof.* (P1), (P2), and (P5) hold immediately because $\mathbb{N}$ is
+       the smallest inductive set. For (P3), $n \in n \cup \{n\} = S(n)$,
+       whereas $0 = \emptyset$ has no elements. For (P4), suppose
+       $m \cup \{m\} = n \cup \{n\}$. If $m \neq n$, then $m \in n \cup \{n\}$
+       forces $m \in n$, and symmetrically $n \in m$. Then $\{m, n\}$ has no
+       element disjoint from $\{m, n\}$, contradicting the Axiom of Foundation
+       (Axiom 1.11) (alternatively, one proves directly by induction without
+       Foundation that no $n \in \mathbb{N}$ satisfies $n \in n$, and
+       transitivity of $n$ gives $m \in n \in m \implies m \in m$, a
+       contradiction). Hence $m = n$. $\square$
+
+       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §12]; [Landau 1960,
+       Ch. 1, §1]."
+Id: "927166ab-b74f-4f98-921d-42f40295bb59"
+
+
+Text: "**Theorem 3.5 (Recursion Theorem on $\mathbb{N}$).** *Let $A$ be a set,
+       let $a \in A$, and let $F : A \to A$ be a function. Then there exists a
+       unique function $h : \mathbb{N} \to A$ such that*
+
+       $$
+       h(0) = a \qquad \text{and} \qquad \forall n \in \mathbb{N},\; h(S(n)) = F(h(n)).
+       $$
+
+       *More generally, given $G : A \times \mathbb{N} \to A$, there exists a
+       unique $h : \mathbb{N} \to A$ such that $h(0) = a$ and
+       $h(S(n)) = G(h(n), n)$ for all $n \in \mathbb{N}$.*
+
+       *Proof outline.* Call a relation $R \subseteq \mathbb{N} \times A$
+       *closed* if $(0, a) \in R$ and
+       $\forall (n, y) \in R\,((S(n), F(y)) \in R)$. Let $h$ be the intersection
+       of all closed subsets of $\mathbb{N} \times A$ (note
+       $\mathbb{N} \times A$ is closed). Then $h$ is the smallest closed
+       relation. By induction on $n \in \mathbb{N}$, using (P3) and (P4), one
+       verifies that $\{n \in \mathbb{N} : \exists! y \in A\,((n, y) \in h)\}$
+       is inductive and hence equals $\mathbb{N}$; thus $h : \mathbb{N} \to A$
+       is a function satisfying the recursion equations. Uniqueness follows
+       immediately by induction on $n$. The parametric version follows by
+       applying the simple version to $A \times \mathbb{N}$ with initial value
+       $(a, 0)$ and step map $(y, n) \mapsto (G(y, n), S(n))$. $\square$
+
+       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §12]; [Jech 2003, Ch.
+       1]."
+Id: "a13245c1-96a6-4148-adbf-376f44d96cb5"

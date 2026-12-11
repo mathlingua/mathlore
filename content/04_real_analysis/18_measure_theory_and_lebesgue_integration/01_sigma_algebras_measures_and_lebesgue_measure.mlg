@@ -1,0 +1,123 @@
+Title: "$\sigma$-Algebras, Measures, and Lebesgue Measure"
+Id: "8c15f836-3b7a-4f77-a160-7b33b1b189c6"
+
+
+Text: "**Definition 18.1 ($\sigma$-Algebra, Borel Sets, Measure Space).** *Let
+       $X$ be a set.*
+
+       1. *A collection $\mathcal{M} \subseteq \mathcal{P}(X)$ is a
+          **$\sigma$-algebra** on $X$ if: (i) $\emptyset \in \mathcal{M}$; (ii)
+          $E \in \mathcal{M} \implies X \setminus E \in \mathcal{M}$; (iii)
+          $\{E_n\}_{n=1}^\infty \subseteq \mathcal{M} \implies \bigcup_{n=1}^\infty E_n \in \mathcal{M}$.
+          The pair $(X, \mathcal{M})$ is a **measurable space**. For a
+          metric/topological space $X$, the **Borel $\sigma$-algebra**
+          $\mathcal{B}(X)$ is the smallest $\sigma$-algebra containing all open
+          subsets of $X$.*
+       2. *A **(positive) measure** on $(X, \mathcal{M})$ is a map
+          $\mu : \mathcal{M} \to [0, \infty]$ such that $\mu(\emptyset) = 0$ and
+          $\mu$ is **countably additive**: for any sequence
+          $\{E_n\}_{n=1}^\infty \subseteq \mathcal{M}$ of pairwise disjoint
+          sets,
+          $\mu\!\left(\bigcup_{n=1}^\infty E_n\right) = \sum_{n=1}^\infty \mu(E_n)$.
+          The triple $(X, \mathcal{M}, \mu)$ is a **measure space**.*
+       3. *$\mu$ is **finite** if $\mu(X) < \infty$, **$\sigma$-finite** if
+          $X = \bigcup_{n=1}^\infty E_n$ with $\mu(E_n) < \infty$, and
+          **complete** if every subset of a null set ($N \in \mathcal{M}$ with
+          $\mu(N) = 0$) belongs to $\mathcal{M}$.*
+
+       *References:* [Folland 1999, Ch. 1, §§1.2–1.3]; [Rudin 1987, Ch. 1,
+       §1.16]; [Stein–Shakarchi 2005, Ch. 6]."
+Id: "58a99828-45cc-4aa8-8f88-82bb95bac283"
+
+
+Text: "Every measure satisfies monotonicity, countable subadditivity, continuity
+       from below ($\mu(\bigcup E_n) = \lim \mu(E_n)$ for
+       $E_1 \subseteq E_2 \subseteq \dots$), and continuity from above
+       ($\mu(\bigcap E_n) = \lim \mu(E_n)$ for
+       $E_1 \supseteq E_2 \supseteq \dots$ provided $\mu(E_1) < \infty$)."
+Id: "e48a2868-1e55-4989-8b15-65c76636ffd7"
+
+
+Text: "**Definition 18.2 (Outer Measure and Carathéodory Measurability).** *An
+       **outer measure** on $X$ is a map
+       $\mu^* : \mathcal{P}(X) \to [0, \infty]$ satisfying
+       $\mu^*(\emptyset) = 0$, monotonicity
+       ($A \subseteq B \implies \mu^*(A) \le \mu^*(B)$), and countable
+       subadditivity
+       ($\mu^*(\bigcup_{n=1}^\infty A_n) \le \sum_{n=1}^\infty \mu^*(A_n)$). A
+       subset $E \subseteq X$ is **$\mu^*$-measurable** (in the sense of
+       Carathéodory) if for every test set $A \subseteq X$,*
+
+       $$
+       \mu^*(A) = \mu^*(A \cap E) + \mu^*(A \setminus E).
+       $$
+
+       *References:* [Folland 1999, Ch. 1, §1.4]; [Stein–Shakarchi 2005, Ch. 6]."
+Id: "7b2ef53a-8e85-4999-a824-5d956f55f630"
+
+
+Text: "**Theorem 18.3 (Carathéodory Extension Theorem).**
+
+       1. *For any outer measure $\mu^*$ on $X$, the collection $\mathcal{M}$ of
+          all $\mu^*$-measurable sets is a $\sigma$-algebra, and the restriction
+          $\mu := \mu^*|_{\mathcal{M}}$ is a complete measure.*
+       2. *If $\mathcal{A} \subseteq \mathcal{P}(X)$ is an algebra of sets and
+          $\mu_0 : \mathcal{A} \to [0, \infty]$ is a countably additive
+          **premeasure**, then
+          $\mu^*(E) := \inf\bigl\{\sum_{n=1}^\infty \mu_0(A_n) : A_n \in \mathcal{A},\, E \subseteq \bigcup_{n=1}^\infty A_n\bigr\}$
+          defines an outer measure whose restriction $\mu$ to
+          $\mathcal{M} \supseteq \sigma(\mathcal{A})$ extends $\mu_0$. If
+          $\mu_0$ is $\sigma$-finite, the extension to $\sigma(\mathcal{A})$ is
+          unique.*
+
+       *References:* [Folland 1999, Ch. 1, Theorems 1.11 & 1.14];
+       [Stein–Shakarchi 2005, Ch. 6, Theorem 1.1]."
+Id: "ce500fd9-bf6e-419c-a0cb-027d7702094f"
+
+
+Text: "**Theorem 18.4 (Lebesgue Measure on $\mathbb{R}^n$).** *Define Lebesgue
+       outer measure on $\mathbb{R}^n$ by covering $E \subseteq \mathbb{R}^n$
+       with countable families of open (or closed) boxes
+       $Q_k = \prod_{i=1}^n (a_{k,i}, b_{k,i})$ of volume
+       $|Q_k| := \prod_{i=1}^n (b_{k,i} - a_{k,i})$:*
+
+       $$
+       m^*(E) := \inf\left\{\sum_{k=1}^{\infty} |Q_k| : E \subseteq \bigcup_{k=1}^{\infty} Q_k\right\}.
+       $$
+
+       *By Theorem 18.3, $m^*$ restricts to a complete, $\sigma$-finite,
+       translation-invariant measure $m$ (**Lebesgue measure**) on the
+       $\sigma$-algebra
+       $\mathcal{L}(\mathbb{R}^n) \supseteq \mathcal{B}(\mathbb{R}^n)$ of
+       **Lebesgue measurable sets**, satisfying:*
+
+       1. *$m(Q) = |Q|$ for every box $Q$, and $m(T(E)) = |\det T|\, m(E)$ for
+          every linear transformation $T : \mathbb{R}^n \to \mathbb{R}^n$;*
+       2. *(Regularity)* *For every $E \in \mathcal{L}(\mathbb{R}^n)$,
+          $m(E) = \inf\{m(U) : E \subseteq U \text{ open}\} = \sup\{m(K) : K \subseteq E \text{ compact}\}$;*
+       3. *Up to a positive constant factor, $m$ is the unique
+          translation-invariant Borel measure on $\mathbb{R}^n$ that is finite
+          on compact sets.*
+
+       *References:* [Folland 1999, Ch. 1, §1.5 & Ch. 2, Theorem 2.44];
+       [Stein–Shakarchi 2005, Ch. 1, §§1–3]; [Rudin 1987, Ch. 2, Theorem 2.20]."
+Id: "d4e93b25-2e54-4000-8ed6-6138dd3d32e1"
+
+
+Text: "**Theorem 18.5 (Vitali's Non-Measurable Set).** *(Assuming $\mathsf{AC}$)
+       There exist subsets of $\mathbb{R}$ that are not Lebesgue measurable:
+       $\mathcal{L}(\mathbb{R}) \subsetneq \mathcal{P}(\mathbb{R})$.*
+
+       *Proof.* Define $x \sim y \iff x - y \in \mathbb{Q}$ on $[0, 1]$. Using
+       $\mathsf{AC}$ (Axiom 1.12), choose one representative from each
+       equivalence class to form $V \subseteq [0, 1]$. Let
+       $\{q_k\}_{k=1}^\infty$ enumerate $\mathbb{Q} \cap [-1, 1]$. The
+       translates $V + q_k$ are pairwise disjoint and satisfy
+       $[0, 1] \subseteq \bigcup_{k=1}^\infty (V + q_k) \subseteq [-1, 2]$. If
+       $V \in \mathcal{L}(\mathbb{R})$, countable additivity and translation
+       invariance would give $1 \le \sum_{k=1}^\infty m(V) \le 3$, impossible
+       whether $m(V) = 0$ (sum $= 0$) or $m(V) > 0$ (sum $= \infty$). $\square$
+
+       *References:* [Folland 1999, Ch. 1, §1.1]; [Stein–Shakarchi 2005, Ch. 1,
+       §5]; [Rudin 1987, Ch. 2]."
+Id: "5349af77-aded-45e5-b206-2adc2a646ab4"

@@ -1,0 +1,13 @@
+Text: "Having established the axiomatic foundations of $\mathsf{ZFC}$, we now
+       construct the classical hierarchy of number systems
+
+       $$
+       \mathbb{N} \hookrightarrow \mathbb{Z} \hookrightarrow \mathbb{Q} \hookrightarrow \mathbb{R} \hookrightarrow \mathbb{C}
+       $$
+
+       entirely inside set theory, without introducing new primitive objects.
+       Each stage remedies an algebraic or order-theoretic deficiency of the
+       previous one: $\mathbb{Z}$ adjoins additive inverses, $\mathbb{Q}$
+       adjoins multiplicative inverses, $\mathbb{R}$ enforces Dedekind/Cauchy
+       completeness, and $\mathbb{C}$ achieves algebraic closure."
+Id: "a3edca6a-1e51-491a-9478-4f3d14620fcf"

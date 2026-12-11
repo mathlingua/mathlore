@@ -1,0 +1,101 @@
+Title: "Conjugation, Modulus, Geometry, and Algebraic Closure"
+Id: "d8f4df2b-10b4-429e-9cac-1388005e53f3"
+
+
+Text: "**Definition 7.4 (Complex Conjugation and Modulus).** *For
+       $z = a + bi \in \mathbb{C}$ ($a, b \in \mathbb{R}$), its **complex
+       conjugate** is $\bar{z} := a - bi$, and its **modulus** (or **absolute
+       value**) is
+       $|z| := \sqrt{z\bar{z}} = \sqrt{a^2 + b^2} \in \mathbb{R}_{\ge 0}$.*
+
+       *References:* [Rudin 1976, Ch. 1, Definitions 1.30 & 1.32]; [Ahlfors
+       1979, Ch. 1, §1.2]."
+Id: "87be9d66-4499-4cbd-8233-7ae8aab9800f"
+
+
+Text: "**Proposition 7.5 (Algebraic and Metric Properties of Conjugation and
+       Modulus).** *For all $z, w \in \mathbb{C}$ and
+       $z_1, \dots, z_n, w_1, \dots, w_n \in \mathbb{C}$:*
+
+       1. *$\overline{z + w} = \bar{z} + \bar{w}$,
+          $\overline{zw} = \bar{z}\bar{w}$, $\overline{\bar{z}} = z$,
+          $\operatorname{Re}(z) = \frac{z + \bar{z}}{2}$, and
+          $\operatorname{Im}(z) = \frac{z - \bar{z}}{2i}$.*
+       2. *$|z| \ge 0$ with $|z| = 0 \iff z = 0$; $|\bar{z}| = |z|$;
+          $|zw| = |z||w|$; and $|\operatorname{Re}(z)| \le |z|$,
+          $|\operatorname{Im}(z)| \le |z|$.*
+       3. *(Triangle and Reverse Triangle Inequalities)*
+          $\bigl||z| - |w|\bigr| \le |z + w| \le |z| + |w|$.
+       4. *(Parallelogram Law)* $|z + w|^2 + |z - w|^2 = 2(|z|^2 + |w|^2)$.
+       5. *(Cauchy–Schwarz Inequality)*
+          $\left|\sum_{k=1}^{n} z_k \overline{w_k}\right|^2 \le \left(\sum_{k=1}^{n} |z_k|^2\right)\left(\sum_{k=1}^{n} |w_k|^2\right)$.
+
+       *Proof.* (1) and (2) are immediate computations. For (3),
+       $|z + w|^2 = (z+w)(\bar{z}+\bar{w}) = |z|^2 + 2\operatorname{Re}(z\bar{w}) + |w|^2 \le |z|^2 + 2|z||w| + |w|^2 = (|z| + |w|)^2$;
+       taking square roots gives the triangle inequality, and the reverse
+       inequality follows by applying it to $z = (z+w) + (-w)$. (4) follows by
+       adding the expansions of $|z \pm w|^2$. For (5), set $A = \sum |z_k|^2$,
+       $B = \sum |w_k|^2$, $C = \sum z_k \overline{w_k}$; if $B = 0$ the
+       inequality is trivial, and otherwise
+       $0 \le \sum_{k=1}^n |B z_k - C w_k|^2 = B(AB - |C|^2)$, yielding
+       $|C|^2 \le AB$. $\square$
+
+       *References:* [Rudin 1976, Ch. 1, Theorems 1.31, 1.33, 1.35]; [Ahlfors
+       1979, Ch. 1, §1.3]."
+Id: "32e4dfc0-ac0a-454c-9571-c1a1b825e887"
+
+
+Text: "**Theorem 7.6 (Polar Form, De Moivre's Formula, and $n$-th Roots).**
+       *Using the complex exponential $e^{i\theta} := \cos\theta + i\sin\theta$
+       (constructed analytically via power series in Chapter 16):*
+
+       1. *Every nonzero $z \in \mathbb{C}$ admits a **polar representation**
+          $z = r e^{i\theta}$ with $r = |z| > 0$ and $\theta \in \mathbb{R}$
+          (the **argument** of $z$, unique modulo $2\pi\mathbb{Z}$).*
+       2. *(De Moivre's Theorem)* *For every $\theta \in \mathbb{R}$ and
+          $n \in \mathbb{Z}$,
+          $(\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)$.*
+       3. *(Existence of $n$-th Roots)* *For every
+          $w = r e^{i\theta} \in \mathbb{C} \setminus \{0\}$ and every integer
+          $n \ge 1$, the equation $z^n = w$ has exactly $n$ distinct solutions
+          in $\mathbb{C}$, given by*
+
+       $$
+       z_k = r^{1/n} \exp\!\left(i\,\frac{\theta + 2\pi k}{n}\right), \qquad k = 0, 1, \dots, n - 1.
+       $$
+
+       *References:* [Ahlfors 1979, Ch. 1, §1.4 & Ch. 2, §3]; [Rudin 1976, Ch.
+       8]."
+Id: "d9c41226-4617-49c0-99e3-b172a3f02808"
+
+
+Text: "**Theorem 7.7 (Fundamental Theorem of Algebra, Gauss–d'Alembert).**
+       *Every non-constant polynomial
+       $P(z) = a_n z^n + a_{n-1} z^{n-1} + \dots + a_0 \in \mathbb{C}[z]$
+       ($n \ge 1$, $a_n \neq 0$) has at least one root $z_0 \in \mathbb{C}$.
+       Consequently, $\mathbb{C}$ is **algebraically closed**: $P(z)$ factors
+       uniquely (up to ordering) into linear factors
+       $P(z) = a_n \prod_{k=1}^{n} (z - \alpha_k)$ over $\mathbb{C}$.*
+
+       *Proof outline.* Two classical proofs illuminate the interplay between
+       analysis and algebra:
+
+       - *Analytic proof (Argand–Cauchy):* Since
+         $\lim_{|z| \to \infty} |P(z)| = \infty$ and $|P|$ is continuous on
+         $\mathbb{C} \cong \mathbb{R}^2$, by the Extreme Value Theorem (Theorem
+         13.10) $|P|$ attains a global minimum at some $z_0 \in \mathbb{C}$. If
+         $P(z_0) \neq 0$, expanding
+         $P(z_0 + h) / P(z_0) = 1 + c_m h^m + \dots + c_n h^n$ (with $m \ge 1$
+         least such that $c_m \neq 0$) and choosing $h = \rho e^{i\theta}$ with
+         $\rho > 0$ small and $c_m e^{im\theta} = -|c_m|$ yields
+         $|P(z_0 + h)| < |P(z_0)|$, a contradiction.
+       - *Algebraic proof (Artin–Laplace):* Using only the Intermediate Value
+         Theorem (real odd-degree polynomials have real roots, and positive
+         reals have square roots), Galois theory and Sylow's First Theorem
+         (Chapters 8 and 11) show that any finite Galois extension
+         $E/\mathbb{R}$ containing $\mathbb{C}$ has degree a power of $2$,
+         forcing $[E:\mathbb{C}] = 1$. $\square$
+
+       *References:* [Rudin 1976, Ch. 8, Theorem 8.8]; [Ahlfors 1979, Ch. 1,
+       §1.5 & Ch. 4, §2.3]; [Dummit–Foote 2004, §14.6]; [Lang 2002, Ch. VI, §2]."
+Id: "7c11ef0f-15f1-469d-8907-2c7b38abe37b"

@@ -1,0 +1,71 @@
+Title: "Set-Theoretic Construction and Field Structure"
+Id: "66bf6716-5a04-4dc0-a273-920af959ca27"
+
+
+Text: "**Definition 7.1 (The Set of Complex Numbers $\mathbb{C}$).** *Define
+       $\mathbb{C} := \mathbb{R} \times \mathbb{R}$, equipped with binary
+       operations of addition and multiplication:*
+
+       $$
+       (a, b) + (c, d) := (a + c,\; b + d),
+       $$
+
+       $$
+       (a, b) \cdot (c, d) := (ac - bd,\; ad + bc),
+       $$
+
+       *and distinguished constants $0_{\mathbb{C}} := (0, 0)$,
+       $1_{\mathbb{C}} := (1, 0)$, and $i := (0, 1)$.*
+
+       *References:* [Rudin 1976, Ch. 1, Definition 1.24]; [Ahlfors 1979, Ch. 1,
+       §1]; [Landau 1960, Ch. 5]."
+Id: "25edbae3-2744-48c3-b019-75031c9b48ab"
+
+
+Text: "**Theorem 7.2 (Field Structure and Algebraic Realization of
+       $\mathbb{C}$).**
+
+       1. *$(\mathbb{C}, +, \cdot, 0_{\mathbb{C}}, 1_{\mathbb{C}})$ is a field.
+          For every nonzero $(a, b) \in \mathbb{C}$, its multiplicative inverse
+          is*
+
+       $$
+       (a, b)^{-1} = \left(\frac{a}{a^2 + b^2},\; \frac{-b}{a^2 + b^2}\right).
+       $$
+
+       2. *The map $\iota_{\mathbb{R}} : \mathbb{R} \to \mathbb{C}$,
+          $a \mapsto (a, 0)$, is an injective field homomorphism. Identifying
+          $a \in \mathbb{R}$ with $(a, 0)$, we have $i^2 = -1$, and every
+          $z \in \mathbb{C}$ has a unique representation $z = a + bi$ with
+          $a =: \operatorname{Re}(z) \in \mathbb{R}$ and
+          $b =: \operatorname{Im}(z) \in \mathbb{R}$.*
+       3. *As an $\mathbb{R}$-algebra (see Chapter 9), the evaluation map
+          $\mathbb{R}[x] \to \mathbb{C}$, $f(x) \mapsto f(i)$, induces a
+          canonical isomorphism $\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$.*
+
+       *Proof.* Associativity, commutativity, and distributivity follow directly
+       from the field axioms of $\mathbb{R}$ by expanding coordinates; for
+       $(a, b) \neq (0, 0)$, $a^2 + b^2 > 0$ in $\mathbb{R}$, and direct
+       multiplication verifies
+       $(a, b) \cdot \bigl(\frac{a}{a^2+b^2}, \frac{-b}{a^2+b^2}\bigr) = (1, 0)$.
+       Clearly $(a, b) = (a, 0) + (b, 0)(0, 1) = a + bi$, and
+       $i^2 = (0, 1)(0, 1) = (-1, 0) = -1$. Part (3) follows from the First
+       Isomorphism Theorem for Rings (Chapter 9) since $x^2 + 1$ is irreducible
+       over $\mathbb{R}$. $\square$
+
+       *References:* [Rudin 1976, Ch. 1, Theorem 1.25]; [Ahlfors 1979, Ch. 1,
+       §1]; [Dummit–Foote 2004, §13.1]."
+Id: "4667af37-e853-477c-894f-1ad3d9ee95a5"
+
+
+Text: "**Proposition 7.3 (Non-Orderability of $\mathbb{C}$).** *There does not
+       exist a total order $\le$ on $\mathbb{C}$ making
+       $(\mathbb{C}, +, \cdot, \le)$ an ordered field.*
+
+       *Proof.* In any ordered field, $x \neq 0 \implies x^2 > 0$ (if $x > 0$
+       then $x^2 > 0$; if $x < 0$ then $-x > 0$ and $x^2 = (-x)^2 > 0$). Thus
+       $1 = 1^2 > 0$ and $-1 = i^2 > 0$, whence $0 = 1 + (-1) > 0$, a
+       contradiction. $\square$
+
+       *References:* [Rudin 1976, Ch. 1]; [Ahlfors 1979, Ch. 1, §1]."
+Id: "f2a3f562-efb4-415a-bae6-bdcfca17e4f7"

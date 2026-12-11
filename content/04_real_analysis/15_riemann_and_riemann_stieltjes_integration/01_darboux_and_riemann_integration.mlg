@@ -1,0 +1,111 @@
+Title: "Darboux and Riemann Integration"
+Id: "92e58678-4f9f-40d1-88f1-8066639af39b"
+
+
+Text: "**Definition 15.1 (Partitions, Darboux Sums, and Riemann
+       Integrability).** *A **partition** of a compact interval $[a, b]$
+       ($a < b$) is a finite set $P = \{x_0, x_1, \dots, x_n\}$ with
+       $a = x_0 < x_1 < \dots < x_n = b$; we write $\Delta x_i := x_i - x_{i-1}$
+       and the **mesh** $\|P\| := \max_{1 \le i \le n} \Delta x_i$. For a
+       bounded function $f : [a, b] \to \mathbb{R}$, set
+       $M_i := \sup_{x \in [x_{i-1}, x_i]} f(x)$ and
+       $m_i := \inf_{x \in [x_{i-1}, x_i]} f(x)$, and define the **upper and
+       lower Darboux sums***
+
+       $$
+       U(P, f) := \sum_{i=1}^{n} M_i \Delta x_i, \qquad L(P, f) := \sum_{i=1}^{n} m_i \Delta x_i.
+       $$
+
+       *The **upper and lower Riemann integrals** are*
+
+       $$
+       \overline{\int_a^b} f(x)\,dx := \inf_P U(P, f), \qquad \underline{\int_a^b} f(x)\,dx := \sup_P L(P, f).
+       $$
+
+       *Always $\underline{\int_a^b} f \le \overline{\int_a^b} f$. We say $f$ is
+       **Riemann integrable** on $[a, b]$, written $f \in \mathcal{R}([a, b])$,
+       if $\underline{\int_a^b} f = \overline{\int_a^b} f$, and denote their
+       common value by $\int_a^b f(x)\,dx$. Equivalently (Darboux's theorem on
+       Riemann sums), $f \in \mathcal{R}([a, b])$ with integral $I$ iff
+       $\forall \varepsilon > 0\,\exists \delta > 0$ such that every tagged
+       Riemann sum $\sum_{i=1}^n f(t_i)\Delta x_i$ ($t_i \in [x_{i-1}, x_i]$)
+       with $\|P\| < \delta$ lies within $\varepsilon$ of $I$.*
+
+       *References:* [Rudin 1976, Ch. 6, Definitions 6.1–6.2]; [Apostol 1974,
+       Ch. 7]."
+Id: "356c6cf4-b6a6-4859-af9d-79f1899963f0"
+
+
+Text: "**Theorem 15.2 (Riemann's Integrability Criterion).** *A bounded function
+       $f : [a, b] \to \mathbb{R}$ belongs to $\mathcal{R}([a, b])$ if and only
+       if for every $\varepsilon > 0$ there exists a partition $P$ of $[a, b]$
+       such that*
+
+       $$
+       U(P, f) - L(P, f) < \varepsilon.
+       $$
+
+       *Proof.* ($\Leftarrow$)
+       $0 \le \overline{\int} f - \underline{\int} f \le U(P, f) - L(P, f) < \varepsilon$
+       for every $\varepsilon > 0$. ($\Rightarrow$) Given $\varepsilon > 0$,
+       choose $P_1, P_2$ with $U(P_1, f) < \int f + \varepsilon/2$ and
+       $L(P_2, f) > \int f - \varepsilon/2$; their common refinement
+       $P := P_1 \cup P_2$ satisfies
+       $L(P_2, f) \le L(P, f) \le U(P, f) \le U(P_1, f)$, giving
+       $U(P, f) - L(P, f) < \varepsilon$. $\square$
+
+       *References:* [Rudin 1976, Ch. 6, Theorem 6.6]; [Apostol 1974, Ch. 7,
+       Theorem 7.19]."
+Id: "9d837e63-61ab-40be-ae55-3405193ef415"
+
+
+Text: "**Theorem 15.3 (Classes of Riemann Integrable Functions and Basic
+       Properties).**
+
+       1. *Every continuous function $f : [a, b] \to \mathbb{R}$ and every
+          monotone function $f : [a, b] \to \mathbb{R}$ belongs to
+          $\mathcal{R}([a, b])$.*
+       2. *$\mathcal{R}([a, b])$ is an $\mathbb{R}$-algebra (closed under linear
+          combinations and products) and a lattice (closed under
+          $|f|, \max(f, g), \min(f, g)$); if $f \in \mathcal{R}([a, b])$ and
+          $\Phi$ is continuous on the closed range of $f$, then
+          $\Phi \circ f \in \mathcal{R}([a, b])$.*
+       3. *The integral $\int_a^b : \mathcal{R}([a, b]) \to \mathbb{R}$ is
+          linear, monotone ($f \le g \implies \int_a^b f \le \int_a^b g$),
+          satisfies $\bigl|\int_a^b f\bigr| \le \int_a^b |f|$, and is additive
+          over intervals: for $a < c < b$,
+          $f \in \mathcal{R}([a, b]) \iff f \in \mathcal{R}([a, c]) \cap \mathcal{R}([c, b])$,
+          with $\int_a^b f = \int_a^c f + \int_c^b f$.*
+
+       *Proof outline.* For continuous $f$, uniform continuity (Theorem 13.13)
+       gives $M_i - m_i < \frac{\varepsilon}{b - a}$ on a sufficiently fine
+       partition, so $U(P, f) - L(P, f) < \varepsilon$. For increasing $f$, on a
+       uniform partition of mesh $\delta$,
+       $U(P, f) - L(P, f) = \delta \sum (f(x_i) - f(x_{i-1})) = \delta(f(b) - f(a)) \to 0$.
+       $\square$
+
+       *References:* [Rudin 1976, Ch. 6, Theorems 6.8, 6.9, 6.11–6.13]; [Apostol
+       1974, Ch. 7]."
+Id: "363c2370-36d7-4cc3-bcfe-eb90a07d78b0"
+
+
+Text: "**Theorem 15.4 (Lebesgue's Criterion for Riemann Integrability).** *A
+       bounded function $f : [a, b] \to \mathbb{R}$ is Riemann integrable on
+       $[a, b]$ if and only if the set
+       $D_f := \{x \in [a, b] : f \text{ is discontinuous at } x\}$ has
+       **Lebesgue measure zero** (equivalently, for every $\varepsilon > 0$,
+       $D_f$ can be covered by a countable collection of open intervals of total
+       length $< \varepsilon$; see Chapter 18).*
+
+       *Proof outline.* Define the *oscillation* of $f$ at $x$ by
+       $\omega_f(x) := \inf_{\delta > 0} \bigl(\sup_{B_\delta(x)} f - \inf_{B_\delta(x)} f\bigr)$.
+       Then $D_f = \bigcup_{k=1}^{\infty} D_{1/k}$ where each
+       $D_\eta := \{x \in [a, b] : \omega_f(x) \ge \eta\}$ is closed (hence
+       compact). Using Theorem 15.2, one verifies that
+       $f \in \mathcal{R}([a, b])$ iff every compact $D_\eta$ can be covered by
+       finitely many open intervals of arbitrarily small total length—precisely
+       iff $m(D_\eta) = 0$ for all $\eta > 0$, iff $m(D_f) = 0$. $\square$
+
+       *References:* [Apostol 1974, Ch. 7, Theorem 7.48]; [Folland 1999, Ch. 2,
+       Theorem 2.28]; [Stein–Shakarchi 2005, Ch. 2]."
+Id: "35bfb5bd-1a7d-4d8b-a01b-e896ad991e1d"

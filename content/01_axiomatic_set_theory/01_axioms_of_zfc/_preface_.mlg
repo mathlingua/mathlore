@@ -1,0 +1,6 @@
+Text: "Zermelo–Fraenkel set theory with the Axiom of Choice ($\mathsf{ZFC}$) is
+       formulated in first-order predicate logic with equality ($=$) and a
+       single non-logical binary predicate symbol $\in$ (membership). Every
+       object in the universe of discourse is a *set*. We write $x \notin y$ for
+       $\neg(x \in y)$."
+Id: "852a9319-2793-4be6-9e58-4eb54a1b46e9"

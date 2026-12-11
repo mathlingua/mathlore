@@ -1,0 +1,68 @@
+Title: "Metric Spaces, Open Sets, and Closed Sets"
+Id: "dbe094d6-aa53-4d80-a0d7-e154c0c63c68"
+
+
+Text: "**Definition 12.1 (Metric Space and Open Balls).** *A **metric space** is
+       a pair $(X, d)$ consisting of a set $X$ and a function
+       $d : X \times X \to \mathbb{R}_{\ge 0}$ (a **metric**) satisfying, for
+       all $x, y, z \in X$:*
+
+       1. *(Positive-Definiteness)* $d(x, y) = 0 \iff x = y$;
+       2. *(Symmetry)* $d(x, y) = d(y, x)$;
+       3. *(Triangle Inequality)* $d(x, z) \le d(x, y) + d(y, z)$.
+
+       *For $x \in X$ and $r > 0$, the **open ball** of radius $r$ centered at
+       $x$ is $B_r(x) := \{y \in X : d(x, y) < r\}$, and the **closed ball** is
+       $\overline{B}_r(x) := \{y \in X : d(x, y) \le r\}$. On $\mathbb{R}^n$,
+       the standard **Euclidean metric** is
+       $d_2(x, y) := \|x - y\|_2 = \bigl(\sum_{i=1}^n (x_i - y_i)^2\bigr)^{1/2}$.*
+
+       *References:* [Rudin 1976, Ch. 2, Definition 2.15]; [Folland 1999, Ch. 0,
+       §0.6]; [Apostol 1974, Ch. 3]."
+Id: "79a7d699-71fc-4239-a257-2338ad4fef14"
+
+
+Text: "**Definition 12.2 (Open Sets, Closed Sets, Interior, Closure, Limit
+       Points, Separability).** *Let $(X, d)$ be a metric space and
+       $E \subseteq X$.*
+
+       1. *$E$ is **open** if
+          $\forall x \in E\,\exists r > 0\,(B_r(x) \subseteq E)$.*
+       2. *$E$ is **closed** if its complement $X \setminus E$ is open.*
+       3. *A point $x \in X$ is a **limit point** (or **accumulation point**) of
+          $E$ if
+          $\forall r > 0\,((B_r(x) \setminus \{x\}) \cap E \neq \emptyset)$; the
+          set of all limit points of $E$ is denoted $E'$.*
+       4. *The **interior**
+          $E^\circ := \bigcup \{U \subseteq E : U \text{ open}\}$ is the largest
+          open subset of $E$; the **closure**
+          $\overline{E} := E \cup E' = \bigcap \{F \supseteq E : F \text{ closed}\}$
+          is the smallest closed superset of $E$; and the **boundary** is
+          $\partial E := \overline{E} \setminus E^\circ = \overline{E} \cap \overline{X \setminus E}$.*
+       5. *$E$ is **dense** in $X$ if $\overline{E} = X$. The space $X$ is
+          **separable** if it contains a countable dense subset (e.g.,
+          $\mathbb{Q}^n$ is countable and dense in $\mathbb{R}^n$).*
+
+       *References:* [Rudin 1976, Ch. 2, Definitions 2.18 & 2.26]; [Folland
+       1999, Ch. 0, §0.6]."
+Id: "9e326371-56fd-42e0-9653-b5dbf310e930"
+
+
+Text: "**Proposition 12.3 (Topological Axioms for Metric Spaces).** *In any
+       metric space $(X, d)$:*
+
+       1. *$\emptyset$ and $X$ are both open and closed.*
+       2. *Arbitrary unions of open sets are open, and finite intersections of
+          open sets are open.*
+       3. *Arbitrary intersections of closed sets are closed, and finite unions
+          of closed sets are closed.*
+       4. *$E \subseteq X$ is closed if and only if $E' \subseteq E$.*
+
+       *Proof.* Immediate from Definition 12.2 and De Morgan's Laws (Proposition
+       1.14(2)): for a finite intersection $\bigcap_{i=1}^k U_i$ containing $x$,
+       choose $r_i > 0$ with $B_{r_i}(x) \subseteq U_i$ and set
+       $r := \min_{1 \le i \le k} r_i > 0$. $\square$
+
+       *References:* [Rudin 1976, Ch. 2, Theorems 2.20, 2.24, 2.27]; [Apostol
+       1974, Ch. 3]."
+Id: "aba63547-1e9d-4b55-bcbd-d0aaecc8405d"

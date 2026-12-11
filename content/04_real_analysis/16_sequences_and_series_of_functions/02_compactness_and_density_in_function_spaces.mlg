@@ -1,0 +1,86 @@
+Title: "Compactness and Density in Function Spaces"
+Id: "839b1032-4805-4b96-9316-04caa43a3e79"
+
+
+Text: "**Definition 16.5 (Equicontinuity and Uniform Boundedness).** *Let
+       $(X, d)$ be a metric space and $\mathcal{F} \subseteq C(X, \mathbb{C})$ a
+       family of functions.*
+
+       1. *$\mathcal{F}$ is **pointwise bounded** if
+          $\sup_{f \in \mathcal{F}} |f(x)| < \infty$ for each $x \in X$, and
+          **uniformly bounded** if
+          $\sup_{f \in \mathcal{F}} \|f\|_\infty < \infty$.*
+       2. *$\mathcal{F}$ is **equicontinuous** on $X$ if for every $x \in X$ and
+          $\varepsilon > 0$ there exists $\delta > 0$ such that
+          $\forall f \in \mathcal{F}\,\forall y \in X\,(d(x, y) < \delta \implies |f(x) - f(y)| < \varepsilon)$
+          (and **uniformly equicontinuous** if $\delta$ is independent of $x$).*
+
+       *References:* [Rudin 1976, Ch. 7, Definitions 7.19 & 7.22]; [Folland
+       1999, Ch. 4, §4.6]."
+Id: "3d56854f-9dcb-48e8-a55b-345bebe1b819"
+
+
+Text: "**Theorem 16.6 (Arzelà–Ascoli Theorem).** *Let $(K, d)$ be a compact
+       metric space. A subset
+       $\mathcal{F} \subseteq (C(K, \mathbb{C}), \|\cdot\|_\infty)$ has compact
+       closure (equivalently, every sequence in $\mathcal{F}$ has a uniformly
+       convergent subsequence in $C(K)$) if and only if $\mathcal{F}$ is
+       pointwise bounded (equivalently, uniformly bounded) and equicontinuous.*
+
+       *Proof outline.* ($\Rightarrow$) Compactness in
+       $(C(K), \|\cdot\|_\infty)$ gives total boundedness: covering
+       $\mathcal{F}$ by finitely many $\varepsilon/3$-balls around
+       $g_1, \dots, g_m \in C(K)$ and applying uniform continuity (Theorem
+       13.13) to each $g_j$ establishes uniform boundedness and equicontinuity.
+       ($\Leftarrow$) Since $K$ is compact, $K$ has a countable dense subset
+       $D = \{x_1, x_2, \dots\}$. Given a sequence $(f_n)$ in $\mathcal{F}$,
+       pointwise boundedness and a Cantor diagonalization yield a subsequence
+       $(f_{n_k})$ converging at every point of $D$. Equicontinuity and
+       compactness of $K$ (covering $K$ by finitely many $\delta$-balls centered
+       at points of $D$) imply $(f_{n_k})$ is uniformly Cauchy on $K$, hence
+       uniformly convergent in $C(K)$. $\square$
+
+       *References:* [Rudin 1976, Ch. 7, Theorem 7.25]; [Folland 1999, Ch. 4,
+       Theorem 4.43]; [Apostol 1974, Ch. 9]."
+Id: "9965cb37-b5b0-4e55-877d-b30ce6818141"
+
+
+Text: "**Theorem 16.7 (Stone–Weierstrass Theorem and Weierstrass Approximation
+       Theorem).** *Let $K$ be a compact Hausdorff (in particular, compact
+       metric) space.*
+
+       1. *(Real Stone–Weierstrass)* *Let
+          $\mathcal{A} \subseteq C(K, \mathbb{R})$ be a subalgebra that
+          **separates points**
+          ($\forall x \neq y \in K\,\exists f \in \mathcal{A}\,(f(x) \neq f(y))$)
+          and **vanishes nowhere**
+          ($\forall x \in K\,\exists f \in \mathcal{A}\,(f(x) \neq 0)$, e.g.,
+          $1 \in \mathcal{A}$). Then $\mathcal{A}$ is dense in
+          $(C(K, \mathbb{R}), \|\cdot\|_\infty)$.*
+       2. *(Complex Stone–Weierstrass)* *If
+          $\mathcal{A} \subseteq C(K, \mathbb{C})$ is a complex subalgebra that
+          separates points, vanishes nowhere, and is **self-adjoint**
+          ($f \in \mathcal{A} \implies \bar{f} \in \mathcal{A}$), then
+          $\mathcal{A}$ is dense in $(C(K, \mathbb{C}), \|\cdot\|_\infty)$.*
+       3. *(Weierstrass Approximation Theorem)* *Taking $K = [a, b]$ and
+          $\mathcal{A} = \mathbb{R}[x]$, every continuous function
+          $f \in C([a, b])$ is a uniform limit of polynomials; similarly, every
+          continuous $2\pi$-periodic function is a uniform limit of
+          trigonometric polynomials.*
+
+       *Proof outline.* First prove Weierstrass approximation for $|t|$ on
+       $[-1, 1]$ (e.g., via binomial expansion or recursion
+       $P_{n+1}(t) = P_n(t) + \frac{1}{2}(t^2 - P_n(t)^2)$). Consequently, the
+       uniform closure $\overline{\mathcal{A}}$ is closed under $|f|$ and hence
+       under $\max(f, g)$ and $\min(f, g)$ (a lattice). Separation of points and
+       non-vanishing imply that for any $f \in C(K, \mathbb{R})$ and any pair
+       $x, y \in K$, there exists $h_{x,y} \in \mathcal{A}$ matching $f$ at both
+       $x$ and $y$. Compactness of $K$ allows taking a finite maximum over $x$
+       of finite minima over $y$ of functions $h_{x,y}$ to approximate $f$
+       within $\varepsilon$ uniformly on $K$. Part (2) follows by applying (1)
+       to the real-valued subalgebra $\mathcal{A} \cap C(K, \mathbb{R})$.
+       $\square$
+
+       *References:* [Rudin 1976, Ch. 7, Theorems 7.26, 7.32, 7.33]; [Folland
+       1999, Ch. 4, Theorems 4.45 & 4.51]."
+Id: "f3126bc7-5ec4-4e4b-b024-1e925a01c6f1"

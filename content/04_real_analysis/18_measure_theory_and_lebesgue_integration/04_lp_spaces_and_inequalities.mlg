@@ -1,0 +1,81 @@
+Title: "$L^p$ Spaces and Inequalities"
+Id: "85bad8cf-ccdc-4ffd-9766-bdff1d99c9e6"
+
+
+Text: "**Definition 18.17 ($L^p$ Spaces).** *Let $(X, \mathcal{M}, \mu)$ be a
+       measure space. Identifying measurable functions that agree $\mu$-a.e.,
+       define for $1 \le p < \infty$:*
+
+       $$
+       \|f\|_p := \left(\int_X |f|^p \, d\mu\right)^{1/p}, \qquad L^p(X, \mu) := \bigl\{f : X \to \mathbb{C} \text{ measurable} : \|f\|_p < \infty\bigr\} / {\sim_{\text{a.e.}}},
+       $$
+
+       *and for $p = \infty$, the **essential supremum** norm*
+
+       $$
+       \|f\|_\infty := \inf\bigl\{M \ge 0 : \mu(\{|f| > M\}) = 0\bigr\}, \qquad L^\infty(X, \mu) := \bigl\{f \text{ measurable} : \|f\|_\infty < \infty\bigr\} / {\sim_{\text{a.e.}}}.
+       $$
+
+       *References:* [Folland 1999, Ch. 6, §6.1]; [Rudin 1987, Ch. 3, §3.6];
+       [Stein–Shakarchi 2005, Ch. 2]."
+Id: "e7b9d55a-913c-4a46-acbd-0bee9944d196"
+
+
+Text: "**Theorem 18.18 (Hölder's and Minkowski's Inequalities).** *Let
+       $1 \le p, q \le \infty$ be **conjugate exponents**, meaning
+       $\frac{1}{p} + \frac{1}{q} = 1$ (with $1/\infty := 0$).*
+
+       1. *(Hölder's Inequality)* *For measurable $f, g : X \to \mathbb{C}$,
+          $\|fg\|_1 \le \|f\|_p \|g\|_q$. (When $p = q = 2$, this is the
+          **Cauchy–Schwarz Inequality** in $L^2(\mu)$.)*
+       2. *(Minkowski's Inequality)* *For $1 \le p \le \infty$ and
+          $f, g \in L^p(\mu)$, $\|f + g\|_p \le \|f\|_p + \|g\|_p$. Thus
+          $\|\cdot\|_p$ is a norm on $L^p(X, \mu)$.*
+
+       *Proof.* For $p = 1$ or $\infty$, (1) and (2) are immediate. For
+       $1 < p < \infty$, convexity of $t \mapsto e^t$ gives **Young's
+       Inequality**: $ab \le \frac{a^p}{p} + \frac{b^q}{q}$ for all
+       $a, b \ge 0$. Assuming $0 < \|f\|_p, \|g\|_q < \infty$, integrating
+       Young's inequality for $a = |f|/\|f\|_p$ and $b = |g|/\|g\|_q$ gives
+       $\frac{\|fg\|_1}{\|f\|_p \|g\|_q} \le \frac{1}{p} + \frac{1}{q} = 1$. For
+       (2), write $|f + g|^p \le (|f| + |g|)|f + g|^{p-1}$ and apply Hölder's
+       inequality with exponents $p$ and $q = p/(p-1)$ to obtain
+       $\|f+g\|_p^p \le (\|f\|_p + \|g\|_p)\|f+g\|_p^{p-1}$. $\square$
+
+       *References:* [Folland 1999, Ch. 6, Theorems 6.2 & 6.5]; [Rudin 1987, Ch.
+       3, Theorem 3.5]."
+Id: "f69d1714-bde9-4dc7-9688-ad60bbc9de6f"
+
+
+Text: "**Theorem 18.19 (Riesz–Fischer Theorem).** *For every
+       $1 \le p \le \infty$, $(L^p(X, \mu), \|\cdot\|_p)$ is a complete normed
+       vector space (**Banach space**). In particular, $L^2(X, \mu)$ is a
+       **Hilbert space** under
+       $\langle f, g \rangle := \int_X f \bar{g} \, d\mu$.*
+
+       *Proof outline.* A normed space is complete iff every absolutely summable
+       series $\sum_{k=1}^\infty \|g_k\| < \infty$ converges in norm. For
+       $1 \le p < \infty$, let $\sum_{k=1}^\infty \|g_k\|_p = B < \infty$, and
+       set $G := \sum_{k=1}^\infty |g_k|$. By Minkowski's inequality and
+       Monotone Convergence (Theorem 18.13), $\|G\|_p \le B < \infty$, so
+       $G < \infty$ $\mu$-a.e.; hence $f := \sum_{k=1}^\infty g_k$ converges
+       absolutely $\mu$-a.e., and by Dominated Convergence (Theorem 18.15) with
+       dominating function $(2G)^p \in L^1$,
+       $\bigl\|f - \sum_{k=1}^N g_k\bigr\|_p^p \to 0$. For $p = \infty$, discard
+       the countable union of null sets on which
+       $|f_m - f_n| > \|f_m - f_n\|_\infty$ or $|f_n| > \|f_n\|_\infty$ to
+       obtain uniform convergence off a single null set. $\square$
+
+       *References:* [Folland 1999, Ch. 6, Theorem 6.6]; [Rudin 1987, Ch. 3,
+       Theorem 3.11]; [Stein–Shakarchi 2005, Ch. 4]."
+Id: "366e0031-64fa-4fc7-a526-18732df4fe45"
+
+
+Text: "**Theorem 18.20 (Density of Continuous Compactly Supported Functions).**
+       *For $1 \le p < \infty$, the space $C_c(\mathbb{R}^n)$ of continuous
+       functions with compact support (and even $C_c^\infty(\mathbb{R}^n)$, via
+       convolution with mollifiers) is dense in $L^p(\mathbb{R}^n, m)$.*
+
+       *References:* [Folland 1999, Ch. 7 & Ch. 8, Theorem 8.14]; [Rudin 1987,
+       Ch. 3, Theorem 3.14]; [Stein–Shakarchi 2005, Ch. 2, Theorem 2.4]."
+Id: "a0ccbcb6-9738-4fcc-93e9-4c272b82284d"

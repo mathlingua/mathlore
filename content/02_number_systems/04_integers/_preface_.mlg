@@ -1,0 +1,5 @@
+Text: "The semiring $(\mathbb{N}, +, \cdot)$ lacks additive inverses: the
+       equation $m + x = n$ is solvable in $\mathbb{N}$ only when $m \le n$. We
+       resolve this by formally introducing differences $a - b$ as equivalence
+       classes of ordered pairs $(a, b) \in \mathbb{N} \times \mathbb{N}$."
+Id: "7f240e0d-8a45-4fe2-a8ea-d283291fb41f"

@@ -1,0 +1,79 @@
+Title: "Splitting Fields and Algebraic Closures"
+Id: "8c2680ce-86e2-4298-bc57-ae9b280ab76d"
+
+
+Text: "**Theorem 11.5 (Kronecker's Theorem).** *For any field $F$ and any
+       non-constant polynomial $f(x) \in F[x]$, there exists a finite field
+       extension $E/F$ in which $f(x)$ has a root.*
+
+       *Proof.* Let $p(x) \in F[x]$ be an irreducible factor of $f(x)$, and set
+       $E := F[x]/(p(x))$. By Proposition 9.6, $E$ is a field containing $F$
+       (via constant polynomials), and the coset $\bar{x} = x + (p(x)) \in E$
+       satisfies $p(\bar{x}) = 0$, hence $f(\bar{x}) = 0$. $\square$
+
+       *References:* [Dummit–Foote 2004, §13.1, Theorem 3]; [Lang 2002, Ch. V,
+       §2]."
+Id: "b8d98af0-0213-4db4-9208-d164462bd575"
+
+
+Text: "**Definition 11.6 (Splitting Field).** *Let $f(x) \in F[x]$ be
+       non-constant. An extension $E/F$ is a **splitting field** for $f$ over
+       $F$ if $f$ factors completely into linear factors
+       $f(x) = c \prod_{i=1}^n (x - \alpha_i)$ in $E[x]$ and
+       $E = F(\alpha_1, \dots, \alpha_n)$.*
+
+       *References:* [Dummit–Foote 2004, §13.4]; [Lang 2002, Ch. V, §3]."
+Id: "eadbcc5c-8c9e-41f9-baad-df572a84e52f"
+
+
+Text: "**Theorem 11.7 (Existence and Uniqueness of Splitting Fields).** *Every
+       non-constant polynomial $f \in F[x]$ has a splitting field $E/F$ of
+       degree $[E : F] \le (\deg f)!$. Moreover, splitting fields are unique up
+       to isomorphism: if $\sigma : F \xrightarrow{\sim} F'$ is a field
+       isomorphism and $E$ (resp. $E'$) is a splitting field of $f \in F[x]$
+       (resp. $\sigma(f) \in F'[x]$), then $\sigma$ extends to a field
+       isomorphism $\tilde{\sigma} : E \xrightarrow{\sim} E'$.*
+
+       *Proof outline.* Existence follows by induction on $\deg f$ via Theorem
+       11.5. For uniqueness, induct on $[E : F]$: pick an irreducible factor
+       $p \mid f$ with $\deg p \ge 2$, a root $\alpha \in E$ of $p$, and a root
+       $\alpha' \in E'$ of $\sigma(p)$; then $\sigma$ extends to
+       $F(\alpha) \cong F[x]/(p) \xrightarrow{\sim} F'[x]/(\sigma(p)) \cong F'(\alpha')$
+       sending $\alpha \mapsto \alpha'$, and $E, E'$ are splitting fields of $f$
+       over $F(\alpha), F'(\alpha')$ of strictly smaller degree. $\square$
+
+       *References:* [Dummit–Foote 2004, §13.4, Theorems 25 & 27]; [Lang 2002,
+       Ch. V, §3, Theorems 3.1 & 3.4]."
+Id: "bf9495c8-d2be-4d99-8c29-bb31bd932d56"
+
+
+Text: "**Definition 11.8 (Algebraically Closed Field and Algebraic Closure).**
+       *A field $K$ is **algebraically closed** if every non-constant polynomial
+       in $K[x]$ has a root in $K$ (equivalently, splits into linear factors
+       over $K$). An **algebraic closure** $\overline{F}$ of $F$ is an algebraic
+       extension of $F$ that is algebraically closed.*
+
+       *References:* [Dummit–Foote 2004, §13.4]; [Lang 2002, Ch. V, §2]."
+Id: "52c4a3ef-8651-4656-8e7c-f54d4b2a7ef6"
+
+
+Text: "**Theorem 11.9 (Steinitz's Theorem).** *Every field $F$ possesses an
+       algebraic closure $\overline{F}$, which is unique up to $F$-isomorphism.*
+
+       *Proof outline (Artin).* Introduce an indeterminate $x_f$ for every
+       non-constant monic polynomial $f \in F[x]$ and form the polynomial ring
+       $R = F[\{x_f\}]$. The ideal $I = (\{f(x_f)\}) \trianglelefteq R$ is
+       proper (if $1 = \sum_{i=1}^k g_i f_i(x_{f_i})$, evaluate in a common
+       splitting field of $f_1 \cdots f_k$, giving $1 = 0$). By Krull's Theorem
+       (Theorem 9.7), $I$ lies in a maximal ideal $M$, so $F_1 := R/M$ is an
+       extension of $F$ in which every polynomial in $F[x]$ has a root.
+       Iterating $F = F_0 \subseteq F_1 \subseteq F_2 \subseteq \dots$ and
+       setting $K := \bigcup_{n=0}^{\infty} F_n$ yields an algebraically closed
+       extension; the subfield $\overline{F}$ of elements of $K$ algebraic over
+       $F$ is an algebraic closure of $F$. Uniqueness follows from Zorn's Lemma
+       applied to partial $F$-embeddings between two algebraic closures.
+       $\square$
+
+       *References:* [Lang 2002, Ch. V, §2, Theorems 2.5 & 2.8]; [Dummit–Foote
+       2004, §13.4, Proposition 30]."
+Id: "afcea0c3-620e-48d7-a817-76ff66f61a2f"

@@ -1,0 +1,163 @@
+Title: "Norms, Linear Operators, and the Fréchet Derivative"
+Id: "9b408cb5-f0f0-4497-ae64-c06a8285201f"
+
+
+Text: "**Definition 17.1 (Normed Vector Space and Operator Norm).** *A **norm**
+       on a real (or complex) vector space $V$ is a function
+       $\|\cdot\| : V \to \mathbb{R}_{\ge 0}$ satisfying $\|v\| = 0 \iff v = 0$,
+       $\|\lambda v\| = |\lambda|\|v\|$, and $\|u + v\| \le \|u\| + \|v\|$. For
+       normed spaces $(V, \|\cdot\|_V)$ and $(W, \|\cdot\|_W)$, the **operator
+       norm** of a bounded linear map $A \in \mathcal{L}(V, W)$ is*
+
+       $$
+       \|A\|_{\mathrm{op}} := \sup_{\|v\|_V \le 1} \|Av\|_W = \sup_{v \neq 0} \frac{\|Av\|_W}{\|v\|_V}.
+       $$
+
+       *References:* [Rudin 1976, Ch. 9, §9.6]; [Folland 1999, Ch. 5, §5.1]."
+Id: "84c6d71b-cc9e-4ac4-954a-b450639ca5b8"
+
+
+Text: "**Theorem 17.2 (Equivalence of Norms on $\mathbb{R}^n$).** *Any two norms
+       $\|\cdot\|_a$ and $\|\cdot\|_b$ on a finite-dimensional real or complex
+       vector space $V$ are **equivalent**: there exist constants $c, C > 0$
+       such that $c\|v\|_a \le \|v\|_b \le C\|v\|_a$ for all $v \in V$.
+       Consequently, all norms on $\mathbb{R}^n$ induce the same topology,
+       convergence, and completeness, and every linear map
+       $A : \mathbb{R}^n \to \mathbb{R}^m$ is bounded (continuous).*
+
+       *Proof.* It suffices to compare an arbitrary norm $\|\cdot\|$ on
+       $\mathbb{R}^n$ with the Euclidean norm $\|\cdot\|_2$. By Cauchy–Schwarz,
+       $\|x\| = \bigl\|\sum x_i e_i\bigr\| \le \bigl(\sum \|e_i\|^2\bigr)^{1/2} \|x\|_2 = C\|x\|_2$,
+       so $x \mapsto \|x\|$ is continuous with respect to $\|\cdot\|_2$. By
+       Heine–Borel (Theorem 12.11) and the Extreme Value Theorem (Theorem
+       13.10), $\|\cdot\|$ attains a strictly positive minimum $c > 0$ on the
+       compact unit sphere $S^{n-1} = \{x : \|x\|_2 = 1\}$; homogeneity gives
+       $\|x\| \ge c\|x\|_2$ for all $x \in \mathbb{R}^n$. $\square$
+
+       *References:* [Folland 1999, Ch. 5, §5.1]; [Rudin 1976, Ch. 9]."
+Id: "4ff7aa85-d3f4-4ea4-a9f1-53ef6a0658d1"
+
+
+Text: "**Definition 17.3 (Fréchet Derivative and Jacobian Matrix).** *Let
+       $U \subseteq \mathbb{R}^n$ be open, $f : U \to \mathbb{R}^m$, and
+       $a \in U$. The map $f$ is **(Fréchet) differentiable at $a$** if there
+       exists a linear transformation
+       $Df(a) \in \mathcal{L}(\mathbb{R}^n, \mathbb{R}^m)$ (the **total
+       derivative** or **differential** of $f$ at $a$) such that*
+
+       $$
+       \lim_{h \to 0} \frac{\|f(a + h) - f(a) - Df(a)(h)\|}{\|h\|} = 0.
+       $$
+
+       *If $Df(a)$ exists, it is unique, $f$ is continuous at $a$, all partial
+       derivatives $\frac{\partial f_i}{\partial x_j}(a)$ exist, and the matrix
+       of $Df(a)$ in the standard bases is the $m \times n$ **Jacobian matrix**
+       $J_f(a) = \left[\frac{\partial f_i}{\partial x_j}(a)\right]_{1 \le i \le m,\, 1 \le j \le n}$.
+       When $m = 1$, the transpose vector
+       $\nabla f(a) := \bigl(\frac{\partial f}{\partial x_1}(a), \dots, \frac{\partial f}{\partial x_n}(a)\bigr)$
+       is the **gradient** of $f$ at $a$.*
+
+       *References:* [Rudin 1976, Ch. 9, Definition 9.11 & Theorem 9.17];
+       [Apostol 1974, Ch. 12]."
+Id: "c5ea3f6f-e2c7-44e1-b1e6-d17f0238e5f6"
+
+
+Text: "**Theorem 17.4 (Multivariable Chain Rule and Mean Value Inequality).**
+
+       1. *(Chain Rule)* *Let $U \subseteq \mathbb{R}^n$ and
+          $V \subseteq \mathbb{R}^m$ be open, $f : U \to V$ differentiable at
+          $a \in U$, and $g : V \to \mathbb{R}^p$ differentiable at
+          $b := f(a) \in V$. Then $g \circ f$ is differentiable at $a$, and*
+
+       $$
+       D(g \circ f)(a) = Dg(f(a)) \circ Df(a).
+       $$
+
+       2. *(Mean Value Inequality)* *Let $U \subseteq \mathbb{R}^n$ be open and
+          convex, and let $f : U \to \mathbb{R}^m$ be differentiable on $U$ with
+          $\sup_{x \in U} \|Df(x)\|_{\mathrm{op}} \le M < \infty$. Then for all
+          $a, b \in U$,*
+
+       $$
+       \|f(b) - f(a)\|_2 \le M \|b - a\|_2.
+       $$
+
+       *Proof outline.* (1) Write $f(a+h) - f(a) = A h + r_1(h)$ and
+       $g(b+k) - g(b) = B k + r_2(k)$ with
+       $r_1(h) = o(\|h\|), r_2(k) = o(\|k\|)$; substituting
+       $k = f(a+h) - f(a) = O(\|h\|)$ gives
+       $g(f(a+h)) - g(f(a)) = B A h + o(\|h\|)$. (2) Fix $a, b \in U$ and let
+       $v := f(b) - f(a)$. Apply the 1D Mean Value Theorem (Theorem 14.7(2)) to
+       $\varphi(t) := \langle v,\, f((1 - t)a + tb) \rangle$ on $[0, 1]$: by (1)
+       and Cauchy–Schwarz,
+       $\|v\|_2^2 = \varphi(1) - \varphi(0) = \varphi'(c) = \langle v,\, Df(x_c)(b - a) \rangle \le \|v\|_2 M \|b - a\|_2$.
+       $\square$
+
+       *References:* [Rudin 1976, Ch. 9, Theorems 9.15 & 9.19]; [Apostol 1974,
+       Ch. 12, Theorems 12.7 & 12.9]."
+Id: "b5514594-ebf5-43c3-b848-ee30c6cff978"
+
+
+Text: "**Theorem 17.5 (Continuous Partial Derivatives Imply
+       Differentiability).** *Let $U \subseteq \mathbb{R}^n$ be open and
+       $f : U \to \mathbb{R}^m$. Then $f \in C^1(U, \mathbb{R}^m)$ (meaning
+       $x \mapsto Df(x)$ exists and is continuous on $U$) if and only if all
+       partial derivatives $\frac{\partial f_i}{\partial x_j}$ exist and are
+       continuous on $U$.*
+
+       *Proof outline.* Reducing to each coordinate $f_i$, telescope
+       $f_i(a + h) - f_i(a)$ along the $n$ coordinate axes and apply the 1D Mean
+       Value Theorem on each segment; continuity of
+       $\frac{\partial f_i}{\partial x_j}$ at $a$ makes the remainder
+       $o(\|h\|)$. $\square$
+
+       *References:* [Rudin 1976, Ch. 9, Theorem 9.21]; [Apostol 1974, Ch. 12,
+       Theorem 12.11]."
+Id: "f1588cd4-4918-415c-ae5e-b3f8e2a84c3b"
+
+
+Text: "**Theorem 17.6 (Schwarz's / Clairaut's Theorem on Mixed Partials).** *Let
+       $U \subseteq \mathbb{R}^n$ be open and $f : U \to \mathbb{R}$. If
+       $\frac{\partial f}{\partial x_i}$, $\frac{\partial f}{\partial x_j}$, and
+       $\frac{\partial^2 f}{\partial x_i \partial x_j}$ exist on $U$ and
+       $\frac{\partial^2 f}{\partial x_i \partial x_j}$ is continuous at
+       $a \in U$, then $\frac{\partial^2 f}{\partial x_j \partial x_i}(a)$
+       exists and equals $\frac{\partial^2 f}{\partial x_i \partial x_j}(a)$. In
+       particular, for $f \in C^2(U)$, the **Hessian matrix**
+       $H_f(a) = \left[\frac{\partial^2 f}{\partial x_i \partial x_j}(a)\right]$
+       is symmetric.*
+
+       *Proof outline.* Restrict to the $(x_i, x_j)$-plane and apply the 1D Mean
+       Value Theorem twice to the rectangular difference
+       $\Delta(h, k) := f(a_i+h, a_j+k) - f(a_i+h, a_j) - f(a_i, a_j+k) + f(a_i, a_j)$
+       to write
+       $\Delta(h, k) = hk \, \partial_i \partial_j f(a_i + \theta_1 h, a_j + \theta_2 k)$
+       with $\theta_1, \theta_2 \in (0, 1)$; let $k \to 0$ then $h \to 0$ using
+       continuity at $a$. $\square$
+
+       *References:* [Rudin 1976, Ch. 9, Theorem 9.41]; [Apostol 1974, Ch. 12,
+       Theorem 12.13]."
+Id: "88c4fde4-f76a-4cbb-868c-6fbe68632338"
+
+
+Text: "**Theorem 17.7 (Multivariable Taylor's Theorem).** *Using multi-index
+       notation $\alpha = (\alpha_1, \dots, \alpha_n) \in \mathbb{N}^n$,
+       $|\alpha| := \sum \alpha_i$, $\alpha! := \prod \alpha_i!$,
+       $h^\alpha := \prod h_i^{\alpha_i}$, and
+       $\partial^\alpha f := \frac{\partial^{|\alpha|} f}{\partial x_1^{\alpha_1} \cdots \partial x_n^{\alpha_n}}$:
+       if $f \in C^{k+1}(U, \mathbb{R})$ on an open set
+       $U \subseteq \mathbb{R}^n$ containing the line segment from $a$ to
+       $a + h$, then there exists $\theta \in (0, 1)$ such that*
+
+       $$
+       f(a + h) = \sum_{|\alpha| \le k} \frac{\partial^\alpha f(a)}{\alpha!} h^\alpha + \sum_{|\alpha| = k+1} \frac{\partial^\alpha f(a + \theta h)}{\alpha!} h^\alpha.
+       $$
+
+       *Proof.* Apply 1D Taylor's Theorem (Theorem 14.10(2)) to
+       $g(t) := f(a + th)$ on $[0, 1]$, computing
+       $g^{(m)}(t) = \sum_{|\alpha| = m} \frac{m!}{\alpha!} \partial^\alpha f(a + th) h^\alpha$
+       via the Chain Rule and Theorem 17.6. $\square$
+
+       *References:* [Apostol 1974, Ch. 12, Theorem 12.14]; [Folland 1999, Ch.
+       0]."
+Id: "00fe8d14-ac1e-4100-9dc6-754b02b0ed9a"

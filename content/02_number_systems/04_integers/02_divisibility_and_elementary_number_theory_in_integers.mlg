@@ -1,0 +1,94 @@
+Title: "Divisibility and Elementary Number Theory in $\mathbb{Z}$"
+Id: "95f54404-73b5-4861-9ab7-f05fbd416c9a"
+
+
+Text: "**Theorem 4.5 (Division Algorithm).** *For all $a, b \in \mathbb{Z}$ with
+       $b > 0$, there exist unique integers $q, r \in \mathbb{Z}$ such that*
+
+       $$
+       a = bq + r \qquad \text{and} \qquad 0 \le r < b.
+       $$
+
+       *Proof.* Consider $S := \{a - bq : q \in \mathbb{Z}\} \cap \mathbb{N}$.
+       Choosing $q = -|a|$ gives $a - bq = a + b|a| \ge a + |a| \ge 0$, so
+       $S \neq \emptyset$. By the Well-Ordering Principle (Theorem 3.10), $S$
+       has a least element $r = a - bq \ge 0$. If $r \ge b$, then
+       $r - b = a - b(q + 1) \in S$ contradicts minimality of $r$; hence
+       $0 \le r < b$. For uniqueness, if $bq + r = bq' + r'$ with
+       $0 \le r, r' < b$, then $b|q - q'| = |r' - r| < b$, forcing
+       $|q - q'| = 0$ and thus $q = q'$ and $r = r'$. $\square$
+
+       *References:* [Dummit–Foote 2004, §0.2]; [Hardy–Wright 2008, Ch. 1];
+       [Lang 2002, Ch. II, §1]."
+Id: "7756648b-afc3-42fc-94ce-cf1b060b091f"
+
+
+Text: "**Definition 4.6 (Divisibility, Greatest Common Divisor, and Primes).**
+       *Let $a, b \in \mathbb{Z}$.*
+
+       1. *$a$ **divides** $b$, written $a \mid b$, if
+          $\exists k \in \mathbb{Z}\,(b = ak)$.*
+       2. *If $a, b$ are not both $0$, their **greatest common divisor**
+          $\gcd(a, b) \in \mathbb{N}_{>0}$ is the unique positive integer $d$
+          such that $d \mid a$, $d \mid b$, and
+          $\forall c \in \mathbb{Z}\,((c \mid a \land c \mid b) \implies c \mid d)$.
+          We say $a$ and $b$ are **coprime** (or **relatively prime**) if
+          $\gcd(a, b) = 1$.*
+       3. *An integer $p > 1$ is **prime** if its only positive divisors are $1$
+          and $p$.*
+
+       *References:* [Dummit–Foote 2004, §0.2]; [Hardy–Wright 2008, Ch. 1–2]."
+Id: "0b8e9ea6-3002-48c9-b8f1-2cdabc9d151c"
+
+
+Text: "**Theorem 4.7 (Bézout's Identity).** *For any $a, b \in \mathbb{Z}$ not
+       both zero, $d := \gcd(a, b)$ exists and equals the least positive integer
+       of the form $ax + by$ ($x, y \in \mathbb{Z}$). In particular, there exist
+       $x, y \in \mathbb{Z}$ such that*
+
+       $$
+       ax + by = \gcd(a, b).
+       $$
+
+       *Proof.* The set
+       $I^+ := \{ax + by : x, y \in \mathbb{Z}\} \cap \mathbb{N}_{>0}$ is
+       nonempty (it contains $|a|$ or $|b|$), so it has a least element
+       $d = ax_0 + by_0 > 0$. By the Division Algorithm, write $a = dq + r$ with
+       $0 \le r < d$. Then $r = a(1 - qx_0) + b(-qy_0)$; minimality of $d$
+       forces $r = 0$, so $d \mid a$, and symmetrically $d \mid b$. If
+       $c \mid a$ and $c \mid b$, then $c \mid (ax_0 + by_0) = d$. Thus
+       $d = \gcd(a, b)$. $\square$
+
+       *References:* [Dummit–Foote 2004, §0.2]; [Hardy–Wright 2008, Ch. 2]."
+Id: "bc355805-94f4-421c-a510-3a937489e887"
+
+
+Text: "**Lemma 4.8 (Euclid's Lemma).** *If $p \in \mathbb{Z}$ is prime and
+       $p \mid ab$, then $p \mid a$ or $p \mid b$.*
+
+       *Proof.* If $p \nmid a$, then $\gcd(p, a) = 1$, so by Bézout's Identity
+       $px + ay = 1$ for some $x, y \in \mathbb{Z}$. Multiplying by $b$ gives
+       $p(bx) + (ab)y = b$; since $p$ divides both summands on the left,
+       $p \mid b$. $\square$
+
+       *References:* [Dummit–Foote 2004, §0.2]; [Hardy–Wright 2008, Ch. 1]."
+Id: "591a8a6b-54a5-4023-a8f3-42eea3bad175"
+
+
+Text: "**Theorem 4.9 (Fundamental Theorem of Arithmetic).** *Every integer
+       $n \ge 2$ can be expressed as a finite product of primes
+       $n = p_1 p_2 \cdots p_k$, and this factorization is unique up to
+       permutation of the factors.*
+
+       *Proof.* Existence follows by Strong Induction (Theorem 3.10): if $n$ is
+       prime we are done; otherwise $n = ab$ with $2 \le a, b < n$, and both
+       $a, b$ factor into primes by hypothesis. Uniqueness also follows by
+       Strong Induction: if $p_1 \cdots p_k = q_1 \cdots q_\ell$, then
+       $p_1 \mid q_1 \cdots q_\ell$, so by repeated application of Euclid's
+       Lemma (Lemma 4.8), $p_1 \mid q_j$ for some $j$, forcing $p_1 = q_j$ since
+       $q_j$ is prime. Cancelling $p_1$ reduces the problem to $n / p_1 < n$.
+       $\square$
+
+       *References:* [Dummit–Foote 2004, §0.2]; [Hardy–Wright 2008, Ch. 1,
+       Theorem 2]."
+Id: "c0d5dba4-7de9-4691-9b82-f0b834b0f417"

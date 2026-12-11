@@ -1,0 +1,47 @@
+Title: "Foundations of Pure Mathematics: Set Theory, Number Systems, Abstract Algebra, and Real Analysis"
+Id: "d486a698-e5ae-43a0-a971-a00d060d9841"
+
+
+Text: "*A formal, graduate-level exposition progressing from the
+       Zermelo–Fraenkel axioms of set theory through the set-theoretic
+       construction of the classical number systems
+       ($\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{C}$) to the
+       core theorems of abstract algebra and real analysis.*"
+Id: "1d4f722f-73d1-4300-9365-0346476b00da"
+
+
+SectionTitle: "Preface and Conventions"
+Id: "f0ca4b36-f312-4a61-b148-b5e3de347609"
+
+
+Text: "This monograph develops four foundational pillars of modern pure
+       mathematics in a unified, self-contained logical order:
+
+       1. **Part I** formulates Zermelo–Fraenkel set theory with the Axiom of
+          Choice ($\mathsf{ZFC}$) as a rigorous foundation for mathematical
+          objects, relations, functions, orderings, and cardinality.
+       2. **Part II** executes the classical set-theoretic construction of the
+          number systems—passing successively from von Neumann natural numbers
+          $\mathbb{N}$, to integers $\mathbb{Z}$ via the Grothendieck group
+          construction, to rationals $\mathbb{Q}$ via the field of fractions, to
+          reals $\mathbb{R}$ via Dedekind cuts (with comparison to Cauchy
+          completion), and to complex numbers $\mathbb{C}$ via ordered pairs of
+          reals.
+       3. **Part III** introduces abstract algebra—groups, rings, modules,
+          linear algebra, fields, and Galois theory—establishing their
+          structural classification theorems.
+       4. **Part IV** develops real analysis from metric space topology through
+          one-variable and multivariable calculus to Lebesgue measure theory,
+          $L^p$ spaces, and differentiation of measures."
+Id: "1e294ac0-abc7-4e3b-8200-d09f9ce60a23"
+
+
+Text: "Throughout the text, every axiom, definition, lemma, proposition,
+       theorem, and corollary is accompanied by citations to standard reference
+       works listed in the **Bibliography** at the end of the document.
+       First-order logical symbols
+       ($\forall, \exists, \exists!, \land, \lor, \neg, \implies, \iff$) are
+       used in their standard mathematical sense. When a proof is omitted or
+       abbreviated in the interest of space, a precise proof sketch or
+       structural argument is provided alongside references to complete proofs."
+Id: "81f18832-f193-416f-b59c-23a43476a2a1"

@@ -1,0 +1,144 @@
+Title: "Group Actions, the Class Equation, and Sylow Theory"
+Id: "a41c6e2c-8826-4ada-9cab-134fd10ce3d3"
+
+
+Text: "**Definition 8.14 (Group Action, Orbits, and Stabilizers).** *A **(left)
+       group action** of $G$ on a set $X$ is a map $G \times X \to X$,
+       $(g, x) \mapsto g \cdot x$, satisfying $e \cdot x = x$ and
+       $(gh) \cdot x = g \cdot (h \cdot x)$ for all $g, h \in G$ and $x \in X$
+       (equivalently, a group homomorphism $G \to \operatorname{Sym}(X)$). For
+       $x \in X$:*
+
+       - *The **orbit** of $x$ is
+         $\mathcal{O}_x := G \cdot x = \{g \cdot x : g \in G\}$.*
+       - *The **stabilizer** of $x$ is
+         $G_x := \{g \in G : g \cdot x = x\} \le G$.*
+       - *The **fixed-point set** of $g \in G$ is
+         $X^g := \{x \in X : g \cdot x = x\}$.*
+
+       *The action is **transitive** if it has a single orbit, and **faithful**
+       if its kernel $\bigcap_{x \in X} G_x$ is trivial.*
+
+       *References:* [Dummit–Foote 2004, §§1.7, 4.1]; [Lang 2002, Ch. I, §5]."
+Id: "1f8df2dc-3e23-46ae-acab-0b20923b8a73"
+
+
+Text: "**Theorem 8.15 (Orbit–Stabilizer Theorem).** *Let $G$ act on a set $X$.
+       The orbits partition $X$, and for every $x \in X$, the map
+       $gG_x \mapsto g \cdot x$ is a bijection
+       $G/G_x \xrightarrow{\;\sim\;} \mathcal{O}_x$. Consequently,*
+
+       $$
+       |\mathcal{O}_x| = [G : G_x],
+       $$
+
+       *and when $G$ is finite, $|G| = |\mathcal{O}_x| \cdot |G_x|$.*
+
+       *Proof.*
+       $g_1 \cdot x = g_2 \cdot x \iff g_2^{-1}g_1 \cdot x = x \iff g_1 G_x = g_2 G_x$,
+       establishing well-definedness and injectivity; surjectivity onto
+       $\mathcal{O}_x$ is immediate. $\square$
+
+       *References:* [Dummit–Foote 2004, §4.1, Proposition 2]; [Lang 2002, Ch.
+       I, §5]."
+Id: "319b7258-4cd9-412d-8971-76beda2b1849"
+
+
+Text: "**Corollary 8.16 (The Class Equation and Burnside's Lemma).** *Let $G$ be
+       a finite group.*
+
+       1. *(Class Equation)* *Let
+          $Z(G) := \{z \in G : \forall g \in G\,(zg = gz)\}$ be the **center**
+          of $G$, and for $x \in G$ let $C_G(x) := \{g \in G : gx = xg\}$ be its
+          **centralizer**. If $x_1, \dots, x_r$ are representatives of the
+          distinct conjugacy classes of size $> 1$, then*
+
+       $$
+       |G| = |Z(G)| + \sum_{i=1}^{r} [G : C_G(x_i)].
+       $$
+
+       *In particular, if $|G| = p^k$ for a prime $p$ and $k \ge 1$ (a finite
+       **$p$-group**), then $Z(G) \neq \{e\}$.*
+
+       2. *(Burnside's Lemma / Cauchy–Frobenius Formula)* *If a finite group $G$
+          acts on a finite set $X$, the number of distinct orbits $|X/G|$ equals
+          the average number of fixed points:*
+
+       $$
+       |X/G| = \frac{1}{|G|} \sum_{g \in G} |X^g|.
+       $$
+
+       *Proof.* (1) Apply Theorem 8.15 to the conjugation action
+       $g \cdot x := gxg^{-1}$, noting that
+       $|\mathcal{O}_x| = 1 \iff x \in Z(G)$ and $G_x = C_G(x)$. For a
+       $p$-group, every $[G : C_G(x_i)]$ is divisible by $p$, so
+       $p \mid |Z(G)|$, forcing $|Z(G)| \ge p$. (2) Count pairs
+       $\{(g, x) \in G \times X : g \cdot x = x\}$ in two ways:
+       $\sum_{g \in G} |X^g| = \sum_{x \in X} |G_x| = \sum_{x \in X} |G|/|\mathcal{O}_x| = |G|\cdot |X/G|$.
+       $\square$
+
+       *References:* [Dummit–Foote 2004, §§4.1, 4.3]; [Lang 2002, Ch. I, §5]."
+Id: "89459a4c-9a50-422b-92ae-3185c46b41dc"
+
+
+Text: "**Theorem 8.17 (Cauchy's Theorem).** *If $G$ is a finite group and $p$ is
+       a prime dividing $|G|$, then $G$ contains an element of order $p$.*
+
+       *Proof (McKay).* Consider
+       $X := \{(g_1, \dots, g_p) \in G^p : g_1 g_2 \cdots g_p = e\}$. Since
+       $g_p = (g_1 \cdots g_{p-1})^{-1}$ is uniquely determined by
+       $(g_1, \dots, g_{p-1})$, $|X| = |G|^{p-1} \equiv 0 \pmod{p}$. Let
+       $\mathbb{Z}/p\mathbb{Z}$ act on $X$ by cyclic shifts
+       $(g_1, g_2, \dots, g_p) \mapsto (g_2, \dots, g_p, g_1)$ (valid since
+       $g_1 \cdots g_p = e \implies g_2 \cdots g_p g_1 = g_1^{-1} e g_1 = e$).
+       Every orbit has size $1$ or $p$. The fixed points are tuples
+       $(g, g, \dots, g)$ with $g^p = e$. Since $|X|$ is divisible by $p$ and
+       $(e, \dots, e)$ is one fixed point, the number of fixed points is a
+       positive multiple of $p$, hence $\ge p$; any fixed point other than
+       $(e, \dots, e)$ yields $g \neq e$ with $g^p = e$, so $|g| = p$. $\square$
+
+       *References:* [Dummit–Foote 2004, §3.2, Proposition 9 & §4.3]; [Lang
+       2002, Ch. I, §6]."
+Id: "06165e0f-b9b2-4fad-b0a2-3ce74b747c04"
+
+
+Text: "**Theorem 8.18 (Sylow Theorems).** *Let $G$ be a finite group of order
+       $|G| = p^\alpha m$, where $p$ is prime, $\alpha \ge 1$, and $p \nmid m$.
+       A subgroup of $G$ of order $p^\alpha$ is called a **Sylow $p$-subgroup**
+       of $G$, and we denote by $\operatorname{Syl}_p(G)$ the set of all Sylow
+       $p$-subgroups and $n_p := |\operatorname{Syl}_p(G)|$. Then:*
+
+       1. *(First Sylow Theorem — Existence)*
+          $\operatorname{Syl}_p(G) \neq \emptyset$. *More generally, $G$
+          possesses subgroups of order $p^k$ for every $0 \le k \le \alpha$.*
+       2. *(Second Sylow Theorem — Conjugacy)* *If
+          $P \in \operatorname{Syl}_p(G)$ and $Q \le G$ is any $p$-subgroup,
+          then $Q \le gPg^{-1}$ for some $g \in G$. In particular, any two Sylow
+          $p$-subgroups are conjugate in $G$.*
+       3. *(Third Sylow Theorem — Counting)* $n_p \equiv 1 \pmod{p}$ *and*
+          $n_p = [G : N_G(P)] \mid m$. *In particular,
+          $P \in \operatorname{Syl}_p(G)$ is normal in $G$ if and only if
+          $n_p = 1$.*
+
+       *Proof outline.* (1) *Wielandt's proof:* Let $G$ act by left
+       multiplication on the set $\Omega$ of all subsets of $G$ of cardinality
+       $p^\alpha$. By Lucas's theorem / $p$-adic valuation,
+       $|\Omega| = \binom{p^\alpha m}{p^\alpha} \equiv m \not\equiv 0 \pmod{p}$.
+       Hence some orbit $\mathcal{O}_S$ has size not divisible by $p$, so
+       $p^\alpha \mid |G_S|$. Since $G_S s \subseteq S$ for any $s \in S$,
+       $|G_S| \le |S| = p^\alpha$, forcing $|G_S| = p^\alpha$, i.e.,
+       $G_S \in \operatorname{Syl}_p(G)$. (2) Let $Q$ act by left multiplication
+       on $G/P$. Since $|G/P| = m$ is coprime to $p$ and every $Q$-orbit has
+       size a power of $p$, there must exist a fixed point $gP \in G/P$, giving
+       $QgP = gP \implies g^{-1}Qg \le P \implies Q \le gPg^{-1}$. (3) By (2),
+       conjugation acts transitively on $\operatorname{Syl}_p(G)$, so
+       $n_p = [G : N_G(P)] \mid m$. Restricting the conjugation action to
+       $P \in \operatorname{Syl}_p(G)$, if $Q \in \operatorname{Syl}_p(G)$ is
+       fixed by $P$, then $P, Q \in \operatorname{Syl}_p(N_G(Q))$ with
+       $Q \trianglelefteq N_G(Q)$, so (2) forces $P = Q$. Thus $\{P\}$ is the
+       unique orbit of size $1$, and all other $P$-orbits have size divisible by
+       $p$, yielding $n_p \equiv 1 \pmod{p}$. $\square$
+
+       *References:* [Dummit–Foote 2004, §4.5, Theorem 18]; [Lang 2002, Ch. I,
+       §6, Theorems 6.2–6.4]."
+Id: "0c0049c6-84c5-4a09-923e-177cfe8dcb3c"

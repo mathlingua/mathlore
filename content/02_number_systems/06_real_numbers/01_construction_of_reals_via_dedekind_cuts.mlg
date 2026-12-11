@@ -1,0 +1,184 @@
+Title: "Construction of $\mathbb{R}$ via Dedekind Cuts"
+Id: "e4f291f0-6313-44d2-a2cb-3ed1e9413683"
+
+
+Text: "**Definition 6.1 (Dedekind Cut and the Set $\mathbb{R}$).** *A subset
+       $\alpha \subseteq \mathbb{Q}$ is a **Dedekind cut** if:*
+
+       1. *(Nontriviality)* $\alpha \neq \emptyset$ *and*
+          $\alpha \neq \mathbb{Q}$;
+       2. *(Downward Closure)* *If $p \in \alpha$ and $q \in \mathbb{Q}$ with
+          $q < p$, then $q \in \alpha$;*
+       3. *(No Greatest Element)* *If $p \in \alpha$, then there exists
+          $r \in \alpha$ such that $p < r$.*
+
+       *The set of **real numbers** is the set of all Dedekind cuts:*
+
+       $$
+       \mathbb{R} := \bigl\{\alpha \in \mathcal{P}(\mathbb{Q}) : \alpha \text{ is a Dedekind cut}\bigr\}.
+       $$
+
+       *References:* [Rudin 1976, Ch. 1, Appendix]; [Enderton 1977, Ch. 5];
+       [Landau 1960, Ch. 3]."
+Id: "b5aa6593-ed16-4934-8a69-c622ff681898"
+
+
+Text: "Notice immediately that if $\alpha \in \mathbb{R}$, $p \in \alpha$, and
+       $q \in \mathbb{Q} \setminus \alpha$, then $p < q$ (otherwise
+       $q \le p \in \alpha$ would force $q \in \alpha$)."
+Id: "ffd92be9-b5ea-4e21-b2ba-d1189cb2e79e"
+
+
+Text: "**Definition 6.2 (Rational Embedding and Order on $\mathbb{R}$).** *For
+       each $q \in \mathbb{Q}$, define the **rational cut**
+       $q^* := \{r \in \mathbb{Q} : r < q\} \in \mathbb{R}$. For
+       $\alpha, \beta \in \mathbb{R}$, define*
+
+       $$
+       \alpha < \beta \iff \alpha \subsetneq \beta, \qquad \alpha \le \beta \iff \alpha \subseteq \beta.
+       $$
+
+       *References:* [Rudin 1976, Ch. 1, Appendix]; [Enderton 1977, Ch. 5]."
+Id: "68dcfce7-5ef7-4c70-97a0-623cb2ba0e5b"
+
+
+Text: "**Theorem 6.3 (Total Order and Least Upper Bound Property of
+       $\mathbb{R}$).** *$(\mathbb{R}, \le)$ is a totally ordered set satisfying
+       the **Least Upper Bound (Order-Completeness) Property**: every nonempty
+       subset $A \subseteq \mathbb{R}$ that is bounded above in $\mathbb{R}$ has
+       a supremum $\sup A \in \mathbb{R}$, given explicitly by*
+
+       $$
+       \sup A = \bigcup A = \bigcup_{\alpha \in A} \alpha.
+       $$
+
+       *Dually, every nonempty subset bounded below has an infimum in
+       $\mathbb{R}$.*
+
+       *Proof.* Reflexivity, antisymmetry, and transitivity of $\subseteq$ are
+       immediate. For totality, suppose $\alpha \not\subseteq \beta$ and pick
+       $p \in \alpha \setminus \beta$. For any $q \in \beta$, we cannot have
+       $p \le q$ (else $p \in \beta$), so $q < p \in \alpha$, giving
+       $q \in \alpha$; thus $\beta \subsetneq \alpha$.
+
+       Now let $A \subseteq \mathbb{R}$ be nonempty and bounded above by
+       $\beta \in \mathbb{R}$, and set
+       $\gamma := \bigcup A \subseteq \mathbb{Q}$. Since $A \neq \emptyset$,
+       choose $\alpha_0 \in A$; then $\emptyset \neq \alpha_0 \subseteq \gamma$.
+       Since $\alpha \subseteq \beta$ for all $\alpha \in A$, we have
+       $\gamma \subseteq \beta \neq \mathbb{Q}$, so $\gamma \neq \mathbb{Q}$. If
+       $p \in \gamma$, then $p \in \alpha$ for some $\alpha \in A$; hence every
+       $q < p$ lies in $\alpha \subseteq \gamma$, and there exists
+       $r \in \alpha \subseteq \gamma$ with $p < r$. Thus
+       $\gamma \in \mathbb{R}$. Clearly $\alpha \subseteq \gamma$ for all
+       $\alpha \in A$, and if $\delta \in \mathbb{R}$ is any upper bound of $A$
+       ($\alpha \subseteq \delta$ for all $\alpha \in A$), then
+       $\gamma = \bigcup A \subseteq \delta$. Hence $\gamma = \sup A$. The
+       greatest lower bound property follows by considering the set of all lower
+       bounds of a bounded-below set $B$. $\square$
+
+       *References:* [Rudin 1976, Ch. 1, Appendix, Steps 2–3]; [Enderton 1977,
+       Ch. 5]."
+Id: "f64e46c4-db11-4c72-b401-0b228c263ebf"
+
+
+Text: "**Definition 6.4 (Addition and Negation of Dedekind Cuts).** *For
+       $\alpha, \beta \in \mathbb{R}$, define:*
+
+       $$
+       \alpha + \beta := \{p + q : p \in \alpha,\; q \in \beta\},
+       $$
+
+       $$
+       -\alpha := \bigl\{p \in \mathbb{Q} : \exists r \in \mathbb{Q}\,(r > 0 \land -p - r \notin \alpha)\bigr\}.
+       $$
+
+       *References:* [Rudin 1976, Ch. 1, Appendix, Steps 4–5]; [Enderton 1977,
+       Ch. 5]."
+Id: "c0617d4e-8186-4a2d-8716-c52fb9fa181b"
+
+
+Text: "**Proposition 6.5 (Ordered Abelian Group Structure of
+       $(\mathbb{R}, +, 0^*, \le)$).** *For all $\alpha, \beta \in \mathbb{R}$,
+       both $\alpha + \beta$ and $-\alpha$ belong to $\mathbb{R}$, and
+       $(\mathbb{R}, +, 0^*, \le)$ is a totally ordered abelian group.*
+
+       *Proof.* Check $\alpha + \beta \in \mathbb{R}$: it is nonempty because
+       $\alpha, \beta$ are; picking $r \notin \alpha, s \notin \beta$ ensures
+       $r + s \notin \alpha + \beta$ (since $p \in \alpha \implies p < r$ and
+       $q \in \beta \implies q < s$). Downward closure follows because
+       $t < p + q \implies t - p < q \in \beta \implies t = p + (t - p) \in \alpha + \beta$.
+       Absence of a maximum follows immediately from that of $\alpha$.
+       Associativity and commutativity inherit from $\mathbb{Q}$. That
+       $\alpha + 0^* = \alpha$ follows because
+       $p \in \alpha, q < 0 \implies p + q < p \implies p + q \in \alpha$, while
+       conversely for $p \in \alpha$ choosing $r \in \alpha$ with $p < r$ gives
+       $p = r + (p - r) \in \alpha + 0^*$.
+
+       For $-\alpha$, nontriviality, downward closure, and absence of a maximum
+       (if $-p - r \notin \alpha$, then $p' := p + r/2 > p$ satisfies
+       $-p' - r/2 = -p - r \notin \alpha$) are straightforward. To see
+       $\alpha + (-\alpha) = 0^*$: if $p \in \alpha$ and $q \in -\alpha$ with
+       $-q - r \notin \alpha$ ($r > 0$), then $p < -q - r < -q$, so $p + q < 0$,
+       proving $\alpha + (-\alpha) \subseteq 0^*$. Conversely, let $w \in 0^*$
+       ($w < 0$) and set $r := -w/2 > 0$. By the Archimedean property of
+       $\mathbb{Q}$, there exists $n \in \mathbb{Z}$ such that $nr \in \alpha$
+       and $(n + 1)r \notin \alpha$ (since $\alpha \neq \emptyset, \mathbb{Q}$).
+       Take $p := nr \in \alpha$ and $q := -(n + 2)r$; then
+       $-q - r = (n + 1)r \notin \alpha$, so $q \in -\alpha$, and
+       $p + q = -2r = w \in \alpha + (-\alpha)$. Order compatibility
+       $\alpha \le \beta \implies \alpha + \gamma \le \beta + \gamma$ is
+       immediate from the definition of $+$. $\square$
+
+       *References:* [Rudin 1976, Ch. 1, Appendix, Steps 4–5]; [Enderton 1977,
+       Ch. 5]."
+Id: "ac2728c6-eaa4-4cf9-a82e-33078e794cc8"
+
+
+Text: "**Definition 6.6 (Multiplication and Multiplicative Inverses of Cuts).**
+       *First, for positive cuts $\alpha > 0^*$ and $\beta > 0^*$, define*
+
+       $$
+       \alpha \cdot \beta := \bigl\{r \in \mathbb{Q} : \exists p \in \alpha\,\exists q \in \beta\,(p > 0 \land q > 0 \land r \le pq)\bigr\},
+       $$
+
+       $$
+       \alpha^{-1} := \{r \in \mathbb{Q} : r \le 0\} \cup \bigl\{r \in \mathbb{Q} : r > 0 \land \exists s \in \mathbb{Q}\,(s > r \land s^{-1} \notin \alpha)\bigr\}.
+       $$
+
+       *Extend multiplication to all of $\mathbb{R}$ by setting
+       $\alpha \cdot 0^* = 0^* \cdot \alpha := 0^*$, and for $\alpha, \beta$ of
+       arbitrary signs:*
+
+       $$
+       \alpha \cdot \beta := \begin{cases} (-\alpha)(-\beta) & \text{if } \alpha < 0^*,\; \beta < 0^*, \\ -\bigl((-\alpha)\beta\bigr) & \text{if } \alpha < 0^*,\; \beta > 0^*, \\ -\bigl(\alpha(-\beta)\bigr) & \text{if } \alpha > 0^*,\; \beta < 0^*. \end{cases}
+       $$
+
+       *For $\alpha < 0^*$, define $\alpha^{-1} := -((-\alpha)^{-1})$.*
+
+       *References:* [Rudin 1976, Ch. 1, Appendix, Steps 6–7]; [Enderton 1977,
+       Ch. 5]."
+Id: "5412f2dd-0018-4e38-b9c3-06c5b96462c9"
+
+
+Text: "**Theorem 6.7 (Complete Ordered Field Structure of $\mathbb{R}$).** *With
+       the operations of Definitions 6.4 and 6.6 and the order of Definition
+       6.2, $(\mathbb{R}, +, \cdot, 0^*, 1^*, \le)$ is a **complete ordered
+       field** (an ordered field satisfying the Least Upper Bound Property).
+       Moreover, the map $\iota_{\mathbb{Q}} : \mathbb{Q} \to \mathbb{R}$,
+       $q \mapsto q^*$, is an injective, order-preserving field homomorphism.*
+
+       *Proof outline.* For $\alpha, \beta > 0^*$, one checks directly that
+       $\alpha \cdot \beta \in \mathbb{R}$ and $\alpha^{-1} \in \mathbb{R}$,
+       that multiplication is associative, commutative, has identity $1^*$,
+       distributes over addition on $\mathbb{R}_{>0}$, and satisfies
+       $\alpha \cdot \alpha^{-1} = 1^*$ (analogously to Proposition 6.5 using a
+       geometric ladder $(1 + \varepsilon)^n$ via Bernoulli's inequality).
+       Extending associativity and distributivity to all signs is a routine case
+       analysis. Finally, $p < q \iff p^* \subsetneq q^*$,
+       $(p + q)^* = p^* + q^*$, and $(pq)^* = p^* q^*$, showing
+       $\iota_{\mathbb{Q}}$ is an order-preserving field embedding. $\square$
+
+       *References:* [Rudin 1976, Ch. 1, Appendix, Steps 6–8]; [Enderton 1977,
+       Ch. 5]; [Landau 1960, Ch. 3]."
+Id: "02d40222-d7a3-493d-8c52-b1be10d39525"

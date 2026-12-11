@@ -1,0 +1,98 @@
+Title: "Set-Theoretic Construction of $\mathbb{Q}$"
+Id: "da2b6617-01b1-4a28-b972-692860fb7d30"
+
+
+Text: "**Definition 5.1 (The Set of Rational Numbers $\mathbb{Q}$).** *Let
+       $\mathbb{Z}^* := \mathbb{Z} \setminus \{0\}$. Define a binary relation
+       $\sim_{\mathbb{Q}}$ on $\mathbb{Z} \times \mathbb{Z}^*$ by*
+
+       $$
+       (p, q) \sim_{\mathbb{Q}} (r, s) \iff ps = qr.
+       $$
+
+       *Then $\sim_{\mathbb{Q}}$ is an equivalence relation on
+       $\mathbb{Z} \times \mathbb{Z}^*$. The set of **rational numbers** is the
+       quotient set*
+
+       $$
+       \mathbb{Q} := (\mathbb{Z} \times \mathbb{Z}^*) / {\sim_{\mathbb{Q}}}.
+       $$
+
+       *We write $p/q$ or $\frac{p}{q}$ for the equivalence class $[(p, q)]$,
+       and set $0_{\mathbb{Q}} := [(0, 1)]$ and $1_{\mathbb{Q}} := [(1, 1)]$.*
+
+       *Proof that $\sim_{\mathbb{Q}}$ is an equivalence relation.* Reflexivity
+       and symmetry are immediate. For transitivity, if $ps = qr$ and $ru = st$
+       with $q, s, u \neq 0$, then $(pu)s = (ps)u = q(ru) = q(st) = (qt)s$.
+       Because $\mathbb{Z}$ has no zero divisors (Theorem 4.3(1)) and
+       $s \neq 0$, cancellation yields $pu = qt$. $\square$
+
+       *References:* [Enderton 1977, Ch. 5]; [Landau 1960, Ch. 3]; [Dummit–Foote
+       2004, §7.5]."
+Id: "f349d51d-f41c-4bb5-bba5-960e95d372e0"
+
+
+Text: "Note that every $x \in \mathbb{Q}$ has a representative $(p, q)$ with
+       $q > 0$, since $(p, q) \sim_{\mathbb{Q}} (-p, -q)$."
+Id: "de0a8064-7083-44aa-b6eb-0f8a44235fde"
+
+
+Text: "**Proposition 5.2 (Well-Definedness of Field Operations and Order on
+       $\mathbb{Q}$).** *Addition, negation, multiplication, multiplicative
+       inversion, and the total order $\le$ are well-defined on $\mathbb{Q}$
+       by:*
+
+       1. $[(p, q)] + [(r, s)] := [(ps + qr, qs)]$;
+       2. $-[(p, q)] := [(-p, q)]$;
+       3. $[(p, q)] \cdot [(r, s)] := [(pr, qs)]$;
+       4. *For $[(p, q)] \neq 0_{\mathbb{Q}}$ (so $p \neq 0$),*
+          $[(p, q)]^{-1} := [(q, p)]$;
+       5. *Choosing representatives with $q > 0$ and $s > 0$,*
+          $[(p, q)] \le [(r, s)] \iff ps \le qr$.
+
+       *Proof.* Since $\mathbb{Z}$ has no zero divisors,
+       $q, s \in \mathbb{Z}^* \implies qs \in \mathbb{Z}^*$. Suppose
+       $(p, q) \sim_{\mathbb{Q}} (p', q')$ and
+       $(r, s) \sim_{\mathbb{Q}} (r', s')$, i.e., $pq' = qp'$ and $rs' = sr'$.
+
+       - *Addition:*
+         $(ps + qr)q's' = (pq')ss' + (rs')qq' = (qp')ss' + (sr')qq' = (p's' + q'r')qs$.
+       - *Multiplication:* $(pr)(q's') = (pq')(rs') = (qp')(sr') = (p'r')(qs)$.
+       - *Negation and Inversion:* $(-p)q' = q(-p')$, and
+         $p \neq 0 \iff p' \neq 0$ with $qp' = pq'$.
+       - *Order:* Assuming $q, q', s, s' > 0$ and $ps \le qr$, multiplying by
+         $q's' > 0$ gives $(p's')qs = (pq')ss' \le (qr)q's' = (q'r')qs$; since
+         $qs > 0$, order compatibility in $\mathbb{Z}$ yields $p's' \le q'r'$.
+         $\square$
+
+       *References:* [Enderton 1977, Ch. 5]; [Landau 1960, Ch. 3]."
+Id: "6e9e3fca-382b-4e10-ad02-28cf4e0be3ca"
+
+
+Text: "**Theorem 5.3 (Ordered Field Structure and Canonical Embedding of
+       $\mathbb{Z}$).** *With the operations and order of Proposition 5.2:*
+
+       1. *$(\mathbb{Q}, +, \cdot, 0_{\mathbb{Q}}, 1_{\mathbb{Q}}, \le)$ is an
+          **ordered field**: $(\mathbb{Q}, +, \cdot)$ is a commutative ring with
+          $1_{\mathbb{Q}} \neq 0_{\mathbb{Q}}$ in which every nonzero element
+          has a multiplicative inverse, and $\le$ is a total order compatible
+          with addition and positive multiplication.*
+       2. *The map $\iota_{\mathbb{Z}} : \mathbb{Z} \to \mathbb{Q}$ defined by
+          $\iota_{\mathbb{Z}}(n) := [(n, 1)]$ is an injective, order-preserving
+          ring homomorphism, and every $x \in \mathbb{Q}$ equals
+          $\iota_{\mathbb{Z}}(p)\iota_{\mathbb{Z}}(q)^{-1}$ for some
+          $p \in \mathbb{Z}, q \in \mathbb{Z}^*$.*
+       3. *(Universal Property)* *For any field $K$ and injective ring
+          homomorphism $\varphi : \mathbb{Z} \to K$, there exists a unique ring
+          homomorphism $\tilde{\varphi} : \mathbb{Q} \to K$ such that
+          $\tilde{\varphi} \circ \iota_{\mathbb{Z}} = \varphi$.*
+
+       *Proof outline.* The field and order axioms follow directly by computing
+       on representatives using Theorem 4.3; for nonzero $[(p, q)]$,
+       $[(p, q)] \cdot [(q, p)] = [(pq, pq)] = [(1, 1)] = 1_{\mathbb{Q}}$. For
+       (3), set $\tilde{\varphi}([(p, q)]) := \varphi(p)\varphi(q)^{-1}$.
+       $\square$
+
+       *References:* [Enderton 1977, Ch. 5]; [Dummit–Foote 2004, §7.5]; [Rudin
+       1976, Ch. 1]."
+Id: "7f801ce1-ae51-4ce8-ab79-cdfd25666f79"

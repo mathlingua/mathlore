@@ -1,0 +1,69 @@
+Title: "Field Extensions, Degree, and Algebraic Elements"
+Id: "c2365025-7ae7-47ae-a199-cac7a4654e61"
+
+
+Text: "**Definition 11.1 (Field Extension and Degree).** *A **field extension**
+       $E/F$ consists of fields $F \subseteq E$ (or an embedding
+       $F \hookrightarrow E$). Viewing $E$ as an $F$-vector space, its
+       **degree** is $[E : F] := \dim_F(E)$; the extension is **finite** if
+       $[E : F] < \infty$. For $S \subseteq E$, $F(S)$ denotes the smallest
+       subfield of $E$ containing $F \cup S$. An extension of the form
+       $F(\alpha)$ is called **simple**.*
+
+       *References:* [Dummit–Foote 2004, §13.1]; [Lang 2002, Ch. V, §1]."
+Id: "1b86e5f1-ae7f-4a08-ad74-687862c1d844"
+
+
+Text: "**Theorem 11.2 (Tower Law).** *For a tower of field extensions
+       $F \subseteq K \subseteq E$,*
+
+       $$
+       [E : F] = [E : K] \cdot [K : F]
+       $$
+
+       *(valid both as integers when finite and as cardinalities in general).*
+
+       *Proof.* If $\{u_i\}_{i \in I}$ is an $F$-basis of $K$ and
+       $\{v_j\}_{j \in J}$ is a $K$-basis of $E$, one directly verifies that
+       $\{u_i v_j\}_{(i, j) \in I \times J}$ is an $F$-basis of $E$. $\square$
+
+       *References:* [Dummit–Foote 2004, §13.2, Theorem 14]; [Lang 2002, Ch. V,
+       §1, Proposition 1.2]."
+Id: "cbbd7d7d-c835-4eb6-a02d-cfee07175017"
+
+
+Text: "**Definition 11.3 (Algebraic Elements and Minimal Polynomials).** *Let
+       $E/F$ be a field extension and $\alpha \in E$. Then $\alpha$ is
+       **algebraic** over $F$ if there exists a nonzero polynomial $f \in F[x]$
+       with $f(\alpha) = 0$, and **transcendental** otherwise. If $\alpha$ is
+       algebraic over $F$, the **minimal polynomial**
+       $m_{\alpha, F}(x) \in F[x]$ is the unique monic generator of
+       $\ker(\operatorname{ev}_\alpha : F[x] \to E)$ (which is automatically
+       irreducible over $F$). An extension $E/F$ is **algebraic** if every
+       element of $E$ is algebraic over $F$.*
+
+       *References:* [Dummit–Foote 2004, §13.2]; [Lang 2002, Ch. V, §1]."
+Id: "1803b6e3-55ba-4c35-8fe3-8fa3a817730c"
+
+
+Text: "**Proposition 11.4 (Structure of Simple Algebraic Extensions).** *If
+       $\alpha \in E$ is algebraic over $F$ with minimal polynomial $m(x)$ of
+       degree $n$, then the evaluation map induces an $F$-algebra isomorphism*
+
+       $$
+       F[x]/(m(x)) \cong F[\alpha] = F(\alpha),
+       $$
+
+       *so $[F(\alpha) : F] = n$ with $F$-basis
+       $\{1, \alpha, \dots, \alpha^{n-1}\}$. Every finite extension is
+       algebraic, and a composite/tower of algebraic extensions is algebraic.*
+
+       *Proof.* Since $m(x)$ is irreducible in the PID $F[x]$, $(m(x))$ is
+       maximal, so $F[x]/(m(x)) \cong F[\alpha]$ is a field (Proposition 9.6),
+       forcing $F[\alpha] = F(\alpha)$. Every finite extension $E/F$ of degree
+       $n$ is algebraic because $\{1, \alpha, \dots, \alpha^n\}$ is $F$-linearly
+       dependent for any $\alpha \in E$. $\square$
+
+       *References:* [Dummit–Foote 2004, §13.2, Theorems 8, 11, 15, 17]; [Lang
+       2002, Ch. V, §1]."
+Id: "ea20a79e-2e8c-4f81-8333-96bd49ad4744"

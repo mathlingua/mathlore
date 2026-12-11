@@ -1,0 +1,5 @@
+Text: "The integral domain $\mathbb{Z}$ lacks multiplicative inverses for
+       nonzero elements other than $\pm 1$. We adjoin formal quotients $p/q$
+       with $q \neq 0$, a construction that generalizes in Chapter 9 to the
+       field of fractions of any integral domain."
+Id: "37e3d5b1-4add-4fca-90eb-76fd97b0debb"

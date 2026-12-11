@@ -1,0 +1,183 @@
+Title: "The Axioms of $\mathsf{ZFC}$"
+Id: "86d9e857-3f6e-4e9f-8dfd-f59c5a35a45e"
+
+
+Text: "**Axiom 1.1 (Axiom of Extensionality).** *Two sets are equal if and only
+       if they have the same elements:*
+
+       $$
+       \forall A\,\forall B\;\bigl(\forall x\,(x \in A \iff x \in B) \implies A = B\bigr).
+       $$
+
+       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §1]; [Jech 2003, Ch.
+       1, (1.1)]; [Kunen 1980, Ch. I, §1]."
+Id: "db6590cd-0f62-470b-a91c-90a60cc6cf90"
+
+
+Text: "**Definition 1.2 (Inclusion and Subset).** *Let $A$ and $B$ be sets. We
+       say $A$ is a **subset** of $B$, written $A \subseteq B$, if
+       $\forall x\,(x \in A \implies x \in B)$. We say $A$ is a **proper
+       subset** of $B$, written $A \subsetneq B$, if $A \subseteq B$ and
+       $A \neq B$.*
+
+       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §1]."
+Id: "ed3b0405-bfbe-40d0-8898-c72ee698ef79"
+
+
+Text: "By Extensionality, $A = B$ if and only if $A \subseteq B$ and
+       $B \subseteq A$."
+Id: "d0f0a946-01a1-4d0b-b75e-b645711d6b95"
+
+
+Text: "**Axiom 1.3 (Axiom of the Empty Set).** *There exists a set with no
+       elements:*
+
+       $$
+       \exists E\,\forall x\,(x \notin E).
+       $$
+
+       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §2]; [Kunen 1980, Ch.
+       I, §2]."
+Id: "f4a95286-f8b7-4cba-9e1e-1fa6dadf439a"
+
+
+Text: "By Axiom 1.1, this set is unique; we denote it by $\emptyset$."
+Id: "345679d0-56d1-4fcf-8343-e15660ce8b84"
+
+
+Text: "**Axiom 1.4 (Axiom of Pairing).** *For any two sets $a$ and $b$, there
+       exists a set whose elements are precisely $a$ and $b$:*
+
+       $$
+       \forall a\,\forall b\,\exists P\,\forall x\;\bigl(x \in P \iff (x = a \lor x = b)\bigr).
+       $$
+
+       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §3]; [Jech 2003, Ch.
+       1, (1.2)]."
+Id: "bdf10a6a-c86b-4184-8c2f-78ebc7c6b69e"
+
+
+Text: "By Extensionality, $P$ is unique and is denoted $\{a, b\}$. When $a = b$,
+       we write $\{a\} := \{a, a\}$ for the *singleton* containing $a$."
+Id: "6cb2b5eb-ee71-49c2-bc9e-f97b9fcf7217"
+
+
+Text: "**Axiom 1.5 (Axiom Schema of Separation / Specification).** *For every
+       formula $\varphi(x, p_1, \dots, p_n)$ in the language of set theory (with
+       $B$ not free in $\varphi$):*
+
+       $$
+       \forall A\,\forall p_1\cdots\forall p_n\,\exists B\,\forall x\;\bigl(x \in B \iff (x \in A \land \varphi(x, p_1, \dots, p_n))\bigr).
+       $$
+
+       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §2]; [Jech 2003, Ch.
+       1, (1.3)]; [Kunen 1980, Ch. I, §3]."
+Id: "0784bac6-0c2d-4445-832c-58715a8d9d41"
+
+
+Text: "By Extensionality, $B$ is unique and is denoted
+       $\{x \in A : \varphi(x, p_1, \dots, p_n)\}$."
+Id: "f0c16b65-cd76-4963-be75-bbea1f216742"
+
+
+Text: "**Theorem 1.6 (Russell's Paradox / Non-existence of a Universal Set).**
+       *There is no set $U$ such that $\forall x\,(x \in U)$.*
+
+       *Proof.* Suppose for contradiction that such a set $U$ exists. By
+       Separation (Axiom 1.5), $R := \{x \in U : x \notin x\}$ is a set. Then
+       $R \in U$, so $R \in R \iff (R \in U \land R \notin R) \iff R \notin R$,
+       a contradiction. $\square$
+
+       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §2]; [Jech 2003, Ch.
+       1]."
+Id: "a44d29a1-6c6e-42f5-982f-cea2492ecc6b"
+
+
+Text: "**Axiom 1.7 (Axiom of Union).** *For every set $\mathcal{F}$, there
+       exists a set whose elements are precisely the elements of elements of
+       $\mathcal{F}$:*
+
+       $$
+       \forall \mathcal{F}\,\exists U\,\forall x\;\bigl(x \in U \iff \exists A\,(A \in \mathcal{F} \land x \in A)\bigr).
+       $$
+
+       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §4]; [Jech 2003, Ch.
+       1, (1.4)]."
+Id: "c868e129-c8e4-4745-8f18-c72317fbc098"
+
+
+Text: "We denote this unique set by $\bigcup \mathcal{F}$. For two sets $A, B$,
+       we define the *binary union* $A \cup B := \bigcup \{A, B\}$."
+Id: "f78bf8b5-d719-4630-9883-bb3ee5acf8bd"
+
+
+Text: "**Axiom 1.8 (Axiom of Power Set).** *For every set $A$, there exists a
+       set whose elements are precisely the subsets of $A$:*
+
+       $$
+       \forall A\,\exists P\,\forall X\;\bigl(X \in P \iff X \subseteq A\bigr).
+       $$
+
+       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §5]; [Jech 2003, Ch.
+       1, (1.5)]."
+Id: "e0d113f3-d0b8-4014-bead-81050b57398c"
+
+
+Text: "This unique set is denoted $\mathcal{P}(A)$."
+Id: "49eeeb50-c47c-47f7-ac2f-a4262e27ec93"
+
+
+Text: "**Axiom 1.9 (Axiom of Infinity).** *There exists a set $I$ containing
+       $\emptyset$ and closed under the successor operation
+       $x \mapsto x \cup \{x\}$:*
+
+       $$
+       \exists I\;\bigl(\emptyset \in I \land \forall x\,(x \in I \implies x \cup \{x\} \in I)\bigr).
+       $$
+
+       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §11]; [Jech 2003, Ch.
+       1, (1.6)]."
+Id: "710e2009-6070-4546-be16-2da155f9e9bc"
+
+
+Text: "**Axiom 1.10 (Axiom Schema of Replacement).** *For every formula
+       $\psi(x, y, p_1, \dots, p_n)$ defining a class function on $A$ (with $B$
+       not free in $\psi$):*
+
+       $$
+       \forall A\,\forall p_1\cdots\forall p_n\;\Bigl(\forall x \in A\,\exists! y\,\psi(x, y, \vec{p}) \implies \exists B\,\forall y\,\bigl(y \in B \iff \exists x \in A\,\psi(x, y, \vec{p})\bigr)\Bigr).
+       $$
+
+       *References:* [Enderton 1977, Ch. 7]; [Halmos 1960, §19]; [Jech 2003, Ch.
+       1, (1.7)]; [Kunen 1980, Ch. I, §6]."
+Id: "7ca8e498-fb94-4ce4-a85b-1a0b25a11ddf"
+
+
+Text: "**Axiom 1.11 (Axiom of Foundation / Regularity).** *Every nonempty set
+       contains an element disjoint from itself:*
+
+       $$
+       \forall A\;\bigl(A \neq \emptyset \implies \exists x \in A\,(x \cap A = \emptyset)\bigr).
+       $$
+
+       *References:* [Enderton 1977, Ch. 7]; [Jech 2003, Ch. 1, (1.8)]; [Kunen
+       1980, Ch. I, §4]."
+Id: "e27edff5-5995-4311-8361-04d86b754f88"
+
+
+Text: "As immediate consequences of Foundation, no set satisfies $A \in A$, and
+       there is no infinite descending membership chain
+       $\cdots \in A_2 \in A_1 \in A_0$."
+Id: "7f8614d9-503d-4fdb-b924-077472638695"
+
+
+Text: "**Axiom 1.12 (Axiom of Choice, $\mathsf{AC}$).** *For every family
+       $\mathcal{F}$ of pairwise disjoint nonempty sets, there exists a set $C$
+       (a **choice set**) such that $C \cap A$ is a singleton for every
+       $A \in \mathcal{F}$. Equivalently (using functions defined in Chapter 2),
+       for every set $I$ and every indexed family $\{A_i\}_{i \in I}$ of
+       nonempty sets, the Cartesian product $\prod_{i \in I} A_i$ is nonempty.*
+
+       *References:* [Enderton 1977, Ch. 6]; [Halmos 1960, §15]; [Jech 2003, Ch.
+       1, (1.9) & Ch. 5]; [Kunen 1980, Ch. I, §10]."
+Id: "dcde8536-1ce4-4eca-8b8b-07aa7b62309a"

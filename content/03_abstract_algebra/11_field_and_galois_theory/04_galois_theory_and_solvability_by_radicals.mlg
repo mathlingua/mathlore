@@ -1,0 +1,148 @@
+Title: "Galois Theory and Solvability by Radicals"
+Id: "9de36297-0092-4a6f-94a8-253be578ab33"
+
+
+Text: "**Definition 11.14 (Automorphism Group, Fixed Field, Galois Extension).**
+       *For a field extension $E/F$, $\operatorname{Aut}(E/F)$ is the group of
+       field automorphisms of $E$ fixing $F$ pointwise. For
+       $H \le \operatorname{Aut}(E)$, the **fixed field** is
+       $E^H := \{x \in E : \forall \sigma \in H\,(\sigma(x) = x)\}$. A finite
+       extension $E/F$ is **Galois** if
+       $|\operatorname{Aut}(E/F)| = [E : F]$—equivalently, $E/F$ is both normal
+       and separable, or $E^{\operatorname{Aut}(E/F)} = F$. In this case we
+       write $\operatorname{Gal}(E/F) := \operatorname{Aut}(E/F)$, the **Galois
+       group** of $E/F$.*
+
+       *References:* [Dummit–Foote 2004, §14.1]; [Lang 2002, Ch. VI, §1]."
+Id: "7d204ffb-9057-4b75-bcb0-89c14744ad08"
+
+
+Text: "**Lemma 11.15 (Dedekind's Lemma and Artin's Lemma).**
+
+       1. *(Dedekind's Lemma)* *Distinct field homomorphisms
+          $\sigma_1, \dots, \sigma_n : K \to L$ (more generally, group
+          homomorphisms $G \to L^\times$) are linearly independent over $L$.*
+       2. *(Artin's Lemma)* *If $H \le \operatorname{Aut}(E)$ is a finite group
+          of automorphisms of a field $E$, then $E / E^H$ is a finite Galois
+          extension with $[E : E^H] = |H|$ and
+          $\operatorname{Gal}(E / E^H) = H$.*
+
+       *Proof outline.* (1) Suppose a minimal nontrivial dependence
+       $\sum_{i=1}^r c_i \sigma_i = 0$ exists ($r \ge 2$); choose $x \in K$ with
+       $\sigma_1(x) \neq \sigma_2(x)$, substitute $xy$ and subtract
+       $\sigma_1(x)\sum c_i \sigma_i(y)$ to obtain a shorter nontrivial
+       dependence, a contradiction. (2) Suppose $|H| = n$ and pick $n + 1$
+       elements $u_1, \dots, u_{n+1} \in E$; a minimal nontrivial solution
+       $(c_1, \dots, c_{n+1}) \in E^{n+1}$ to the homogeneous system
+       $\sum_j \sigma_i(u_j) c_j = 0$ ($\sigma_i \in H$) is forced to lie in
+       $E^H$ by applying any $\tau \in H$ and subtracting, proving
+       $[E : E^H] \le |H|$. Conversely,
+       $|H| \le |\operatorname{Aut}(E/E^H)| \le [E : E^H]$ (using extension
+       counts of embeddings), forcing equality throughout. $\square$
+
+       *References:* [Dummit–Foote 2004, §14.2]; [Lang 2002, Ch. VI, §§1, 4]."
+Id: "0620a399-a906-4f0d-9b83-bcbab2f56cbb"
+
+
+Text: "**Theorem 11.16 (Fundamental Theorem of Galois Theory).** *Let $E/F$ be a
+       finite Galois extension with Galois group $G := \operatorname{Gal}(E/F)$.
+       There is an inclusion-reversing bijection between the lattice of
+       intermediate fields $F \subseteq K \subseteq E$ and the lattice of
+       subgroups $H \le G$, given by*
+
+       $$
+       K \longmapsto \operatorname{Gal}(E/K) \qquad \text{and} \qquad H \longmapsto E^H.
+       $$
+
+       *Moreover, under this Galois correspondence:*
+
+       1. *$[E : K] = |\operatorname{Gal}(E/K)|$ and
+          $[K : F] = [G : \operatorname{Gal}(E/K)]$.*
+       2. *$K/F$ is a normal (hence Galois) extension if and only if
+          $H := \operatorname{Gal}(E/K) \trianglelefteq G$, in which case
+          restriction $\sigma \mapsto \sigma|_K$ induces a canonical
+          isomorphism*
+
+       $$
+       \operatorname{Gal}(K/F) \cong G / H = \operatorname{Gal}(E/F) / \operatorname{Gal}(E/K).
+       $$
+
+       3. *For conjugate subgroups $gHg^{-1}$ ($g \in G$),
+          $E^{gHg^{-1}} = g(E^H)$.*
+
+       *Proof outline.* If $E/F$ is Galois, then $E/K$ is also Galois for any
+       intermediate field $K$, so $E^{\operatorname{Gal}(E/K)} = K$. Conversely,
+       for any $H \le G$, Artin's Lemma (Lemma 11.15(2)) gives
+       $\operatorname{Gal}(E / E^H) = H$ and $[E : E^H] = |H|$, establishing the
+       bijection and (1). For (2), $K/F$ is normal iff $\sigma(K) = K$ for all
+       $\sigma \in G$, iff
+       $\sigma H \sigma^{-1} = \operatorname{Gal}(E/\sigma(K)) = H$ for all
+       $\sigma \in G$, i.e., $H \trianglelefteq G$; the restriction homomorphism
+       $G \to \operatorname{Gal}(K/F)$ then has kernel $H$ and is surjective by
+       cardinality ($|G/H| = [K:F] = |\operatorname{Gal}(K/F)|$), applying
+       Theorem 8.11. $\square$
+
+       *References:* [Dummit–Foote 2004, §14.2, Theorem 14]; [Lang 2002, Ch. VI,
+       §1, Theorem 1.1]."
+Id: "d63b42b9-e458-4057-81ea-4c809cbccc6a"
+
+
+Text: "**Definition 11.17 (Radical Extension and Solvability by Radicals).** *A
+       finite extension $L/F$ is a **radical extension** if there exists a tower
+       $F = K_0 \subseteq K_1 \subseteq \dots \subseteq K_m = L$ such that each
+       $K_{i+1} = K_i(\alpha_i)$ where $\alpha_i^{n_i} \in K_i$ for some integer
+       $n_i \ge 1$. A polynomial $f \in F[x]$ is **solvable by radicals** over
+       $F$ if its splitting field is contained in some radical extension of
+       $F$.*
+
+       *References:* [Dummit–Foote 2004, §14.7]; [Lang 2002, Ch. VI, §7]."
+Id: "e430bcc7-9b66-4995-a342-ad69b24a5375"
+
+
+Text: "**Theorem 11.18 (Galois's Criterion for Solvability by Radicals).** *Let
+       $F$ be a field of characteristic $0$ and $f \in F[x]$ a non-constant
+       polynomial with splitting field $E/F$. Then $f$ is solvable by radicals
+       over $F$ if and only if its Galois group $\operatorname{Gal}(E/F)$ is a
+       solvable group.*
+
+       *Proof outline.* ($\Rightarrow$) Enlarge the radical tower to a Galois
+       radical tower $F = L_0 \subseteq L_1 \subseteq \dots \subseteq L_r$ over
+       $F$ containing a primitive $N$-th root of unity $\zeta_N$ (where $N$ is
+       the product of all radical exponents). Cyclotomic extensions
+       $F(\zeta_N)/F$ have abelian Galois groups (subgroups of
+       $(\mathbb{Z}/N\mathbb{Z})^\times$), and Kummer extensions
+       $L_i(\sqrt[n_i]{a})/L_i$ (with $\zeta_{n_i} \in L_i$) are cyclic (hence
+       abelian). By Theorem 11.16(2), $\operatorname{Gal}(L_r/F)$ is solvable,
+       so its quotient $\operatorname{Gal}(E/F)$ is solvable. ($\Leftarrow$)
+       Adjoin a primitive $n$-th root of unity $\zeta_n$ ($n = [E:F]$) to $F$;
+       then $G' = \operatorname{Gal}(E(\zeta_n)/F(\zeta_n))$ embeds into the
+       solvable group $\operatorname{Gal}(E/F)$, hence is solvable with a
+       composition series of cyclic prime-order quotients. By **Kummer Theory**
+       (Hilbert's Theorem 90), every cyclic extension of degree $p$ over a field
+       containing $\zeta_p$ is of the form $K(\sqrt[p]{a})$, yielding a radical
+       tower containing $E$. $\square$
+
+       *References:* [Dummit–Foote 2004, §14.7, Theorem 39]; [Lang 2002, Ch. VI,
+       §7, Theorem 7.2]."
+Id: "bc200a94-d138-44a9-99aa-01324fbc1650"
+
+
+Text: "**Corollary 11.19 (Abel–Ruffini Theorem).** *For every integer $n \ge 5$,
+       the general polynomial of degree $n$ is not solvable by radicals, and
+       there exist explicit polynomials in $\mathbb{Q}[x]$ of degree $n$ (for
+       example, $f(x) = x^5 - 6x + 3$, or $x^5 - 4x + 2$) whose roots cannot be
+       expressed in terms of rational numbers using field operations and nested
+       radicals.*
+
+       *Proof.* By Eisenstein's Criterion at $p = 2$,
+       $f(x) = x^5 - 4x + 2 \in \mathbb{Q}[x]$ is irreducible over $\mathbb{Q}$.
+       Elementary calculus (Chapter 14) shows $f$ has exactly $3$ real roots and
+       $1$ pair of complex conjugate roots. Thus
+       $\operatorname{Gal}(f/\mathbb{Q}) \le S_5$ contains a $5$-cycle (since
+       $5 \mid |\operatorname{Gal}|$) and a transposition (complex conjugation).
+       A transposition and a $5$-cycle generate all of $S_5$. Because $A_5$ is
+       non-abelian and simple (Theorem 8.22), $S_5$ is not solvable; by Theorem
+       11.18, $f$ is not solvable by radicals. $\square$
+
+       *References:* [Dummit–Foote 2004, §14.7]; [Lang 2002, Ch. VI, §7]."
+Id: "4de3b281-c09e-4b47-ae7a-2538e129892c"

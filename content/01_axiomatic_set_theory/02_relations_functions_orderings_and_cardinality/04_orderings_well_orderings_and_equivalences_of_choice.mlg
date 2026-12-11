@@ -1,0 +1,86 @@
+Title: "Orderings, Well-Orderings, and Equivalences of Choice"
+Id: "7dd5985d-d27c-4de8-b11c-98b3c5a7760a"
+
+
+Text: "**Definition 2.12 (Partial Order, Total Order, Well-Order).** *Let $\le$
+       be a binary relation on a set $P$.*
+
+       1. *$\le$ is a **partial order** (making $(P, \le)$ a **poset**) if it is
+          reflexive, **antisymmetric** ($x \le y \land y \le x \implies x = y$),
+          and transitive. Its associated strict order is
+          $x < y \iff (x \le y \land x \neq y)$.*
+       2. *$\le$ is a **total** (or **linear**) **order** if it is a partial
+          order such that $\forall x, y \in P\,(x \le y \lor y \le x)$.*
+       3. *A **chain** in a poset $(P, \le)$ is a totally ordered subset
+          $C \subseteq P$.*
+       4. *An element $u \in P$ is an **upper bound** of $S \subseteq P$ if
+          $\forall s \in S\,(s \le u)$. It is the **least upper bound** (or
+          **supremum**, $\sup S$) if $u$ is an upper bound of $S$ and $u \le v$
+          for every upper bound $v$ of $S$. Lower bounds and **infimum**
+          ($\inf S$) are defined dually.*
+       5. *An element $m \in P$ is **maximal** if
+          $\forall x \in P\,(m \le x \implies x = m)$.*
+       6. *A total order $\le$ on $W$ is a **well-ordering** if every nonempty
+          subset $S \subseteq W$ has a least element $\min S \in S$.*
+
+       *References:* [Enderton 1977, Ch. 3 & Ch. 7]; [Halmos 1960, §§14, 17];
+       [Jech 2003, Ch. 2]."
+Id: "aa52aebc-1105-450b-b5a6-ff33b7eeb23a"
+
+
+Text: "**Theorem 2.13 (Principle of Transfinite Induction).** *Let $(W, \le)$ be
+       a well-ordered set and let $S \subseteq W$. If for every $w \in W$,*
+
+       $$
+       \bigl(\forall v \in W\,(v < w \implies v \in S)\bigr) \implies w \in S,
+       $$
+
+       *then $S = W$.*
+
+       *Proof.* If $W \setminus S \neq \emptyset$, it has a least element $w_0$.
+       Every $v < w_0$ lies in $S$, so by hypothesis $w_0 \in S$, a
+       contradiction. $\square$
+
+       *References:* [Enderton 1977, Ch. 7]; [Halmos 1960, §17]; [Jech 2003,
+       Theorem 2.14]."
+Id: "bd7ebcf1-9996-4e16-be00-e4ac0f08b74f"
+
+
+Text: "**Theorem 2.14 (Principle of Transfinite Recursion).** *Let $(W, \le)$ be
+       a well-ordered set, let $X$ be a set, and for each $w \in W$ let
+       $W_{<w} := \{v \in W : v < w\}$. Given a class function $G$ assigning to
+       every function $h : W_{<w} \to X$ an element $G(h) \in X$, there exists a
+       unique function $f : W \to X$ such that $f(w) = G(f|_{W_{<w}})$ for all
+       $w \in W$.*
+
+       *References:* [Enderton 1977, Ch. 7]; [Halmos 1960, §18]; [Jech 2003, Ch.
+       2]."
+Id: "5367b1c9-3fa4-4c4e-9414-5ebe76104ca6"
+
+
+Text: "**Theorem 2.15 (Equivalences of the Axiom of Choice).** *Over
+       $\mathsf{ZF}$, the following statements are logically equivalent:*
+
+       1. *(Axiom of Choice)* *Every indexed product of nonempty sets is
+          nonempty.*
+       2. *(Zorn's Lemma)* *If $(P, \le)$ is a nonempty poset in which every
+          nonempty chain has an upper bound in $P$, then $P$ possesses at least
+          one maximal element.*
+       3. *(Well-Ordering Theorem, Zermelo)* *Every set admits a well-ordering.*
+       4. *(Hausdorff Maximal Principle)* *Every poset contains a maximal chain
+          (with respect to inclusion).*
+
+       *Proof outline.* $(1) \implies (2)$: Suppose $P$ has no maximal element;
+       $\mathsf{AC}$ selects a strict upper bound $g(C) \in P$ for every chain
+       $C \subseteq P$. By transfinite recursion, one constructs an injective
+       strictly increasing sequence from the class of ordinals into $P$,
+       contradicting Hartogs' Lemma / Replacement. $(2) \implies (3)$: Apply
+       Zorn's Lemma to the poset of well-orderings on subsets of $A$, ordered by
+       initial-segment extension. $(3) \implies (1)$: Well-order
+       $\bigcup_{i \in I} A_i$ and choose the least element of each $A_i$.
+       Equivalence with (4) follows directly from Zorn's Lemma applied to the
+       poset of chains ordered by $\subseteq$. $\square$
+
+       *References:* [Enderton 1977, Ch. 6 & Ch. 7]; [Halmos 1960, §§15–17];
+       [Jech 2003, Theorem 5.1]; [Lang 2002, Appendix 2, §2]."
+Id: "c6c15638-d69d-492c-a308-653ca9bea9da"

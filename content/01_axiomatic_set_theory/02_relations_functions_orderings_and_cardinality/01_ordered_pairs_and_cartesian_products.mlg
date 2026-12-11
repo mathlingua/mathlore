@@ -1,0 +1,49 @@
+Title: "Ordered Pairs and Cartesian Products"
+Id: "b1e69d90-0929-4dd8-8712-161fcd61704d"
+
+
+Text: "**Definition 2.1 (Kuratowski Ordered Pair).** *For any sets $a$ and $b$,
+       the **ordered pair** $(a, b)$ is defined by*
+
+       $$
+       (a, b) := \bigl\{\{a\}, \{a, b\}\bigr\}.
+       $$
+
+       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §6]; [Kunen 1980, Ch.
+       I, §7]."
+Id: "dd345056-4309-4ffb-bef8-0097ae742f9c"
+
+
+Text: "**Theorem 2.2 (Characteristic Property of Ordered Pairs).** *For all sets
+       $a, b, c, d$,*
+
+       $$
+       (a, b) = (c, d) \iff (a = c \land b = d).
+       $$
+
+       *Proof.* The reverse implication is immediate. Conversely, suppose
+       $\{\{a\}, \{a, b\}\} = \{\{c\}, \{c, d\}\}$. If $a = b$, then
+       $\{\{a\}\} = \{\{c\}, \{c, d\}\}$, forcing $\{c\} = \{c, d\} = \{a\}$ and
+       hence $a = b = c = d$. If $a \neq b$, then $\{a\}$ is the unique
+       singleton in the set, so $\{a\} = \{c\}$ (hence $a = c$) and the
+       remaining doubletons must coincide: $\{a, b\} = \{c, d\} = \{a, d\}$,
+       forcing $b = d$. $\square$
+
+       *References:* [Enderton 1977, Ch. 3, Theorem 3A]; [Halmos 1960, §6]."
+Id: "282e061b-ccf8-474d-af89-9c48552aed29"
+
+
+Text: "**Definition 2.3 (Cartesian Product).** *For sets $A$ and $B$, the
+       **Cartesian product** $A \times B$ is the set*
+
+       $$
+       A \times B := \bigl\{p \in \mathcal{P}(\mathcal{P}(A \cup B)) : \exists a \in A\,\exists b \in B\,(p = (a, b))\bigr\},
+       $$
+
+       *which exists by Pairing, Union, Power Set, and Separation. Inductively,
+       for $n \ge 2$,
+       $A_1 \times \dots \times A_n := (A_1 \times \dots \times A_{n-1}) \times A_n$,
+       and $A^n := A \times \dots \times A$ ($n$ factors).*
+
+       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §6]."
+Id: "88e7924d-afc6-4ea2-9faf-96935cc094bb"

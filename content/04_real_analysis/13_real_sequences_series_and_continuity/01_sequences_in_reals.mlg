@@ -1,0 +1,56 @@
+Title: "Sequences in $\mathbb{R}$"
+Id: "b3e5a4d4-c9ab-4465-9299-1254b8ac707e"
+
+
+Text: "**Theorem 13.1 (Monotone Convergence Theorem and Cauchy Criterion in
+       $\mathbb{R}$).**
+
+       1. *(Monotone Convergence)* *Every monotonically increasing (resp.
+          decreasing) sequence $(a_n)$ in $\mathbb{R}$ converges if and only if
+          it is bounded above (resp. below), in which case
+          $\lim_{n \to \infty} a_n = \sup_n a_n$ (resp. $\inf_n a_n$).*
+       2. *(Completeness / Cauchy Criterion)* *A sequence $(a_n)$ in
+          $\mathbb{R}$ (or $\mathbb{R}^k$, or $\mathbb{C}$) converges if and
+          only if it is a Cauchy sequence.*
+
+       *Proof.* (1) If $(a_n)$ is increasing and bounded above, let
+       $L := \sup_n a_n \in \mathbb{R}$. For any $\varepsilon > 0$, there exists
+       $N$ with $L - \varepsilon < a_N$; monotonicity then gives
+       $L - \varepsilon < a_n \le L$ for all $n \ge N$. (2) Every Cauchy
+       sequence is bounded, hence has a convergent subsequence by
+       Bolzano–Weierstrass (Corollary 12.12), and a Cauchy sequence with a
+       convergent subsequence converges to the same limit. $\square$
+
+       *References:* [Rudin 1976, Ch. 3, Theorems 3.11 & 3.14]; [Apostol 1974,
+       Ch. 3]."
+Id: "1a6ac6e4-ac46-4743-8000-30284b707849"
+
+
+Text: "**Definition 13.2 (Limit Superior and Limit Inferior).** *For a sequence
+       $(a_n)$ in $\mathbb{R}$, working in the extended real line
+       $\overline{\mathbb{R}} := \mathbb{R} \cup \{-\infty, +\infty\}$, define*
+
+       $$
+       \limsup_{n \to \infty} a_n := \inf_{N \ge 1} \sup_{n \ge N} a_n = \lim_{N \to \infty} \sup_{n \ge N} a_n, \qquad \liminf_{n \to \infty} a_n := \sup_{N \ge 1} \inf_{n \ge N} a_n = \lim_{N \to \infty} \inf_{n \ge N} a_n.
+       $$
+
+       *References:* [Rudin 1976, Ch. 3, Definition 3.16]; [Folland 1999, Ch. 0,
+       §0.5]."
+Id: "1d16db77-f45c-42e3-b77a-8167bf607678"
+
+
+Text: "**Proposition 13.3 (Properties of $\limsup$ and $\liminf$).** *For any
+       real sequence $(a_n)$:*
+
+       1. *$\liminf_{n \to \infty} a_n \le \limsup_{n \to \infty} a_n$, with
+          equality iff $\lim_{n \to \infty} a_n$ exists in
+          $\overline{\mathbb{R}}$.*
+       2. *$\limsup_{n \to \infty} a_n$ (resp. $\liminf_{n \to \infty} a_n$) is
+          the greatest (resp. least) subsequential limit of $(a_n)$ in
+          $\overline{\mathbb{R}}$.*
+       3. *$\limsup (a_n + b_n) \le \limsup a_n + \limsup b_n$ whenever the
+          right-hand side is not of the indeterminate form $\infty - \infty$.*
+
+       *References:* [Rudin 1976, Ch. 3, Theorems 3.17 & 3.19]; [Folland 1999,
+       Ch. 0, §0.5]."
+Id: "f46fa79f-24ec-44a8-98e2-562186766990"

@@ -1,0 +1,94 @@
+Title: "Fundamental Theorems of Calculus"
+Id: "e846e204-8965-43eb-bcf3-a2e820a666f6"
+
+
+Text: "**Theorem 15.5 (Mean Value Theorem for Integrals).** *If
+       $f \in C([a, b])$ and $g \in \mathcal{R}([a, b])$ satisfies $g \ge 0$ on
+       $[a, b]$, then there exists $c \in [a, b]$ such that*
+
+       $$
+       \int_a^b f(x)g(x)\,dx = f(c) \int_a^b g(x)\,dx.
+       $$
+
+       *In particular (taking $g \equiv 1$),
+       $\frac{1}{b - a} \int_a^b f(x)\,dx = f(c)$ for some $c \in [a, b]$.*
+
+       *Proof.* Let $m = \min_{[a,b]} f$ and $M = \max_{[a,b]} f$. Then
+       $m \int_a^b g \le \int_a^b fg \le M \int_a^b g$; if $\int_a^b g = 0$ any
+       $c$ works, and otherwise apply the Intermediate Value Theorem (Theorem
+       13.11) to $\bigl(\int_a^b fg\bigr) / \bigl(\int_a^b g\bigr) \in [m, M]$.
+       $\square$
+
+       *References:* [Apostol 1974, Ch. 7, Theorem 7.30]; [Rudin 1976, Ch. 6]."
+Id: "66fdf20d-0779-4c2a-928f-08f008abb83b"
+
+
+Text: "**Theorem 15.6 (Fundamental Theorem of Calculus).**
+
+       1. *(First FTC — Differentiation of the Indefinite Integral)* *Let
+          $f \in \mathcal{R}([a, b])$ and define $F(x) := \int_a^x f(t)\,dt$ for
+          $x \in [a, b]$. Then $F$ is Lipschitz continuous on $[a, b]$.
+          Moreover, at every point $x_0 \in [a, b]$ where $f$ is continuous, $F$
+          is differentiable at $x_0$ and*
+
+       $$
+       F'(x_0) = f(x_0).
+       $$
+
+       2. *(Second FTC — Newton–Leibniz Evaluation Formula)* *Let
+          $f \in \mathcal{R}([a, b])$, and suppose $G : [a, b] \to \mathbb{R}$
+          is continuous on $[a, b]$, differentiable on $(a, b)$ (or $[a, b]$),
+          and satisfies $G'(x) = f(x)$ for all $x \in (a, b)$. Then*
+
+       $$
+       \int_a^b f(x)\,dx = G(b) - G(a).
+       $$
+
+       *Proof.* (1) For $|f| \le M$,
+       $|F(y) - F(x)| = \bigl|\int_x^y f\bigr| \le M|y - x|$. If $f$ is
+       continuous at $x_0$, given $\varepsilon > 0$ pick $\delta > 0$ so
+       $|f(t) - f(x_0)| < \varepsilon$ for $|t - x_0| < \delta$; then for
+       $0 < |h| < \delta$,
+
+       $$
+       \left|\frac{F(x_0 + h) - F(x_0)}{h} - f(x_0)\right| = \left|\frac{1}{h}\int_{x_0}^{x_0+h} \bigl(f(t) - f(x_0)\bigr)\,dt\right| \le \varepsilon.
+       $$
+
+       (2) For any partition $P = \{x_0, \dots, x_n\}$ of $[a, b]$, Lagrange's
+       Mean Value Theorem (Theorem 14.7(2)) yields $t_i \in (x_{i-1}, x_i)$ with
+       $G(x_i) - G(x_{i-1}) = G'(t_i)\Delta x_i = f(t_i)\Delta x_i$. Summing
+       over $i$ gives $G(b) - G(a) = \sum_{i=1}^n f(t_i)\Delta x_i$, whence
+       $L(P, f) \le G(b) - G(a) \le U(P, f)$ for every $P$. Since
+       $f \in \mathcal{R}([a, b])$, $\int_a^b f = G(b) - G(a)$. $\square$
+
+       *References:* [Rudin 1976, Ch. 6, Theorems 6.20–6.21]; [Apostol 1974, Ch.
+       7, Theorems 7.32–7.34]."
+Id: "a1d44a4e-0947-44e6-b189-b6e09dfaf792"
+
+
+Text: "**Theorem 15.7 (Integration by Parts and Change of Variables).**
+
+       1. *(Integration by Parts)* *If $F, G \in C^1([a, b])$ (more generally,
+          $F, G$ differentiable with $F', G' \in \mathcal{R}([a, b])$), then*
+
+       $$
+       \int_a^b F(x)G'(x)\,dx = \bigl[F(x)G(x)\bigr]_a^b - \int_a^b F'(x)G(x)\,dx.
+       $$
+
+       2. *(Change of Variables / Substitution)* *Let
+          $\varphi : [a, b] \to [c, d]$ be continuously differentiable (or
+          differentiable with $\varphi' \in \mathcal{R}([a, b])$) and let
+          $f : [c, d] \to \mathbb{R}$ be continuous. Then*
+
+       $$
+       \int_a^b f(\varphi(t))\varphi'(t)\,dt = \int_{\varphi(a)}^{\varphi(b)} f(u)\,du.
+       $$
+
+       *Proof.* (1) Apply Theorem 15.6(2) to $(FG)' = F'G + FG'$. (2) Let
+       $F(u) := \int_c^u f(s)\,ds$; by Theorem 15.6(1) and the Chain Rule
+       (Theorem 14.3), $(F \circ \varphi)'(t) = f(\varphi(t))\varphi'(t)$, and
+       applying Theorem 15.6(2) yields the identity. $\square$
+
+       *References:* [Rudin 1976, Ch. 6, Theorems 6.19 & 6.22]; [Apostol 1974,
+       Ch. 7, Theorems 7.36–7.37]."
+Id: "66945f64-8b09-4b9a-adda-15aa18eb4dca"

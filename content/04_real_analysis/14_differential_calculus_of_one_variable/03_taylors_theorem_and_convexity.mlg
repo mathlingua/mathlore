@@ -1,0 +1,93 @@
+Title: "Taylor's Theorem and Convexity"
+Id: "7bd623f3-15db-4c4c-bef7-51467bf42404"
+
+
+Text: "**Theorem 14.10 (Taylor's Theorem).** *Let $n \in \mathbb{N}$ and let
+       $f : [a, b] \to \mathbb{R}$ be $n$-times differentiable at
+       $x_0 \in [a, b]$. Define the $n$-th **Taylor polynomial** of $f$ at $x_0$
+       and its **remainder** by*
+
+       $$
+       P_n(x) := \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k, \qquad R_n(x) := f(x) - P_n(x).
+       $$
+
+       1. *(Peano Remainder)* *If $f^{(n)}(x_0)$ exists, then
+          $R_n(x) = o\bigl((x - x_0)^n\bigr)$ as $x \to x_0$, i.e.,
+          $\lim_{x \to x_0} \frac{R_n(x)}{(x - x_0)^n} = 0$.*
+       2. *(Lagrange and Cauchy Remainders)* *If $f \in C^n([a, b])$ and
+          $f^{(n+1)}$ exists on $(a, b)$, then for every
+          $x \in [a, b] \setminus \{x_0\}$ there exists $\xi$ strictly between
+          $x_0$ and $x$ such that*
+
+       $$
+       R_n(x) = \frac{f^{(n+1)}(\xi)}{(n + 1)!}(x - x_0)^{n+1} \qquad (\text{Lagrange form}),
+       $$
+
+       *and there exists $\eta$ strictly between $x_0$ and $x$ such that
+       $R_n(x) = \frac{f^{(n+1)}(\eta)}{n!}(x - \eta)^n (x - x_0)$ (Cauchy
+       form).*
+
+       3. *(Integral Remainder)* *If $f \in C^{n+1}([a, b])$, then*
+
+       $$
+       R_n(x) = \frac{1}{n!} \int_{x_0}^{x} f^{(n+1)}(t)(x - t)^n \, dt.
+       $$
+
+       *Proof outline.* (1) Follows by $n - 1$ applications of L'Hôpital's Rule
+       and the definition of $f^{(n)}(x_0)$. (2) Fix $x \neq x_0$, define
+       $g(t) := f(x) - \sum_{k=0}^n \frac{f^{(k)}(t)}{k!}(x - t)^k$, and apply
+       Cauchy's MVT (Theorem 14.7(1)) on the interval between $x_0$ and $x$ to
+       $g(t)$ and $h(t) := (x - t)^{n+1}$ (for Lagrange) or $h(t) := x - t$ (for
+       Cauchy), noting $g'(t) = -\frac{f^{(n+1)}(t)}{n!}(x - t)^n$. (3) Follows
+       by induction on $n$ via integration by parts (Theorem 15.7). $\square$
+
+       *References:* [Rudin 1976, Ch. 5, Theorem 5.15]; [Apostol 1974, Ch. 5,
+       Theorem 5.19 & Ch. 7]."
+Id: "d7c72ddc-3ca0-485a-b554-2feb4bbe6c2d"
+
+
+Text: "**Definition 14.11 (Convex Function).** *A function
+       $\varphi : I \to \mathbb{R}$ on an interval $I$ is **convex** if for all
+       $x, y \in I$ and all $t \in [0, 1]$,*
+
+       $$
+       \varphi\bigl((1 - t)x + ty\bigr) \le (1 - t)\varphi(x) + t\varphi(y).
+       $$
+
+       *References:* [Rudin 1987, Ch. 3, §3.1]; [Folland 1999, Ch. 3, §3.5]."
+Id: "7d432a49-e686-4725-866c-a9fa2c17781f"
+
+
+Text: "**Theorem 14.12 (Properties of Convex Functions and Jensen's
+       Inequality).** *Let $\varphi : (a, b) \to \mathbb{R}$ be convex.*
+
+       1. *$\varphi$ is continuous on $(a, b)$ (in fact locally Lipschitz), has
+          nondecreasing left and right derivatives
+          $\varphi'_-(x) \le \varphi'_+(x)$ everywhere, and is differentiable at
+          all but at most countably many points. If $\varphi$ is twice
+          differentiable on $(a, b)$, then $\varphi$ is convex iff
+          $\varphi'' \ge 0$ on $(a, b)$.*
+       2. *(Discrete Jensen's Inequality)* *For all $x_1, \dots, x_n \in (a, b)$
+          and weights $\lambda_1, \dots, \lambda_n \ge 0$ with
+          $\sum_{i=1}^n \lambda_i = 1$,*
+
+       $$
+       \varphi\!\left(\sum_{i=1}^{n} \lambda_i x_i\right) \le \sum_{i=1}^{n} \lambda_i \varphi(x_i).
+       $$
+
+       3. *(Integral Jensen's Inequality)* *If $(X, \mathcal{M}, \mu)$ is a
+          probability measure space ($\mu(X) = 1$, Chapter 18) and
+          $f \in L^1(\mu)$ takes values in $(a, b)$, then
+          $\varphi\bigl(\int_X f \, d\mu\bigr) \le \int_X (\varphi \circ f) \, d\mu$.*
+
+       *Proof outline.* Convexity is equivalent to monotonicity of difference
+       quotients $\frac{\varphi(y) - \varphi(x)}{y - x}$, which gives (1) and
+       existence of a supporting affine line
+       $\varphi(t) \ge \varphi(x_0) + m(t - x_0)$ at $x_0 = \int_X f \, d\mu$
+       for any $m \in [\varphi'_-(x_0), \varphi'_+(x_0)]$. Integrating
+       $\varphi(f(x)) \ge \varphi(x_0) + m(f(x) - x_0)$ against $\mu$ yields
+       (3), and (2) is the discrete case (or induction on $n$). $\square$
+
+       *References:* [Rudin 1987, Ch. 3, Theorem 3.3]; [Folland 1999, Ch. 3,
+       Exercise 42]; [Rudin 1976, Ch. 4, Exercise 23]."
+Id: "798d8029-158f-4022-acba-53e984d5e18f"

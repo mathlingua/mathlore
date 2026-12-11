@@ -1,0 +1,95 @@
+Title: "Convergence, Completeness, and Baire Category"
+Id: "9caf061c-50c6-4d1b-a122-87c2aded8184"
+
+
+Text: "**Definition 12.4 (Convergent Sequences, Cauchy Sequences,
+       Completeness).** *Let $(x_n)_{n=1}^{\infty}$ be a sequence in a metric
+       space $(X, d)$.*
+
+       1. *$(x_n)$ **converges** to $x \in X$ (written $x_n \to x$ or
+          $\lim_{n \to \infty} x_n = x$) if
+          $\forall \varepsilon > 0\,\exists N \in \mathbb{N}\,\forall n \ge N\,(d(x_n, x) < \varepsilon)$.*
+       2. *$(x_n)$ is a **Cauchy sequence** if
+          $\forall \varepsilon > 0\,\exists N \in \mathbb{N}\,\forall m, n \ge N\,(d(x_m, x_n) < \varepsilon)$.*
+       3. *$(X, d)$ is **complete** if every Cauchy sequence in $X$ converges to
+          a point in $X$.*
+
+       *References:* [Rudin 1976, Ch. 3, Definitions 3.1, 3.8, 3.12]; [Folland
+       1999, Ch. 0, §0.6]."
+Id: "d7269476-572a-4966-aa87-f54c274f9bc8"
+
+
+Text: "Every convergent sequence in a metric space has a unique limit and is
+       Cauchy; a subset $F \subseteq X$ is closed iff every sequence in $F$
+       converging in $X$ has its limit in $F$."
+Id: "79b6500f-13b8-4435-9db6-082b593d2ab4"
+
+
+Text: "**Theorem 12.5 (Cantor's Intersection Theorem).** *A metric space
+       $(X, d)$ is complete if and only if every nested sequence
+       $F_1 \supseteq F_2 \supseteq \dots$ of nonempty closed subsets of $X$
+       whose diameters
+       $\operatorname{diam}(F_n) := \sup\{d(x, y) : x, y \in F_n\}$ satisfy
+       $\lim_{n \to \infty} \operatorname{diam}(F_n) = 0$ has a unique point in
+       $\bigcap_{n=1}^{\infty} F_n$.*
+
+       *Proof.* ($\Rightarrow$) Choose $x_n \in F_n$ for each $n$. For
+       $m, n \ge N$, $x_m, x_n \in F_N$, so
+       $d(x_m, x_n) \le \operatorname{diam}(F_N) \to 0$; thus $(x_n)$ is Cauchy
+       and converges to $x \in X$. Since $x_k \in F_n$ for all $k \ge n$ and
+       $F_n$ is closed, $x \in F_n$ for every $n$. Uniqueness holds because
+       $x, y \in \bigcap F_n \implies d(x, y) \le \operatorname{diam}(F_n) \to 0$.
+       ($\Leftarrow$) Given a Cauchy sequence $(x_n)$, set
+       $F_n := \overline{\{x_k : k \ge n\}}$; then
+       $\operatorname{diam}(F_n) \to 0$, so the unique point in $\bigcap F_n$ is
+       $\lim x_n$. $\square$
+
+       *References:* [Rudin 1976, Ch. 3, Theorem 3.10]; [Folland 1999, Ch. 0,
+       §0.6]; [Apostol 1974, Ch. 4]."
+Id: "6449af37-096c-4ab7-954e-57870f16d339"
+
+
+Text: "**Theorem 12.6 (Completion of a Metric Space).** *Every metric space
+       $(X, d)$ embeds isometrically as a dense subset of a complete metric
+       space $(\widehat{X}, \widehat{d})$, unique up to unique isometry fixing
+       $X$.*
+
+       *Proof outline.* Define $\widehat{X}$ as the quotient of the set of all
+       Cauchy sequences in $X$ by the equivalence relation
+       $(x_n) \sim (y_n) \iff \lim_{n \to \infty} d(x_n, y_n) = 0$, with metric
+       $\widehat{d}([(x_n)], [(y_n)]) := \lim_{n \to \infty} d(x_n, y_n)$ (which
+       exists because
+       $|d(x_n, y_n) - d(x_m, y_m)| \le d(x_n, x_m) + d(y_n, y_m)$ makes
+       $(d(x_n, y_n))$ Cauchy in $\mathbb{R}$). Constant sequences embed $X$
+       densely and isometrically into $\widehat{X}$, and completeness follows by
+       diagonal extraction. $\square$
+
+       *References:* [Rudin 1976, Ch. 3, Exercise 24]; [Folland 1999, Ch. 0,
+       §0.6]; [Apostol 1974, Ch. 4]."
+Id: "d3745114-3a8c-44ef-b804-24b92b0a167d"
+
+
+Text: "**Theorem 12.7 (Baire Category Theorem).** *Let $(X, d)$ be a complete
+       metric space.*
+
+       1. *If $\{U_n\}_{n=1}^{\infty}$ is a countable family of dense open
+          subsets of $X$, then $\bigcap_{n=1}^{\infty} U_n$ is dense in $X$.*
+       2. *Equivalently, if $X = \bigcup_{n=1}^{\infty} F_n$ with each $F_n$
+          closed, then at least one $F_n$ has nonempty interior (i.e., $X$ is
+          not a countable union of nowhere dense sets).*
+
+       *Proof.* Let $W \subseteq X$ be any nonempty open set. Since $U_1$ is
+       open and dense, $W \cap U_1 \neq \emptyset$, so there exist $x_1 \in X$
+       and $0 < r_1 < 1$ with $\overline{B}_{r_1}(x_1) \subseteq W \cap U_1$.
+       Inductively, given $x_n$ and $r_n$, since
+       $B_{r_n}(x_n) \cap U_{n+1} \neq \emptyset$, choose $x_{n+1}$ and
+       $0 < r_{n+1} < 2^{-n}$ such that
+       $\overline{B}_{r_{n+1}}(x_{n+1}) \subseteq B_{r_n}(x_n) \cap U_{n+1}$. By
+       Cantor's Intersection Theorem (Theorem 12.5), there exists
+       $x \in \bigcap_{n=1}^{\infty} \overline{B}_{r_n}(x_n) \subseteq W \cap \bigcap_{n=1}^{\infty} U_n$,
+       showing $\bigcap U_n$ meets every nonempty open $W$. Statement (2)
+       follows by taking complements $U_n := X \setminus F_n$. $\square$
+
+       *References:* [Folland 1999, Ch. 5, Theorem 5.9]; [Rudin 1987, Ch. 5,
+       Theorem 5.6]; [Rudin 1976, Ch. 2, Exercise 30]."
+Id: "7adf8654-c348-4863-b92d-b1b9ab0de743"

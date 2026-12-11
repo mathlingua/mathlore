@@ -1,0 +1,134 @@
+Title: "Set-Theoretic Construction of $\mathbb{Z}$"
+Id: "a53346d7-b55c-4edb-95fc-320af6662045"
+
+
+Text: "**Definition 4.1 (The Set of Integers $\mathbb{Z}$).** *Define a binary
+       relation $\sim_{\mathbb{Z}}$ on $\mathbb{N} \times \mathbb{N}$ by*
+
+       $$
+       (a, b) \sim_{\mathbb{Z}} (c, d) \iff a + d = b + c.
+       $$
+
+       *Then $\sim_{\mathbb{Z}}$ is an equivalence relation on
+       $\mathbb{N} \times \mathbb{N}$. The set of **integers** is the quotient
+       set*
+
+       $$
+       \mathbb{Z} := (\mathbb{N} \times \mathbb{N}) / {\sim_{\mathbb{Z}}}.
+       $$
+
+       *We denote the equivalence class of $(a, b)$ by $[(a, b)]$ (intuitively
+       representing $a - b$), and define distinguished constants
+       $0_{\mathbb{Z}} := [(0, 0)]$ and $1_{\mathbb{Z}} := [(1, 0)]$.*
+
+       *Proof that $\sim_{\mathbb{Z}}$ is an equivalence relation.* Reflexivity
+       and symmetry follow immediately from commutativity of addition in
+       $\mathbb{N}$. For transitivity, if $a + d = b + c$ and $c + f = d + e$,
+       then
+       $(a + f) + (c + d) = (a + d) + (c + f) = (b + c) + (d + e) = (b + e) + (c + d)$;
+       additive cancellation (Theorem 3.7(5)) yields $a + f = b + e$. $\square$
+
+       *References:* [Enderton 1977, Ch. 5]; [Landau 1960, Ch. 2]; [Bourbaki
+       1989, Ch. I, §2.4]."
+Id: "d285964c-bc7c-49d0-be18-9fb853432bc2"
+
+
+Text: "**Proposition 4.2 (Well-Definedness of Operations and Order on
+       $\mathbb{Z}$).** *The operations of addition, negation, and
+       multiplication, and the order relation $\le$, are well-defined on
+       $\mathbb{Z}$ by:*
+
+       1. $[(a, b)] + [(c, d)] := [(a + c, b + d)]$;
+       2. $-[(a, b)] := [(b, a)]$;
+       3. $[(a, b)] \cdot [(c, d)] := [(ac + bd, ad + bc)]$;
+       4. $[(a, b)] \le [(c, d)] \iff a + d \le b + c$.
+
+       *Proof.* Suppose $(a, b) \sim_{\mathbb{Z}} (a', b')$ and
+       $(c, d) \sim_{\mathbb{Z}} (c', d')$, so $a + b' = b + a'$ and
+       $c + d' = d + c'$.
+
+       - *Addition:*
+         $(a + c) + (b' + d') = (a + b') + (c + d') = (b + a') + (d + c') = (b + d) + (a' + c')$,
+         so $(a+c, b+d) \sim_{\mathbb{Z}} (a'+c', b'+d')$.
+       - *Negation:* $b + a' = a + b'$ directly gives
+         $(b, a) \sim_{\mathbb{Z}} (b', a')$.
+       - *Multiplication:* First verify invariance in the first factor:
+         multiplying $a + b' = b + a'$ by $c$ and $b + a' = a + b'$ by $d$ and
+         adding yields
+
+       $$
+       (ac + bd) + (a'd + b'c) = (ad + bc) + (a'c + b'd),
+       $$
+
+       so $(ac + bd, ad + bc) \sim_{\mathbb{Z}} (a'c + b'd, a'd + b'c)$. By
+       symmetry of the formula in $(a, b)$ and $(c, d)$, invariance in the
+       second factor follows identically, and transitivity gives joint
+       invariance.
+
+       - *Order:* Assume $a + d \le b + c$. Using $a + b' = b + a'$ and
+         $c + d' = d + c'$, we obtain
+
+       $$
+       (a' + d') + (b + c) = (a' + b) + (c + d') = (a + b') + (c' + d) = (a + d) + (b' + c') \le (b + c) + (b' + c'),
+       $$
+
+       and cancellation of $b + c$ yields $a' + d' \le b' + c'$. The converse
+       holds by symmetry. $\square$
+
+       *References:* [Enderton 1977, Ch. 5]; [Landau 1960, Ch. 2]."
+Id: "a33e46e1-57bd-4aaa-bb71-a27f8883e25c"
+
+
+Text: "**Theorem 4.3 (Ordered Integral Domain Structure and Canonical Embedding
+       of $\mathbb{N}$).** *Under the operations and order of Proposition 4.2:*
+
+       1. *$(\mathbb{Z}, +, 0_{\mathbb{Z}})$ is an abelian group, and
+          $(\mathbb{Z}, +, \cdot, 0_{\mathbb{Z}}, 1_{\mathbb{Z}})$ is a
+          commutative ring with unity $1_{\mathbb{Z}} \neq 0_{\mathbb{Z}}$
+          having no zero divisors
+          ($xy = 0_{\mathbb{Z}} \implies x = 0_{\mathbb{Z}} \lor y = 0_{\mathbb{Z}}$),
+          i.e., an **integral domain**.*
+       2. *$\le$ is a total order compatible with the ring operations: for all
+          $x, y, z \in \mathbb{Z}$, $x \le y \implies x + z \le y + z$, and
+          $(x \le y \land 0_{\mathbb{Z}} \le z) \implies xz \le yz$.*
+       3. *The canonical map $\iota_{\mathbb{N}} : \mathbb{N} \to \mathbb{Z}$
+          defined by $\iota_{\mathbb{N}}(n) := [(n, 0)]$ is an injective,
+          order-preserving homomorphism respecting $0, 1, +, \cdot$. Every
+          $x \in \mathbb{Z}$ can be written as
+          $x = \iota_{\mathbb{N}}(a) - \iota_{\mathbb{N}}(b)$ for some
+          $a, b \in \mathbb{N}$.*
+       4. *(Universal Property)* *For any abelian group $(G, +_G)$ and monoid
+          homomorphism $f : (\mathbb{N}, +) \to (G, +_G)$, there exists a unique
+          group homomorphism $\tilde{f} : (\mathbb{Z}, +) \to (G, +_G)$ such
+          that $\tilde{f} \circ \iota_{\mathbb{N}} = f$.*
+
+       *Proof outline.* The ring and order axioms reduce directly to Theorem 3.7
+       and Theorem 3.9 on representatives; for additive inverses,
+       $[(a, b)] + [(b, a)] = [(a+b, a+b)] = [(0, 0)] = 0_{\mathbb{Z}}$. Absence
+       of zero divisors follows from trichotomy: every nonzero
+       $x \in \mathbb{Z}$ equals either $\iota_{\mathbb{N}}(m)$ or
+       $-\iota_{\mathbb{N}}(m)$ for a unique $m \in \mathbb{N} \setminus \{0\}$,
+       and the product of two positive elements is positive by Theorem 3.7(6).
+       For (4), define $\tilde{f}([(a, b)]) := f(a) -_G f(b)$ and verify
+       well-definedness. $\square$
+
+       *References:* [Enderton 1977, Ch. 5]; [Bourbaki 1989, Ch. I, §2.4]; [Lang
+       2002, Ch. I, §9]."
+Id: "dc9f9968-6578-47f2-9a60-6ac623591203"
+
+
+Text: "Henceforth we identify $n \in \mathbb{N}$ with
+       $\iota_{\mathbb{N}}(n) \in \mathbb{Z}$, write $0, 1$ for
+       $0_{\mathbb{Z}}, 1_{\mathbb{Z}}$, and define subtraction by
+       $x - y := x + (-y)$."
+Id: "844e1f6b-97b1-499d-b489-d706f1d427db"
+
+
+Text: "**Definition 4.4 (Absolute Value).** *The **absolute value**
+       $|\cdot| : \mathbb{Z} \to \mathbb{N}$ is defined by $|x| := x$ if
+       $x \ge 0$, and $|x| := -x$ if $x < 0$. It satisfies $|x| \ge 0$ (with
+       equality iff $x = 0$), $|xy| = |x||y|$, and the **triangle inequality**
+       $|x + y| \le |x| + |y|$.*
+
+       *References:* [Enderton 1977, Ch. 5]; [Landau 1960, Ch. 2]."
+Id: "d63bfcad-02dc-4432-8b06-389ff6d69e47"

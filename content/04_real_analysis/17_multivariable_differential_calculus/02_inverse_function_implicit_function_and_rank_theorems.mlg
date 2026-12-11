@@ -1,0 +1,103 @@
+Title: "Inverse Function, Implicit Function, and Rank Theorems"
+Id: "1a86f7e6-bcd0-44e1-9ff1-15fc39777c08"
+
+
+Text: "**Theorem 17.8 (Inverse Function Theorem).** *Let
+       $U \subseteq \mathbb{R}^n$ be open, $f \in C^1(U, \mathbb{R}^n)$ (or
+       $C^k$, $1 \le k \le \infty$), and $a \in U$. If the derivative
+       $Df(a) \in \mathcal{L}(\mathbb{R}^n, \mathbb{R}^n)$ is invertible
+       (equivalently, $\det J_f(a) \neq 0$), then there exist open neighborhoods
+       $V \subseteq U$ of $a$ and $W \subseteq \mathbb{R}^n$ of $b := f(a)$ such
+       that:*
+
+       1. *$f|_V : V \to W$ is a bijection with inverse $f^{-1} \in C^1(W, V)$
+          (resp. $C^k(W, V)$);*
+       2. *For every $y = f(x) \in W$, $D(f^{-1})(y) = \bigl(Df(x)\bigr)^{-1}$.*
+
+       *Proof outline.* Set $A := Df(a)$. Replacing $f$ by $A^{-1} \circ f$ if
+       desired (or working directly with $A$), choose a closed ball
+       $\overline{B}_r(a) \subseteq U$ on which
+       $\|I - A^{-1} Df(x)\|_{\mathrm{op}} \le \frac{1}{2}$ (by continuity of
+       $Df$). For each $y$ sufficiently close to $f(a)$, the map
+       $\Phi_y(x) := x + A^{-1}(y - f(x))$ is a contraction on
+       $\overline{B}_r(a)$ with constant $\frac{1}{2}$ (by the Mean Value
+       Inequality, Theorem 17.4(2)). By the Banach Fixed-Point Theorem (Theorem
+       13.14), $\Phi_y$ has a unique fixed point
+       $x = f^{-1}(y) \in \overline{B}_r(a)$. Continuity, differentiability, and
+       the derivative formula follow from the Lipschitz bound
+       $\|x_1 - x_2\| \le 2\|A^{-1}\|\|f(x_1) - f(x_2)\|$ and continuity of
+       matrix inversion on $\mathrm{GL}_n(\mathbb{R})$. $\square$
+
+       *References:* [Rudin 1976, Ch. 9, Theorem 9.24]; [Apostol 1974, Ch. 13,
+       Theorem 13.6]."
+Id: "2b6c0f3d-dce2-49ca-863b-c875ca3056d9"
+
+
+Text: "**Theorem 17.9 (Implicit Function Theorem).** *Let
+       $U \subseteq \mathbb{R}^n \times \mathbb{R}^m$ be open, let
+       $F \in C^1(U, \mathbb{R}^m)$ (or $C^k$), and let $(a, b) \in U$ satisfy
+       $F(a, b) = 0$. Denote by
+       $D_y F(a, b) \in \mathcal{L}(\mathbb{R}^m, \mathbb{R}^m)$ the partial
+       differential with respect to the second variable $y \in \mathbb{R}^m$. If
+       $D_y F(a, b)$ is invertible, then there exist open neighborhoods
+       $V \subseteq \mathbb{R}^n$ of $a$ and $W \subseteq \mathbb{R}^m$ of $b$
+       with $V \times W \subseteq U$, and a unique function $g \in C^1(V, W)$
+       (resp. $C^k$) such that:*
+
+       1. *For all $(x, y) \in V \times W$, $F(x, y) = 0 \iff y = g(x)$ (in
+          particular $g(a) = b$);*
+       2. *For all $x \in V$,
+          $Dg(x) = -\bigl(D_y F(x, g(x))\bigr)^{-1} \circ D_x F(x, g(x))$.*
+
+       *Proof.* Define $\Psi : U \to \mathbb{R}^n \times \mathbb{R}^m$ by
+       $\Psi(x, y) := (x, F(x, y))$. Its Jacobian matrix at $(a, b)$ is block
+       lower-triangular with blocks $I_n$ and $D_y F(a, b)$, hence invertible.
+       Apply the Inverse Function Theorem (Theorem 17.8) to $\Psi$ near
+       $(a, b)$: its local inverse has the form
+       $\Psi^{-1}(x, z) = (x, h(x, z))$, and setting $g(x) := h(x, 0)$ satisfies
+       $F(x, g(x)) = 0$. Differentiating $F(x, g(x)) = 0$ via the Chain Rule
+       yields (2). $\square$
+
+       *References:* [Rudin 1976, Ch. 9, Theorem 9.28]; [Apostol 1974, Ch. 13,
+       Theorem 13.7]."
+Id: "4903c836-2480-4de2-8d86-c4484d414d72"
+
+
+Text: "**Theorem 17.10 (Constant Rank Theorem).** *Let
+       $U \subseteq \mathbb{R}^n$ be open and $f \in C^1(U, \mathbb{R}^m)$ (or
+       $C^k$). If $\operatorname{rank} Df(x) = r$ is constant for all $x \in U$,
+       then around every $a \in U$ there exist local $C^1$ (resp. $C^k$)
+       diffeomorphisms $\varphi$ near $a$ in $\mathbb{R}^n$ and $\psi$ near
+       $f(a)$ in $\mathbb{R}^m$ such that*
+
+       $$
+       (\psi \circ f \circ \varphi^{-1})(x_1, \dots, x_n) = (x_1, \dots, x_r, 0, \dots, 0).
+       $$
+
+       *References:* [Rudin 1976, Ch. 9, Theorem 9.32]."
+Id: "93828115-bc04-4022-8c8f-a044d1cef354"
+
+
+Text: "**Theorem 17.11 (Lagrange Multipliers Theorem).** *Let
+       $U \subseteq \mathbb{R}^n$ be open, $f \in C^1(U, \mathbb{R})$, and
+       $g = (g_1, \dots, g_m) \in C^1(U, \mathbb{R}^m)$ with $m < n$. Suppose
+       $a \in M := \{x \in U : g(x) = 0\}$ is a local extremum of $f|_M$, and
+       $Dg(a) : \mathbb{R}^n \to \mathbb{R}^m$ is surjective (i.e., the
+       gradients $\nabla g_1(a), \dots, \nabla g_m(a)$ are linearly
+       independent). Then there exist unique scalars
+       $\lambda_1, \dots, \lambda_m \in \mathbb{R}$ (the **Lagrange
+       multipliers**) such that*
+
+       $$
+       \nabla f(a) = \sum_{j=1}^{m} \lambda_j \nabla g_j(a).
+       $$
+
+       *Proof outline.* By the Implicit Function Theorem (Theorem 17.9), near
+       $a$ the constraint manifold $M$ is locally the graph of a $C^1$ map whose
+       tangent space at $a$ is $\ker Dg(a)$. Stationarity of $f|_M$ at $a$
+       implies $Df(a)(v) = 0$ for all $v \in \ker Dg(a)$, i.e.,
+       $\nabla f(a) \in (\ker Dg(a))^\perp = \operatorname{span}\{\nabla g_1(a), \dots, \nabla g_m(a)\}$.
+       $\square$
+
+       *References:* [Apostol 1974, Ch. 13]; [Rudin 1976, Ch. 9]."
+Id: "580e6290-974c-4f57-8fce-49e5bb0b5dbc"

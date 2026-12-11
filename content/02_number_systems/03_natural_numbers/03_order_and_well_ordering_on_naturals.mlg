@@ -1,0 +1,60 @@
+Title: "Order and Well-Ordering on $\mathbb{N}$"
+Id: "7753bcd8-3480-4e9f-8adf-80b20323c27c"
+
+
+Text: "**Definition 3.8 (Order on $\mathbb{N}$).** *For $m, n \in \mathbb{N}$,
+       define the strict order $m < n \iff m \in n$, and the non-strict order
+       $m \le n \iff (m \in n \lor m = n)$.*
+
+       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §13]."
+Id: "ed95ddfb-b7d1-40f8-ba12-f37957221375"
+
+
+Text: "**Theorem 3.9 (Order Properties of $\mathbb{N}$).** *For all
+       $k, m, n \in \mathbb{N}$:*
+
+       1. *$\le$ is a total order on $\mathbb{N}$ (equivalently, trichotomy
+          holds: exactly one of $m < n$, $m = n$, or $n < m$ holds).*
+       2. *(Additive Characterization)*
+          $m < n \iff \exists p \in \mathbb{N} \setminus \{0\}\,(m + p = n)$,
+          *and* $m \le n \iff \exists p \in \mathbb{N}\,(m + p = n)$.
+       3. *(Order Compatibility)* $m < n \iff m + k < n + k$; *and for
+          $k \neq 0$,* $m < n \iff m \cdot k < n \cdot k$.
+       4. *(Discreteness)* *There is no $p \in \mathbb{N}$ with $n < p < S(n)$;
+          equivalently, $m < n \iff S(m) \le n$.*
+
+       *Proof outline.* Transitivity of $<$ follows directly from Lemma 3.3.
+       Irreflexivity ($n \notin n$) follows by Foundation or induction.
+       Trichotomy is proved by double induction on $m$ and $n$ using
+       $n^+ = n \cup \{n\}$. The additive characterization follows by induction
+       on $n$ (using $m + S(p) = S(m + p)$), from which compatibility with $+$
+       and $\cdot$ follows via Theorem 3.7. $\square$
+
+       *References:* [Enderton 1977, Ch. 4]; [Landau 1960, Ch. 1, §4]."
+Id: "b320cfaf-37bf-4336-987d-a3bd4573f42c"
+
+
+Text: "**Theorem 3.10 (Well-Ordering Principle and Strong Induction).** *The
+       relation $\le$ well-orders $\mathbb{N}$: every nonempty subset
+       $A \subseteq \mathbb{N}$ possesses a unique least element $\min A \in A$.
+       Equivalently, **Strong (Complete) Induction** holds: if
+       $S \subseteq \mathbb{N}$ satisfies*
+
+       $$
+       \forall n \in \mathbb{N}\;\bigl((\forall k \in \mathbb{N}\,(k < n \implies k \in S)) \implies n \in S\bigr),
+       $$
+
+       *then $S = \mathbb{N}$.*
+
+       *Proof.* To prove well-ordering, suppose $A \subseteq \mathbb{N}$ has no
+       least element, and set
+       $B := \{n \in \mathbb{N} : \forall k \le n\,(k \notin A)\}$. Clearly
+       $0 \in B$ (else $0 = \min A$). If $n \in B$, then every $k < S(n)$
+       satisfies $k \le n$, hence $k \notin A$; thus $S(n) \notin A$ (else
+       $S(n) = \min A$), giving $S(n) \in B$. By (P5), $B = \mathbb{N}$, so
+       $A = \emptyset$. Strong Induction is then the special case of Transfinite
+       Induction (Theorem 2.13) on $(\mathbb{N}, \le)$. $\square$
+
+       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §13]; [Landau 1960,
+       Ch. 1, §4]."
+Id: "1717ae62-9750-400b-9954-9c9194d9457b"

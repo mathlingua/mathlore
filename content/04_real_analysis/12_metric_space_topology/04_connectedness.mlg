@@ -1,0 +1,36 @@
+Title: "Connectedness"
+Id: "f55647e1-75f1-4dbe-bc1d-94baf11e6077"
+
+
+Text: "**Definition 12.13 (Connectedness and Path-Connectedness).** *A metric
+       space $X$ is **disconnected** if $X = U \cup V$ for disjoint nonempty
+       open sets $U, V \subseteq X$, and **connected** otherwise. A subset
+       $E \subseteq X$ is connected if it is connected in the subspace metric. A
+       space $X$ is **path-connected** if for every $x, y \in X$ there exists a
+       continuous map $\gamma : [0, 1] \to X$ with $\gamma(0) = x$ and
+       $\gamma(1) = y$. Every path-connected space is connected.*
+
+       *References:* [Rudin 1976, Ch. 2, Definition 2.45]; [Apostol 1974, Ch.
+       4]."
+Id: "8629c8bb-be74-4bad-99fb-7c9fcf2f9471"
+
+
+Text: "**Theorem 12.14 (Connected Subsets of $\mathbb{R}$).** *A subset
+       $E \subseteq \mathbb{R}$ is connected if and only if $E$ is an
+       **interval**, meaning
+       $\forall x, y \in E\,\forall z \in \mathbb{R}\,(x < z < y \implies z \in E)$.*
+
+       *Proof.* ($\Rightarrow$) If $x, y \in E$ and $z \notin E$ with
+       $x < z < y$, then $E \cap (-\infty, z)$ and $E \cap (z, \infty)$
+       disconnect $E$. ($\Leftarrow$) Suppose $E$ is an interval and
+       $E = A \cup B$ is a separation into disjoint nonempty open sets in $E$.
+       Pick $a \in A, b \in B$ with (say) $a < b$, and set
+       $c := \sup(A \cap [a, b]) \in [a, b] \subseteq E$. If $c \in A$, openness
+       of $A$ in $E$ gives $c < b$ and
+       $(c - \delta, c + \delta) \cap E \subseteq A$, contradicting
+       $c = \sup(A \cap [a, b])$. If $c \in B$, openness of $B$ in $E$ gives
+       $(c - \delta, c + \delta) \cap E \subseteq B$, contradicting that $c$ is
+       the *least* upper bound of $A \cap [a, b]$. $\square$
+
+       *References:* [Rudin 1976, Ch. 2, Theorem 2.47]; [Apostol 1974, Ch. 4]."
+Id: "0a7bbaf9-50b7-486f-8140-b5839f92622a"

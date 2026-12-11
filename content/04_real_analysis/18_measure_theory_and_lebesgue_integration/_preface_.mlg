@@ -1,0 +1,6 @@
+Text: "Riemann integration suffers from severe limitations with respect to
+       limits of functions and completeness of function spaces. Henri Lebesgue's
+       theory (1902) replaces partitions of the domain by partitions of the
+       range via $\sigma$-additive measures, yielding powerful convergence
+       theorems and complete $L^p$ spaces."
+Id: "421938a5-dae9-48de-928e-5b82fc1ee99c"

@@ -1,0 +1,118 @@
+Title: "Fundamental Properties and Uniqueness of $\mathbb{R}$"
+Id: "9e658174-fc34-4715-af41-3d35e944e858"
+
+
+Text: "Henceforth we identify $\mathbb{Q}$ with
+       $\iota_{\mathbb{Q}}(\mathbb{Q}) \subseteq \mathbb{R}$, and define
+       $|x| := \max\{x, -x\}$ for $x \in \mathbb{R}$."
+Id: "57c90470-123c-47f8-97dc-9b6cc40e8944"
+
+
+Text: "**Theorem 6.10 (Archimedean Property, Density, and Existence of $n$-th
+       Roots).**
+
+       1. *(Archimedean Property)* *For all $x, y \in \mathbb{R}$ with $x > 0$,
+          there exists $n \in \mathbb{N}$ such that $nx > y$.*
+       2. *(Density of $\mathbb{Q}$ and $\mathbb{R} \setminus \mathbb{Q}$)* *For
+          all $x, y \in \mathbb{R}$ with $x < y$, there exist $q \in \mathbb{Q}$
+          and $\xi \in \mathbb{R} \setminus \mathbb{Q}$ such that $x < q < y$
+          and $x < \xi < y$.*
+       3. *(Existence of $n$-th Roots)* *For every real number $x > 0$ and every
+          integer $n \ge 1$, there exists a unique real number $y > 0$ (denoted
+          $x^{1/n}$ or $\sqrt[n]{x}$) such that $y^n = x$.*
+
+       *Proof.* (1) If $A := \{nx : n \in \mathbb{N}\}$ were bounded above by
+       $y$, then $\alpha := \sup A \in \mathbb{R}$ would exist; since $x > 0$,
+       $\alpha - x < \alpha$, so $mx > \alpha - x$ for some $m \in \mathbb{N}$,
+       giving $(m+1)x > \alpha$, a contradiction. (2) By (1), pick
+       $n \in \mathbb{N}_{>0}$ with $n(y - x) > 1$. Let $m$ be the least integer
+       exceeding $nx$ (by Well-Ordering and (1)); then $m - 1 \le nx < m$, so
+       $nx < m \le nx + 1 < ny$, giving $x < m/n < y$. For an irrational, apply
+       density of $\mathbb{Q}$ to $x/\sqrt{2} < y/\sqrt{2}$ (using
+       $\sqrt{2} \notin \mathbb{Q}$ from Theorem 5.6 and existence of $\sqrt{2}$
+       from (3)) to get nonzero $r \in \mathbb{Q}$ with $x < r\sqrt{2} < y$. (3)
+       Let $E := \{t \in \mathbb{R}_{>0} : t^n < x\}$. Choosing
+       $t_1 = \frac{x}{1+x} \in E$ and noting $1 + x$ is an upper bound of $E$,
+       set $y := \sup E > 0$. Using the identity
+       $b^n - a^n = (b - a)\sum_{k=0}^{n-1} b^{n-1-k}a^k < (b - a)nb^{n-1}$ for
+       $0 < a < b$, one rules out both $y^n < x$ (by finding $h > 0$ with
+       $(y+h)^n < x$) and $y^n > x$ (by finding $k > 0$ with $(y-k)^n > x$).
+       Hence $y^n = x$. Uniqueness follows from strict monotonicity of
+       $t \mapsto t^n$ on $\mathbb{R}_{>0}$. $\square$
+
+       *References:* [Rudin 1976, Ch. 1, Theorems 1.20–1.21]; [Apostol 1974, Ch.
+       1]."
+Id: "e297c7ec-2da0-443d-8b3b-33e48be5da6b"
+
+
+Text: "**Theorem 6.11 (Nested Intervals Theorem).** *Let $(I_n)_{n=1}^{\infty}$
+       be a sequence of nonempty closed bounded intervals
+       $I_n = [a_n, b_n] \subseteq \mathbb{R}$ such that $I_{n+1} \subseteq I_n$
+       for all $n \ge 1$. Then $\bigcap_{n=1}^{\infty} I_n \neq \emptyset$. If
+       in addition $\inf_{n \ge 1}(b_n - a_n) = 0$, then
+       $\bigcap_{n=1}^{\infty} I_n$ consists of a single point.*
+
+       *Proof.* For all $m, n \ge 1$,
+       $a_m \le a_{\max(m,n)} \le b_{\max(m,n)} \le b_n$, so $\{a_m\}$ is
+       bounded above by every $b_n$. Set $\alpha := \sup\{a_m : m \ge 1\}$ and
+       $\beta := \inf\{b_n : n \ge 1\}$. Then $a_n \le \alpha \le \beta \le b_n$
+       for every $n$, so
+       $[\alpha, \beta] = \bigcap_{n=1}^{\infty} I_n \neq \emptyset$. If
+       $\inf_n(b_n - a_n) = 0$, then $0 \le \beta - \alpha \le b_n - a_n$ for
+       all $n$, forcing $\alpha = \beta$. $\square$
+
+       *References:* [Rudin 1976, Ch. 2, Theorem 2.38]; [Apostol 1974, Ch. 3]."
+Id: "2bada93d-32b2-44ec-9adc-82dcf211cc02"
+
+
+Text: "**Theorem 6.12 (Uniqueness / Categoricity of Complete Ordered Fields).**
+       *Let $(F, +_F, \cdot_F, \le_F)$ and $(K, +_K, \cdot_K, \le_K)$ be any two
+       complete ordered fields. Then there exists a unique order-preserving
+       field isomorphism $\Phi : F \to K$.*
+
+       *Proof.* Any ordered field contains a unique copy of $\mathbb{Q}$ (its
+       prime subfield), and any field homomorphism fixes $\mathbb{Q}$ pointwise.
+       Thus there is a unique order-preserving field isomorphism
+       $\varphi_0 : \mathbb{Q}_F \to \mathbb{Q}_K$. Because both $F$ and $K$
+       satisfy the Archimedean property and density of $\mathbb{Q}$ (Theorem
+       6.10, which used only the complete ordered field axioms), for each
+       $x \in F$ the set
+       $L_x := \{\varphi_0(q) : q \in \mathbb{Q}_F,\; q < x\} \subseteq K$ is
+       nonempty and bounded above in $K$. Define $\Phi(x) := \sup_K L_x$.
+       Density of $\mathbb{Q}$ ensures $\Phi$ is strictly increasing (hence
+       injective) and surjective (with inverse defined symmetrically via
+       $\varphi_0^{-1}$). For any $x, y \in F$, $L_{x+y} = L_x + L_y$, giving
+       $\Phi(x + y) = \Phi(x) + \Phi(y)$, and similarly
+       $\Phi(xy) = \Phi(x)\Phi(y)$ for $x, y > 0$ and thence for all
+       $x, y \in F$. Any order-preserving field isomorphism $\Psi : F \to K$
+       must agree with $\varphi_0$ on $\mathbb{Q}_F$ and preserve suprema,
+       forcing $\Psi(x) = \sup_K L_x = \Phi(x)$. $\square$
+
+       *References:* [Enderton 1977, Ch. 5]; [Apostol 1974, Ch. 1]; [Rudin 1976,
+       Ch. 1]."
+Id: "20053b15-c35b-4efb-8f42-465957ac7059"
+
+
+Text: "**Theorem 6.13 (Uncountability of $\mathbb{R}$).** *The set $\mathbb{R}$
+       is uncountable. More precisely,
+       $|\mathbb{R}| = |\mathcal{P}(\mathbb{N})| = 2^{\aleph_0} > |\mathbb{N}|$.*
+
+       *Proof.* Suppose for contradiction that $\mathbb{R}$ is countable, and
+       enumerate $\mathbb{R} = \{x_1, x_2, x_3, \dots\}$. Construct nested
+       closed intervals $I_n = [a_n, b_n]$ inductively with $a_n < b_n$ and
+       $x_n \notin I_n$: start with any $[a_1, b_1]$ not containing $x_1$; given
+       $I_n = [a_n, b_n]$, partition $I_n$ into three closed subintervals of
+       equal length and let $I_{n+1}$ be one of them not containing $x_{n+1}$.
+       By the Nested Intervals Theorem (Theorem 6.11), there exists
+       $x \in \bigcap_{n=1}^{\infty} I_n$. Then $x \neq x_n$ for every
+       $n \ge 1$, contradicting surjectivity of the enumeration. Furthermore,
+       the map $\alpha \mapsto \alpha$ embeds
+       $\mathbb{R} \hookrightarrow \mathcal{P}(\mathbb{Q})$ so
+       $|\mathbb{R}| \le |\mathcal{P}(\mathbb{Q})| = |\mathcal{P}(\mathbb{N})|$,
+       while $S \mapsto \sum_{n \in S} 3^{-n-1}$ injects
+       $\mathcal{P}(\mathbb{N}) \hookrightarrow \mathbb{R}$, giving
+       $|\mathbb{R}| = |\mathcal{P}(\mathbb{N})|$ by Theorem 2.17. $\square$
+
+       *References:* [Rudin 1976, Ch. 2, Theorems 2.14 & 2.43]; [Enderton 1977,
+       Ch. 6]; [Jech 2003, Ch. 4]."
+Id: "880befab-322b-48c2-81ba-c7cbc6fd20a1"

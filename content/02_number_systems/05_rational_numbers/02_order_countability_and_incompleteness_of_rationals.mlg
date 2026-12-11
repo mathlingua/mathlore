@@ -1,0 +1,75 @@
+Title: "Order, Countability, and Incompleteness of $\mathbb{Q}$"
+Id: "428b64a0-adfe-494a-8c5f-c5e958985fdb"
+
+
+Text: "Identifying $\mathbb{Z}$ with
+       $\iota_{\mathbb{Z}}(\mathbb{Z}) \subseteq \mathbb{Q}$, every
+       $x \in \mathbb{Q}$ has a unique reduced representation $x = p/q$ with
+       $q > 0$ and $\gcd(|p|, q) = 1$."
+Id: "9fbbd1cb-209a-456a-9e00-7255abd5d357"
+
+
+Text: "**Proposition 5.4 (Archimedean Property and Order-Density of
+       $\mathbb{Q}$).**
+
+       1. *(Archimedean Property)* *For every $x \in \mathbb{Q}$, there exists
+          $n \in \mathbb{N}$ such that $n > x$. Equivalently, for all
+          $x, y \in \mathbb{Q}$ with $x > 0$, there exists $n \in \mathbb{N}$
+          with $nx > y$.*
+       2. *(Density)* *For all $x, y \in \mathbb{Q}$ with $x < y$, there exists
+          $z \in \mathbb{Q}$ such that $x < z < y$ (for instance,
+          $z = (x + y)/2$).*
+
+       *Proof.* (1) Write $x = p/q$ with $q \ge 1$; if $p \le 0$, take $n = 1$,
+       and if $p > 0$, take $n = p + 1 > p \ge p/q$. (2) Since $x < y$,
+       $2x < x + y < 2y$, and multiplying by $1/2 > 0$ gives $x < (x+y)/2 < y$.
+       $\square$
+
+       *References:* [Enderton 1977, Ch. 5]; [Rudin 1976, Ch. 1]."
+Id: "cef33f15-e666-49b5-a7dc-5a4647a64963"
+
+
+Text: "**Theorem 5.5 (Countability of $\mathbb{Q}$).** *The set $\mathbb{Q}$ is
+       countably infinite: $|\mathbb{Q}| = |\mathbb{N}|$.*
+
+       *Proof.* The embedding $\mathbb{N} \hookrightarrow \mathbb{Q}$ gives
+       $|\mathbb{N}| \le |\mathbb{Q}|$. Conversely, sending each
+       $x \in \mathbb{Q}$ to the unique reduced pair
+       $(p, q) \in \mathbb{Z} \times \mathbb{N}_{>0}$ with $x = p/q$, $q > 0$,
+       and $\gcd(|p|, q) = 1$ defines an injection
+       $\mathbb{Q} \hookrightarrow \mathbb{Z} \times \mathbb{N}_{>0}$. Since
+       $|\mathbb{Z}| = |\mathbb{N}|$ and
+       $|\mathbb{N} \times \mathbb{N}| = |\mathbb{N}|$ (Proposition 2.20), we
+       have $|\mathbb{Q}| \le |\mathbb{N}|$. By the Cantor–Schröder–Bernstein
+       Theorem (Theorem 2.17), $|\mathbb{Q}| = |\mathbb{N}|$. $\square$
+
+       *References:* [Enderton 1977, Ch. 6]; [Rudin 1976, Ch. 2, Theorem 2.13 &
+       Corollary]."
+Id: "3b32b00e-5594-4fee-8916-f12bb055c615"
+
+
+Text: "**Theorem 5.6 (Order-Incompleteness of $\mathbb{Q}$).** *There is no
+       $r \in \mathbb{Q}$ satisfying $r^2 = 2$. Moreover, the nonempty subset
+       $S := \{q \in \mathbb{Q} : q > 0 \land q^2 < 2\}$ is bounded above in
+       $\mathbb{Q}$ (e.g., by $2$), yet has no least upper bound in
+       $\mathbb{Q}$.*
+
+       *Proof.* Suppose $r = p/q \in \mathbb{Q}$ with $\gcd(|p|, q) = 1$
+       satisfies $r^2 = 2$. Then $p^2 = 2q^2$, so $2 \mid p^2$, hence $2 \mid p$
+       by Euclid's Lemma (Lemma 4.8). Writing $p = 2k$ gives $4k^2 = 2q^2$,
+       i.e., $q^2 = 2k^2$, so $2 \mid q$, contradicting $\gcd(|p|, q) = 1$.
+
+       Now let $p \in \mathbb{Q}$ be positive, and define
+
+       $$
+       q := p - \frac{p^2 - 2}{p + 2} = \frac{2p + 2}{p + 2} \in \mathbb{Q}, \qquad \text{so} \qquad q^2 - 2 = \frac{2(p^2 - 2)}{(p + 2)^2}.
+       $$
+
+       If $p \in S$, then $p^2 < 2$, so $q > p$ and $q^2 < 2$, hence $q \in S$
+       and $p$ is not an upper bound of $S$. If $p > 0$ is an upper bound of
+       $S$, then $p^2 > 2$ (as $p^2 \neq 2$), so $0 < q < p$ and $q^2 > 2$;
+       hence $q$ is a strictly smaller upper bound of $S$. Thus
+       $\sup_{\mathbb{Q}} S$ does not exist. $\square$
+
+       *References:* [Rudin 1976, Ch. 1, Example 1.1]; [Apostol 1974, Ch. 1]."
+Id: "8b59b4aa-7c40-456b-a70e-b7b3f70b05cb"

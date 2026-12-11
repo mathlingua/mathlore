@@ -1,0 +1,43 @@
+Title: "Finitely Generated Modules over a PID"
+Id: "6f0930fe-4ff0-41d7-ac68-c4652a780982"
+
+
+Text: "**Theorem 10.6 (Structure Theorem for Finitely Generated Modules over a
+       PID).** *Let $R$ be a PID and $M$ a finitely generated $R$-module.*
+
+       1. *(Invariant Factor Form)* *There exist a unique integer $r \ge 0$ (the
+          **free rank** of $M$) and nonzero non-unit elements
+          $a_1, \dots, a_m \in R$, unique up to associates, satisfying
+          $a_1 \mid a_2 \mid \dots \mid a_m$, such that*
+
+       $$
+       M \cong R^r \oplus R/(a_1) \oplus R/(a_2) \oplus \dots \oplus R/(a_m).
+       $$
+
+       2. *(Elementary Divisor Form)* *Equivalently, $M$ decomposes uniquely (up
+          to ordering and associates) as*
+
+       $$
+       M \cong R^r \oplus R/(p_1^{\alpha_1}) \oplus \dots \oplus R/(p_t^{\alpha_t}),
+       $$
+
+       *where each $p_i \in R$ is prime (irreducible) and $\alpha_i \ge 1$.*
+
+       *Proof outline.* Since $M$ is finitely generated, there is a surjection
+       $R^n \twoheadrightarrow M$ with kernel $K \le R^n$. Over a PID, any
+       submodule $K$ of a free module $R^n$ is free of rank $k \le n$, and by
+       the **Aligned Basis Theorem** (equivalently, **Smith Normal Form** of a
+       presentation matrix via elementary row/column operations and the
+       Euclidean/PID ideal algorithm), there exist a basis $y_1, \dots, y_n$ of
+       $R^n$ and nonzero $d_1 \mid d_2 \mid \dots \mid d_k$ in $R$ such that
+       $d_1 y_1, \dots, d_k y_k$ is a basis of $K$. Thus
+       $M \cong R^n / K \cong R/(d_1) \oplus \dots \oplus R/(d_k) \oplus R^{n-k}$;
+       discarding unit factors $d_i \in R^\times$ yields (1). Applying the
+       Chinese Remainder Theorem (Theorem 9.4) to the prime factorizations of
+       each $a_j$ gives (2). Uniqueness follows by analyzing the torsion
+       submodule $T(M)$, the $p$-primary components, and the $R/(p)$-vector
+       space dimensions of $p^j M / p^{j+1} M$. $\square$
+
+       *References:* [Dummit–Foote 2004, §12.1, Theorems 5–6]; [Lang 2002, Ch.
+       III, §7, Theorem 7.3]."
+Id: "8d26310e-c602-4729-a4af-a8d47b400797"

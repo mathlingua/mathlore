@@ -1,0 +1,93 @@
+Title: "Infinite Series"
+Id: "ba3a37f0-3d42-4977-ae28-5fe105017341"
+
+
+Text: "**Definition 13.4 (Infinite Series, Absolute and Conditional
+       Convergence).** *Given a sequence $(a_n)_{n=1}^{\infty}$ in $\mathbb{R}$
+       (or $\mathbb{C}$), the **infinite series** $\sum_{n=1}^{\infty} a_n$ is
+       associated with its sequence of **partial sums**
+       $s_N := \sum_{n=1}^{N} a_n$. The series **converges** to $s$ if
+       $\lim_{N \to \infty} s_N = s$, and **diverges** otherwise. It **converges
+       absolutely** if $\sum_{n=1}^{\infty} |a_n| < \infty$, and **converges
+       conditionally** if it converges while
+       $\sum_{n=1}^{\infty} |a_n| = \infty$. By the Cauchy Criterion, every
+       absolutely convergent series converges, and convergence implies
+       $\lim_{n \to \infty} a_n = 0$.*
+
+       *References:* [Rudin 1976, Ch. 3, Definitions 3.21 & 3.45]; [Apostol
+       1974, Ch. 8]."
+Id: "a110588c-f452-4682-b4bc-c9af78b3e405"
+
+
+Text: "**Theorem 13.5 (Classical Convergence Tests for Series).**
+
+       1. *(Comparison and Limit Comparison)* *If $0 \le |a_n| \le b_n$
+          eventually and $\sum b_n < \infty$, then $\sum a_n$ converges
+          absolutely. If $a_n, b_n > 0$ and
+          $\lim_{n \to \infty} a_n / b_n = c \in (0, \infty)$, then $\sum a_n$
+          converges iff $\sum b_n$ converges.*
+       2. *(Cauchy Condensation Test)* *If $a_1 \ge a_2 \ge \dots \ge 0$, then
+          $\sum_{n=1}^{\infty} a_n < \infty \iff \sum_{k=0}^{\infty} 2^k a_{2^k} < \infty$.
+          (In particular, $\sum n^{-p} < \infty \iff p > 1$.)*
+       3. *(Cauchy's Root Test)* *Set
+          $\alpha := \limsup_{n \to \infty} |a_n|^{1/n}$. Then $\sum a_n$
+          converges absolutely if $\alpha < 1$ and diverges if $\alpha > 1$.*
+       4. *(d'Alembert's Ratio Test)* *If $\limsup |a_{n+1}/a_n| < 1$, then
+          $\sum a_n$ converges absolutely; if $|a_{n+1}/a_n| \ge 1$ eventually,
+          then $\sum a_n$ diverges.*
+       5. *(Dirichlet's and Abel's Tests, via Summation by Parts)* *For
+          sequences $(a_n), (b_n)$ in $\mathbb{C}$ with partial sums
+          $A_N := \sum_{n=1}^N a_n$, **Abel's summation by parts** gives
+          $\sum_{n=p}^q a_n b_n = \sum_{n=p}^{q-1} A_n(b_n - b_{n+1}) + A_q b_q - A_{p-1}b_p$.
+          Consequently:*
+       - *(Dirichlet's Test)* *If $(A_N)$ is bounded and $(b_n)$ decreases
+         monotonically to $0$, then $\sum a_n b_n$ converges.*
+       - *(Leibniz Alternating Series Test)* *If $b_n \downarrow 0$, then
+         $\sum (-1)^{n-1} b_n$ converges (taking $a_n = (-1)^{n-1}$ in
+         Dirichlet's Test).*
+       - *(Abel's Test)* *If $\sum a_n$ converges and $(b_n)$ is real, monotone,
+         and bounded, then $\sum a_n b_n$ converges.*
+
+       *References:* [Rudin 1976, Ch. 3, Theorems 3.25, 3.27, 3.33, 3.34,
+       3.41–3.43]; [Apostol 1974, Ch. 8]."
+Id: "d85dabbe-ec33-4038-9aa3-80710565ec23"
+
+
+Text: "**Theorem 13.6 (Riemann Rearrangement Theorem).** *Let
+       $\sum_{n=1}^{\infty} a_n$ be a series of real numbers.*
+
+       1. *If $\sum a_n$ converges absolutely to $s$, then every
+          **rearrangement** $\sum_{n=1}^{\infty} a_{\pi(n)}$ (for any bijection
+          $\pi : \mathbb{N}_{>0} \to \mathbb{N}_{>0}$) converges absolutely to
+          the same sum $s$.*
+       2. *If $\sum a_n$ converges conditionally, then for every
+          $-\infty \le \alpha \le \beta \le +\infty$, there exists a bijection
+          $\pi : \mathbb{N}_{>0} \to \mathbb{N}_{>0}$ whose rearranged partial
+          sums $s_N' := \sum_{n=1}^N a_{\pi(n)}$ satisfy
+          $\liminf_{N \to \infty} s_N' = \alpha$ and
+          $\limsup_{N \to \infty} s_N' = \beta$. In particular, for any
+          $L \in \mathbb{R}$, some rearrangement converges to $L$.*
+
+       *Proof outline.* For (2), split $(a_n)$ into nonnegative terms $(p_k)$
+       and negative terms $(-q_k)$. Conditional convergence implies
+       $\sum p_k = +\infty$ and $\sum q_k = +\infty$ while
+       $p_k \to 0, q_k \to 0$. Choosing sequences $(\alpha_m) \to \alpha$ and
+       $(\beta_m) \to \beta$, greedily add unused $p_k$'s until the partial sum
+       first exceeds $\beta_1$, then subtract unused $q_k$'s until it drops
+       below $\alpha_1$, then exceed $\beta_2$, and so on; since
+       $p_k, q_k \to 0$, the overshoots vanish as $m \to \infty$. $\square$
+
+       *References:* [Rudin 1976, Ch. 3, Theorems 3.54–3.55]; [Apostol 1974, Ch.
+       8, Theorem 8.33]."
+Id: "09a2fe62-3d6b-43f4-97c1-861582a1b6d9"
+
+
+Text: "**Theorem 13.7 (Mertens' Theorem on Cauchy Products).** *If
+       $\sum_{n=0}^{\infty} a_n = A$ converges absolutely and
+       $\sum_{n=0}^{\infty} b_n = B$ converges, then their **Cauchy product**
+       $\sum_{n=0}^{\infty} c_n$, where $c_n := \sum_{k=0}^n a_k b_{n-k}$,
+       converges to $AB$.*
+
+       *References:* [Rudin 1976, Ch. 3, Theorem 3.50]; [Apostol 1974, Ch. 8,
+       Theorem 8.46]."
+Id: "20d3df98-3b45-465c-8ffe-0609b9aab5ae"

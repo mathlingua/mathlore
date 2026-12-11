@@ -1,0 +1,103 @@
+Title: "Measurable Functions and Modes of Convergence"
+Id: "646c1cab-1dc0-4d2c-aa36-bc74c94f565f"
+
+
+Text: "**Definition 18.6 (Measurable Function, Simple Function, Almost
+       Everywhere).** *Let $(X, \mathcal{M}, \mu)$ be a measure space.*
+
+       1. *A function $f : X \to \overline{\mathbb{R}}$ (or $\mathbb{C}$) is
+          **$\mathcal{M}$-measurable** if $f^{-1}[B] \in \mathcal{M}$ for every
+          Borel set $B$ (equivalently for real/extended-real $f$,
+          $\{x \in X : f(x) > a\} \in \mathcal{M}$ for all $a \in \mathbb{R}$).*
+       2. *A **simple function** is a measurable function taking finitely many
+          values, written in canonical form
+          $\varphi = \sum_{k=1}^m c_k \mathbf{1}_{E_k}$ where $\mathbf{1}_{E}$
+          is the indicator function of $E \in \mathcal{M}$.*
+       3. *A property holds **$\mu$-almost everywhere** ($\mu$-a.e.) if the set
+          of points where it fails is contained in a set $N \in \mathcal{M}$
+          with $\mu(N) = 0$.*
+
+       *References:* [Folland 1999, Ch. 2, §2.1]; [Rudin 1987, Ch. 1,
+       §§1.3–1.17]; [Stein–Shakarchi 2005, Ch. 1, §4]."
+Id: "2acf0ef6-0b9a-4fc0-948a-4171a902ddcc"
+
+
+Text: "**Theorem 18.7 (Simple Function Approximation).** *If
+       $f : X \to [0, \infty]$ is measurable, there exists a sequence
+       $(\varphi_n)$ of nonnegative measurable simple functions such that
+       $0 \le \varphi_1 \le \varphi_2 \le \dots \le f$ and
+       $\varphi_n(x) \to f(x)$ for every $x \in X$ (and uniformly on any set
+       where $f$ is bounded). For complex measurable $f$, there exist simple
+       functions $\varphi_n \to f$ pointwise with $|\varphi_n| \le |f|$.*
+
+       *Proof.* Set
+       $\varphi_n(x) := \sum_{k=0}^{n 2^n - 1} \frac{k}{2^n} \mathbf{1}_{\{k 2^{-n} \le f < (k+1)2^{-n}\}}(x) + n \mathbf{1}_{\{f \ge n\}}(x)$,
+       which increases monotonically to $f$ pointwise and satisfies
+       $0 \le f - \varphi_n \le 2^{-n}$ wherever $f \le n$. $\square$
+
+       *References:* [Folland 1999, Ch. 2, Theorem 2.10]; [Rudin 1987, Ch. 1,
+       Theorem 1.17]; [Stein–Shakarchi 2005, Ch. 1, Theorem 4.3]."
+Id: "cfc1db8f-ca25-4964-8c23-b7e846f685ea"
+
+
+Text: "**Theorem 18.8 (Egorov's Theorem).** *Let $(X, \mathcal{M}, \mu)$ be a
+       finite measure space ($\mu(X) < \infty$) and let
+       $f_n, f : X \to \mathbb{C}$ be measurable functions such that $f_n \to f$
+       $\mu$-a.e. Then for every $\varepsilon > 0$, there exists
+       $E \in \mathcal{M}$ with $\mu(X \setminus E) < \varepsilon$ such that
+       $f_n \to f$ uniformly on $E$.*
+
+       *Proof.* Discarding a null set, assume $f_n \to f$ everywhere. For
+       integers $k, m \ge 1$, set
+       $A_{k,m} := \bigcup_{n=m}^\infty \{x \in X : |f_n(x) - f(x)| \ge 1/k\}$.
+       For each fixed $k$, $A_{k,1} \supseteq A_{k,2} \supseteq \dots$ and
+       $\bigcap_{m=1}^\infty A_{k,m} = \emptyset$. Since $\mu(X) < \infty$,
+       continuity from above gives $\lim_{m \to \infty} \mu(A_{k,m}) = 0$, so
+       choose $m_k$ with $\mu(A_{k, m_k}) < \varepsilon 2^{-k}$. Setting
+       $E := X \setminus \bigcup_{k=1}^\infty A_{k, m_k}$ gives
+       $\mu(X \setminus E) < \varepsilon$ and $|f_n(x) - f(x)| < 1/k$ for all
+       $x \in E$ and $n \ge m_k$. $\square$
+
+       *References:* [Folland 1999, Ch. 2, Theorem 2.33]; [Stein–Shakarchi 2005,
+       Ch. 1, Theorem 4.4]; [Rudin 1987, Ch. 3, Exercise 16]."
+Id: "ef72e514-2098-4b4b-b4f1-8e0773f5d417"
+
+
+Text: "**Theorem 18.9 (Lusin's Theorem).** *Let $f : E \to \mathbb{C}$ be
+       Lebesgue measurable on $E \in \mathcal{L}(\mathbb{R}^n)$ with
+       $m(E) < \infty$ (or more generally on a Radon measure space). Then for
+       every $\varepsilon > 0$, there exists a compact set $K \subseteq E$ with
+       $m(E \setminus K) < \varepsilon$ such that the restriction $f|_K$ is
+       continuous (and by the Tietze Extension Theorem, $f|_K$ extends to a
+       continuous function $g \in C_c(\mathbb{R}^n)$ agreeing with $f$ on $K$).*
+
+       *References:* [Rudin 1987, Ch. 2, Theorem 2.24]; [Folland 1999, Ch. 7,
+       Theorem 7.10]; [Stein–Shakarchi 2005, Ch. 1, Theorem 4.5]."
+Id: "1b4efdee-f60e-4548-a935-11051d0c275c"
+
+
+Text: "**Definition 18.10 (Convergence in Measure).** *A sequence of measurable
+       functions $f_n : X \to \mathbb{C}$ **converges in measure** to $f$ if for
+       every $\delta > 0$,
+       $\lim_{n \to \infty} \mu(\{x \in X : |f_n(x) - f(x)| \ge \delta\}) = 0$.*
+
+       *References:* [Folland 1999, Ch. 2, §2.4]."
+Id: "91004a55-61bf-4db9-9625-3ac48c4b6a3c"
+
+
+Text: "**Theorem 18.11 (Riesz's Subsequence Theorem).** *If $f_n \to f$ in
+       measure (in particular, if $f_n \to f$ in $L^p(\mu)$ for
+       $1 \le p < \infty$, by Chebyshev's inequality), then there exists a
+       subsequence $(f_{n_k})$ such that $f_{n_k} \to f$ $\mu$-a.e.*
+
+       *Proof.* Choose $n_1 < n_2 < \dots$ such that
+       $E_k := \{|f_{n_k} - f| \ge 2^{-k}\}$ satisfies $\mu(E_k) < 2^{-k}$. By
+       the **Borel–Cantelli Lemma**, since
+       $\sum_{k=1}^\infty \mu(E_k) < \infty$, the set
+       $E := \limsup_{k \to \infty} E_k = \bigcap_{m=1}^\infty \bigcup_{k=m}^\infty E_k$
+       has $\mu(E) = 0$. For every $x \notin E$, $|f_{n_k}(x) - f(x)| < 2^{-k}$
+       for all sufficiently large $k$, hence $f_{n_k}(x) \to f(x)$. $\square$
+
+       *References:* [Folland 1999, Ch. 2, Theorem 2.30]; [Rudin 1987, Ch. 3,
+       Theorem 3.12]."
+Id: "343fb8b5-ae15-401e-acb6-b4da8a8e3664"

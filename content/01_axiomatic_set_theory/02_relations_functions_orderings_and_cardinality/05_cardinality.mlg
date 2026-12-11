@@ -1,0 +1,77 @@
+Title: "Cardinality"
+Id: "d3f2f72e-4d28-40e8-b78b-cd85e1f68be7"
+
+
+Text: "**Definition 2.16 (Equinumerosity and Cardinal Domination).** *Let $A$
+       and $B$ be sets.*
+
+       1. *$A$ and $B$ are **equinumerous** (have the same cardinality), written
+          $|A| = |B|$ (or $A \approx B$), if there exists a bijection
+          $f : A \to B$.*
+       2. *$|A| \le |B|$ if there exists an injection $f : A \to B$, and
+          $|A| < |B|$ if $|A| \le |B|$ and $|A| \neq |B|$.*
+
+       *References:* [Enderton 1977, Ch. 6]; [Halmos 1960, §22]; [Jech 2003, Ch.
+       3]."
+Id: "9de0be2b-f9c5-40d7-b9d8-2665abfb6e8d"
+
+
+Text: "**Theorem 2.17 (Cantor–Schröder–Bernstein Theorem).** *If $|A| \le |B|$
+       and $|B| \le |A|$, then $|A| = |B|$.*
+
+       *Proof.* Let $f : A \to B$ and $g : B \to A$ be injections. Define
+       $T : \mathcal{P}(A) \to \mathcal{P}(A)$ by
+       $T(X) := A \setminus g[B \setminus f[X]]$. Note that $T$ is monotone:
+       $X \subseteq Y \implies T(X) \subseteq T(Y)$. By the Knaster–Tarski
+       fixed-point argument, let
+       $\mathcal{C} := \{X \subseteq A : X \subseteq T(X)\}$ and
+       $X_0 := \bigcup \mathcal{C}$. Since
+       $X \subseteq X_0 \implies X \subseteq T(X) \subseteq T(X_0)$ for all
+       $X \in \mathcal{C}$, we have $X_0 \subseteq T(X_0)$, whence
+       $T(X_0) \subseteq T(T(X_0))$, so $T(X_0) \in \mathcal{C}$ and
+       $T(X_0) \subseteq X_0$. Thus $X_0 = T(X_0)$, i.e.,
+       $A \setminus X_0 = g[B \setminus f[X_0]]$. Defining $h : A \to B$ by
+       $h(a) = f(a)$ for $a \in X_0$ and $h(a) = g^{-1}(a)$ for
+       $a \in A \setminus X_0$ yields a bijection $A \to B$. $\square$
+
+       *References:* [Enderton 1977, Ch. 6]; [Halmos 1960, §22]; [Jech 2003,
+       Theorem 3.2]."
+Id: "5d4f3b82-9cf7-491e-92f2-06ed38737190"
+
+
+Text: "**Theorem 2.18 (Cantor's Theorem).** *For every set $A$,
+       $|A| < |\mathcal{P}(A)|$.*
+
+       *Proof.* The map $a \mapsto \{a\}$ is an injection
+       $A \hookrightarrow \mathcal{P}(A)$, so $|A| \le |\mathcal{P}(A)|$.
+       Suppose $f : A \to \mathcal{P}(A)$ is any function, and let
+       $D := \{a \in A : a \notin f(a)\} \in \mathcal{P}(A)$. If $D = f(a_0)$
+       for some $a_0 \in A$, then $a_0 \in D \iff a_0 \notin f(a_0) = D$, a
+       contradiction. Thus no surjection $A \to \mathcal{P}(A)$ exists.
+       $\square$
+
+       *References:* [Enderton 1977, Ch. 6]; [Halmos 1960, §23]; [Jech 2003,
+       Theorem 3.1]."
+Id: "1e3e400d-22bb-45d5-b12d-628f8e63d8e5"
+
+
+Text: "**Definition 2.19 (Finite, Countable, and Uncountable Sets).** *Using the
+       set $\mathbb{N}$ of natural numbers constructed in Chapter 3, a set $A$
+       is **finite** if $|A| = |n|$ for some $n \in \mathbb{N}$ (where
+       $n = \{0, 1, \dots, n-1\}$), **infinite** otherwise, **countably
+       infinite** if $|A| = |\mathbb{N}|$, **countable** if it is finite or
+       countably infinite (equivalently $|A| \le |\mathbb{N}|$), and
+       **uncountable** otherwise.*
+
+       *References:* [Enderton 1977, Ch. 6]; [Rudin 1976, Ch. 2, Definition
+       2.4]."
+Id: "48c3d45e-d838-4c30-bff2-033c70308e30"
+
+
+Text: "**Proposition 2.20 (Countable Unions).** *(Assuming $\mathsf{AC}$ /
+       Countable Choice) A countable union of countable sets is countable.
+       Moreover, $\mathbb{N} \times \mathbb{N}$ is countably infinite.*
+
+       *References:* [Enderton 1977, Ch. 6]; [Rudin 1976, Theorem 2.12]; [Jech
+       2003, Ch. 3]."
+Id: "f42c4098-08fd-46cb-b02e-61a7fd111662"

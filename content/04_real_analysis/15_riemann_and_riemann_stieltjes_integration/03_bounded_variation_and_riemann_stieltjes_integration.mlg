@@ -1,0 +1,73 @@
+Title: "Bounded Variation and Riemann–Stieltjes Integration"
+Id: "2c7dd99e-c020-4002-b630-cac058245dfb"
+
+
+Text: "**Definition 15.8 (Bounded Variation).** *For
+       $g : [a, b] \to \mathbb{R}$, the **total variation** of $g$ on $[a, b]$
+       is*
+
+       $$
+       V_a^b(g) := \sup_{P} \sum_{i=1}^{n} \bigl|g(x_i) - g(x_{i-1})\bigr| \in [0, \infty],
+       $$
+
+       *where the supremum runs over all partitions $P = \{x_0, \dots, x_n\}$ of
+       $[a, b]$. We say $g$ is of **bounded variation**, written
+       $g \in BV([a, b])$, if $V_a^b(g) < \infty$.*
+
+       *References:* [Apostol 1974, Ch. 6, Definition 6.3]; [Folland 1999, Ch.
+       3, §3.5]; [Rudin 1976, Ch. 6]."
+Id: "03652df5-d1d4-4695-9982-8fb1e4851edc"
+
+
+Text: "**Theorem 15.9 (Jordan Decomposition Theorem for BV Functions).** *A
+       function $g : [a, b] \to \mathbb{R}$ is of bounded variation on $[a, b]$
+       if and only if $g = g_1 - g_2$ for two monotonically increasing functions
+       $g_1, g_2 : [a, b] \to \mathbb{R}$.*
+
+       *Proof.* Every monotone function satisfies
+       $V_a^b(g) = |g(b) - g(a)| < \infty$, and $BV([a, b])$ is a vector space.
+       Conversely, if $g \in BV([a, b])$, set $v(x) := V_a^x(g)$; for
+       $a \le x < y \le b$,
+       $v(y) - v(x) = V_x^y(g) \ge |g(y) - g(x)| \ge g(y) - g(x)$, so both
+       $g_1(x) := v(x)$ and $g_2(x) := v(x) - g(x)$ are increasing, with
+       $g = g_1 - g_2$. $\square$
+
+       *References:* [Apostol 1974, Ch. 6, Theorem 6.13]; [Folland 1999, Ch. 3,
+       Theorem 3.27]."
+Id: "5a47acc5-1171-4bf2-997e-3dc900199c29"
+
+
+Text: "**Definition 15.10 (Riemann–Stieltjes Integral).** *Let
+       $\alpha : [a, b] \to \mathbb{R}$ be monotonically increasing and
+       $f : [a, b] \to \mathbb{R}$ bounded. Replacing $\Delta x_i$ in Definition
+       15.1 by $\Delta \alpha_i := \alpha(x_i) - \alpha(x_{i-1}) \ge 0$ defines
+       the upper and lower Stieltjes sums $U(P, f, \alpha)$ and
+       $L(P, f, \alpha)$. When
+       $\sup_P L(P, f, \alpha) = \inf_P U(P, f, \alpha)$, we say
+       $f \in \mathcal{R}(\alpha)$ and denote the common value by
+       $\int_a^b f\,d\alpha$ (extending by linearity to $\alpha \in BV([a, b])$
+       via Theorem 15.9).*
+
+       *References:* [Rudin 1976, Ch. 6, Definition 6.2]; [Apostol 1974, Ch. 7]."
+Id: "70006c23-52f7-4316-a94c-dc52a0fb5f74"
+
+
+Text: "**Theorem 15.11 (Existence, Reduction, and Integration by Parts for
+       Stieltjes Integrals).** *Let $\alpha : [a, b] \to \mathbb{R}$ be
+       monotonically increasing.*
+
+       1. *Every $f \in C([a, b])$ belongs to $\mathcal{R}(\alpha)$.*
+       2. *(Reduction to Riemann Integral)* *If $\alpha \in C^1([a, b])$ and
+          $f \in \mathcal{R}(\alpha)$, then $f\alpha' \in \mathcal{R}([a, b])$
+          and $\int_a^b f\,d\alpha = \int_a^b f(x)\alpha'(x)\,dx$.*
+       3. *(Integration by Parts)* *If $f \in \mathcal{R}(\alpha)$, then
+          $\alpha \in \mathcal{R}(f)$ (in the Riemann–Stieltjes tagged-sum
+          sense) and*
+
+       $$
+       \int_a^b f\,d\alpha + \int_a^b \alpha\,df = f(b)\alpha(b) - f(a)\alpha(a).
+       $$
+
+       *References:* [Rudin 1976, Ch. 6, Theorems 6.8 & 6.17]; [Apostol 1974,
+       Ch. 7, Theorems 7.6, 7.8, 7.27]."
+Id: "079e45f5-ec93-4002-9636-f8681aa96de9"

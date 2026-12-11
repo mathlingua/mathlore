@@ -1,0 +1,141 @@
+Title: "Continuity and Metric Contractions"
+Id: "9126323d-e2a0-4364-82ae-7cfea9f4e0ec"
+
+
+Text: "**Definition 13.8 (Continuity).** *Let $(X, d_X)$ and $(Y, d_Y)$ be
+       metric spaces and $f : X \to Y$ a function. We say $f$ is **continuous at
+       $x_0 \in X$** if*
+
+       $$
+       \forall \varepsilon > 0\,\exists \delta > 0\,\forall x \in X,\quad d_X(x, x_0) < \delta \implies d_Y(f(x), f(x_0)) < \varepsilon.
+       $$
+
+       *We say $f$ is **continuous** on $X$ if it is continuous at every point
+       of $X$.*
+
+       *References:* [Rudin 1976, Ch. 4, Definition 4.5]; [Folland 1999, Ch. 0,
+       §0.6]."
+Id: "cdbf8385-9e8e-4f16-b05f-d06ff1793b50"
+
+
+Text: "**Proposition 13.9 (Topological and Sequential Characterizations of
+       Continuity).** *For $f : X \to Y$ between metric spaces, the following
+       are equivalent:*
+
+       1. *$f$ is continuous on $X$;*
+       2. *For every open set $V \subseteq Y$, $f^{-1}[V]$ is open in $X$;*
+       3. *For every closed set $F \subseteq Y$, $f^{-1}[F]$ is closed in $X$;*
+       4. *For every sequence $x_n \to x$ in $X$, $f(x_n) \to f(x)$ in $Y$.*
+
+       *References:* [Rudin 1976, Ch. 4, Theorems 4.2 & 4.8]; [Apostol 1974, Ch.
+       4]."
+Id: "ddf841b9-68d8-4e5a-9f17-3471dd84b2a2"
+
+
+Text: "**Theorem 13.10 (Extreme Value Theorem, Weierstrass).** *Let
+       $f : X \to Y$ be continuous between metric spaces. If $K \subseteq X$ is
+       compact, then $f(K)$ is compact in $Y$. In particular, if
+       $K \neq \emptyset$ is compact and $f : K \to \mathbb{R}$ is continuous,
+       then $f$ is bounded and attains its global maximum and minimum on $K$:
+       there exist $p, q \in K$ with $f(p) = \inf_{x \in K} f(x)$ and
+       $f(q) = \sup_{x \in K} f(x)$.*
+
+       *Proof.* If $\{V_\alpha\}$ is an open cover of $f(K)$, then
+       $\{f^{-1}[V_\alpha]\}$ is an open cover of $K$ by Proposition 13.9(2);
+       compactness yields a finite subcover whose images cover $f(K)$. For
+       $Y = \mathbb{R}$, $f(K)$ is compact, hence closed and bounded by
+       Heine–Borel (Theorem 12.11), so $\sup f(K)$ and $\inf f(K)$ lie in
+       $f(K)$. $\square$
+
+       *References:* [Rudin 1976, Ch. 4, Theorems 4.14 & 4.16]; [Apostol 1974,
+       Ch. 4, Theorems 4.25 & 4.28]."
+Id: "e5406169-35b3-445f-8c83-d5549174378a"
+
+
+Text: "**Theorem 13.11 (Intermediate Value Theorem, Bolzano).** *If
+       $f : X \to Y$ is continuous and $E \subseteq X$ is connected, then $f(E)$
+       is connected in $Y$. In particular, if $f : [a, b] \to \mathbb{R}$ is
+       continuous and $y$ lies strictly between $f(a)$ and $f(b)$, then there
+       exists $c \in (a, b)$ with $f(c) = y$.*
+
+       *Proof.* If $f(E) \subseteq U \cup V$ were a disconnection, then
+       $f^{-1}[U]$ and $f^{-1}[V]$ would disconnect $E$. For $E = [a, b]$,
+       $f([a, b])$ is a connected subset of $\mathbb{R}$, hence an interval by
+       Theorem 12.14. $\square$
+
+       *References:* [Rudin 1976, Ch. 4, Theorems 4.22–4.23]; [Apostol 1974, Ch.
+       4, Theorem 4.38]."
+Id: "2fab2771-d926-48e1-8fe7-fed32fa0b2f4"
+
+
+Text: "**Definition 13.12 (Uniform Continuity and Lipschitz Continuity).** *A
+       map $f : (X, d_X) \to (Y, d_Y)$ is **uniformly continuous** if
+       $\forall \varepsilon > 0\,\exists \delta > 0\,\forall x, y \in X\,(d_X(x, y) < \delta \implies d_Y(f(x), f(y)) < \varepsilon)$.
+       It is **Lipschitz continuous** with constant $L \ge 0$ if
+       $d_Y(f(x), f(y)) \le L \, d_X(x, y)$ for all $x, y \in X$. Every
+       Lipschitz map is uniformly continuous, and every uniformly continuous map
+       sends Cauchy sequences to Cauchy sequences.*
+
+       *References:* [Rudin 1976, Ch. 4, Definition 4.18]; [Apostol 1974, Ch.
+       4]."
+Id: "3da06cd1-6688-4d15-a66c-50a0b1e5c06e"
+
+
+Text: "**Theorem 13.13 (Heine–Cantor Theorem).** *Every continuous function
+       $f : K \to Y$ on a compact metric space $K$ is uniformly continuous.*
+
+       *Proof.* Given $\varepsilon > 0$, for each $x \in K$ choose $r_x > 0$
+       such that $f[B_{r_x}(x)] \subseteq B_{\varepsilon/2}(f(x))$. Let
+       $\delta > 0$ be a Lebesgue number (Lemma 12.10) for the open cover
+       $\{B_{r_x}(x)\}_{x \in K}$. Whenever $d_K(p, q) < \delta$, both $p, q$
+       lie in a single ball $B_{r_x}(x)$, whence
+       $d_Y(f(p), f(q)) \le d_Y(f(p), f(x)) + d_Y(f(x), f(q)) < \varepsilon$.
+       $\square$
+
+       *References:* [Rudin 1976, Ch. 4, Theorem 4.19]; [Apostol 1974, Ch. 4,
+       Theorem 4.47]."
+Id: "959b5484-4bc3-4949-841d-da23ce167a6a"
+
+
+Text: "**Theorem 13.14 (Banach Fixed-Point / Contraction Mapping Theorem).**
+       *Let $(X, d)$ be a nonempty complete metric space and let $T : X \to X$
+       be a **contraction**, meaning there exists $c \in [0, 1)$ such that
+       $d(Tx, Ty) \le c \, d(x, y)$ for all $x, y \in X$. Then $T$ has a unique
+       fixed point $x^* \in X$ ($Tx^* = x^*$). Moreover, for any $x_0 \in X$,
+       the iterates $x_{n+1} := T(x_n)$ converge to $x^*$ with error estimate
+       $d(x_n, x^*) \le \frac{c^n}{1 - c} d(x_1, x_0)$.*
+
+       *Proof.* By induction, $d(x_{k+1}, x_k) \le c^k d(x_1, x_0)$, so for
+       $m > n$,
+
+       $$
+       d(x_m, x_n) \le \sum_{k=n}^{m-1} c^k d(x_1, x_0) \le \frac{c^n}{1 - c} d(x_1, x_0) \xrightarrow{n \to \infty} 0.
+       $$
+
+       Thus $(x_n)$ is Cauchy and converges to $x^* \in X$ by completeness.
+       Continuity of $T$ gives $Tx^* = \lim Tx_n = \lim x_{n+1} = x^*$. If
+       $Ty^* = y^*$, then $d(x^*, y^*) = d(Tx^*, Ty^*) \le c\, d(x^*, y^*)$,
+       forcing $d(x^*, y^*) = 0$. $\square$
+
+       *References:* [Rudin 1976, Ch. 9, Theorem 9.23]; [Apostol 1974, Ch. 4];
+       [Folland 1999, Ch. 0]."
+Id: "060d9edd-d234-4fe1-8661-a7605da15c66"
+
+
+Text: "**Theorem 13.15 (Froda's Theorem on Discontinuities of Monotone
+       Functions).** *If $f : (a, b) \to \mathbb{R}$ is monotone, then both
+       one-sided limits $f(x^-)$ and $f(x^+)$ exist at every $x \in (a, b)$ (so
+       $f$ has only jump discontinuities), and the set of points where $f$ is
+       discontinuous is at most countable.*
+
+       *Proof.* Assuming $f$ is increasing,
+       $f(x^-) = \sup_{t < x} f(t) \le f(x) \le \inf_{t > x} f(t) = f(x^+)$. At
+       every point $x$ of discontinuity, the open interval $(f(x^-), f(x^+))$ is
+       nonempty and contains a rational number $q(x) \in \mathbb{Q}$. For
+       distinct discontinuities $x_1 < x_2$, $f(x_1^+) \le f(x_2^-)$, so the
+       intervals are disjoint, giving an injection from the set of
+       discontinuities into the countable set $\mathbb{Q}$. $\square$
+
+       *References:* [Rudin 1976, Ch. 4, Theorems 4.29–4.30]; [Apostol 1974, Ch.
+       4, Theorem 4.55]."
+Id: "a79e8a9b-ea53-4f42-aac0-aeca3a47b724"

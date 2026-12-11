@@ -1,0 +1,95 @@
+Title: "Homomorphisms and the Isomorphism Theorems"
+Id: "1afbe8e1-5d15-4240-9e13-1127aefb30d0"
+
+
+Text: "**Definition 8.10 (Group Homomorphism, Kernel, Image, Automorphism).** *A
+       function $\varphi : G \to H$ between groups is a **group homomorphism**
+       if $\varphi(xy) = \varphi(x)\varphi(y)$ for all $x, y \in G$. Its
+       **kernel** is
+       $\ker(\varphi) := \{g \in G : \varphi(g) = e_H\} \trianglelefteq G$, and
+       its **image** is $\operatorname{im}(\varphi) := \varphi(G) \le H$. A
+       bijective homomorphism is an **isomorphism** (written $G \cong H$). An
+       isomorphism $G \to G$ is an **automorphism**, and the set of all
+       automorphisms of $G$ forms a group $\operatorname{Aut}(G)$ under
+       composition.*
+
+       *References:* [Dummit–Foote 2004, §§1.6, 3.1, 4.4]; [Lang 2002, Ch. I,
+       §2]."
+Id: "8bb458f8-0650-46ef-a8f6-bea0adfb17dc"
+
+
+Text: "**Theorem 8.11 (First Isomorphism Theorem for Groups).** *Let
+       $\varphi : G \to H$ be a group homomorphism. Then
+       $\ker(\varphi) \trianglelefteq G$, and the induced map
+       $\bar{\varphi} : G/\ker(\varphi) \to \operatorname{im}(\varphi)$ defined
+       by $\bar{\varphi}(g\ker(\varphi)) := \varphi(g)$ is a group isomorphism:*
+
+       $$
+       G / \ker(\varphi) \cong \operatorname{im}(\varphi).
+       $$
+
+       *Proof.* Setting $K := \ker(\varphi)$, we have
+       $g_1 K = g_2 K \iff g_2^{-1}g_1 \in K \iff \varphi(g_1) = \varphi(g_2)$,
+       showing simultaneously that $\bar{\varphi}$ is well-defined and
+       injective. Surjectivity onto $\operatorname{im}(\varphi)$ and the
+       homomorphism property are immediate. $\square$
+
+       *References:* [Dummit–Foote 2004, §3.3, Theorem 16]; [Lang 2002, Ch. I,
+       §2]; [Bourbaki 1989, Ch. I, §4]."
+Id: "a9678bb8-3daf-404a-bc79-9cf66223e126"
+
+
+Text: "**Theorem 8.12 (Second, Third, and Fourth / Lattice Isomorphism
+       Theorems).** *Let $G$ be a group.*
+
+       1. *(Second / Diamond Isomorphism Theorem)* *If $A \le G$ and $B \le G$
+          with $A \le N_G(B) := \{g \in G : gBg^{-1} = B\}$, then
+          $AB := \{ab : a \in A, b \in B\}$ is a subgroup of $G$,
+          $B \trianglelefteq AB$, $A \cap B \trianglelefteq A$, and*
+
+       $$
+       AB / B \cong A / (A \cap B).
+       $$
+
+       2. *(Third Isomorphism Theorem)* *If $H, K \trianglelefteq G$ with
+          $H \le K$, then $K/H \trianglelefteq G/H$ and*
+
+       $$
+       (G/H) / (K/H) \cong G/K.
+       $$
+
+       3. *(Fourth / Correspondence / Lattice Isomorphism Theorem)* *If
+          $N \trianglelefteq G$ and $\pi : G \to G/N$ is the canonical
+          projection, then $A \mapsto A/N = \pi(A)$ defines an
+          inclusion-preserving bijection between the set of subgroups $A$ of $G$
+          containing $N$ and the set of all subgroups of $G/N$. This bijection
+          preserves indices ($[B:A] = [B/N : A/N]$), joins, intersections, and
+          normality ($A \trianglelefteq G \iff A/N \trianglelefteq G/N$).*
+
+       *Proof outline.* (1) Apply Theorem 8.11 to the restriction
+       $\pi|_A : A \to AB/B$, which is surjective with kernel $A \cap B$. (2)
+       Apply Theorem 8.11 to $G/H \to G/K$, $gH \mapsto gK$, which is
+       well-defined because $H \le K$, surjective, and has kernel $K/H$. (3) The
+       inverse bijection sends $\bar{A} \le G/N$ to $\pi^{-1}(\bar{A})$.
+       $\square$
+
+       *References:* [Dummit–Foote 2004, §3.3, Theorems 18–20]; [Lang 2002, Ch.
+       I, §2]."
+Id: "e7724006-f2d9-4afb-a2a4-43867708a20b"
+
+
+Text: "**Theorem 8.13 (Cayley's Theorem).** *Every group $G$ is isomorphic to a
+       subgroup of the symmetric group $\operatorname{Sym}(G)$ of all bijections
+       $G \to G$. In particular, every finite group of order $n$ embeds into
+       $S_n$.*
+
+       *Proof.* Define $\lambda : G \to \operatorname{Sym}(G)$ by
+       $\lambda(g)(x) := gx$ (left translation). Associativity gives
+       $\lambda(gh) = \lambda(g) \circ \lambda(h)$, each $\lambda(g)$ is
+       bijective with inverse $\lambda(g^{-1})$, and
+       $\lambda(g) = \operatorname{id}_G \implies g = ge = e$, so $\lambda$ is
+       injective. $\square$
+
+       *References:* [Dummit–Foote 2004, §4.2, Corollary 4]; [Lang 2002, Ch. I,
+       §5]."
+Id: "ec29d695-44de-46e4-890c-e0cab9b2ce30"
