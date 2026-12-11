@@ -1,20 +1,4 @@
-Title: "Foundations of Pure Mathematics: Set Theory, Number Systems, Abstract Algebra, and Real Analysis"
-Id: "d486a698-e5ae-43a0-a971-a00d060d9841"
-
-
-Text: "*A formal, graduate-level exposition progressing from the
-       Zermelo–Fraenkel axioms of set theory through the set-theoretic
-       construction of the classical number systems
-       ($\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{C}$) to the
-       core theorems of abstract algebra and real analysis.*"
-Id: "1d4f722f-73d1-4300-9365-0346476b00da"
-
-
-SectionTitle: "Preface and Conventions"
-Id: "f0ca4b36-f312-4a61-b148-b5e3de347609"
-
-
-Text: "This monograph develops four foundational pillars of modern pure
+Text: "This collection develops four foun6dational pillars of modern pure
        mathematics in a unified, self-contained logical order:
 
        1. **Part I** formulates Zermelo–Fraenkel set theory with the Axiom of
