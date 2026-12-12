@@ -2,6 +2,39 @@ Title: "The Axioms of $\mathsf{ZFC}$"
 Id: "86d9e857-3f6e-4e9f-8dfd-f59c5a35a45e"
 
 
+[\set]
+Declares: X
+Requires:
+. capability: x_ "in" X :-> \\abstract
+Enables:
+. from: Y ::= {y__ : ...}
+  capability: x_ "in" X :<->: x_ memberOf Y
+Appendix:
+. called: "set"
+. description: "A set is the fundamental entity of ZF set theory with a single
+                operation, set membership, written $x \in X$."
+. references:
+  . $enderton.set.theory:page{17}
+  . $halmos.set.theory:page{1}
+Id: "a0759217-e1f6-412c-982a-0038cd17a3a1"
+
+
+[\axiom.of.extensionality]
+Axiom:
+given: A, B is \set
+where:
+. forAll: X is \set
+  then:
+  . (.X "in"? A.) \.iff./ (.X "in"? B.)
+then: A = B
+Appendix:
+. called: "Axiom of Extensionality"
+. description: "Two sets are equal if and only if they have the same elements."
+. references:
+  . $enderton.1977:chapter{2}
+Id: "4609530c-93cb-4d14-a76a-7ebd4dedcfe6"
+
+
 Text: "**Axiom 1.1 (Axiom of Extensionality).** *Two sets are equal if and only
        if they have the same elements:*
 

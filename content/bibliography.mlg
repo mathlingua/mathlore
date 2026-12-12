@@ -2,53 +2,200 @@ Title: "Bibliography"
 Id: "59585a2b-094a-4c28-bc8e-fa764b4cf37c"
 
 
-Text: "
-       - **[Ahlfors 1979]** Lars V. Ahlfors, *Complex Analysis: An Introduction
-         to the Theory of Analytic Functions of One Complex Variable*, 3rd ed.,
-         McGraw-Hill, New York, 1979.
-       - **[Apostol 1974]** Tom M. Apostol, *Mathematical Analysis*, 2nd ed.,
-         Addison-Wesley, Reading, MA, 1974.
-       - **[Axler 2015]** Sheldon Axler, *Linear Algebra Done Right*, 3rd ed.,
-         Undergraduate Texts in Mathematics, Springer, Cham, 2015.
-       - **[Bourbaki 1989]** Nicolas Bourbaki, *Elements of Mathematics: Algebra
-         I, Chapters 1–3* (and *Theory of Sets*), Springer-Verlag, Berlin, 1989.
-       - **[Dummit–Foote 2004]** David S. Dummit and Richard M. Foote, *Abstract
-         Algebra*, 3rd ed., John Wiley & Sons, Hoboken, NJ, 2004.
-       - **[Enderton 1977]** Herbert B. Enderton, *Elements of Set Theory*,
-         Academic Press, New York, 1977.
-       - **[Folland 1999]** Gerald B. Folland, *Real Analysis: Modern Techniques
-         and Their Applications*, 2nd ed., Pure and Applied Mathematics, John
-         Wiley & Sons, New York, 1999.
-       - **[Halmos 1960]** Paul R. Halmos, *Naive Set Theory*, D. Van Nostrand
-         Company, Princeton, NJ, 1960 (reprinted Springer-Verlag, 1974).
-       - **[Hardy–Wright 2008]** G. H. Hardy and E. M. Wright, *An Introduction
-         to the Theory of Numbers*, 6th ed. (revised by D. R. Heath-Brown and J.
-         H. Silverman), Oxford University Press, Oxford, 2008.
-       - **[Hewitt–Stromberg 1965]** Edwin Hewitt and Karl Stromberg, *Real and
-         Abstract Analysis: A Modern Treatment of the Theory of Functions of a
-         Real Variable*, Graduate Texts in Mathematics 25, Springer-Verlag, New
-         York, 1965.
-       - **[Hoffman–Kunze 1971]** Kenneth Hoffman and Ray Kunze, *Linear
-         Algebra*, 2nd ed., Prentice-Hall, Englewood Cliffs, NJ, 1971.
-       - **[Jech 2003]** Thomas Jech, *Set Theory*, 3rd Millennium Edition,
-         Revised and Expanded, Springer Monographs in Mathematics,
-         Springer-Verlag, Berlin, 2003.
-       - **[Kunen 1980]** Kenneth Kunen, *Set Theory: An Introduction to
-         Independence Proofs*, Studies in Logic and the Foundations of
-         Mathematics 102, North-Holland, Amsterdam, 1980.
-       - **[Landau 1960]** Edmund Landau, *Foundations of Analysis: The
-         Arithmetic of Whole, Rational, Irrational and Complex Numbers*, 3rd ed.
-         (translated by F. Steinhardt), AMS Chelsea Publishing, Providence, RI,
-         1960.
-       - **[Lang 2002]** Serge Lang, *Algebra*, Revised 3rd ed., Graduate Texts
-         in Mathematics 211, Springer-Verlag, New York, 2002.
-       - **[Rudin 1976]** Walter Rudin, *Principles of Mathematical Analysis*,
-         3rd ed., International Series in Pure and Applied Mathematics,
-         McGraw-Hill, New York, 1976.
-       - **[Rudin 1987]** Walter Rudin, *Real and Complex Analysis*, 3rd ed.,
-         McGraw-Hill, New York, 1987.
-       - **[Stein–Shakarchi 2005]** Elias M. Stein and Rami Shakarchi, *Real
-         Analysis: Measure Theory, Integration, and Hilbert Spaces*, Princeton
-         Lectures in Analysis III, Princeton University Press, Princeton, NJ,
-         2005."
-Id: "56643a7f-34c3-431a-a0c8-3a78543b9956"
+[$ahlfors.1979]
+Resource:
+. title: "Complex Analysis: An Introduction to the Theory of Analytic Functions
+          of One Complex Variable"
+. author: "Lars V. Ahlfors"
+. edition: "3rd"
+. publisher: "McGraw-Hill, New York"
+. year: "1979"
+Id: "c12279c5-a654-4b64-9a80-8bf117f55d5a"
+
+
+[$apostol.1974]
+Resource:
+. title: "Mathematical Analysis"
+. author: "Tom M. Apostol"
+. edition: "2nd"
+. publisher: "Addison-Wesley, Reading, MA"
+. year: "1974"
+Id: "0d44b263-abcb-4d90-a11a-75479d3796d9"
+
+
+[$axler.2015]
+Resource:
+. title: "Linear Algebra Done Right"
+. author: "Sheldon Axler"
+. edition: "3rd"
+. publisher: "Springer, Cham"
+. year: "2015"
+. description: "Undergraduate Texts in Mathematics"
+Id: "dc7ba2ee-0195-4834-8699-fc15b2bc430b"
+
+
+[$bourbaki.1989]
+Resource:
+. title: "Elements of Mathematics: Algebra I, Chapters 1–3"
+. author: "Nicolas Bourbaki"
+. publisher: "Springer-Verlag, Berlin"
+. year: "1989"
+. description: "Includes companion reference to Theory of Sets."
+Id: "7d4b276d-3db1-40a7-9ce5-fb6aba88a5eb"
+
+
+[$dummit.foote.2004]
+Resource:
+. title: "Abstract Algebra"
+. author:
+  . "David S. Dummit"
+  . "Richard M. Foote"
+. edition: "3rd"
+. publisher: "John Wiley & Sons, Hoboken, NJ"
+. year: "2004"
+Id: "25f6d252-fb5d-49df-86f9-b0b1c721bc0d"
+
+
+[$enderton.1977]
+Resource:
+. title: "Elements of Set Theory"
+. author: "Herbert B. Enderton"
+. publisher: "Academic Press, New York"
+. year: "1977"
+Id: "87b58b41-01f2-47c2-a369-b40a1843c770"
+
+
+[$folland.1999]
+Resource:
+. title: "Real Analysis: Modern Techniques and Their Applications"
+. author: "Gerald B. Folland"
+. edition: "2nd"
+. publisher: "John Wiley & Sons, New York"
+. year: "1999"
+. description: "Pure and Applied Mathematics"
+Id: "c32b76e5-33ee-4007-9133-ec2ab3a48e67"
+
+
+[$halmos.1960]
+Resource:
+. title: "Naive Set Theory"
+. author: "Paul R. Halmos"
+. publisher: "D. Van Nostrand Company, Princeton, NJ"
+. year: "1960"
+. description: "Reprinted by Springer-Verlag, 1974."
+Id: "810c9fa1-1fe1-4515-bc4a-fd67b16c7e65"
+
+
+[$hardy.wright.2008]
+Resource:
+. title: "An Introduction to the Theory of Numbers"
+. author:
+  . "G. H. Hardy"
+  . "E. M. Wright"
+. edition: "6th"
+. publisher: "Oxford University Press, Oxford"
+. year: "2008"
+. description: "Revised by D. R. Heath-Brown and J. H. Silverman."
+Id: "ddaf2afb-a9f7-408d-ad7c-1b03887b283a"
+
+
+[$hewitt.stromberg.1965]
+Resource:
+. title: "Real and Abstract Analysis: A Modern Treatment of the Theory of
+          Functions of a Real Variable"
+. author:
+  . "Edwin Hewitt"
+  . "Karl Stromberg"
+. publisher: "Springer-Verlag, New York"
+. year: "1965"
+. description: "Graduate Texts in Mathematics 25"
+Id: "3826803f-4d50-47ed-8c7d-ef3cf441d61a"
+
+
+[$hoffman.kunze.1971]
+Resource:
+. title: "Linear Algebra"
+. author:
+  . "Kenneth Hoffman"
+  . "Ray Kunze"
+. edition: "2nd"
+. publisher: "Prentice-Hall, Englewood Cliffs, NJ"
+. year: "1971"
+Id: "130a36fb-2d51-4ce4-bd47-c189a221c87e"
+
+
+[$jech.2003]
+Resource:
+. title: "Set Theory"
+. author: "Thomas Jech"
+. edition: "3rd Millennium Edition, Revised and Expanded"
+. publisher: "Springer-Verlag, Berlin"
+. year: "2003"
+. description: "Springer Monographs in Mathematics"
+Id: "3a80f01e-7c64-483b-894f-15b99a57aad9"
+
+
+[$kunen.1980]
+Resource:
+. title: "Set Theory: An Introduction to Independence Proofs"
+. author: "Kenneth Kunen"
+. publisher: "North-Holland, Amsterdam"
+. year: "1980"
+. description: "Studies in Logic and the Foundations of Mathematics 102"
+Id: "0d9d045d-d720-4218-b021-92972eaefffd"
+
+
+[$landau.1960]
+Resource:
+. title: "Foundations of Analysis: The Arithmetic of Whole, Rational, Irrational
+          and Complex Numbers"
+. author: "Edmund Landau"
+. edition: "3rd"
+. publisher: "AMS Chelsea Publishing, Providence, RI"
+. year: "1960"
+. description: "Translated by F. Steinhardt."
+Id: "691b2b9b-ef59-48ba-9e7a-f08c99df8342"
+
+
+[$lang.2002]
+Resource:
+. title: "Algebra"
+. author: "Serge Lang"
+. edition: "Revised 3rd"
+. publisher: "Springer-Verlag, New York"
+. year: "2002"
+. description: "Graduate Texts in Mathematics 211"
+Id: "3b7ee407-afa5-4491-bc76-08b04a3acb28"
+
+
+[$rudin.1976]
+Resource:
+. title: "Principles of Mathematical Analysis"
+. author: "Walter Rudin"
+. edition: "3rd"
+. publisher: "McGraw-Hill, New York"
+. year: "1976"
+. description: "International Series in Pure and Applied Mathematics"
+Id: "51b409c3-90ae-4bc1-aa80-60634b916a9b"
+
+
+[$rudin.1987]
+Resource:
+. title: "Real and Complex Analysis"
+. author: "Walter Rudin"
+. edition: "3rd"
+. publisher: "McGraw-Hill, New York"
+. year: "1987"
+Id: "ef160307-3def-45b0-8b1a-21cef03444c1"
+
+
+[$stein.shakarchi.2005]
+Resource:
+. title: "Real Analysis: Measure Theory, Integration, and Hilbert Spaces"
+. author:
+  . "Elias M. Stein"
+  . "Rami Shakarchi"
+. publisher: "Princeton University Press, Princeton, NJ"
+. year: "2005"
+. description: "Princeton Lectures in Analysis III"
+Id: "6a8fb6c0-8e55-42e2-8a37-f5bcad352cc4"
