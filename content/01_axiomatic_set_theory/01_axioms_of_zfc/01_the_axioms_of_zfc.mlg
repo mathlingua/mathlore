@@ -31,7 +31,7 @@ Appendix:
 . called: "Axiom of Extensionality"
 . description: "Two sets are equal if and only if they have the same elements."
 . references:
-  . $enderton.1977:chapter{2}
+  . $enderton.1977
 Id: "4609530c-93cb-4d14-a76a-7ebd4dedcfe6"
 
 

@@ -199,3 +199,31 @@ Resource:
 . year: "2005"
 . description: "Princeton Lectures in Analysis III"
 Id: "6a8fb6c0-8e55-42e2-8a37-f5bcad352cc4"
+
+
+[$enderton.logic]
+Resource:
+. title: "A Mathematical Introduction to Logic"
+. author: "Herbert B. Enderton"
+. edition: "2nd"
+. publisher: "Academic Press"
+. year: "2001"
+Id: "3066545b-672e-43d0-8539-a89e1cd1d693"
+
+
+[$enderton.set.theory]
+Resource:
+. title: "Elements of Set Theory"
+. author: "Herbert B. Enderton"
+. publisher: "Academic Press"
+. year: "1977"
+Id: "68cd5d42-ea22-4b43-b1a1-e90c6b3625b2"
+
+
+[$halmos.set.theory]
+Resource:
+. title: "Naive Set Theory"
+. author: "Paul R. Halmos"
+. publisher: "D. Van Nostrand Company"
+. year: "1960"
+Id: "d364201b-d3b5-4aa2-8da2-73fc4c7635ea"
