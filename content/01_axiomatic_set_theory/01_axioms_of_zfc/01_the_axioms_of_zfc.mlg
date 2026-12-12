@@ -169,12 +169,22 @@ Appendix:
 Id: "ec199f6c-3917-43b9-ad90-82255bebb9cd"
 
 
-[\formula]
-Declares: varphi(x_[i := 1...n]) is \\statement
+[\set.theory.formula]
+Declares: varphi(x_[i := 1...n]) ::= y_
+specifies:
+. x_[i := 1...n] is \set
+. y_ is \\statement
 Appendix:
 . called: "formula"
 Id: "3b3b7992-cae5-43dc-ba8e-e9fae7c51931"
 
+
+Theorem:
+given: f(x_, y_, z_[i := 1...n]) is \set.theory.formula
+then:
+. forAll: x, y, z is \set
+  then: f(x, y, z) \.or./ f(x, y, z)
+Id: "34c8a557-1267-43ff-961e-1a49614fcb55"
 
 
 Text: "**Axiom 1.5 (Axiom Schema of Separation / Specification).** *For every
