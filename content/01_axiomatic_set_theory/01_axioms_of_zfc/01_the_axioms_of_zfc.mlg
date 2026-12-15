@@ -179,12 +179,16 @@ Appendix:
 Id: "3b3b7992-cae5-43dc-ba8e-e9fae7c51931"
 
 
-Theorem:
-given: f(x_, y_, z_[i_ := 1...n]) is \set.theory.formula
-then:
-. forAll: x, y, z is \set
-  then: f(x, y, z) \.or./ f(x, y, z)
-Id: "34c8a557-1267-43ff-961e-1a49614fcb55"
+[x \.free.in./ P]
+States:
+when:
+. x is \\symbol
+. P is \\symbolicForm
+that:
+. not: x freshFor P
+Appendix:
+. written: "x? \textrm{ free in } P?"
+Id: "9a000dfe-6e9b-43f3-bc1a-1c3ea31e5943"
 
 
 [\axiom.of.separability]
@@ -196,6 +200,7 @@ given:
 then:
 . exists: B is \set
   suchThat:
+  . \\symbol:for{B} \.free.in./ \\symbolicForm:of{varphi}
   . let: x is \set
     then:
     . (.x "in"? B.) \.iff./ ((.x "in"? A.) \.and./ varphi(x, p[1...n]))
