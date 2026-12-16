@@ -2,6 +2,117 @@ Title: "Elementary Set Operations"
 Id: "0595b948-3754-4e0a-b60a-238419e05ccb"
 
 
+[\set.of.sets:from{X[i_ := 1...n]}]
+Defines: Y is \(nonempty)::set.of.sets
+when: X... is \set
+expresses:
+. let: X' is \set
+  then:
+  . have: X' "in" Y
+    iff:
+    . exists: j is \\index
+      suchThat: X' = X[j]
+Appendix:
+. written: "\left \{ X? \right \}"
+Id: "e8fefd61-a5b7-4e46-a5f0-bab7986f2bd4"
+
+
+
+
+[\set.of.sets]
+Declares: X is \set
+satisfies:
+. piecewise:
+  if: X != \empty.set
+  then:
+  . forAll: Y "in" X
+    then: Y is? \set
+  else:
+  . X = \empty.set
+Enables:
+. capability: x_ "in" X :-> x_ is \set
+Appendix:
+. called: "set of sets"
+Id: "25dfcd8d-d6b1-4994-9b79-189da254841d"
+
+
+[\set.intersection:over{Fc}]
+Defines: Ic is \set
+when: Fc is \(nonempty)::set.of.sets
+expresses:
+. let: A0 "in" Fc
+  then:
+  . Ic := {X_ : X_ "in" A0 | \\forAll{A "in" Fc}:then{X "in" A}}
+Appendix:
+. written: "\displaystyle \bigcap_{X \in Fc?} X"
+. called: "intersection over the family $Fc?$"
+Id: "bea26cc0-12ce-482e-8d52-43278d3439e1"
+
+
+[A \.set.intersect.by.family./ B]
+Defines: C := \set.intersection:over{\set.of.sets:from{A, B}}
+when: A, B is \set
+Appendix:
+. called: "intersection of family $\{A?, B?\}$"
+. written: "\displaystyle \bigcap_{X \in \left \{ A?, B? \right\}} X"
+Id: "4172bf4a-f612-40b8-b7e2-fbcc3ffcfe88"
+
+
+[A \.direct.set.intersect./ B]
+Defines: C := \set@{C_ : C_ "in" A | C_ "in"? B}
+when: A, B is \set
+Appendix:
+. called: "intersection of $A?$ and $B?$"
+. written: "A? \cap B?"
+Id: "820431fb-9bbd-44a3-9975-127de3e4b1f2"
+
+
+[A \.cap./ B]
+Equivalent:
+when: A, B is \set
+to:
+. A \.set.intersect.by.family./ B
+. A \.direct.set.intersect./ B
+Appendix:
+. called: "$A?$ intersect $B?$"
+. written: "A? \cap B?"
+Id: "2951892a-45eb-4582-abbf-78d119c68a73"
+
+
+[A \.set.difference./ B]
+Defines: C := \set@{c_ : c_ "in" A | c_ \.not.in./ B}
+when: A, B is \set
+Appendix:
+. called:
+  . "set difference of $A?$ and $B?$"
+  . "relative complement of $A?$ and $B?$"
+. written: "A? \setminus B?"
+Id: "7525f4f3-fa34-483a-bb86-0cb5c4523bf9"
+
+
+[A \.set.union./ B]
+Defines: C := \set@{c_ : c_ "in" U | (.c_ "in"? A.) \.and./ (.c_ "in"? B.)}
+using: U is \set
+when: A, B is \set
+assuming:
+. A \:subset?:/ U
+. B \:subset?:/ U
+Appendix:
+. called: "union of $A?$ and $B?$"
+. written: "A? \cup B?"
+Id: "be6bfc8b-5cae-47dc-8cb3-2531c5611514"
+
+
+[A \.symmetric.difference./ B]
+Defines: C := (A \.set.difference./ B) \.set.union./ (B \.set.difference./ A)
+when: A, B is \set
+Appendix:
+. called: "symmetric difference of $A?$ and $B?$"
+. written: "A? \triangle B?"
+Id: "ee2830ab-396f-43a5-9834-7e8e7f2b9d62"
+
+
+
 Text: "**Definition 1.13 (Intersection, Relative Complement, and Symmetric
        Difference).** *Let $A, B$ be sets and let $\mathcal{F}$ be a nonempty
        set of sets.*

@@ -54,6 +54,8 @@ Writing:
 . "Chi :~> \Chi"
 . "Psi :~> \Psi"
 . "Omega :~> \Omega"
+. "Fc :~> \mathcal{F}"
+. "Ic :~> \mathcal{I}"
 . "Xb :~> \mathbb{X}"
 . "Nb :~> \mathbb{N}"
 . "Zb :~> \mathbb{Z}"

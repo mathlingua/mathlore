@@ -130,6 +130,14 @@ Appendix:
 Id: "96908ddf-5fc5-455d-9cfd-eaf0fd6ada38"
 
 
+[\(nonempty)::set]
+Refines: X
+satisfies: X != \empty.set
+Appendix:
+. adjective: "nonempty"
+Id: "0bcf1d5c-7714-44f3-8829-fed0b7ecad00"
+
+
 [\axiom.of.pairing]
 Axiom:
 given: A, B is \set
