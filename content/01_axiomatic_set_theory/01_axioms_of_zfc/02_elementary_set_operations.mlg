@@ -33,7 +33,24 @@ Enables:
 . capability: x_ "in" X :-> x_ is \set
 Appendix:
 . called: "set of sets"
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4-5}
 Id: "25dfcd8d-d6b1-4994-9b79-189da254841d"
+
+
+[\set.union:over{Fc}]
+Defines: Ic is \set
+when: Fc is \(nonempty)::set.of.sets
+expresses:
+. Ic := {X_ : X_ is \\anything | \\exists{A "in" Fc}:suchThat{X_ "in"? A}}
+Appendix:
+. written: "\displaystyle \bigcup_{X \in Fc?} X"
+. called: "union over the family $Fc?$"
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4-5}
+Id: "06cec803-0242-46a2-b319-03fcf770165a"
 
 
 [\set.intersection:over{Fc}]
@@ -46,6 +63,9 @@ expresses:
 Appendix:
 . written: "\displaystyle \bigcap_{X \in Fc?} X"
 . called: "intersection over the family $Fc?$"
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4-5}
 Id: "bea26cc0-12ce-482e-8d52-43278d3439e1"
 
 
@@ -55,15 +75,21 @@ when: A, B is \set
 Appendix:
 . called: "intersection of family $\{A?, B?\}$"
 . written: "\displaystyle \bigcap_{X \in \left \{ A?, B? \right\}} X"
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4-5}
 Id: "4172bf4a-f612-40b8-b7e2-fbcc3ffcfe88"
 
 
-[A \.direct.set.intersect./ B]
+[A \.set.intersect./ B]
 Defines: C := \set@{C_ : C_ "in" A | C_ "in"? B}
 when: A, B is \set
 Appendix:
 . called: "intersection of $A?$ and $B?$"
 . written: "A? \cap B?"
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4-5}
 Id: "820431fb-9bbd-44a3-9975-127de3e4b1f2"
 
 
@@ -72,14 +98,17 @@ Equivalent:
 when: A, B is \set
 to:
 . A \.set.intersect.by.family./ B
-. A \.direct.set.intersect./ B
+. A \.set.intersect./ B
 Appendix:
 . called: "$A?$ intersect $B?$"
 . written: "A? \cap B?"
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4-5}
 Id: "2951892a-45eb-4582-abbf-78d119c68a73"
 
 
-[A \.set.difference./ B]
+[A \.set.minus./ B]
 Defines: C := \set@{c_ : c_ "in" A | c_ \.not.in./ B}
 when: A, B is \set
 Appendix:
@@ -87,6 +116,9 @@ Appendix:
   . "set difference of $A?$ and $B?$"
   . "relative complement of $A?$ and $B?$"
 . written: "A? \setminus B?"
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4-5}
 Id: "7525f4f3-fa34-483a-bb86-0cb5c4523bf9"
 
 
@@ -100,36 +132,71 @@ assuming:
 Appendix:
 . called: "union of $A?$ and $B?$"
 . written: "A? \cup B?"
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4-5}
 Id: "be6bfc8b-5cae-47dc-8cb3-2531c5611514"
 
 
 [A \.symmetric.difference./ B]
-Defines: C := (A \.set.difference./ B) \.set.union./ (B \.set.difference./ A)
+Defines: C := (A \.set.minus./ B) \.set.union./ (B \.set.minus./ A)
 when: A, B is \set
 Appendix:
 . called: "symmetric difference of $A?$ and $B?$"
 . written: "A? \triangle B?"
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4-5}
 Id: "ee2830ab-396f-43a5-9834-7e8e7f2b9d62"
 
 
+[A \.disjoint.from./ B]
+States:
+when: A, B is \set
+that: (.A \.set.intersect./ B.) = \empty.set
+Appendix:
+. called: "$A?$ is disjoint from $B?$"
+. written: "A? \cap B? = \emptyset"
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4-5}
+Id: "de0074dd-53da-4728-9397-ec20b52471f6"
 
-Text: "**Definition 1.13 (Intersection, Relative Complement, and Symmetric
-       Difference).** *Let $A, B$ be sets and let $\mathcal{F}$ be a nonempty
-       set of sets.*
 
-       1. *The **intersection** of $\mathcal{F}$ is
-          $\bigcap \mathcal{F} := \{x \in A_0 : \forall A \in \mathcal{F}\,(x \in A)\}$
-          for any fixed $A_0 \in \mathcal{F}$ (independent of $A_0$ by
-          Extensionality). For two sets,
-          $A \cap B := \bigcap \{A, B\} = \{x \in A : x \in B\}$.*
-       2. *The **relative complement** (set difference) of $B$ in $A$ is
-          $A \setminus B := \{x \in A : x \notin B\}$.*
-       3. *The **symmetric difference** of $A$ and $B$ is
-          $A \triangle B := (A \setminus B) \cup (B \setminus A)$.*
-       4. *Two sets $A$ and $B$ are **disjoint** if $A \cap B = \emptyset$.*
+[\distributivity.law.for.sets]
+Theorem:
+given: A, B, C is \set
+then:
+. A \.set.intersect./ (B \.set.union./ C) = (A \.set.intersect./ B) \.set.union./ (A \.set.intersect./ C)
+. A \.set.union./ (B \.set.intersect./ C) = (A \.set.union./ B) \.set.intersect./ (A \.set.union./ C)
+Appendix:
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{5}
+Id: "1a424923-8a82-4352-9f8f-0a185426fc5a"
 
-       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §§4–5]."
-Id: "b97fb8f2-5b3c-419b-8010-0102c8782716"
+
+[\de.morgans.laws]
+Theorem:
+given: A, B, C is \set
+then:
+. A \.set.minus./ (B \.set.union./ C) = (A \.set.minus./ B) \.set.intersect./ (A \.set.minus./ C)
+. A \.set.minus./ (B \.set.intersect./ C) = (A \.set.minus./ B) \.set.union./ (A \.set.minus./ C)
+Appendix:
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{5}
+Id: "4f6fedb7-0deb-4998-b5ed-d5f1aa1060f8"
+
+
+--[\generalized.de.morgans.laws]
+--Theorem:
+--given:
+--. C is \set
+--. Fc is \(nonempty)::set.of.sets
+--then:
+--. (.C \.set.minus./ \set.union:over{Fc}.) = \set.intersection:over{\(nonempty)::set.of.sets@{X_ : X_ is \set | X_ = X_}}
+--Id: "cad2c559-ddb8-4115-8887-2585b10ff998"
 
 
 Text: "**Proposition 1.14 (Boolean Algebra Laws and De Morgan's Laws).** *For
@@ -149,3 +216,11 @@ Text: "**Proposition 1.14 (Boolean Algebra Laws and De Morgan's Laws).** *For
 
        *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §5]."
 Id: "87d18dec-62a3-4eb2-88f5-f191d33554fb"
+
+
+[\powerset:of{X}]
+Defines: Pc := \set.of.sets@{Y_ : Y_ is \set | Y_ \:subset?:/ X}
+when: X is \set
+Appendix:
+. written: "\mathcal{P}(X?)"
+Id: "8e2d2dd1-2fa1-4876-930a-c1c463583a4b"
