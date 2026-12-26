@@ -126,7 +126,7 @@ Id: "7525f4f3-fa34-483a-bb86-0cb5c4523bf9"
 Defines: C := \set@{c_ : c_ "in" U | (.c_ "in"? A.) \.and./ (.c_ "in"? B.)}
 using: U is \set
 when: A, B is \set
-assuming:
+where:
 . A \:subset?:/ U
 . B \:subset?:/ U
 Appendix:
@@ -180,9 +180,13 @@ Id: "1a424923-8a82-4352-9f8f-0a185426fc5a"
 Theorem:
 given: A, B, C is \set
 then:
-. A \.set.minus./ (B \.set.union./ C) = (A \.set.minus./ B) \.set.intersect./ (A \.set.minus./ C)
-. A \.set.minus./ (B \.set.intersect./ C) = (A \.set.minus./ B) \.set.union./ (A \.set.minus./ C)
+. A - (B \.cup./ C) = (A - B) \.cap./ (A - C)
+. A - (B \.cap./ C) = (A - B) \.cup./ (A - C)
 Appendix:
+. aliases:
+  . alias: A - B :=> A \.set.minus./ B
+  . alias: A \.cup./ B :=> A \.set.union./ B
+  . alias: A \.cap./ B :=> A \.set.intersect./ B
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{5}
