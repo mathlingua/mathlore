@@ -4,7 +4,7 @@ Id: "0595b948-3754-4e0a-b60a-238419e05ccb"
 
 [\set.of.sets:from{X[i_ := 1...n]}]
 Defines: Y is \(nonempty)::set.of.sets
-when: X... is \set
+when: X... is? \set
 expresses:
 . let: X' is \set
   then:
@@ -41,7 +41,7 @@ Id: "25dfcd8d-d6b1-4994-9b79-189da254841d"
 
 [\set.union:over{Fc}]
 Defines: Ic is \set
-when: Fc is \(nonempty)::set.of.sets
+when: Fc is? \(nonempty)::set.of.sets
 expresses:
 . Ic := {X_ : X_ is \\anything | \\exists{A "in" Fc}:suchThat{X_ "in"? A}}
 Appendix:
@@ -55,7 +55,7 @@ Id: "06cec803-0242-46a2-b319-03fcf770165a"
 
 [\set.intersection:over{Fc}]
 Defines: Ic is \set
-when: Fc is \(nonempty)::set.of.sets
+when: Fc is? \(nonempty)::set.of.sets
 expresses:
 . let: A0 "in" Fc
   then:
@@ -71,7 +71,7 @@ Id: "bea26cc0-12ce-482e-8d52-43278d3439e1"
 
 [A \.set.intersect.by.family./ B]
 Defines: C := \set.intersection:over{\set.of.sets:from{A, B}}
-when: A, B is \set
+when: A, B is? \set
 Appendix:
 . called: "intersection of family $\{A?, B?\}$"
 . written: "\displaystyle \bigcap_{X \in \left \{ A?, B? \right\}} X"
@@ -83,7 +83,7 @@ Id: "4172bf4a-f612-40b8-b7e2-fbcc3ffcfe88"
 
 [A \.set.intersect./ B]
 Defines: C := \set@{C_ : C_ "in" A | C_ "in"? B}
-when: A, B is \set
+when: A, B is? \set
 Appendix:
 . called: "intersection of $A?$ and $B?$"
 . written: "A? \cap B?"
@@ -95,7 +95,7 @@ Id: "820431fb-9bbd-44a3-9975-127de3e4b1f2"
 
 [A \.cap./ B]
 Equivalent:
-when: A, B is \set
+when: A, B is? \set
 to:
 . A \.set.intersect.by.family./ B
 . A \.set.intersect./ B
@@ -110,7 +110,7 @@ Id: "2951892a-45eb-4582-abbf-78d119c68a73"
 
 [A \.set.minus./ B]
 Defines: C := \set@{c_ : c_ "in" A | c_ \.not.in./ B}
-when: A, B is \set
+when: A, B is? \set
 Appendix:
 . called:
   . "set difference of $A?$ and $B?$"
@@ -123,12 +123,14 @@ Id: "7525f4f3-fa34-483a-bb86-0cb5c4523bf9"
 
 
 [A \.set.union./ B]
-Defines: C := \set@{c_ : c_ "in" U | (.c_ "in"? A.) \.and./ (.c_ "in"? B.)}
-using: U is \set
-when: A, B is \set
-where:
-. A \:subset?:/ U
-. B \:subset?:/ U
+Defines: C is \set
+when: A, B is? \set
+expresses:
+. forArbitrary: U is \set
+  where:
+  . A \:subset?:/ U
+  . B \:subset?:/ U
+  then: C = \set@{c_ : c_ "in" U | (.c_ "in"? A.) \.or./ (.c_ "in"? B.)}
 Appendix:
 . called: "union of $A?$ and $B?$"
 . written: "A? \cup B?"
@@ -140,7 +142,7 @@ Id: "be6bfc8b-5cae-47dc-8cb3-2531c5611514"
 
 [A \.symmetric.difference./ B]
 Defines: C := (A \.set.minus./ B) \.set.union./ (B \.set.minus./ A)
-when: A, B is \set
+when: A, B is? \set
 Appendix:
 . called: "symmetric difference of $A?$ and $B?$"
 . written: "A? \triangle B?"
@@ -152,7 +154,7 @@ Id: "ee2830ab-396f-43a5-9834-7e8e7f2b9d62"
 
 [A \.disjoint.from./ B]
 States:
-when: A, B is \set
+when: A, B is? \set
 that: (.A \.set.intersect./ B.) = \empty.set
 Appendix:
 . called: "$A?$ is disjoint from $B?$"
@@ -224,7 +226,7 @@ Id: "87d18dec-62a3-4eb2-88f5-f191d33554fb"
 
 [\powerset:of{X}]
 Defines: Pc := \set.of.sets@{Y_ : Y_ is \set | Y_ \:subset?:/ X}
-when: X is \set
+when: X is? \set
 Appendix:
 . written: "\mathcal{P}(X?)"
 Id: "8e2d2dd1-2fa1-4876-930a-c1c463583a4b"

@@ -4,7 +4,7 @@ Id: "b1e69d90-0929-4dd8-8712-161fcd61704d"
 
 [\set.ordered.pair:of{a, b}]
 Defines: P := \set.of.sets:from{\set.of.sets:from{a}, \set.of.sets:from{a, b}}
-when: a, b is \set
+when: a, b is? \set
 Appendix:
 . called: "Kuratowski ordered pair"
 . written: "\left ( a?, b? \right )"

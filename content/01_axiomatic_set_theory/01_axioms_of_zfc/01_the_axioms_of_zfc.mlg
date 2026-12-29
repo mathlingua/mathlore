@@ -22,8 +22,8 @@ Id: "a0759217-e1f6-412c-982a-0038cd17a3a1"
 [x \.not.in./ X]
 States:
 when:
-. x is \\anything
-. X is \set
+. x is? \\anything
+. X is? \set
 that:
 . not: x "in"? X
 Appendix:
@@ -54,7 +54,7 @@ Id: "4609530c-93cb-4d14-a76a-7ebd4dedcfe6"
 
 [A \:subset:/ B]
 Declares: A is \set
-when: B is \set
+when: B is? \set
 satisfies:
 . forAll: X "in" A
   then: X "in"? B
@@ -71,7 +71,7 @@ Id: "2b2b89a1-d106-4377-ae48-14c704063e5e"
 
 [A \:(proper)::subset:/ B]
 Refines: A
-when: B is \set
+when: B is? \set
 specifies: A \:subset:/ B
 satisfies: A != B
 Appendix:
@@ -157,7 +157,7 @@ Id: "7eee4c0e-eb87-4d8b-97b1-4a24fdd76388"
 
 [\set.pair:of{A, B}]
 Defines: C is \set
-when: A, B is \set
+when: A, B is? \set
 expresses:
 . forAll: X "in" C
   then:
@@ -170,7 +170,7 @@ Id: "4489f4a7-20b8-4012-8a93-e51fa7f0be49"
 
 [\set.singleton:of{A}]
 Defines: C := \set.pair:of{A, A}
-when: A is \set
+when: A is? \set
 Appendix:
 . called: "Single set of $A?$"
 . written: "\left \{ A? \right \}"
@@ -190,8 +190,8 @@ Id: "3b3b7992-cae5-43dc-ba8e-e9fae7c51931"
 [x \.free.in./ P]
 States:
 when:
-. x is \\symbol
-. P is \\symbolicForm
+. x is? \\symbol
+. P is? \\symbolicForm
 that:
 . not: x freshFor P
 Appendix:
@@ -223,9 +223,9 @@ Id: "374af823-563a-45aa-a867-b4a3733747aa"
 [\set:from{A, p[i_ := 1...n]}:satisfies{varphi(x_, p_[i_1 := 1...n])}]
 Defines: X := \set@{x_ : x_ "in" A | varphi(x, p[1...n])}
 when:
-. A is \set
-. p[1...n] is \set
-. varphi is \set.theory.formula
+. A is? \set
+. p[1...n] is? \set
+. varphi is? \set.theory.formula
 Appendix:
 . written: "\left \{ x? \in A? : varphi? \right \}"
 . description: "By the {:\axiom.of.separability:} this set exists and
