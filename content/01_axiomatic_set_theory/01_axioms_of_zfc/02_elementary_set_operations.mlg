@@ -8,15 +8,13 @@ when: X... is? \set
 expresses:
 . let: X' is \set
   then:
-  . have: X' "in" Y
+  . have: X' "in"? Y
     iff:
     . exists: j is \\index
       suchThat: X' = X[j]
 Appendix:
 . written: "\left \{ X? \right \}"
 Id: "e8fefd61-a5b7-4e46-a5f0-bab7986f2bd4"
-
-
 
 
 [\set.of.sets]
@@ -57,9 +55,9 @@ Id: "06cec803-0242-46a2-b319-03fcf770165a"
 Defines: Ic is \set
 when: Fc is? \(nonempty)::set.of.sets
 expresses:
-. let: A0 "in" Fc
+. forArbitrary: A0 "in" Fc
   then:
-  . Ic := {X_ : X_ "in" A0 | \\forAll{A "in" Fc}:then{X "in" A}}
+  . Ic := {X_ : X_ "in" A0 | \\forAll{A "in" Fc}:then{X_ "in"? A}}
 Appendix:
 . written: "\displaystyle \bigcap_{X \in Fc?} X"
 . called: "intersection over the family $Fc?$"
