@@ -8,6 +8,16 @@ when: a, b is? \set
 Appendix:
 . called: "Kuratowski ordered pair"
 . written: "\left ( a?, b? \right )"
+. description: "By the {:\axiom.of.extensionality:}, an unordered pair
+                $\{a, b\}$ forgets the order in which its members are listed:
+                $\{a, b\} = \{b, a\}$. Yet much of mathematics depends on
+                keeping track of which entry comes first and which comes
+                second—for instance, to tell the two coordinates of a point
+                apart or to distinguish an input from an output. Remarkably, no
+                new primitive notion is needed to capture order: following
+                Kazimierz Kuratowski (1921), we encode the *ordered pair*
+                $(a, b)$ purely as a set of sets, $\{\{a\}, \{a, b\}\}$, using
+                the singleton $\{a\}$ to single out the first component."
 . references:
   . $enderton.1977:chapter{3}
   . $halmos.1960:section{6}
@@ -19,17 +29,21 @@ Theorem:
 given: a, b, c, d is \set
 then:
 . (.\set.ordered.pair:of{a, b} = \set.ordered.pair:of{c, d}.) \.iff./ (.a = c \.and./ b = d.)
-Proof: """
-  The reverse implication is immediate. Conversely, suppose
-  $\{\{a\}, \{a, b\}\} = \{\{c\}, \{c, d\}\}$. If $a = b$, then
-  $\{\{a\}\} = \{\{c\}, \{c, d\}\}$, forcing $\{c\} = \{c, d\} = \{a\}$ and
-  hence $a = b = c = d$. If $a \neq b$, then $\{a\}$ is the unique
-  singleton in the set, so $\{a\} = \{c\}$ (hence $a = c$) and the
-  remaining doubletons must coincide: $\{a, b\} = \{c, d\} = \{a, d\}$,
-  forcing $b = d$.
-"""
+Proof: """The reverse implication is immediate. Conversely, suppose
+          $\{\{a\}, \{a, b\}\} = \{\{c\}, \{c, d\}\}$. If $a = b$, then
+          $\{\{a\}\} = \{\{c\}, \{c, d\}\}$, forcing $\{c\} = \{c, d\} = \{a\}$
+          and hence $a = b = c = d$. If $a \neq b$, then $\{a\}$ is the unique
+          singleton in the set, so $\{a\} = \{c\}$ (hence $a = c$) and the
+          remaining doubletons must coincide: $\{a, b\} = \{c, d\} = \{a, d\}$,
+          forcing $b = d$."""
 Appendix:
 . called: "Characteristic Property of Ordered Pairs"
+. description: "Kuratowski's specific nesting of braces is merely set-theoretic
+                scaffolding; once we verify that it faithfully remembers both
+                entries and their order, we will never need to unpack
+                $\{\{a\}, \{a, b\}\}$ again. The next theorem establishes this
+                defining property: two ordered pairs are equal if and only if
+                their first entries coincide and their second entries coincide."
 . references:
   . $enderton.1977:chapter{3}
   . $halmos.1960:section{6}

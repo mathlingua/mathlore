@@ -11,6 +11,15 @@ that:
 Appendix:
 . called: "$P?$ implies $Q?$"
 . written: "P? \Rightarrow Q?"
+. description: "Before we can state the axioms of set theory or carry out
+                rigorous proofs, we need a precise language for combining
+                mathematical statements—assertions that are either true or
+                false. The cornerstone of mathematical reasoning is the
+                conditional statement, or implication: $P \Rightarrow Q$ asserts
+                that whenever $P$ holds, $Q$ must hold as well. Note that an
+                implication makes no claim about $Q$ when $P$ fails; the only
+                way $P \Rightarrow Q$ can be false is if $P$ is true while $Q$
+                is false."
 . references:
   . $enderton.logic:page{17}
 Id: "dc7e213d-76c2-43d7-acf1-c5978daaab33"
@@ -27,6 +36,13 @@ Appendix:
   . "$P?$ if and only if $Q?$"
   . "$P?$ iff $Q?$"
 . written: "P? \iff Q?"
+. description: "Implication is inherently one-directional: knowing that
+                $P \Rightarrow Q$ tells us nothing about whether $Q$ in turn
+                forces $P$. When two statements do imply each other, they always
+                stand or fall together. We express this mutual implication with
+                the biconditional $P \iff Q$ (read \"$P$ if and only if $Q$\"),
+                which is the standard way to state that two conditions are
+                logically equivalent."
 . references:
   . $enderton.logic:page{17}
 Id: "96440ac7-3331-4467-a7ac-593dbca0761b"
@@ -42,6 +58,11 @@ that:
 Appendix:
 . called: "$P?$ and $Q?$"
 . written: "P? \land Q?"
+. description: "Mathematical hypotheses and definitions rarely consist of a
+                single condition; more often, several requirements must be
+                satisfied at once. Conjunction joins two statements $P$ and $Q$
+                into the single statement $P \land Q$, which holds precisely
+                when both $P$ and $Q$ are true simultaneously."
 . references:
   . $enderton.logic:page{17}
 Id: "e024d041-fcf1-476e-b29e-b75d88b04fa8"
@@ -57,6 +78,12 @@ that:
 Appendix:
 . called: "$P?$ or $Q?$"
 . written: "P? \lor Q?"
+. description: "Whereas conjunction requires both statements to hold, we often
+                need to assert only that at least one of two possibilities
+                occurs. Disjunction, written $P \lor Q$, captures this idea. In
+                mathematics, \"or\" is always understood in the inclusive sense:
+                $P \lor Q$ holds whenever $P$ is true, $Q$ is true, or both are
+                true at the same time."
 . references:
   . $enderton.logic:page{17}
 Id: "f401f869-7009-411a-bc01-9a76ffa07901"
@@ -70,6 +97,10 @@ that:
 Appendix:
 . called: "not $P?$"
 . written: "\neg P+?"
+. description: "Alongside binary connectives that join two statements, we need a
+                unary operation that denies a single one. Negation transforms a
+                statement $P$ into its opposite $\neg P$, which holds precisely
+                when $P$ fails to hold."
 . references:
   . $enderton.logic:page{17}
 Id: "c28b5247-41fe-455b-80df-261056c1eb02"
@@ -82,6 +113,14 @@ that: (P \.or./ Q) \.and./ \not{P \.and./ Q}
 Appendix:
 . called: "$P?$ xor $Q?$"
 . written: "P? \text{ xor } Q?"
+. description: "With conjunction, disjunction, and negation in hand, we can
+                express more specialized connectives by combining the ones we
+                already have rather than taking them as new primitives. Although
+                ordinary mathematical disjunction $P \lor Q$ allows both
+                statements to be true, there are occasions when we want to
+                insist that strictly one of the two holds—either $P$ or $Q$, but
+                not both. This exclusive disjunction is expressed directly as
+                $(P \lor Q) \land \neg(P \land Q)$."
 . references:
   . $enderton.logic:page{17}
 Id: "1c7bc638-0db8-416f-a0d0-f5c0d7d92842"
@@ -94,6 +133,11 @@ that: \not{P \.and./ Q}
 Appendix:
 . called: "$P?$ nand $Q?$"
 . written: "P? \barwedge Q?"
+. description: "Similarly, we sometimes wish to state simply that two conditions
+                are incompatible—that $P$ and $Q$ cannot both hold together.
+                Negating the conjunction $P \land Q$ gives the \"nand\"
+                connective (often called the Sheffer stroke), written
+                $P \barwedge Q$."
 . references:
   . $enderton.logic:page{17}
 Id: "ac552ed6-48a1-4639-940a-9d9a291c76e4"
@@ -106,6 +150,11 @@ that: \not{P \.or./ Q}
 Appendix:
 . called: "$P?$ nor $Q?$"
 . written: "P? \downarrow Q?"
+. description: "The natural counterpart to asserting \"not both\" is asserting
+                \"neither\": that both $P$ and $Q$ fail. Negating the
+                disjunction $P \lor Q$ produces the \"nor\" connective (also
+                known as the Peirce arrow), written $P \downarrow Q$, which
+                holds precisely when neither $P$ nor $Q$ is true."
 . references:
   . $enderton.logic:page{17}
 Id: "a16193ad-6084-494c-afd2-b4f7c6a70a7d"
@@ -116,6 +165,12 @@ given: P is \\statement
 then: \not{\not{P}} \.iff./ P
 Appendix:
 . called: "Law of Double Negation"
+. description: "Having assembled our basic logical vocabulary, we pause to
+                record two fundamental equivalences that govern how negation
+                interacts with statements and that we will use constantly in
+                proofs. First, because negation simply reverses whether a
+                statement holds, applying it twice brings us back to the
+                original statement."
 . references:
   . $enderton.logic:page{17}
 Id: "eb21571a-d245-427d-a014-d29407d09f9a"
@@ -128,6 +183,13 @@ then:
 . \not{P \.or./ Q} \.iff./ (\not{P} \.and./ \not{Q})
 Appendix:
 . called: "De Morgan's Laws for Logic"
+. description: "Equally indispensable is knowing how to move a negation past a
+                conjunction or a disjunction. To say that $P$ and $Q$ do not
+                both hold is to say that at least one of them fails, while to
+                say that neither holds is to say that both fail individually.
+                These twin dualities—De Morgan's laws—let us rewrite negated
+                compound statements cleanly, and the same structural pattern
+                will reappear throughout the rest of our development."
 . references:
   . $enderton.logic:page{17}
 Id: "e4c6ef38-dd37-448b-a1f5-377df32138ce"

@@ -11,8 +11,14 @@ Enables:
   capability: x_ "in" X :<->: x_ memberOf Y
 Appendix:
 . called: "set"
-. description: "A set is the fundamental entity of ZF set theory with a single
-                operation, set membership, written $x \in X$."
+. description: "With the language of logic in hand, we now turn to the
+                foundation on which the rest of our mathematics will be built:
+                Zermelo–Fraenkel set theory with the Axiom of Choice
+                ($\mathsf{ZFC}$). Rather than defining a *set* in terms of some
+                still simpler concept, axiomatic set theory treats sets as its
+                sole primitive objects, governed by a single undefined binary
+                relation—membership, written $x \in X$—and by the axioms that
+                specify how sets behave."
 . references:
   . $enderton.set.theory:page{17}
   . $halmos.set.theory:page{1}
@@ -28,8 +34,10 @@ that:
 . not: x "in"? X
 Appendix:
 . written: "x? \notin X?"
-. description: "The negation of membership: $x \notin X$ asserts that the set
-                $x$ is not an element of the set $X$."
+. description: "Because we will continually need to express that an object does
+                not belong to a given set, we begin with a compact shorthand for
+                the negation of membership: writing $x \notin X$ simply asserts
+                that $x \in X$ fails to hold."
 Id: "756e0f48-1c0e-4e05-b97a-9c4fcd577603"
 
 
@@ -43,7 +51,13 @@ where:
 then: A = B
 Appendix:
 . called: "Axiom of Extensionality"
-. description: "Two sets are equal if and only if they have the same elements."
+. description: "Before postulating that any particular sets exist, we must
+                establish what it means for two sets to be equal. Our first
+                axiom captures the defining principle of set theory: a set is
+                determined completely and solely by its elements, regardless of
+                how it happens to be described or how its members are presented.
+                If two sets share precisely the same elements, then they are one
+                and the same set."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{1}
@@ -63,6 +77,11 @@ Requires:
 Appendix:
 . called: "$A?$ is a subset of $B?$"
 . written: "A? \subseteq B?"
+. description: "Having pinned down when two sets are identical, the next natural
+                relationship compares two sets when all the elements of one lie
+                inside the other. We say that $A$ is a *subset* of $B$, written
+                $A \subseteq B$, when every member of $A$ is also a member of
+                $B$."
 . properties:
   . reflexive:
     by: \subset.reflexivity
@@ -84,9 +103,12 @@ satisfies: A != B
 Appendix:
 . adjective: "proper"
 . written: "A? \subsetneq B?"
-. description: "Strict containment $A \subsetneq B$: combines subset inclusion
-                with non-equality, guaranteeing the existence of an ambient
-                witness $b \in B \setminus A$."
+. description: "Because $A \subseteq B$ permits $A$ and $B$ to coincide, we
+                often want a sharper relation that rules out equality. Refining
+                subset inclusion by requiring $A \neq B$ gives the notion of a
+                *proper subset*, written $A \subsetneq B$. By the
+                {:\axiom.of.extensionality:}, this guarantees that $B$ contains
+                at least one element that does not belong to $A$."
 . references:
   . $enderton.set.theory:page{5}
   . $halmos.1960:section{1}
@@ -100,6 +122,10 @@ then: A \:subset?:/ A
 Proof: "Every element $x \in A$ trivially satisfies $x \in A$."
 Appendix:
 . called: "Reflexivity of Subset Inclusion"
+. description: "Subset inclusion obeys three elementary structural properties
+                that mirror the behavior of an order relation, and we establish
+                each in turn. First, inclusion is *reflexive*: every set is
+                trivially contained in itself."
 . references:
   . $enderton.set.theory:page{5}
   . $halmos.1960:section{1}
@@ -116,6 +142,11 @@ iff:
 Proof: "This follows from Extensionality."
 Appendix:
 . called: "Antisymmetry of Subset Inclusion"
+. description: "Second, inclusion is *antisymmetric*: two sets are equal if and
+                only if each is a subset of the other. In everyday proofs, this
+                immediate consequence of the {:\axiom.of.extensionality:} is our
+                standard tool for showing $A = B$—one checks $A \subseteq B$ and
+                $B \subseteq A$ separately."
 . references:
   . $enderton.set.theory:page{5}
   . $halmos.1960:section{1}
@@ -129,9 +160,15 @@ where:
 . A \:subset?:/ B
 . B \:subset?:/ C
 then: A \:subset?:/ C
-Proof: "If $x \in A$, then $A \subseteq B$ gives $x \in B$, and $B \subseteq C$ yields $x \in C$."
+Proof: "If $x \in A$, then $A \subseteq B$ gives $x \in B$, and $B \subseteq C$
+        yields $x \in C$."
 Appendix:
 . called: "Transitivity of Subset Inclusion"
+. description: "Third, inclusion is *transitive*: containment chains cleanly
+                from one set to the next, so whenever $A \subseteq B$ and
+                $B \subseteq C$, it follows that $A \subseteq C$. Together with
+                {:\subset.reflexivity:} and {:\subset.antisymmetry:}, this
+                captures the basic mechanics of comparing sets by inclusion."
 . references:
   . $enderton.set.theory:page{5}
   . $halmos.1960:section{1}
@@ -147,7 +184,11 @@ then:
     then: X \.not.in./ E
 Appendix:
 . called: "Axiom of Empty Set"
-. description: "There exists a set with no elements."
+. description: "Everything we have proved so far describes how sets behave
+                *assuming* sets exist, yet nothing so far guarantees that our
+                universe contains even a single set. Our second axiom supplies
+                the simplest conceivable starting point: it asserts the
+                existence of a set with no elements whatsoever."
 . references:
   . $enderton.set.theory:page{17}
   . $halmos.set.theory:page{1}
@@ -164,8 +205,12 @@ expresses:
 Appendix:
 . called: "empty set"
 . written: "\emptyset"
-. description: "Now we define the unique set with no elements as
-                the empty set.  This set is unique by {:\axiom.of.extensionality:}"
+. description: "The {:\axiom.of.empty.set:} guarantees that at least one
+                elementless set exists, and the {:\axiom.of.extensionality:}
+                immediately ensures that it is unique: any two sets with no
+                elements share the same vacuous membership condition and must
+                therefore be identical. This entitles us to speak of *the* empty
+                set and to give it the permanent symbol $\emptyset$."
 . references:
   . $enderton.set.theory:page{17}
   . $halmos.set.theory:page{1}
@@ -177,6 +222,11 @@ Refines: X
 satisfies: X != \empty.set
 Appendix:
 . adjective: "nonempty"
+. description: "With {.\empty.set.} singled out, every set is either empty or
+                contains at least one member. Because many definitions and
+                proofs require choosing an element from a set, it is convenient
+                to distinguish sets that differ from {.\empty.set.} by calling
+                them *nonempty*."
 Id: "0bcf1d5c-7714-44f3-8829-fed0b7ecad00"
 
 
@@ -190,6 +240,12 @@ then:
     then:
     . (.X "in"? P.) \.iff./ (.X = A \.or./ X = B.)
 Appendix:
+. description: "With only the {:\axiom.of.empty.set:} at our disposal, our
+                universe could consist of {.\empty.set.} alone. To build richer
+                sets out of ones we already have, we need a way to gather sets
+                together. The Axiom of Pairing takes the most modest step
+                possible: given any two sets $A$ and $B$, it guarantees the
+                existence of a set whose elements are precisely $A$ and $B$."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{3}
@@ -207,6 +263,11 @@ expresses:
 Appendix:
 . called: "Pair of $A?$ and $B?$"
 . written: "\left \{ A?, B? \right \}"
+. description: "As with the empty set, existence and uniqueness work in tandem:
+                the {:\axiom.of.pairing:} supplies a set containing exactly $A$
+                and $B$, while the {:\axiom.of.extensionality:} ensures that no
+                other set can have the same two members. We denote this uniquely
+                determined unordered pair by $\{A, B\}$."
 Id: "4489f4a7-20b8-4012-8a93-e51fa7f0be49"
 
 
@@ -216,6 +277,14 @@ when: A is? \set
 Appendix:
 . called: "Single set of $A?$"
 . written: "\left \{ A? \right \}"
+. description: "Nothing in the {:\axiom.of.pairing:} requires $A$ and $B$ to be
+                distinct. Choosing $B = A$ yields the pair $\{A, A\}$, whose
+                sole element is $A$ itself; we call this the *singleton* of $A$
+                and write it simply as $\{A\}$. Notice that even this tiny step
+                enlarges our universe: applying it to {.\empty.set.} produces
+                $\{\emptyset\}$, which differs from {.\empty.set.} because
+                $\emptyset \in \{\emptyset\}$ whereas
+                $\emptyset \notin \emptyset$."
 Id: "ec199f6c-3917-43b9-ad90-82255bebb9cd"
 
 
@@ -226,6 +295,13 @@ specifies:
 . y_ is \\statement
 Appendix:
 . called: "formula"
+. description: "Pairing allows us to assemble two sets at a time, but throughout
+                mathematics we constantly need a different kind of construction:
+                starting from an existing set, we want to select precisely those
+                elements that satisfy some stated condition. To formulate an
+                axiom authorizing this kind of selection, we first specify what
+                counts as a *formula* of set theory—a logical statement
+                $\varphi(x_1, \dots, x_n)$ whose inputs are sets."
 Id: "3b3b7992-cae5-43dc-ba8e-e9fae7c51931"
 
 
@@ -238,6 +314,11 @@ that:
 . not: x freshFor P
 Appendix:
 . written: "x? \textrm{ free in } P?"
+. description: "When working with formulas as syntactic expressions, we also
+                need a way to track which symbols occur as unbound variables
+                inside a symbolic form. We say that a symbol $x$ is *free in* a
+                symbolic form $P$ when $x$ is not fresh for $P$—that is, when
+                $x$ genuinely appears as an unbound variable in $P$."
 Id: "9a000dfe-6e9b-43f3-bc1a-1c3ea31e5943"
 
 
@@ -255,6 +336,16 @@ then:
     then:
     . (.x "in"? B.) \.iff./ ((.x "in"? A.) \.and./ varphi(x, p[1...n]))
 Appendix:
+. description: "We are now ready to state the Axiom Schema of Separation (also
+                called Comprehension or Specification). Given an already
+                existing set $A$ and a set-theoretic formula
+                $\varphi(x, p_1, \dots, p_n)$ possibly depending on additional
+                set parameters $p_1, \dots, p_n$, it guarantees the existence of
+                a set $B$ whose elements are precisely those members of $A$ for
+                which $\varphi$ holds. Crucially, Separation only carves a
+                subset out of a *pre-existing* set $A$ rather than conjuring a
+                set from an arbitrary property on its own—a restriction whose
+                necessity will become clear in a moment."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:chapter{1}:section{1.3}
@@ -270,8 +361,13 @@ when:
 . varphi is? \set.theory.formula
 Appendix:
 . written: "\left \{ x? \in A? : varphi? \right \}"
-. description: "By the {:\axiom.of.separability:} this set exists and
-                by the {:\axiom.of.extensionality:} it is unique."
+. description: "For any set $A$ and formula $\varphi(x, p_1, \dots, p_n)$, the
+                {:\axiom.of.separability:} ensures that a set consisting of all
+                $x \in A$ satisfying $\varphi$ exists, and the
+                {:\axiom.of.extensionality:} guarantees that it is unique. We
+                may therefore introduce standard set-builder notation
+                $\{x \in A : \varphi(x, p_1, \dots, p_n)\}$ for this uniquely
+                determined subset of $A$."
 Id: "c138198a-54ea-4ebf-ae9d-a1f5c5578d33"
 
 
@@ -289,7 +385,14 @@ Proof:
    a contradiction."
 Appendix:
 . called: "Russell's Paradox"
-. description: "There does not exist a universal set that contains all other sets."
+. description: "Why did the {:\axiom.of.separability:} insist on selecting
+                elements from an already given set $A$, rather than permitting
+                unrestricted formation of $\{x : \varphi(x)\}$ for any property
+                whatsoever? Russell's Paradox gives the decisive answer: even
+                under restricted separation, there cannot be a universal set
+                containing every set, because applying set-builder notation to
+                such a set immediately produces a self-contradictory subset. The
+                collection of all sets is simply too vast to be a set itself."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{2}

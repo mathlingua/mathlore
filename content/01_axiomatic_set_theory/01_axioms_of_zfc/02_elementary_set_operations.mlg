@@ -14,6 +14,14 @@ expresses:
       suchThat: X' = X[j]
 Appendix:
 . written: "\left \{ X? \right \}"
+. description: "With the axioms of $\mathsf{ZFC}$ in place, we can now develop
+                the everyday operations of set algebra directly from those
+                axioms. In the previous section, the {:\axiom.of.pairing:} gave
+                us singletons $\{A\}$ and unordered pairs $\{A, B\}$; combining
+                Pairing repeatedly with the Axiom of Union lets us gather any
+                finite list of sets $X_1, \dots, X_n$ into a single nonempty
+                collection $\{X_1, \dots, X_n\}$ whose elements are precisely
+                the listed sets."
 Id: "e8fefd61-a5b7-4e46-a5f0-bab7986f2bd4"
 
 
@@ -31,6 +39,14 @@ Enables:
 . capability: x_ "in" X :-> x_ is \set
 Appendix:
 . called: "set of sets"
+. description: "More generally, we frequently want to treat a set not just as a
+                container of abstract points, but specifically as a
+                collection—finite or infinite—whose members are themselves sets,
+                just as in the Axiom of Union. Although every element of a set
+                in $\mathsf{ZFC}$ is technically a set, giving this role a
+                dedicated name clarifies intent: a *set of sets* (or *family of
+                sets*) is either {.\empty.set.} or a set whose every member is a
+                set."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{4-5}
@@ -45,6 +61,13 @@ expresses:
 Appendix:
 . written: "\displaystyle \bigcup_{X \in Fc?} X"
 . called: "union over the family $Fc?$"
+. description: "Given any nonempty family $\mathcal{F}$ of sets, the Axiom of
+                Union guarantees a set collecting all elements that belong to at
+                least one member of $\mathcal{F}$, and the
+                {:\axiom.of.extensionality:} ensures that it is unique. We
+                formalize this *union over the family $\mathcal{F}$*, written
+                $\bigcup_{X \in \mathcal{F}} X$, which pools the elements of all
+                sets in $\mathcal{F}$ into a single set."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{4-5}
@@ -61,6 +84,17 @@ expresses:
 Appendix:
 . written: "\displaystyle \bigcap_{X \in Fc?} X"
 . called: "intersection over the family $Fc?$"
+. description: "Dual to pooling elements that belong to *some* member of
+                $\mathcal{F}$ is keeping only those elements that belong to
+                *every* member of $\mathcal{F}$. Unlike union, this
+                *intersection over $\mathcal{F}$* needs no new axiom: because
+                $\mathcal{F}$ is nonempty, we can choose an arbitrary set
+                $A_0 \in \mathcal{F}$ and apply the {:\axiom.of.separability:}
+                inside $A_0$ to select the elements lying in every
+                $A \in \mathcal{F}$. The choice of $A_0$ has no effect on the
+                outcome, while the nonemptiness hypothesis is essential—were
+                $\mathcal{F}$ empty, every set would vacuously qualify,
+                contradicting Russell's Paradox."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{4-5}
@@ -73,6 +107,11 @@ when: A, B is? \set
 Appendix:
 . called: "intersection of family $\{A?, B?\}$"
 . written: "\displaystyle \bigcap_{X \in \left \{ A?, B? \right\}} X"
+. description: "The most frequently encountered special case of family
+                intersection involves just two sets $A$ and $B$. Forming the
+                two-element family $\{A, B\}$ and taking its intersection gives
+                one natural way to define the set of elements shared by $A$ and
+                $B$."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{4-5}
@@ -85,6 +124,11 @@ when: A, B is? \set
 Appendix:
 . called: "intersection of $A?$ and $B?$"
 . written: "A? \cap B?"
+. description: "When working with only two sets $A$ and $B$, however, we can
+                bypass the family construction altogether and apply the
+                {:\axiom.of.separability:} directly to $A$, keeping precisely
+                those elements of $A$ that also belong to $B$. This direct
+                construction gives the familiar binary intersection $A \cap B$."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{4-5}
@@ -100,6 +144,11 @@ to:
 Appendix:
 . called: "$A?$ intersect $B?$"
 . written: "A? \cap B?"
+. description: "An element belongs to every member of the family $\{A, B\}$ if
+                and only if it belongs to both $A$ and $B$. By the
+                {:\axiom.of.extensionality:}, the two definitions of binary
+                intersection just introduced yield the exact same set, so we
+                record them as equivalent and freely use $A \cap B$ for either."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{4-5}
@@ -114,6 +163,13 @@ Appendix:
   . "set difference of $A?$ and $B?$"
   . "relative complement of $A?$ and $B?$"
 . written: "A? \setminus B?"
+. description: "Applying the {:\axiom.of.separability:} with the opposite
+                membership test—retaining those elements of $A$ that do *not*
+                belong to $B$—produces the *set difference* (or *relative
+                complement*) $A \setminus B$. Because Russell's Paradox forbids
+                a universal set, $\mathsf{ZFC}$ has no absolute complement of
+                $B$; taking a complement is always done relative to an ambient
+                set $A$."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{4-5}
@@ -132,6 +188,14 @@ expresses:
 Appendix:
 . called: "union of $A?$ and $B?$"
 . written: "A? \cup B?"
+. description: "Alongside binary intersection and set difference, we need the
+                *binary union* $A \cup B$ containing every element that belongs
+                to $A$, to $B$, or to both. Whenever $U$ is any ambient set
+                containing both $A$ and $B$—for instance, the union of the
+                family $\{A, B\}$ guaranteed by the Axiom of Union—the
+                {:\axiom.of.separability:} carves out $A \cup B$ as the elements
+                of $U$ satisfying $c \in A \lor c \in B$, and the resulting set
+                is independent of which ambient set $U$ is chosen."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{4-5}
@@ -144,6 +208,12 @@ when: A, B is? \set
 Appendix:
 . called: "symmetric difference of $A?$ and $B?$"
 . written: "A? \triangle B?"
+. description: "Just as exclusive disjunction in logic singles out the case
+                where strictly one of two statements holds, the *symmetric
+                difference* $A \triangle B$ collects the elements that belong to
+                either $A$ or $B$, but not to both. With set difference and
+                binary union in hand, we define it directly as
+                $(A \setminus B) \cup (B \setminus A)$."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{4-5}
@@ -157,6 +227,11 @@ that: (.A \.set.intersect./ B.) = \empty.set
 Appendix:
 . called: "$A?$ is disjoint from $B?$"
 . written: "A? \cap B? = \emptyset"
+. description: "When two sets have no elements in common, their intersection
+                reduces to {.\empty.set.}. Because this non-overlapping
+                condition appears throughout mathematics whenever a set is split
+                into non-interfering pieces, we give it its own name: $A$ is
+                *disjoint from* $B$ precisely when $A \cap B = \emptyset$."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{4-5}
@@ -170,6 +245,12 @@ then:
 . A \.set.intersect./ (B \.set.union./ C) = (A \.set.intersect./ B) \.set.union./ (A \.set.intersect./ C)
 . A \.set.union./ (B \.set.intersect./ C) = (A \.set.union./ B) \.set.intersect./ (A \.set.union./ C)
 Appendix:
+. description: "Because binary intersection and union are built directly on
+                logical conjunction and disjunction, the algebraic identities
+                relating them inherit the symmetries of propositional logic. In
+                particular, intersection distributes over union and,
+                symmetrically, union distributes over intersection—each identity
+                following immediately from the {:\axiom.of.extensionality:}."
 . references:
   . $enderton.1977:chapter{2}
   . $halmos.1960:section{5}
@@ -183,6 +264,13 @@ then:
 . A - (B \.cup./ C) = (A - B) \.cap./ (A - C)
 . A - (B \.cap./ C) = (A - B) \.cup./ (A - C)
 Appendix:
+. description: "Just as De Morgan's laws in logic show that negation
+                interchanges conjunction and disjunction, taking relative
+                complements inside an ambient set $A$ interchanges union and
+                intersection. Removing $B \cup C$ from $A$ leaves precisely
+                those elements of $A$ that lie outside both $B$ and $C$, whereas
+                removing $B \cap C$ leaves those elements of $A$ missing from at
+                least one of $B$ or $C$."
 . aliases:
   . alias: A - B :=> A \.set.minus./ B
   . alias: A \.cup./ B :=> A \.set.union./ B
@@ -227,4 +315,12 @@ Defines: Pc := \set.of.sets@{Y_ : Y_ is \set | Y_ \:subset?:/ X}
 when: X is? \set
 Appendix:
 . written: "\mathcal{P}(X?)"
+. description: "Having formalized the operations that combine sets inside a
+                given universe and the algebraic laws they obey, we turn to one
+                final foundational construction from the axioms of
+                $\mathsf{ZFC}$: collecting *all* subsets of a given set $X$ into
+                a single family. Guaranteed to exist by the Axiom of Power Set
+                and uniquely determined by the {:\axiom.of.extensionality:},
+                this set of sets is called the *power set* of $X$ and is denoted
+                $\mathcal{P}(X)$."
 Id: "8e2d2dd1-2fa1-4876-930a-c1c463583a4b"
