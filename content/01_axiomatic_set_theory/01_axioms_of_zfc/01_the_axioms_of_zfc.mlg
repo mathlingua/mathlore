@@ -63,6 +63,13 @@ Requires:
 Appendix:
 . called: "$A?$ is a subset of $B?$"
 . written: "A? \subseteq B?"
+. properties:
+  . reflexive:
+    by: \subset.reflexivity
+  . antisymmetric:
+    by: \subset.antisymmetry
+  . transitive:
+    by: \subset.transitivity
 . references:
   . $enderton.set.theory:page{5}
   . $halmos.1960:section{1}
@@ -86,6 +93,20 @@ Appendix:
 Id: "7d070f37-61a5-4c62-b8da-4831c222e4b2"
 
 
+[\subset.reflexivity]
+Theorem:
+given: A is \set
+then: A \:subset?:/ A
+Proof: "Every element $x \in A$ trivially satisfies $x \in A$."
+Appendix:
+. called: "Reflexivity of Subset Inclusion"
+. references:
+  . $enderton.set.theory:page{5}
+  . $halmos.1960:section{1}
+Id: "f17b6bcf-1458-47b8-aa01-3dabe9d1098a"
+
+
+[\subset.antisymmetry]
 Theorem:
 given: A, B is \set
 then: A = B
@@ -93,7 +114,28 @@ iff:
 . A \:subset?:/ B
 . B \:subset?:/ A
 Proof: "This follows from Extensionality."
+Appendix:
+. called: "Antisymmetry of Subset Inclusion"
+. references:
+  . $enderton.set.theory:page{5}
+  . $halmos.1960:section{1}
 Id: "d6594ff5-dda6-4374-b57e-db94656bd52d"
+
+
+[\subset.transitivity]
+Theorem:
+given: A, B, C is \set
+where:
+. A \:subset?:/ B
+. B \:subset?:/ C
+then: A \:subset?:/ C
+Proof: "If $x \in A$, then $A \subseteq B$ gives $x \in B$, and $B \subseteq C$ yields $x \in C$."
+Appendix:
+. called: "Transitivity of Subset Inclusion"
+. references:
+  . $enderton.set.theory:page{5}
+  . $halmos.1960:section{1}
+Id: "4d2f4360-ed70-42f4-bb9d-5fc1a6dc5dd5"
 
 
 [\axiom.of.empty.set]
