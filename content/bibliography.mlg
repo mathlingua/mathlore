@@ -10,6 +10,7 @@ Resource:
 . edition: "3rd"
 . publisher: "McGraw-Hill, New York"
 . year: "1979"
+. url: "https://archive.org/details/complexanalysisi0000ahlf_v7n1"
 Id: "c12279c5-a654-4b64-9a80-8bf117f55d5a"
 
 
@@ -20,6 +21,7 @@ Resource:
 . edition: "2nd"
 . publisher: "Addison-Wesley, Reading, MA"
 . year: "1974"
+. url: "https://archive.org/details/mathematicalanal02edtomm"
 Id: "0d44b263-abcb-4d90-a11a-75479d3796d9"
 
 
@@ -30,7 +32,9 @@ Resource:
 . edition: "3rd"
 . publisher: "Springer, Cham"
 . year: "2015"
-. description: "Undergraduate Texts in Mathematics"
+. url: "https://linear.axler.net/LADR4e.pdf"
+. description: "Undergraduate Texts in Mathematics (links to the author's
+                official Open Access 4th edition PDF)."
 Id: "dc7ba2ee-0195-4834-8699-fc15b2bc430b"
 
 
@@ -40,6 +44,7 @@ Resource:
 . author: "Nicolas Bourbaki"
 . publisher: "Springer-Verlag, Berlin"
 . year: "1989"
+. url: "https://link.springer.com/book/9783540642435"
 . description: "Includes companion reference to Theory of Sets."
 Id: "7d4b276d-3db1-40a7-9ce5-fb6aba88a5eb"
 
@@ -53,6 +58,7 @@ Resource:
 . edition: "3rd"
 . publisher: "John Wiley & Sons, Hoboken, NJ"
 . year: "2004"
+. url: "https://www.wiley.com/en-us/shop/general-introductory-mathematics/abstract-algebra-3rd-edition-p-9780471433347"
 Id: "25f6d252-fb5d-49df-86f9-b0b1c721bc0d"
 
 
@@ -62,6 +68,7 @@ Resource:
 . author: "Herbert B. Enderton"
 . publisher: "Academic Press, New York"
 . year: "1977"
+. url: "https://shop.elsevier.com/books/elements-of-set-theory/enderton/978-0-08-057042-6"
 Id: "87b58b41-01f2-47c2-a369-b40a1843c770"
 
 
@@ -72,6 +79,7 @@ Resource:
 . edition: "2nd"
 . publisher: "John Wiley & Sons, New York"
 . year: "1999"
+. url: "https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166"
 . description: "Pure and Applied Mathematics"
 Id: "c32b76e5-33ee-4007-9133-ec2ab3a48e67"
 
@@ -82,6 +90,7 @@ Resource:
 . author: "Paul R. Halmos"
 . publisher: "D. Van Nostrand Company, Princeton, NJ"
 . year: "1960"
+. url: "https://link.springer.com/book/10.1007/978-1-4757-1645-0"
 . description: "Reprinted by Springer-Verlag, 1974."
 Id: "810c9fa1-1fe1-4515-bc4a-fd67b16c7e65"
 
@@ -95,6 +104,7 @@ Resource:
 . edition: "6th"
 . publisher: "Oxford University Press, Oxford"
 . year: "2008"
+. url: "https://doi.org/10.1093/oso/9780199219858.001.0001"
 . description: "Revised by D. R. Heath-Brown and J. H. Silverman."
 Id: "ddaf2afb-a9f7-408d-ad7c-1b03887b283a"
 
@@ -108,6 +118,7 @@ Resource:
   . "Karl Stromberg"
 . publisher: "Springer-Verlag, New York"
 . year: "1965"
+. url: "https://link.springer.com/book/10.1007/978-3-642-88044-5"
 . description: "Graduate Texts in Mathematics 25"
 Id: "3826803f-4d50-47ed-8c7d-ef3cf441d61a"
 
@@ -121,6 +132,7 @@ Resource:
 . edition: "2nd"
 . publisher: "Prentice-Hall, Englewood Cliffs, NJ"
 . year: "1971"
+. url: "https://openlibrary.org/books/OL5220804M/Linear_Algebra"
 Id: "130a36fb-2d51-4ce4-bd47-c189a221c87e"
 
 
@@ -131,6 +143,7 @@ Resource:
 . edition: "3rd Millennium Edition, Revised and Expanded"
 . publisher: "Springer-Verlag, Berlin"
 . year: "2003"
+. url: "https://link.springer.com/book/10.1007/3-540-44761-X"
 . description: "Springer Monographs in Mathematics"
 Id: "3a80f01e-7c64-483b-894f-15b99a57aad9"
 
@@ -141,6 +154,7 @@ Resource:
 . author: "Kenneth Kunen"
 . publisher: "North-Holland, Amsterdam"
 . year: "1980"
+. url: "https://shop.elsevier.com/books/set-theory-an-introduction-to-independence-proofs/kunen/978-0-444-86839-8"
 . description: "Studies in Logic and the Foundations of Mathematics 102"
 Id: "0d9d045d-d720-4218-b021-92972eaefffd"
 
@@ -153,6 +167,7 @@ Resource:
 . edition: "3rd"
 . publisher: "AMS Chelsea Publishing, Providence, RI"
 . year: "1960"
+. url: "https://bookstore.ams.org/chel-79-s"
 . description: "Translated by F. Steinhardt."
 Id: "691b2b9b-ef59-48ba-9e7a-f08c99df8342"
 
@@ -164,6 +179,7 @@ Resource:
 . edition: "Revised 3rd"
 . publisher: "Springer-Verlag, New York"
 . year: "2002"
+. url: "https://link.springer.com/book/10.1007/978-1-4613-0041-0"
 . description: "Graduate Texts in Mathematics 211"
 Id: "3b7ee407-afa5-4491-bc76-08b04a3acb28"
 
@@ -175,6 +191,7 @@ Resource:
 . edition: "3rd"
 . publisher: "McGraw-Hill, New York"
 . year: "1976"
+. url: "https://archive.org/details/principlesofmath00rudi"
 . description: "International Series in Pure and Applied Mathematics"
 Id: "51b409c3-90ae-4bc1-aa80-60634b916a9b"
 
@@ -186,6 +203,7 @@ Resource:
 . edition: "3rd"
 . publisher: "McGraw-Hill, New York"
 . year: "1987"
+. url: "https://openlibrary.org/books/OL2707518M/Real_and_complex_analysis"
 Id: "ef160307-3def-45b0-8b1a-21cef03444c1"
 
 
@@ -197,6 +215,7 @@ Resource:
   . "Rami Shakarchi"
 . publisher: "Princeton University Press, Princeton, NJ"
 . year: "2005"
+. url: "https://doi.org/10.1515/9781400835560"
 . description: "Princeton Lectures in Analysis III"
 Id: "6a8fb6c0-8e55-42e2-8a37-f5bcad352cc4"
 
@@ -208,6 +227,7 @@ Resource:
 . edition: "2nd"
 . publisher: "Academic Press"
 . year: "2001"
+. url: "https://shop.elsevier.com/books/a-mathematical-introduction-to-logic/enderton/978-0-08-049646-7"
 Id: "3066545b-672e-43d0-8539-a89e1cd1d693"
 
 
@@ -217,6 +237,7 @@ Resource:
 . author: "Herbert B. Enderton"
 . publisher: "Academic Press"
 . year: "1977"
+. url: "https://shop.elsevier.com/books/elements-of-set-theory/enderton/978-0-08-057042-6"
 Id: "68cd5d42-ea22-4b43-b1a1-e90c6b3625b2"
 
 
@@ -226,4 +247,5 @@ Resource:
 . author: "Paul R. Halmos"
 . publisher: "D. Van Nostrand Company"
 . year: "1960"
+. url: "https://link.springer.com/book/10.1007/978-1-4757-1645-0"
 Id: "d364201b-d3b5-4aa2-8da2-73fc4c7635ea"
