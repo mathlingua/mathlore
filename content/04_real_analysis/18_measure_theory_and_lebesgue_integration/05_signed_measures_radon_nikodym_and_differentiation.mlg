@@ -2,172 +2,625 @@ Title: "Signed Measures, Radon–Nikodym, and Differentiation"
 Id: "a8dbf4b5-6596-459c-9299-b1aa25a0373b"
 
 
-Text: "**Definition 18.21 (Signed Measure, Absolute Continuity, Mutual
-       Singularity).** *On a measurable space $(X, \mathcal{M})$, a **signed
-       measure** is a countably additive map
-       $\nu : \mathcal{M} \to [-\infty, \infty]$ omitting at least one of
-       $+\infty, -\infty$ with $\nu(\emptyset) = 0$. Given a positive measure
-       $\mu$ on $(X, \mathcal{M})$:*
-
-       1. *$\nu$ is **absolutely continuous** with respect to $\mu$, written
-          $\nu \ll \mu$, if
-          $\forall E \in \mathcal{M}\,(\mu(E) = 0 \implies \nu(E) = 0)$.*
-       2. *Two signed measures $\nu_1, \nu_2$ are **mutually singular**, written
-          $\nu_1 \perp \nu_2$, if $X = A \cup B$ for disjoint
-          $A, B \in \mathcal{M}$ such that $\nu_1$ vanishes on all measurable
-          subsets of $B$ and $\nu_2$ vanishes on all measurable subsets of $A$.*
-
-       *References:* [Folland 1999, Ch. 3, §§3.1–3.2]; [Rudin 1987, Ch. 6,
-       §§6.1–6.8]."
-Id: "6ebd5a13-a3fe-48f3-871b-18366e7174a5"
-
-
-Text: "**Theorem 18.22 (Hahn and Jordan Decomposition Theorems).** *Let $\nu$ be
-       a signed measure on $(X, \mathcal{M})$.*
-
-       1. *(Hahn Decomposition)* *There exist disjoint sets
-          $P, N \in \mathcal{M}$ with $X = P \cup N$ such that $\nu(E) \ge 0$
-          for all measurable $E \subseteq P$ and $\nu(E) \le 0$ for all
-          measurable $E \subseteq N$ (unique up to $\nu$-null sets).*
-       2. *(Jordan Decomposition)* *There exist unique mutually singular
-          positive measures $\nu^+, \nu^-$ (at least one finite) such that
-          $\nu = \nu^+ - \nu^-$, namely $\nu^+(E) := \nu(E \cap P)$ and
-          $\nu^-(E) := -\nu(E \cap N)$. The **total variation measure** is
-          $|\nu| := \nu^+ + \nu^-$.*
-
-       *References:* [Folland 1999, Ch. 3, Theorems 3.3 & 3.4]; [Rudin 1987, Ch.
-       6, Theorem 6.14]."
-Id: "71698117-3455-4084-bd57-45a7e8150e1c"
-
-
-Text: "**Theorem 18.23 (Lebesgue–Radon–Nikodym Theorem).** *Let $\mu$ be a
-       $\sigma$-finite positive measure and $\nu$ a $\sigma$-finite signed (or
-       complex) measure on $(X, \mathcal{M})$.*
-
-       1. *(Lebesgue Decomposition)* *There exist unique $\sigma$-finite signed
-          measures $\nu_a$ and $\nu_s$ such that $\nu = \nu_a + \nu_s$,
-          $\nu_a \ll \mu$, and $\nu_s \perp \mu$.*
-       2. *(Radon–Nikodym Theorem)* *There exists a $\mu$-a.e. unique
-          extended-real (integrable if $\nu$ is finite) measurable function
-          $f =: \frac{d\nu_a}{d\mu}$ (the **Radon–Nikodym derivative**) such
-          that*
-
-       $$
-       \nu_a(E) = \int_E f \, d\mu \qquad \text{for all } E \in \mathcal{M}.
-       $$
-
-       *In particular, if $\nu \ll \mu$, then
-       $\nu(E) = \int_E \frac{d\nu}{d\mu} \, d\mu$ for all $E \in \mathcal{M}$.*
-
-       *Proof outline (von Neumann).* Reduce to finite positive measures
-       $\mu, \nu$, and set $\rho := \mu + \nu$. The functional
-       $\Lambda(g) := \int_X g \, d\nu$ is bounded on the Hilbert space
-       $L^2(\rho)$ (since
-       $|\Lambda(g)| \le \int |g|\,d\rho \le \rho(X)^{1/2} \|g\|_{L^2(\rho)}$).
-       By the **Hilbert Space Riesz Representation Theorem**, there exists
-       $h \in L^2(\rho)$ (with $0 \le h \le 1$ $\rho$-a.e.) such that
-       $\int g \, d\nu = \int gh \, d(\mu + \nu)$, i.e.,
-       $\int g(1 - h)\,d\nu = \int gh \, d\mu$. Splitting $X$ into
-       $A := \{0 \le h < 1\}$ and $B := \{h = 1\}$ gives $\mu(B) = 0$ (so
-       $\nu_s(E) := \nu(E \cap B)$ satisfies $\nu_s \perp \mu$) and
-       $\nu_a(E) := \nu(E \cap A) = \int_E \frac{h}{1 - h}\mathbf{1}_A \, d\mu$.
-       $\square$
-
-       *References:* [Folland 1999, Ch. 3, Theorem 3.8]; [Rudin 1987, Ch. 6,
-       Theorem 6.10]; [Stein–Shakarchi 2005, Ch. 6, Theorem 4.2]."
-Id: "2a2ea1de-40ea-4ea4-9b04-d8cce1a690a6"
+[\ext.signed.series.converges:of{a}:to{L}]
+States:
+when:
+. a is? \function:on{\naturals}:to{\extended.reals}
+. L "in"? \extended.reals
+that:
+. exists:
+  . pos, neg is \function:on{\naturals}:to{\ext.nonneg.reals}
+  . sp, sn "in" \ext.nonneg.reals
+  suchThat:
+  . allOf:
+    . forAll: n is \natural
+      then:
+      . allOf:
+        . if: a(n) = \ext.pos.inf
+          then: (pos(n) = \ext.pos.inf) \.and./ (neg(n) = \real.zero)
+        . if: a(n) = \ext.neg.inf
+          then: (pos(n) = \real.zero) \.and./ (neg(n) = \ext.pos.inf)
+        . forAll: ar is \real
+          where: ar = a(n)
+          then: (pos(n) = \real.max{ar, \real.zero}) \.and./ (neg(n) = \real.max{\real.neg{ar}, \real.zero})
+    . sp = \ext.nonneg.series.sum{pos}
+    . sn = \ext.nonneg.series.sum{neg}
+    . not: (sp = \ext.pos.inf) \.and./ (sn = \ext.pos.inf)
+    . if: sp = \ext.pos.inf
+      then: L = \ext.pos.inf
+    . if: sn = \ext.pos.inf
+      then: L = \ext.neg.inf
+    . forAll: srp, srn is \real
+      where:
+      . srp = sp
+      . srn = sn
+      then: L = (srp \.real.-./ srn)
+Appendix:
+. called: "unconditional extended series sum $\sum a?(n) = L?$"
+. written: "\sum_{n=0}^{\infty} a?(n) = L?"
+. description: "Unconditional extended-real series sum
+                $\sum a_n := \sum a_n^+ - \sum a_n^- \in \overline{\mathbb{R}}$,
+                defined whenever at least one of $\sum a_n^+$ or $\sum a_n^-$ is
+                finite."
+. references:
+  . $folland.1999:chapter{3}:section{3.1}
+Id: "ccbbb460-697d-430a-8052-9c0747faa90d"
 
 
-Text: "**Theorem 18.24 (Hardy–Littlewood Maximal Inequality and Lebesgue
-       Differentiation Theorem).** *For $f \in L^1_{\mathrm{loc}}(\mathbb{R}^n)$
-       (integrable on every compact set), define the **Hardy–Littlewood maximal
-       function***
-
-       $$
-       Mf(x) := \sup_{r > 0} \frac{1}{m(B_r(x))} \int_{B_r(x)} |f(y)| \, dy.
-       $$
-
-       1. *(Weak-Type $(1, 1)$ Maximal Inequality)* *There exists a dimensional
-          constant $C_n > 0$ (e.g., $C_n = 3^n$, via the Vitali Covering Lemma)
-          such that for all $f \in L^1(\mathbb{R}^n)$ and all $\alpha > 0$,*
-
-       $$
-       m\bigl(\{x \in \mathbb{R}^n : Mf(x) > \alpha\}\bigr) \le \frac{C_n}{\alpha} \|f\|_{L^1(\mathbb{R}^n)}.
-       $$
-
-       2. *(Lebesgue Differentiation Theorem)* *For every
-          $f \in L^1_{\mathrm{loc}}(\mathbb{R}^n)$, almost every
-          $x \in \mathbb{R}^n$ is a **Lebesgue point** of $f$:*
-
-       $$
-       \lim_{r \to 0^+} \frac{1}{m(B_r(x))} \int_{B_r(x)} |f(y) - f(x)| \, dy = 0, \quad \text{and hence} \quad \lim_{r \to 0^+} \frac{1}{m(B_r(x))} \int_{B_r(x)} f(y)\,dy = f(x) \quad \text{a.e.}
-       $$
-
-       *Proof outline.* (1) By regularity, approximate
-       $E_\alpha := \{Mf > \alpha\}$ from inside by a compact set $K$ covered by
-       finitely many balls $B_j$ on which the average of $|f|$ exceeds $\alpha$;
-       the **Vitali Covering Lemma** extracts a pairwise disjoint subcollection
-       whose $3$-fold dilates cover $K$, giving
-       $m(K) \le 3^n \sum m(B_{j_k}) \le \frac{3^n}{\alpha}\|f\|_1$. (2) The
-       claim holds identically for continuous functions
-       $g \in C_c(\mathbb{R}^n)$; approximate $f$ in $L^1$ by
-       $g \in C_c(\mathbb{R}^n)$ (Theorem 18.20) and bound the oscillation error
-       using (1). $\square$
-
-       *References:* [Folland 1999, Ch. 3, Theorems 3.17–3.18]; [Stein–Shakarchi
-       2005, Ch. 3, Theorems 1.1 & 1.3]; [Rudin 1987, Ch. 7, Theorems 7.4 &
-       7.7]."
-Id: "07f49123-e2b7-4557-a080-47e0a313d195"
-
-
-Text: "**Definition 18.25 (Absolute Continuity of Functions).** *A function
-       $F : [a, b] \to \mathbb{C}$ is **absolutely continuous**, written
-       $F \in AC([a, b])$, if for every $\varepsilon > 0$ there exists
-       $\delta > 0$ such that for every finite collection
-       $\{(a_k, b_k)\}_{k=1}^m$ of pairwise disjoint open subintervals of
-       $[a, b]$,*
-
-       $$
-       \sum_{k=1}^{m} (b_k - a_k) < \delta \implies \sum_{k=1}^{m} |F(b_k) - F(a_k)| < \varepsilon.
-       $$
-
-       *References:* [Folland 1999, Ch. 3, §3.5]; [Rudin 1987, Ch. 7, §7.17];
-       [Stein–Shakarchi 2005, Ch. 3, §3.2]."
-Id: "570ecfdc-71dd-43fe-a2e3-fd40b15715ea"
+[\signed.measure:on{X}:sigma{Mc}]
+Declares: nu(E_) ::= v_
+when:
+. X is? \set
+. Mc is? \sigma.algebra:on{X}
+specifies:
+. E_ "in" Mc
+. v_ "in" \extended.reals
+satisfies:
+. forAll: E "in" Mc
+  where: E = \empty.set
+  then: nu(E) = \real.zero
+. anyOf:
+  . forAll: E "in" Mc
+    then: nu(E) != \ext.pos.inf
+  . forAll: E "in" Mc
+    then: nu(E) != \ext.neg.inf
+. forAll: Es is \function:on{\naturals}:to{Mc}
+  where:
+  . forAll: m, n is \natural
+    where: m != n
+    then:
+    . exists: Em, En is \set
+      suchThat: (Em = Es(m)) \.and./ ((En = Es(n)) \.and./ (Em \.disjoint.from./ En))
+  then:
+  . exists:
+    . Un \:subset:/ X
+    . vals is \function:on{\naturals}:to{\extended.reals}
+    suchThat:
+    . allOf:
+      . forAll: x "in" X
+        then:
+        . have: x "in"? Un
+          iff:
+          . exists:
+            . n is \natural
+            . En is \set
+            suchThat: (En = Es(n)) \.and./ (x "in"? En)
+      . Un "in"? Mc
+      . forAll: n is \natural
+        then: vals(n) = nu(Es(n))
+      . \ext.signed.series.converges:of{vals}:to{nu(Un)}
+Appendix:
+. called: "signed measure on $(X?, Mc?)$"
+. description: "A *signed measure* on $(X, \mathcal{M})$ is a countably additive
+                map $\nu : \mathcal{M} \to [-\infty, \infty]$ omitting at least
+                one of $+\infty, -\infty$ with $\nu(\emptyset) = 0$."
+. references:
+  . $folland.1999:chapter{3}:section{3.1}
+  . $rudin.1987:chapter{6}
+Id: "4283e863-fb09-41e8-b476-6db53857f479"
 
 
-Text: """**Theorem 18.26 (Fundamental Theorem of Calculus for Lebesgue
-         Integrals).** *For a function $F : [a, b] \to \mathbb{C}$, the following
-         are equivalent:*
+[\absolutely.continuous.measure:on{X}:sigma{Mc}:of{nu}:wrt{mu}]
+States:
+when:
+. X is? \set
+. Mc is? \sigma.algebra:on{X}
+. nu is? \signed.measure:on{X}:sigma{Mc}
+. mu is? \positive.measure:on{X}:sigma{Mc}
+that:
+. forAll: E "in" Mc
+  where: mu(E) = \real.zero
+  then: nu(E) = \real.zero
+Appendix:
+. called: "$nu?$ is absolutely continuous with respect to $mu?$"
+. written: "nu? \ll mu?"
+. description: "A signed measure $\nu$ is *absolutely continuous* with respect
+                to a positive measure $\mu$ ($\nu \ll \mu$) if
+                $\mu(E) = 0 \implies \nu(E) = 0$ for all $E \in \mathcal{M}$."
+. references:
+  . $folland.1999:chapter{3}:section{3.2}
+  . $rudin.1987:chapter{6}
+Id: "5261a814-f591-4a16-9ed2-e27c8c4b338d"
 
-         1. *$F$ is absolutely continuous on $[a, b]$;*
-         2. *There exists $f \in L^1([a, b], m)$ such that
-            $F(x) - F(a) = \int_a^x f(t)\,dt$ for all $x \in [a, b]$;*
-         3. *$F$ is differentiable $m$-a.e. on $[a, b]$, $F' \in L^1([a, b], m)$,
-            and*
 
-         $$
-         F(x) - F(a) = \int_a^x F'(t)\,dt \qquad \text{for all } x \in [a, b].
-         $$
+[\mutually.singular.measures:on{X}:sigma{Mc}:of{nu1}:and{nu2}]
+States:
+when:
+. X is? \set
+. Mc is? \sigma.algebra:on{X}
+. nu1, nu2 is? \signed.measure:on{X}:sigma{Mc}
+that:
+. exists: A, B \:subset:/ X
+  suchThat:
+  . allOf:
+    . A "in"? Mc
+    . B "in"? Mc
+    . A \.disjoint.from./ B
+    . (A \.set.union./ B) = X
+    . forAll: E \:subset:/ X
+      where: (E "in"? Mc) \.and./ (E \:subset?:/ B)
+      then: nu1(E) = \real.zero
+    . forAll: E \:subset:/ X
+      where: (E "in"? Mc) \.and./ (E \:subset?:/ A)
+      then: nu2(E) = \real.zero
+Appendix:
+. called: "$nu1?$ and $nu2?$ are mutually singular"
+. written: "nu1? \perp nu2?"
+. description: "Two signed measures $\nu_1, \nu_2$ are *mutually singular*
+                ($\nu_1 \perp \nu_2$) if $X = A \sqcup B$ for measurable $A, B$
+                with $\nu_1$ vanishing on measurable subsets of $B$ and $\nu_2$
+                vanishing on measurable subsets of $A$."
+. references:
+  . $folland.1999:chapter{3}:section{3.2}
+  . $rudin.1987:chapter{6}
+Id: "30fcbdc5-dded-4325-9359-947a0044ba68"
 
-         *(By contrast, the Cantor–Lebesgue "devil's staircase" function is
-         continuous, monotone, and has $F' = 0$ a.e., yet
-         $F(1) - F(0) = 1 \neq 0$, illustrating that absolute continuity is
-         precisely the sharp hypothesis needed to recover a function from its a.e.
-         derivative.)*
 
-         *Proof outline.* $(2) \implies (1)$ follows from absolute continuity of
-         the Lebesgue integral
-         ($m(E) < \delta \implies \int_E |f| < \varepsilon$), and
-         $(2) \implies (3)$ follows from the Lebesgue Differentiation Theorem
-         (Theorem 18.24(2)) showing $F' = f$ a.e. For $(1) \implies (2)$, every
-         $F \in AC([a, b])$ lies in $BV([a, b])$ and hence determines a unique
-         complex Borel measure $\nu_F$ on $[a, b]$ with
-         $\nu_F((c, d]) = F(d) - F(c)$; absolute continuity of $F$ implies
-         $\nu_F \ll m$, so the Radon–Nikodym Theorem (Theorem 18.23) supplies
-         $f \in L^1([a, b])$ with $F(x) - F(a) = \nu_F((a, x]) = \int_a^x f\,dm$.
-         $\square$
+[\sigma.finite.signed.measure:on{X}:sigma{Mc}{nu}]
+States:
+when:
+. X is? \set
+. Mc is? \sigma.algebra:on{X}
+. nu is? \signed.measure:on{X}:sigma{Mc}
+that:
+. exists: Es is \function:on{\naturals}:to{Mc}
+  suchThat:
+  . allOf:
+    . forAll: n is \natural
+      then: (nu(Es(n)) != \ext.pos.inf) \.and./ (nu(Es(n)) != \ext.neg.inf)
+    . forAll: x "in" X
+      then:
+      . exists:
+        . n is \natural
+        . En is \set
+        suchThat: (En = Es(n)) \.and./ (x "in"? En)
+Appendix:
+. called: "$nu?$ is a $\sigma$-finite signed measure"
+. description: "A signed measure $\nu$ on $(X, \mathcal{M})$ is
+                *$\sigma$-finite* if $X = \bigcup_{n=0}^\infty E_n$ with
+                $|\nu(E_n)| < \infty$ for all $n$."
+. references:
+  . $folland.1999:chapter{3}:section{3.2}
+Id: "fb76ca36-4265-4a92-97a6-f499a53e6409"
 
-         *References:* [Folland 1999, Ch. 3, Theorem 3.35]; [Rudin 1987, Ch. 7,
-         Theorems 7.18 & 7.20]; [Stein–Shakarchi 2005, Ch. 3, Theorem 3.11]."""
-Id: "5975ae0d-843b-441d-ba26-e52a06fe1306"
+
+[\hahn.and.jordan.decomposition]
+Theorem:
+given:
+. X is \set
+. Mc is \sigma.algebra:on{X}
+. nu is \signed.measure:on{X}:sigma{Mc}
+then:
+. exists: P, N \:subset:/ X
+  suchThat:
+  . allOf:
+    . P "in"? Mc
+    . N "in"? Mc
+    . P \.disjoint.from./ N
+    . (P \.set.union./ N) = X
+    . forAll: E \:subset:/ X
+      where: (E "in"? Mc) \.and./ (E \:subset?:/ P)
+      then: \real.zero \.ext.le./ nu(E)
+    . forAll: E \:subset:/ X
+      where: (E "in"? Mc) \.and./ (E \:subset?:/ N)
+      then: nu(E) \.ext.le./ \real.zero
+. exists:
+  . nup, num, nutot is \positive.measure:on{X}:sigma{Mc}
+  . nups, nums is \signed.measure:on{X}:sigma{Mc}
+  suchThat:
+  . allOf:
+    . forAll: E "in" Mc
+      then: (nups(E) = nup(E)) \.and./ (nums(E) = num(E))
+    . \mutually.singular.measures:on{X}:sigma{Mc}:of{nups}:and{nums}
+    . (nup(X) \.ext.lt./ \ext.pos.inf) \.or./ (num(X) \.ext.lt./ \ext.pos.inf)
+    . forAll: E "in" Mc
+      then:
+      . allOf:
+        . nutot(E) = \ext.add{nup(E), num(E)}
+        . if: nup(E) = \ext.pos.inf
+          then: nu(E) = \ext.pos.inf
+        . if: num(E) = \ext.pos.inf
+          then: nu(E) = \ext.neg.inf
+        . forAll: pr, mr is \real
+          where:
+          . pr = nup(E)
+          . mr = num(E)
+          then: nu(E) = (pr \.real.-./ mr)
+Proof: "Assuming without loss of generality that $\nu$ omits $+\infty$, define
+        $m := \sup\{\nu(E) : E \text{ positive}\}$ and choose positive sets
+        $P_k$ with $\nu(P_k) \to m$; then $P := \bigcup P_k$ is positive and
+        $N := X \setminus P$ is negative (if $N$ contained a set of positive
+        measure, stripping off negative-measure pieces inductively would produce
+        a positive subset of $N$, contradicting maximality of $m$). Setting
+        $\nu^+(E) := \nu(E \cap P)$, $\nu^-(E) := -\nu(E \cap N)$, and
+        $|\nu| := \nu^+ + \nu^-$ yields the unique Jordan decomposition into
+        mutually singular positive measures."
+Appendix:
+. called: "Hahn and Jordan Decomposition Theorems"
+. description: "Every signed measure $\nu$ partitions $X = P \sqcup N$ into a
+                positive set and a negative set (Hahn Decomposition), and splits
+                uniquely into mutually singular positive measures
+                $\nu = \nu^+ - \nu^-$ with at least one finite and total
+                variation measure $|\nu| := \nu^+ + \nu^-$ (Jordan
+                Decomposition)."
+. references:
+  . $folland.1999:chapter{3}
+  . $rudin.1987:chapter{6}
+Id: "d69fce48-0246-42cd-b0c4-82d64d8642f4"
+
+
+[\lebesgue.radon.nikodym.theorem]
+Theorem:
+given:
+. Mu is \measure.space
+. nu is \signed.measure:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}
+where:
+. \sigma.finite.measure.space{Mu}
+. \sigma.finite.signed.measure:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{nu}
+then:
+. exists:
+  . mu is \positive.measure:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}
+  . mus is \signed.measure:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}
+  . nua, nus is \signed.measure:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}
+  . fp, fm is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+  suchThat:
+  . allOf:
+    . forAll: E "in" \measure.sigma{Mu}
+      then: (mu(E) = \measure.val{Mu}{E}) \.and./ (mus(E) = \measure.val{Mu}{E})
+    . \sigma.finite.signed.measure:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{nua}
+    . \sigma.finite.signed.measure:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{nus}
+    . \absolutely.continuous.measure:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}:of{nua}:wrt{mu}
+    . \mutually.singular.measures:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}:of{nus}:and{mus}
+    . forAll: E "in" \measure.sigma{Mu}
+      then: nu(E) = \ext.add{nua(E), nus(E)}
+    . exists: fpe, fme is \function:on{\measure.set{Mu}}:to{\extended.reals}
+      suchThat:
+      . allOf:
+        . fpe = fp
+        . fme = fm
+        . \ext.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{fpe}
+        . \ext.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{fme}
+    . (\nonneg.lebesgue.integral:on{Mu}{fp} \.ext.lt./ \ext.pos.inf) \.or./ (\nonneg.lebesgue.integral:on{Mu}{fm} \.ext.lt./ \ext.pos.inf)
+    . forAll: E \:subset:/ \measure.set{Mu}
+      where: E "in"? \measure.sigma{Mu}
+      then:
+      . exists:
+        . fpe, fme is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+        . ip, im "in" \ext.nonneg.reals
+        suchThat:
+        . allOf:
+          . forAll: x "in" \measure.set{Mu}
+            then:
+            . allOf:
+              . piecewise:
+                if: x "in"? E
+                then: fpe(x) = fp(x)
+                else: fpe(x) = \real.zero
+              . piecewise:
+                if: x "in"? E
+                then: fme(x) = fm(x)
+                else: fme(x) = \real.zero
+          . ip = \nonneg.lebesgue.integral:on{Mu}{fpe}
+          . im = \nonneg.lebesgue.integral:on{Mu}{fme}
+          . if: ip = \ext.pos.inf
+            then: nua(E) = \ext.pos.inf
+          . if: im = \ext.pos.inf
+            then: nua(E) = \ext.neg.inf
+          . forAll: irp, irm is \real
+            where:
+            . irp = ip
+            . irm = im
+            then: nua(E) = (irp \.real.-./ irm)
+Proof: "Using {:\hahn.and.jordan.decomposition:} and $\sigma$-finiteness, reduce
+        to finite positive measures $\mu, \nu$ and set $\rho := \mu + \nu$. The
+        functional $\Lambda(g) := \int_X g\,d\nu$ is bounded on the Hilbert
+        space $L^2(\rho)$ ({:\riesz.fischer.theorem:}), since
+        $|\Lambda(g)| \le \int |g|\,d\rho \le \rho(X)^{1/2} \|g\|_{L^2(\rho)}$.
+        By the Hilbert Space Riesz Representation Theorem, there exists
+        $h \in L^2(\rho)$ ($0 \le h \le 1$ $\rho$-a.e.) with
+        $\int g\,d\nu = \int gh\,d(\mu + \nu)$, i.e.,
+        $\int g(1 - h)\,d\nu = \int gh\,d\mu$. Setting $A := \{0 \le h < 1\}$
+        and $B := \{h = 1\}$ gives $\mu(B) = 0$ (so
+        $\nu_s(E) := \nu(E \cap B) \perp \mu$) and
+        $\nu_a(E) := \nu(E \cap A) = \int_E \frac{h}{1 - h}\mathbf{1}_A\,d\mu$,
+        unique $\mu$-a.e."
+Appendix:
+. called: "Lebesgue–Radon–Nikodym Theorem"
+. description: "Every $\sigma$-finite signed measure $\nu$ decomposes uniquely
+                as $\nu = \nu_a + \nu_s$ relative to a $\sigma$-finite positive
+                measure $\mu$ with $\nu_a \ll \mu$ and $\nu_s \perp \mu$, and
+                the absolutely continuous part is represented by a $\mu$-a.e.
+                unique Radon–Nikodym derivative $f = d\nu_a / d\mu$ via
+                $\nu_a(E) = \int_E f\,d\mu$."
+. references:
+  . $folland.1999:chapter{3}
+  . $rudin.1987:chapter{6}
+  . $stein.shakarchi.2005:chapter{6}
+Id: "d5eceafa-4afb-47d5-8d17-52e528610f40"
+
+
+[\l1.loc.rn{n}{f}]
+States:
+when:
+. n is? \(positive)::natural
+. f is? \function:on{\measure.set{\lebesgue.measure.space{n}}}:to{\complexes}
+that:
+. \complex.measurable.fn:on{\measure.set{\lebesgue.measure.space{n}}}:sigma{\measure.sigma{\lebesgue.measure.space{n}}}{f}
+. forAll: K \:subset:/ \metric.set{\euclidean.space{n}}
+  where: \metric.compact:in{\euclidean.space{n}}{K}
+  then:
+  . exists: fK is \function:on{\measure.set{\lebesgue.measure.space{n}}}:to{\complexes}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \metric.set{\euclidean.space{n}}
+        then:
+        . piecewise:
+          if: x "in"? K
+          then: fK(x) = f(x)
+          else: fK(x) = \complex.zero
+      . \complex.lebesgue.integrable:on{\lebesgue.measure.space{n}}{fK}
+Appendix:
+. called: "$f?$ is locally integrable on $\mathbb{R}^{n?}$"
+. written: "f? \in L^1_{\mathrm{loc}}(\mathbb{R}^{n?})"
+. description: "A measurable function $f : \mathbb{R}^n \to \mathbb{C}$ is
+                *locally integrable* ($f \in L^1_{\mathrm{loc}}(\mathbb{R}^n)$)
+                if $f \mathbf{1}_K \in L^1(\mathbb{R}^n, m)$ for every compact
+                set $K \subseteq \mathbb{R}^n$."
+. references:
+  . $folland.1999:chapter{3}:section{3.4}
+  . $stein.shakarchi.2005:chapter{3}
+Id: "7d974082-6577-48d3-a135-50c61fa05f75"
+
+
+[\hardy.littlewood.maximal.fn{n}{f}]
+Defines: Mf is \function:on{\metric.set{\euclidean.space{n}}}:to{\ext.nonneg.reals}
+when:
+. n is? \(positive)::natural
+. f is? \function:on{\measure.set{\lebesgue.measure.space{n}}}:to{\complexes}
+. \l1.loc.rn{n}{f}
+expresses:
+. forAll: x "in" \metric.set{\euclidean.space{n}}
+  then:
+  . exists: Avgs \:subset:/ \extended.reals
+    suchThat:
+    . allOf:
+      . forAll: v "in" \extended.reals
+        then:
+        . have: v "in"? Avgs
+          iff:
+          . exists:
+            . r is \(positive)::real
+            . B \:subset:/ \metric.set{\euclidean.space{n}}
+            . mB is \(positive)::real
+            . absfB is \function:on{\measure.set{\lebesgue.measure.space{n}}}:to{\reals}
+            suchThat:
+            . allOf:
+              . B = \open.ball:in{\euclidean.space{n}}:at{x}:radius{r}
+              . mB = \measure.val{\lebesgue.measure.space{n}}{B}
+              . forAll: y "in" \metric.set{\euclidean.space{n}}
+                then:
+                . piecewise:
+                  if: y "in"? B
+                  then: absfB(y) = \complex.abs{f(y)}
+                  else: absfB(y) = \real.zero
+              . \lebesgue.integrable:on{\lebesgue.measure.space{n}}{absfB}
+              . v = (\lebesgue.integral:on{\lebesgue.measure.space{n}}{absfB} \.real.div./ mB)
+      . Mf(x) = \ext.sup{Avgs}
+Appendix:
+. called: "Hardy–Littlewood maximal function of $f?$"
+. written: "M f?"
+. description: "For $f \in L^1_{\mathrm{loc}}(\mathbb{R}^n)$, the *Hardy–Littlewood maximal function* is $Mf(x) := \sup_{r > 0} \frac{1}{m(B_r(x))} \int_{B_r(x)} |f(y)|\,dy \in [0, \infty]$."
+. references:
+  . $folland.1999:chapter{3}:section{3.4}
+  . $stein.shakarchi.2005:chapter{3}
+  . $rudin.1987:chapter{7}
+Id: "eb157f7f-5328-484b-9b4e-2d5a21f90e4f"
+
+
+[\hardy.littlewood.and.lebesgue.differentiation]
+Theorem:
+given: n is \(positive)::natural
+then:
+. exists: Cn is \(positive)::real
+  suchThat:
+  . forAll:
+    . f is \function:on{\measure.set{\lebesgue.measure.space{n}}}:to{\complexes}
+    . alpha is \(positive)::real
+    where: \complex.lebesgue.integrable:on{\lebesgue.measure.space{n}}{f}
+    then:
+    . exists:
+      . Mf is \function:on{\metric.set{\euclidean.space{n}}}:to{\ext.nonneg.reals}
+      . Super \:subset:/ \metric.set{\euclidean.space{n}}
+      . absf is \function:on{\measure.set{\lebesgue.measure.space{n}}}:to{\reals}
+      suchThat:
+      . allOf:
+        . \l1.loc.rn{n}{f}
+        . Mf = \hardy.littlewood.maximal.fn{n}{f}
+        . forAll: x "in" \metric.set{\euclidean.space{n}}
+          then:
+          . allOf:
+            . absf(x) = \complex.abs{f(x)}
+            . have: x "in"? Super
+              iff: alpha \.ext.lt./ Mf(x)
+        . \lebesgue.integrable:on{\lebesgue.measure.space{n}}{absf}
+        . Super "in"? \measure.sigma{\lebesgue.measure.space{n}}
+        . \measure.val{\lebesgue.measure.space{n}}{Super} \.ext.le./ ((Cn \.real.div./ alpha) \.real.*./ \lebesgue.integral:on{\lebesgue.measure.space{n}}{absf})
+. forAll: f is \function:on{\measure.set{\lebesgue.measure.space{n}}}:to{\complexes}
+  where: \l1.loc.rn{n}{f}
+  then:
+  . exists: Bad \:subset:/ \measure.set{\lebesgue.measure.space{n}}
+    suchThat:
+    . allOf:
+      . \measure.null.set:on{\lebesgue.measure.space{n}}{Bad}
+      . forAll: x "in" \metric.set{\euclidean.space{n}}
+        where:
+        . not: x "in"? Bad
+        then:
+        . forAll: eps is \(positive)::real
+          then:
+          . exists: delta is \(positive)::real
+            suchThat:
+            . forAll: r is \(positive)::real
+              where: r \.real.lt./ delta
+              then:
+              . exists:
+                . B \:subset:/ \metric.set{\euclidean.space{n}}
+                . mB is \(positive)::real
+                . osc is \function:on{\measure.set{\lebesgue.measure.space{n}}}:to{\reals}
+                suchThat:
+                . allOf:
+                  . B = \open.ball:in{\euclidean.space{n}}:at{x}:radius{r}
+                  . mB = \measure.val{\lebesgue.measure.space{n}}{B}
+                  . forAll: y "in" \metric.set{\euclidean.space{n}}
+                    then:
+                    . piecewise:
+                      if: y "in"? B
+                      then: osc(y) = \complex.abs{f(y) \.complex.-./ f(x)}
+                      else: osc(y) = \real.zero
+                  . \lebesgue.integrable:on{\lebesgue.measure.space{n}}{osc}
+                  . (\lebesgue.integral:on{\lebesgue.measure.space{n}}{osc} \.real.div./ mB) \.real.lt./ eps
+Proof: "(1) By inner compact regularity ({:\lebesgue.measure.theorem:}), approximate $E_\alpha := \{Mf > \alpha\}$ from inside by a compact set $K$ covered by finitely many balls $B_j$ on which the average of $|f|$ exceeds $\alpha$; the Vitali Covering Lemma extracts a pairwise disjoint subcollection whose $3$-fold dilates cover $K$, giving $m(K) \le 3^n \sum m(B_{j_k}) \le \frac{3^n}{\alpha}\|f\|_1$. (2) The claim holds identically for continuous functions $g \in C_c(\mathbb{R}^n)$; approximate $f$ in $L^1$ by $g \in C_c(\mathbb{R}^n)$ ({:\density.of.cc.in.lp:}) and bound the oscillation error using (1), yielding $\lim_{r \to 0^+} \frac{1}{m(B_r(x))}\int_{B_r(x)} |f(y) - f(x)|\,dy = 0$ and hence $\lim_{r \to 0^+} \frac{1}{m(B_r(x))}\int_{B_r(x)} f(y)\,dy = f(x)$ a.e."
+Appendix:
+. called: "Hardy–Littlewood Maximal Inequality and Lebesgue Differentiation
+           Theorem"
+. description: "The Hardy–Littlewood maximal operator satisfies the weak-type
+                $(1, 1)$ bound
+                $m(\{Mf > \alpha\}) \le \frac{C_n}{\alpha}\|f\|_1$ (with
+                $C_n = 3^n$), which implies that almost every point of
+                $\mathbb{R}^n$ is a Lebesgue point of any
+                $f \in L^1_{\mathrm{loc}}(\mathbb{R}^n)$."
+. references:
+  . $folland.1999:chapter{3}
+  . $stein.shakarchi.2005:chapter{3}
+  . $rudin.1987:chapter{7}
+Id: "698e8bf6-0291-49a0-9e49-d793964a00a0"
+
+
+[\absolutely.continuous.fn:on{a, b}{F}]
+States:
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. F is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\complexes}
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: delta is \(positive)::real
+    suchThat:
+    . forAll:
+      . m is \(positive)::natural
+      . ak, bk, lens, diffs is \function:on{m}:to{\reals}
+      where:
+      . forAll: k "in" m
+        then:
+        . allOf:
+          . a \.real.le./ ak(k)
+          . ak(k) \.real.lt./ bk(k)
+          . bk(k) \.real.le./ b
+          . lens(k) = (bk(k) \.real.-./ ak(k))
+          . diffs(k) = \complex.abs{F(bk(k)) \.complex.-./ F(ak(k))}
+      . forAll: j, k "in" m
+        where: j != k
+        then: \real.open.interval:from{ak(j)}:to{bk(j)} \.disjoint.from./ \real.open.interval:from{ak(k)}:to{bk(k)}
+      . \real.fin.sum:length{m}:of{lens} \.real.lt./ delta
+      then: \real.fin.sum:length{m}:of{diffs} \.real.lt./ eps
+Appendix:
+. called: "$F?$ is absolutely continuous on $[a?, b?]$"
+. written: "F? \in AC([a?, b?])"
+. description: "A function $F : [a, b] \to \mathbb{C}$ is *absolutely
+                continuous* if for every $\varepsilon > 0$ there exists
+                $\delta > 0$ such that
+                $\sum_{k=1}^m |F(b_k) - F(a_k)| < \varepsilon$ whenever
+                $\{(a_k, b_k)\}_{k=1}^m$ are pairwise disjoint open subintervals
+                of $[a, b]$ with total length $\sum (b_k - a_k) < \delta$."
+. references:
+  . $folland.1999:chapter{3}:section{3.5}
+  . $rudin.1987:chapter{7}
+  . $stein.shakarchi.2005:chapter{3}:section{3.2}
+Id: "1d77c565-4f04-4133-a32e-d24089df74e9"
+
+
+[\ftc.lebesgue]
+Theorem:
+given:
+. a, b is \real
+. F is \function:on{\real.closed.interval:from{a}:to{b}}:to{\complexes}
+where: a \.real.lt./ b
+then:
+. have: \absolutely.continuous.fn:on{a, b}{F}
+  iff:
+  . exists: f is \function:on{\measure.set{\lebesgue.measure.space{\nat.one}}}:to{\complexes}
+    suchThat:
+    . allOf:
+      . \complex.lebesgue.integrable:on{\lebesgue.measure.space{\nat.one}}{f}
+      . forAll: x "in" \real.closed.interval:from{a}:to{b}
+        then:
+        . exists: fx is \function:on{\measure.set{\lebesgue.measure.space{\nat.one}}}:to{\complexes}
+          suchThat:
+          . allOf:
+            . forAll: t is \function:on{\nat.one}:to{\reals}
+              then:
+              . piecewise:
+                if: t(\nat.zero) "in"? \real.closed.interval:from{a}:to{x}
+                then: fx(t) = f(t)
+                else: fx(t) = \complex.zero
+            . \complex.lebesgue.integrable:on{\lebesgue.measure.space{\nat.one}}{fx}
+            . (F(x) \.complex.-./ F(a)) = \complex.lebesgue.integral:on{\lebesgue.measure.space{\nat.one}}{fx}
+. have: \absolutely.continuous.fn:on{a, b}{F}
+  iff:
+  . exists:
+    . Bad \:subset:/ \measure.set{\lebesgue.measure.space{\nat.one}}
+    . Fp is \function:on{\measure.set{\lebesgue.measure.space{\nat.one}}}:to{\complexes}
+    . reF, imF is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+    suchThat:
+    . allOf:
+      . forAll: t "in" \real.closed.interval:from{a}:to{b}
+        then: (reF(t) = \complex.re{F(t)}) \.and./ (imF(t) = \complex.im{F(t)})
+      . \measure.null.set:on{\lebesgue.measure.space{\nat.one}}{Bad}
+      . forAll: t is \function:on{\nat.one}:to{\reals}
+        where:
+        . t(\nat.zero) "in"? \real.closed.interval:from{a}:to{b}
+        . not: t "in"? Bad
+        then:
+        . allOf:
+          . \real.has.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{t(\nat.zero)}:val{\complex.re{Fp(t)}}{reF}
+          . \real.has.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{t(\nat.zero)}:val{\complex.im{Fp(t)}}{imF}
+      . \complex.lebesgue.integrable:on{\lebesgue.measure.space{\nat.one}}{Fp}
+      . forAll: x "in" \real.closed.interval:from{a}:to{b}
+        then:
+        . exists: Fpx is \function:on{\measure.set{\lebesgue.measure.space{\nat.one}}}:to{\complexes}
+          suchThat:
+          . allOf:
+            . forAll: t is \function:on{\nat.one}:to{\reals}
+              then:
+              . piecewise:
+                if: t(\nat.zero) "in"? \real.closed.interval:from{a}:to{x}
+                then: Fpx(t) = Fp(t)
+                else: Fpx(t) = \complex.zero
+            . \complex.lebesgue.integrable:on{\lebesgue.measure.space{\nat.one}}{Fpx}
+            . (F(x) \.complex.-./ F(a)) = \complex.lebesgue.integral:on{\lebesgue.measure.space{\nat.one}}{Fpx}
+Proof: "$(2) \implies (1)$ follows from absolute continuity of the Lebesgue
+        integral ($m(E) < \delta \implies \int_E |f| < \varepsilon$), and
+        $(2) \implies (3)$ follows from the Lebesgue Differentiation Theorem
+        ({:\hardy.littlewood.and.lebesgue.differentiation:}) showing $F' = f$
+        a.e. For $(1) \implies (2)$, every $F \in AC([a, b])$ lies in
+        $BV([a, b])$ and hence determines a unique complex Borel measure $\nu_F$
+        on $[a, b]$ with $\nu_F((c, d]) = F(d) - F(c)$; absolute continuity of
+        $F$ implies $\nu_F \ll m$, so {:\lebesgue.radon.nikodym.theorem:}
+        supplies $f \in L^1([a, b], m)$ with
+        $F(x) - F(a) = \nu_F((a, x]) = \int_a^x f\,dm$. By contrast, the
+        Cantor–Lebesgue devil's staircase function is continuous and monotone
+        with $F' = 0$ a.e. yet $F(1) - F(0) = 1 \neq 0$, demonstrating that
+        absolute continuity is the sharp hypothesis."
+Appendix:
+. called: "Fundamental Theorem of Calculus for Lebesgue Integrals"
+. description: "A function $F : [a, b] \to \mathbb{C}$ is absolutely continuous
+                on $[a, b]$ if and only if $F(x) - F(a) = \int_a^x f(t)\,dt$ for
+                some $f \in L^1([a, b], m)$, if and only if $F$ is
+                differentiable a.e. with $F' \in L^1([a, b], m)$ and
+                $F(x) - F(a) = \int_a^x F'(t)\,dt$."
+. references:
+  . $folland.1999:chapter{3}
+  . $rudin.1987:chapter{7}
+  . $stein.shakarchi.2005:chapter{3}
+Id: "c9e6376e-4bb2-48cf-bb7f-a24b0751dd56"

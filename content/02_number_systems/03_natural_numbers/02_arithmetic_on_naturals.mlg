@@ -2,41 +2,123 @@ Title: "Arithmetic on $\mathbb{N}$"
 Id: "514a1fcf-2ff0-416c-8368-e72b20a831ab"
 
 
-Text: "**Definition 3.6 (Addition, Multiplication, and Exponentiation on
-       $\mathbb{N}$).** *For each fixed $m \in \mathbb{N}$, applying the
-       Recursion Theorem (Theorem 3.5) yields unique functions
-       $A_m, M_m, E_m : \mathbb{N} \to \mathbb{N}$, written $m + n := A_m(n)$,
-       $m \cdot n := M_m(n)$, and $m^n := E_m(n)$, characterized by:*
+[m \.nat.+./ n]
+Defines: s is \natural
+when: m, n is? \natural
+expresses:
+. existsUnique: A is \function:on{\naturals}:to{\naturals}
+  suchThat:
+  . allOf:
+    . A(\nat.zero) = m
+    . forAll: k is \natural
+      then: A(\nat.succ{k}) = \nat.succ{A(k)}
+    . s = A(n)
+Appendix:
+. called: "sum of natural numbers $m?$ and $n?$"
+. written: "m? + n?"
+. description: "With the {:\recursion.theorem.on.naturals:} established, we can
+                define the operations of elementary arithmetic rigorously rather
+                than taking them for granted. Fixing $m \in \mathbb{N}$ and
+                iterating the successor function $S$ starting from $m$ yields a
+                unique function $A_m : \mathbb{N} \to \mathbb{N}$ characterizing
+                *addition* $m + n := A_m(n)$ by $m + 0 = m$ and
+                $m + S(k) = S(m + k)$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{13}
+  . $landau.1960:chapter{1}:section{2}
+Id: "6032cb7a-21f8-497b-a7e4-3c8722f00430"
 
-       1. *(Addition)* $m + 0 := m$ and $m + S(n) := S(m + n)$.
-       2. *(Multiplication)* $m \cdot 0 := 0$ and
-          $m \cdot S(n) := (m \cdot n) + m$.
-       3. *(Exponentiation)* $m^0 := 1$ and $m^{S(n)} := m^n \cdot m$.
 
-       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §13]; [Landau 1960,
-       Ch. 1, §§2–3]."
-Id: "775499df-6cfe-41db-842c-08f62ced7f08"
+[m \.nat.*./ n]
+Defines: p is \natural
+when: m, n is? \natural
+expresses:
+. existsUnique: M is \function:on{\naturals}:to{\naturals}
+  suchThat:
+  . allOf:
+    . M(\nat.zero) = \nat.zero
+    . forAll: k is \natural
+      then: M(\nat.succ{k}) = (M(k) \.nat.+./ m)
+    . p = M(n)
+Appendix:
+. called: "product of natural numbers $m?$ and $n?$"
+. written: "m? \cdot n?"
+. description: "Applying the {:\recursion.theorem.on.naturals:} a second
+                time—now iterating addition of $m$ starting from $0$—defines
+                *multiplication* $m \cdot n$ by the recursion equations
+                $m \cdot 0 = 0$ and $m \cdot S(k) = (m \cdot k) + m$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{13}
+  . $landau.1960:chapter{1}:section{3}
+Id: "de2ec0de-1c25-4ef7-9588-491d1cb8ff0f"
 
 
-Text: "**Theorem 3.7 (Algebraic Laws of $\mathbb{N}$).** *For all
-       $k, m, n \in \mathbb{N}$:*
+[m \.nat.pow./ n]
+Defines: e is \natural
+when: m, n is? \natural
+expresses:
+. existsUnique: E is \function:on{\naturals}:to{\naturals}
+  suchThat:
+  . allOf:
+    . E(\nat.zero) = \nat.one
+    . forAll: k is \natural
+      then: E(\nat.succ{k}) = (E(k) \.nat.*./ m)
+    . e = E(n)
+Appendix:
+. called: "$m?$ to the power $n?$"
+. written: "m?^{n?}"
+. description: "Repeating the same recursive pattern once more—iterating
+                multiplication by $m$ starting from $1$—defines *exponentiation*
+                $m^n$ on $\mathbb{N}$ by $m^0 = 1$ and $m^{S(k)} = m^k \cdot m$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{13}
+  . $landau.1960:chapter{1}:section{3}
+Id: "ef5cccf9-c159-4452-b75f-fe07af70422a"
 
-       1. *(Associativity)* $(k + m) + n = k + (m + n)$ *and*
-          $(k \cdot m) \cdot n = k \cdot (m \cdot n)$.
-       2. *(Commutativity)* $m + n = n + m$ *and* $m \cdot n = n \cdot m$.
-       3. *(Identities)* $m + 0 = 0 + m = m$ *and* $m \cdot 1 = 1 \cdot m = m$.
-       4. *(Distributivity)* $k \cdot (m + n) = (k \cdot m) + (k \cdot n)$.
-       5. *(Cancellation)* $m + k = n + k \implies m = n$, *and if $k \neq 0$,
-          then* $m \cdot k = n \cdot k \implies m = n$.
-       6. *(Absence of Zero Divisors)* $m \cdot n = 0 \iff (m = 0 \lor n = 0)$.
 
-       *Proof outline.* Each identity is established by induction on one
-       variable (e.g., on $n$ for associativity of $+$ and distributivity).
-       Commutativity of $+$ uses the lemmas $0 + n = n$ and
-       $S(m) + n = S(m + n)$, proved by induction on $n$. Additive cancellation
-       follows by induction on $k$ using (P4). Multiplicative cancellation uses
-       the ordering established in Theorem 3.9 below (or induction on $m$
-       together with additive cancellation). $\square$
-
-       *References:* [Enderton 1977, Ch. 4]; [Landau 1960, Ch. 1, §§2–3]."
-Id: "b665f02a-86fb-4c8e-bbc3-a1e9c75fe18a"
+[\algebraic.laws.of.naturals]
+Theorem:
+given: k, m, n is \natural
+then:
+. ((k \.nat.+./ m) \.nat.+./ n) = (k \.nat.+./ (m \.nat.+./ n))
+. ((k \.nat.*./ m) \.nat.*./ n) = (k \.nat.*./ (m \.nat.*./ n))
+. (m \.nat.+./ n) = (n \.nat.+./ m)
+. (m \.nat.*./ n) = (n \.nat.*./ m)
+. (m \.nat.+./ \nat.zero) = m
+. (\nat.zero \.nat.+./ m) = m
+. (m \.nat.*./ \nat.one) = m
+. (\nat.one \.nat.*./ m) = m
+. (k \.nat.*./ (m \.nat.+./ n)) = ((k \.nat.*./ m) \.nat.+./ (k \.nat.*./ n))
+. if: (m \.nat.+./ k) = (n \.nat.+./ k)
+  then: m = n
+. if:
+  . allOf:
+    . k != \nat.zero
+    . (m \.nat.*./ k) = (n \.nat.*./ k)
+  then: m = n
+. have: (m \.nat.*./ n) = \nat.zero
+  iff: (m = \nat.zero) \.or./ (n = \nat.zero)
+Proof: "Each identity is established by induction (P5 of the {:\peano.axioms:})
+        on one variable (e.g., on $n$ for associativity of $+$ and
+        distributivity). Commutativity of $+$ uses the lemmas $0 + n = n$ and
+        $S(m) + n = S(m + n)$, proved by induction on $n$. Additive cancellation
+        follows by induction on $k$ using injectivity of $S$ (P4).
+        Multiplicative cancellation and the absence of zero divisors follow by
+        induction on $m$ together with additive cancellation (or via the order
+        on $\mathbb{N}$ established in the next section)."
+Appendix:
+. called: "Algebraic Laws of $\mathbb{N}$"
+. description: "From the recursive definitions of addition and multiplication
+                and the Principle of Mathematical Induction, all the familiar
+                algebraic laws of arithmetic on $\mathbb{N}$ follow:
+                associativity, commutativity, additive and multiplicative
+                identities, distributivity, cancellation, and the absence of
+                zero divisors."
+. references:
+  . $enderton.1977:chapter{4}
+  . $landau.1960:chapter{1}:section{2}
+  . $landau.1960:chapter{1}:section{3}
+Id: "0bcc54ce-eb60-4002-89ee-a39f8053f342"

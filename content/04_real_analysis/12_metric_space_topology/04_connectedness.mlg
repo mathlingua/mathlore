@@ -2,35 +2,150 @@ Title: "Connectedness"
 Id: "f55647e1-75f1-4dbe-bc1d-94baf11e6077"
 
 
-Text: "**Definition 12.13 (Connectedness and Path-Connectedness).** *A metric
-       space $X$ is **disconnected** if $X = U \cup V$ for disjoint nonempty
-       open sets $U, V \subseteq X$, and **connected** otherwise. A subset
-       $E \subseteq X$ is connected if it is connected in the subspace metric. A
-       space $X$ is **path-connected** if for every $x, y \in X$ there exists a
-       continuous map $\gamma : [0, 1] \to X$ with $\gamma(0) = x$ and
-       $\gamma(1) = y$. Every path-connected space is connected.*
+[\metric.disconnected{M}]
+States:
+when: M is? \metric.space
+that:
+. exists: U, V \:(nonempty)::subset:/ \metric.set{M}
+  suchThat:
+  . allOf:
+    . \metric.open:in{M}{U}
+    . \metric.open:in{M}{V}
+    . U \.disjoint.from./ V
+    . (U \.set.union./ V) = \metric.set{M}
+Appendix:
+. called: "$M?$ is disconnected"
+. description: "A metric space $(X, d)$ is *disconnected* if $X = U \cup V$ for
+                two disjoint nonempty open subsets $U, V \subseteq X$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $apostol.1974:chapter{4}
+Id: "fe17af5a-ab36-46e6-9438-d95177db4807"
 
-       *References:* [Rudin 1976, Ch. 2, Definition 2.45]; [Apostol 1974, Ch.
-       4]."
-Id: "8629c8bb-be74-4bad-99fb-7c9fcf2f9471"
+
+[\metric.connected{M}]
+States:
+when: M is? \metric.space
+that:
+. not: \metric.disconnected{M}
+Appendix:
+. called: "$M?$ is connected"
+. description: "A metric space $(X, d)$ is *connected* if it cannot be
+                partitioned into two disjoint nonempty open subsets."
+. references:
+  . $rudin.1976:chapter{2}
+  . $apostol.1974:chapter{4}
+Id: "53aaf309-bd14-449f-b700-0becb7231ad1"
 
 
-Text: "**Theorem 12.14 (Connected Subsets of $\mathbb{R}$).** *A subset
-       $E \subseteq \mathbb{R}$ is connected if and only if $E$ is an
-       **interval**, meaning
-       $\forall x, y \in E\,\forall z \in \mathbb{R}\,(x < z < y \implies z \in E)$.*
+[\metric.connected.subset:in{M}{E}]
+States:
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+that: \metric.connected{\subspace.metric:of{M}:on{E}}
+Appendix:
+. called: "$E?$ is connected in $M?$"
+. description: "A subset $E \subseteq X$ of a metric space is *connected* if it
+                is connected when endowed with the subspace metric."
+. references:
+  . $rudin.1976:chapter{2}
+  . $apostol.1974:chapter{4}
+Id: "e10a10d5-609c-4892-aa3e-da1596e0e387"
 
-       *Proof.* ($\Rightarrow$) If $x, y \in E$ and $z \notin E$ with
-       $x < z < y$, then $E \cap (-\infty, z)$ and $E \cap (z, \infty)$
-       disconnect $E$. ($\Leftarrow$) Suppose $E$ is an interval and
-       $E = A \cup B$ is a separation into disjoint nonempty open sets in $E$.
-       Pick $a \in A, b \in B$ with (say) $a < b$, and set
-       $c := \sup(A \cap [a, b]) \in [a, b] \subseteq E$. If $c \in A$, openness
-       of $A$ in $E$ gives $c < b$ and
-       $(c - \delta, c + \delta) \cap E \subseteq A$, contradicting
-       $c = \sup(A \cap [a, b])$. If $c \in B$, openness of $B$ in $E$ gives
-       $(c - \delta, c + \delta) \cap E \subseteq B$, contradicting that $c$ is
-       the *least* upper bound of $A \cap [a, b]$. $\square$
 
-       *References:* [Rudin 1976, Ch. 2, Theorem 2.47]; [Apostol 1974, Ch. 4]."
-Id: "0a7bbaf9-50b7-486f-8140-b5839f92622a"
+[\metric.path.connected{M}]
+States:
+when: M is? \metric.space
+that:
+. exists: UnitI \:subset:/ \metric.set{\reals.metric.space}
+  suchThat:
+  . allOf:
+    . UnitI = \real.closed.interval:from{\real.zero}:to{\real.one}
+    . forAll: x, y "in" \metric.set{M}
+      then:
+      . exists: gamma is \function:on{\metric.set{\subspace.metric:of{\reals.metric.space}:on{UnitI}}}:to{\metric.set{M}}
+        suchThat:
+        . allOf:
+          . \continuous.map:from{\subspace.metric:of{\reals.metric.space}:on{UnitI}}:to{M}{gamma}
+          . gamma(\real.zero) = x
+          . gamma(\real.one) = y
+Appendix:
+. called: "$M?$ is path-connected"
+. description: "A metric space $X$ is *path-connected* if any two points
+                $x, y \in X$ can be joined by a continuous path
+                $\gamma : [0, 1] \to X$ with $\gamma(0) = x$ and
+                $\gamma(1) = y$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $apostol.1974:chapter{4}
+Id: "f7c10bb8-cd69-4cdd-980a-7b4ade1b160b"
+
+
+[\path.connected.implies.connected]
+Theorem:
+given: M is \metric.space
+where: \metric.path.connected{M}
+then: \metric.connected{M}
+Proof: "If $M = U \cup V$ were a separation into disjoint nonempty open sets
+        with $x \in U$ and $y \in V$, a continuous path $\gamma : [0, 1] \to M$
+        from $x$ to $y$ would pull back $U$ and $V$ to a separation of $[0, 1]$,
+        contradicting {:\connected.subsets.of.reals:}."
+Appendix:
+. called: "Path-Connected Spaces Are Connected"
+. description: "Every path-connected metric space is connected."
+. references:
+  . $apostol.1974:chapter{4}
+Id: "3358969f-1556-4fd5-864a-7b5def179fe4"
+
+
+[\real.interval{E}]
+States:
+when: E \:subset?:/ \reals
+that:
+. forAll: x, y, z is \real
+  where:
+  . x "in"? E
+  . y "in"? E
+  . x \.real.lt./ z
+  . z \.real.lt./ y
+  then: z "in"? E
+Appendix:
+. called: "$E?$ is an interval in $\mathbb{R}$"
+. description: "A subset $E \subseteq \mathbb{R}$ is an *interval* if whenever
+                $x, y \in E$ and $x < z < y$, then $z \in E$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $apostol.1974:chapter{4}
+Id: "1af61db8-e389-4171-8206-061fce371e95"
+
+
+[\connected.subsets.of.reals]
+Theorem:
+given: E \:subset:/ \reals
+then:
+. exists: Em \:subset:/ \metric.set{\reals.metric.space}
+  suchThat:
+  . allOf:
+    . Em = E
+    . have: \metric.connected.subset:in{\reals.metric.space}{Em}
+      iff: \real.interval{E}
+Proof: "($\Rightarrow$) If $x, y \in E$ and $z \notin E$ with $x < z < y$, then
+        $E \cap (-\infty, z)$ and $E \cap (z, \infty)$ disconnect $E$.
+        ($\Leftarrow$) Suppose $E$ is an interval and $E = A \cup B$ is a
+        separation into disjoint nonempty open sets in $E$. Pick
+        $a \in A, b \in B$ with (say) $a < b$, and set
+        $c := \sup(A \cap [a, b]) \in [a, b] \subseteq E$. If $c \in A$,
+        openness of $A$ in $E$ gives $c < b$ and
+        $(c - \delta, c + \delta) \cap E \subseteq A$, contradicting
+        $c = \sup(A \cap [a, b])$. If $c \in B$, openness of $B$ in $E$ gives
+        $(c - \delta, c + \delta) \cap E \subseteq B$, contradicting that $c$ is
+        the least upper bound of $A \cap [a, b]$."
+Appendix:
+. called: "Connected Subsets of $\mathbb{R}$"
+. description: "A subset $E \subseteq \mathbb{R}$ is connected if and only if
+                $E$ is an interval."
+. references:
+  . $rudin.1976:chapter{2}
+  . $apostol.1974:chapter{4}
+Id: "c8aefb77-3d9c-4315-a82f-dd9c24b20c1b"

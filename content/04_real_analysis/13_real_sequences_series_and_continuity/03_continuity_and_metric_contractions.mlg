@@ -2,140 +2,470 @@ Title: "Continuity and Metric Contractions"
 Id: "9126323d-e2a0-4364-82ae-7cfea9f4e0ec"
 
 
-Text: "**Definition 13.8 (Continuity).** *Let $(X, d_X)$ and $(Y, d_Y)$ be
-       metric spaces and $f : X \to Y$ a function. We say $f$ is **continuous at
-       $x_0 \in X$** if*
-
-       $$
-       \forall \varepsilon > 0\,\exists \delta > 0\,\forall x \in X,\quad d_X(x, x_0) < \delta \implies d_Y(f(x), f(x_0)) < \varepsilon.
-       $$
-
-       *We say $f$ is **continuous** on $X$ if it is continuous at every point
-       of $X$.*
-
-       *References:* [Rudin 1976, Ch. 4, Definition 4.5]; [Folland 1999, Ch. 0,
-       §0.6]."
-Id: "cdbf8385-9e8e-4f16-b05f-d06ff1793b50"
-
-
-Text: "**Proposition 13.9 (Topological and Sequential Characterizations of
-       Continuity).** *For $f : X \to Y$ between metric spaces, the following
-       are equivalent:*
-
-       1. *$f$ is continuous on $X$;*
-       2. *For every open set $V \subseteq Y$, $f^{-1}[V]$ is open in $X$;*
-       3. *For every closed set $F \subseteq Y$, $f^{-1}[F]$ is closed in $X$;*
-       4. *For every sequence $x_n \to x$ in $X$, $f(x_n) \to f(x)$ in $Y$.*
-
-       *References:* [Rudin 1976, Ch. 4, Theorems 4.2 & 4.8]; [Apostol 1974, Ch.
-       4]."
-Id: "ddf841b9-68d8-4e5a-9f17-3471dd84b2a2"
+[\continuous.at:from{M1}:to{M2}:at{x0}{f}]
+States:
+when:
+. M1, M2 is? \metric.space
+. f is? \function:on{\metric.set{M1}}:to{\metric.set{M2}}
+. x0 is? \\anything
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: delta is \(positive)::real
+    suchThat:
+    . forAll: x "in" \metric.set{M1}
+      where: \metric.dist{M1}{x, x0} \.real.lt./ delta
+      then: \metric.dist{M2}{f(x), f(x0)} \.real.lt./ eps
+Appendix:
+. called: "$f?$ is continuous at $x0?$"
+. description: "A map $f : (X, d_X) \to (Y, d_Y)$ between metric spaces is
+                *continuous at $x_0 \in X$* if for every $\varepsilon > 0$ there
+                exists $\delta > 0$ such that
+                $d_X(x, x_0) < \delta \implies d_Y(f(x), f(x_0)) < \varepsilon$."
+. references:
+  . $rudin.1976:chapter{4}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "d29aa477-7252-4655-a89d-5799059310fa"
 
 
-Text: "**Theorem 13.10 (Extreme Value Theorem, Weierstrass).** *Let
-       $f : X \to Y$ be continuous between metric spaces. If $K \subseteq X$ is
-       compact, then $f(K)$ is compact in $Y$. In particular, if
-       $K \neq \emptyset$ is compact and $f : K \to \mathbb{R}$ is continuous,
-       then $f$ is bounded and attains its global maximum and minimum on $K$:
-       there exist $p, q \in K$ with $f(p) = \inf_{x \in K} f(x)$ and
-       $f(q) = \sup_{x \in K} f(x)$.*
-
-       *Proof.* If $\{V_\alpha\}$ is an open cover of $f(K)$, then
-       $\{f^{-1}[V_\alpha]\}$ is an open cover of $K$ by Proposition 13.9(2);
-       compactness yields a finite subcover whose images cover $f(K)$. For
-       $Y = \mathbb{R}$, $f(K)$ is compact, hence closed and bounded by
-       Heine–Borel (Theorem 12.11), so $\sup f(K)$ and $\inf f(K)$ lie in
-       $f(K)$. $\square$
-
-       *References:* [Rudin 1976, Ch. 4, Theorems 4.14 & 4.16]; [Apostol 1974,
-       Ch. 4, Theorems 4.25 & 4.28]."
-Id: "e5406169-35b3-445f-8c83-d5549174378a"
+[\continuous.map:from{M1}:to{M2}{f}]
+States:
+when:
+. M1, M2 is? \metric.space
+. f is? \function:on{\metric.set{M1}}:to{\metric.set{M2}}
+that:
+. forAll: x0 "in" \metric.set{M1}
+  then: \continuous.at:from{M1}:to{M2}:at{x0}{f}
+Appendix:
+. called: "$f?$ is continuous from $M1?$ to $M2?$"
+. description: "A map $f : X \to Y$ between metric spaces is *continuous* on $X$
+                if it is continuous at every point of $X$."
+. references:
+  . $rudin.1976:chapter{4}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "796ad389-b885-4dba-b188-75501589fa79"
 
 
-Text: "**Theorem 13.11 (Intermediate Value Theorem, Bolzano).** *If
-       $f : X \to Y$ is continuous and $E \subseteq X$ is connected, then $f(E)$
-       is connected in $Y$. In particular, if $f : [a, b] \to \mathbb{R}$ is
-       continuous and $y$ lies strictly between $f(a)$ and $f(b)$, then there
-       exists $c \in (a, b)$ with $f(c) = y$.*
-
-       *Proof.* If $f(E) \subseteq U \cup V$ were a disconnection, then
-       $f^{-1}[U]$ and $f^{-1}[V]$ would disconnect $E$. For $E = [a, b]$,
-       $f([a, b])$ is a connected subset of $\mathbb{R}$, hence an interval by
-       Theorem 12.14. $\square$
-
-       *References:* [Rudin 1976, Ch. 4, Theorems 4.22–4.23]; [Apostol 1974, Ch.
-       4, Theorem 4.38]."
-Id: "2fab2771-d926-48e1-8fe7-fed32fa0b2f4"
-
-
-Text: "**Definition 13.12 (Uniform Continuity and Lipschitz Continuity).** *A
-       map $f : (X, d_X) \to (Y, d_Y)$ is **uniformly continuous** if
-       $\forall \varepsilon > 0\,\exists \delta > 0\,\forall x, y \in X\,(d_X(x, y) < \delta \implies d_Y(f(x), f(y)) < \varepsilon)$.
-       It is **Lipschitz continuous** with constant $L \ge 0$ if
-       $d_Y(f(x), f(y)) \le L \, d_X(x, y)$ for all $x, y \in X$. Every
-       Lipschitz map is uniformly continuous, and every uniformly continuous map
-       sends Cauchy sequences to Cauchy sequences.*
-
-       *References:* [Rudin 1976, Ch. 4, Definition 4.18]; [Apostol 1974, Ch.
-       4]."
-Id: "3da06cd1-6688-4d15-a66c-50a0b1e5c06e"
-
-
-Text: "**Theorem 13.13 (Heine–Cantor Theorem).** *Every continuous function
-       $f : K \to Y$ on a compact metric space $K$ is uniformly continuous.*
-
-       *Proof.* Given $\varepsilon > 0$, for each $x \in K$ choose $r_x > 0$
-       such that $f[B_{r_x}(x)] \subseteq B_{\varepsilon/2}(f(x))$. Let
-       $\delta > 0$ be a Lebesgue number (Lemma 12.10) for the open cover
-       $\{B_{r_x}(x)\}_{x \in K}$. Whenever $d_K(p, q) < \delta$, both $p, q$
-       lie in a single ball $B_{r_x}(x)$, whence
-       $d_Y(f(p), f(q)) \le d_Y(f(p), f(x)) + d_Y(f(x), f(q)) < \varepsilon$.
-       $\square$
-
-       *References:* [Rudin 1976, Ch. 4, Theorem 4.19]; [Apostol 1974, Ch. 4,
-       Theorem 4.47]."
-Id: "959b5484-4bc3-4949-841d-da23ce167a6a"
-
-
-Text: "**Theorem 13.14 (Banach Fixed-Point / Contraction Mapping Theorem).**
-       *Let $(X, d)$ be a nonempty complete metric space and let $T : X \to X$
-       be a **contraction**, meaning there exists $c \in [0, 1)$ such that
-       $d(Tx, Ty) \le c \, d(x, y)$ for all $x, y \in X$. Then $T$ has a unique
-       fixed point $x^* \in X$ ($Tx^* = x^*$). Moreover, for any $x_0 \in X$,
-       the iterates $x_{n+1} := T(x_n)$ converge to $x^*$ with error estimate
-       $d(x_n, x^*) \le \frac{c^n}{1 - c} d(x_1, x_0)$.*
-
-       *Proof.* By induction, $d(x_{k+1}, x_k) \le c^k d(x_1, x_0)$, so for
-       $m > n$,
-
-       $$
-       d(x_m, x_n) \le \sum_{k=n}^{m-1} c^k d(x_1, x_0) \le \frac{c^n}{1 - c} d(x_1, x_0) \xrightarrow{n \to \infty} 0.
-       $$
-
-       Thus $(x_n)$ is Cauchy and converges to $x^* \in X$ by completeness.
-       Continuity of $T$ gives $Tx^* = \lim Tx_n = \lim x_{n+1} = x^*$. If
-       $Ty^* = y^*$, then $d(x^*, y^*) = d(Tx^*, Ty^*) \le c\, d(x^*, y^*)$,
-       forcing $d(x^*, y^*) = 0$. $\square$
-
-       *References:* [Rudin 1976, Ch. 9, Theorem 9.23]; [Apostol 1974, Ch. 4];
-       [Folland 1999, Ch. 0]."
-Id: "060d9edd-d234-4fe1-8661-a7605da15c66"
+[\continuity.characterizations]
+Theorem:
+given:
+. M1, M2 is \metric.space
+. f is \function:on{\metric.set{M1}}:to{\metric.set{M2}}
+then:
+. have: \continuous.map:from{M1}:to{M2}{f}
+  iff:
+  . forAll: V \:subset:/ \metric.set{M2}
+    where: \metric.open:in{M2}{V}
+    then:
+    . exists: Pre \:subset:/ \metric.set{M1}
+      suchThat:
+      . allOf:
+        . Pre = \preimage:of{V}:under{f}
+        . \metric.open:in{M1}{Pre}
+. have: \continuous.map:from{M1}:to{M2}{f}
+  iff:
+  . forAll: F \:subset:/ \metric.set{M2}
+    where: \metric.closed:in{M2}{F}
+    then:
+    . exists: Pre \:subset:/ \metric.set{M1}
+      suchThat:
+      . allOf:
+        . Pre = \preimage:of{F}:under{f}
+        . \metric.closed:in{M1}{Pre}
+. have: \continuous.map:from{M1}:to{M2}{f}
+  iff:
+  . forAll:
+    . xs is \function:on{\naturals}:to{\metric.set{M1}}
+    . x "in" \metric.set{M1}
+    where: \metric.seq.converges:in{M1}:of{xs}:to{x}
+    then: \metric.seq.converges:in{M2}:of{f \.compose./ xs}:to{f(x)}
+Proof: "(1 $\iff$ 2): $f$ is continuous at every $x \in f^{-1}[V]$ iff every
+        $x \in f^{-1}[V]$ with $B_\varepsilon(f(x)) \subseteq V$ admits
+        $\delta > 0$ with $B_\delta(x) \subseteq f^{-1}[V]$, which is openness
+        of $f^{-1}[V]$. (2 $\iff$ 3): follows immediately from
+        $f^{-1}[Y \setminus F] = X \setminus f^{-1}[F]$. (1 $\iff$ 4): if $f$ is
+        continuous and $x_n \to x$, then $d_X(x_n, x) < \delta$ eventually gives
+        $d_Y(f(x_n), f(x)) < \varepsilon$; conversely, if continuity fails at
+        $x$ for some $\varepsilon > 0$, choosing $x_n \in B_{1/(n+1)}(x)$ with
+        $d_Y(f(x_n), f(x)) \ge \varepsilon$ violates sequential continuity."
+Appendix:
+. called: "Topological and Sequential Characterizations of Continuity"
+. description: "A map $f : X \to Y$ between metric spaces is continuous if and
+                only if preimages of open sets are open, if and only if
+                preimages of closed sets are closed, and if and only if $f$
+                preserves limits of convergent sequences."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "64529b6d-2be8-41e9-8f10-90339b898799"
 
 
-Text: "**Theorem 13.15 (Froda's Theorem on Discontinuities of Monotone
-       Functions).** *If $f : (a, b) \to \mathbb{R}$ is monotone, then both
-       one-sided limits $f(x^-)$ and $f(x^+)$ exist at every $x \in (a, b)$ (so
-       $f$ has only jump discontinuities), and the set of points where $f$ is
-       discontinuous is at most countable.*
+[\extreme.value.theorem]
+Theorem:
+given:
+. M1, M2 is \metric.space
+. f is \function:on{\metric.set{M1}}:to{\metric.set{M2}}
+where: \continuous.map:from{M1}:to{M2}{f}
+then:
+. forAll: K \:subset:/ \metric.set{M1}
+  where: \metric.compact:in{M1}{K}
+  then:
+  . exists: Img \:subset:/ \metric.set{M2}
+    suchThat:
+    . allOf:
+      . Img = \direct.image:of{K}:under{f}
+      . \metric.compact:in{M2}{Img}
+. forAll:
+  . K \:(nonempty)::subset:/ \metric.set{M1}
+  . g is \function:on{K}:to{\reals}
+  where:
+  . \metric.compact:in{M1}{K}
+  . exists: gm is \function:on{\metric.set{\subspace.metric:of{M1}:on{K}}}:to{\metric.set{\reals.metric.space}}
+    suchThat:
+    . allOf:
+      . gm = g
+      . \continuous.map:from{\subspace.metric:of{M1}:on{K}}:to{\reals.metric.space}{gm}
+  then:
+  . exists:
+    . p, q "in" K
+    . Img \:(nonempty)::subset:/ \reals
+    suchThat:
+    . allOf:
+      . Img = \function.image:of{g}
+      . \real.bounded.below{Img}
+      . \real.bounded.above{Img}
+      . g(p) = \real.inf{Img}
+      . g(q) = \real.sup{Img}
+Proof: "If $\{V_\alpha\}$ is an open cover of $f(K)$, then
+        $\{f^{-1}[V_\alpha]\}$ is an open cover of $K$ by
+        {:\continuity.characterizations:}; compactness yields a finite subcover
+        whose images cover $f(K)$. For real-valued $g$ on nonempty compact $K$,
+        $g(K) \subseteq \mathbb{R}$ is compact, hence closed and bounded by the
+        {:\heine.borel.theorem:}, so $\inf g(K)$ and $\sup g(K)$ lie in $g(K)$
+        and are attained at points $p, q \in K$."
+Appendix:
+. called: "Extreme Value Theorem (Weierstrass)"
+. description: "Continuous maps preserve compactness; in particular, every
+                continuous real-valued function on a nonempty compact metric
+                space is bounded and attains both its global minimum and global
+                maximum."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "441ae497-b015-4228-b44b-3a5190a973e8"
 
-       *Proof.* Assuming $f$ is increasing,
-       $f(x^-) = \sup_{t < x} f(t) \le f(x) \le \inf_{t > x} f(t) = f(x^+)$. At
-       every point $x$ of discontinuity, the open interval $(f(x^-), f(x^+))$ is
-       nonempty and contains a rational number $q(x) \in \mathbb{Q}$. For
-       distinct discontinuities $x_1 < x_2$, $f(x_1^+) \le f(x_2^-)$, so the
-       intervals are disjoint, giving an injection from the set of
-       discontinuities into the countable set $\mathbb{Q}$. $\square$
 
-       *References:* [Rudin 1976, Ch. 4, Theorems 4.29–4.30]; [Apostol 1974, Ch.
-       4, Theorem 4.55]."
-Id: "a79e8a9b-ea53-4f42-aac0-aeca3a47b724"
+[\intermediate.value.theorem]
+Theorem:
+given:
+. M1, M2 is \metric.space
+. f is \function:on{\metric.set{M1}}:to{\metric.set{M2}}
+where: \continuous.map:from{M1}:to{M2}{f}
+then:
+. forAll: E \:subset:/ \metric.set{M1}
+  where: \metric.connected.subset:in{M1}{E}
+  then:
+  . exists: Img \:subset:/ \metric.set{M2}
+    suchThat:
+    . allOf:
+      . Img = \direct.image:of{E}:under{f}
+      . \metric.connected.subset:in{M2}{Img}
+. forAll:
+  . a, b is \real
+  . g is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+  . y is \real
+  where:
+  . a \.real.lt./ b
+  . exists:
+    . I \:subset:/ \metric.set{\reals.metric.space}
+    . gm is \function:on{\metric.set{\subspace.metric:of{\reals.metric.space}:on{I}}}:to{\metric.set{\reals.metric.space}}
+    suchThat:
+    . allOf:
+      . I = \real.closed.interval:from{a}:to{b}
+      . gm = g
+      . \continuous.map:from{\subspace.metric:of{\reals.metric.space}:on{I}}:to{\reals.metric.space}{gm}
+  . anyOf:
+    . (g(a) \.real.lt./ y) \.and./ (y \.real.lt./ g(b))
+    . (g(b) \.real.lt./ y) \.and./ (y \.real.lt./ g(a))
+  then:
+  . exists: c "in" \real.open.interval:from{a}:to{b}
+    suchThat: g(c) = y
+Proof: "If $f(E)$ admitted a separation into disjoint nonempty open sets $U, V$,
+        then $f^{-1}[U] \cap E$ and $f^{-1}[V] \cap E$ would separate $E$,
+        contradicting connectedness. For $E = [a, b]$, $g([a, b])$ is a
+        connected subset of $\mathbb{R}$, hence an interval by
+        {:\connected.subsets.of.reals:}, so every $y$ strictly between $g(a)$
+        and $g(b)$ is attained at some $c \in (a, b)$."
+Appendix:
+. called: "Intermediate Value Theorem (Bolzano)"
+. description: "Continuous maps preserve connectedness; in particular, a
+                continuous function $g : [a, b] \to \mathbb{R}$ assumes every
+                intermediate value strictly between $g(a)$ and $g(b)$ at some
+                point $c \in (a, b)$."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "9ed00a7a-9a8e-423b-a651-849a0b99807e"
+
+
+[\uniformly.continuous:from{M1}:to{M2}{f}]
+States:
+when:
+. M1, M2 is? \metric.space
+. f is? \function:on{\metric.set{M1}}:to{\metric.set{M2}}
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: delta is \(positive)::real
+    suchThat:
+    . forAll: x, y "in" \metric.set{M1}
+      where: \metric.dist{M1}{x, y} \.real.lt./ delta
+      then: \metric.dist{M2}{f(x), f(y)} \.real.lt./ eps
+Appendix:
+. called: "$f?$ is uniformly continuous from $M1?$ to $M2?$"
+. description: "A map $f : (X, d_X) \to (Y, d_Y)$ is *uniformly continuous* if
+                the $\delta$ in the continuity condition can be chosen
+                independently of the point $x \in X$."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "27df0875-c135-4514-8984-6abb2b82adbd"
+
+
+[\lipschitz.continuous:from{M1}:to{M2}:const{L}{f}]
+States:
+when:
+. M1, M2 is? \metric.space
+. L is? \(nonnegative)::real
+. f is? \function:on{\metric.set{M1}}:to{\metric.set{M2}}
+that:
+. forAll: x, y "in" \metric.set{M1}
+  then: \metric.dist{M2}{f(x), f(y)} \.real.le./ (L \.real.*./ \metric.dist{M1}{x, y})
+Appendix:
+. called: "$f?$ is Lipschitz continuous with constant $L?$"
+. description: "A map $f : (X, d_X) \to (Y, d_Y)$ is *Lipschitz continuous* with
+                constant $L \ge 0$ if $d_Y(f(x), f(y)) \le L \, d_X(x, y)$ for
+                all $x, y \in X$."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "70ad121d-f73d-4a8b-8e01-a98eb2afbe22"
+
+
+[\lipschitz.and.uniform.properties]
+Theorem:
+given:
+. M1, M2 is \metric.space
+. f is \function:on{\metric.set{M1}}:to{\metric.set{M2}}
+then:
+. forAll: L is \(nonnegative)::real
+  where: \lipschitz.continuous:from{M1}:to{M2}:const{L}{f}
+  then: \uniformly.continuous:from{M1}:to{M2}{f}
+. if: \uniformly.continuous:from{M1}:to{M2}{f}
+  then:
+  . forAll: xs is \function:on{\naturals}:to{\metric.set{M1}}
+    where: \metric.cauchy.sequence:in{M1}{xs}
+    then: \metric.cauchy.sequence:in{M2}{f \.compose./ xs}
+Proof: "If $f$ is $L$-Lipschitz, $\delta := \varepsilon / (L + 1)$ satisfies the
+        uniform continuity condition. If $f$ is uniformly continuous and $(x_n)$
+        is Cauchy, choosing $\delta > 0$ for $\varepsilon > 0$ and $N$ with
+        $d_X(x_m, x_n) < \delta$ for $m, n \ge N$ gives
+        $d_Y(f(x_m), f(x_n)) < \varepsilon$."
+Appendix:
+. called: "Properties of Lipschitz and Uniformly Continuous Maps"
+. description: "Every Lipschitz continuous map is uniformly continuous, and
+                every uniformly continuous map preserves Cauchy sequences."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "ebe3bc59-c805-4188-959a-5aef309c5f7e"
+
+
+[\heine.cantor.theorem]
+Theorem:
+given:
+. M1, M2 is \metric.space
+. f is \function:on{\metric.set{M1}}:to{\metric.set{M2}}
+where:
+. \metric.compact:in{M1}{\metric.set{M1}}
+. \continuous.map:from{M1}:to{M2}{f}
+then: \uniformly.continuous:from{M1}:to{M2}{f}
+Proof: "Given $\varepsilon > 0$, for each $x \in K$ choose $r_x > 0$ such that
+        $f[B_{r_x}(x)] \subseteq B_{\varepsilon/2}(f(x))$. Let $\delta > 0$ be a
+        Lebesgue number ({:\lebesgue.number.lemma:}) for the open cover
+        $\{B_{r_x}(x)\}_{x \in K}$. Whenever $d_K(p, q) < \delta$, both $p, q$
+        lie in a single ball $B_{r_x}(x)$, whence
+        $d_Y(f(p), f(q)) \le d_Y(f(p), f(x)) + d_Y(f(x), f(q)) < \varepsilon$."
+Appendix:
+. called: "Heine–Cantor Theorem"
+. description: "Every continuous function on a compact metric space is
+                automatically uniformly continuous."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "83e5e3d6-81db-4d9a-a4f8-f3871fab92de"
+
+
+[\banach.fixed.point.theorem]
+Theorem:
+given:
+. M is \(complete)::metric.space
+. T is \function:on{\metric.set{M}}:to{\metric.set{M}}
+. c is \(nonnegative)::real
+where:
+. \metric.set{M} is? \(nonempty)::set
+. c \.real.lt./ \real.one
+. \lipschitz.continuous:from{M}:to{M}:const{c}{T}
+then:
+. existsUnique: xstar "in" \metric.set{M}
+  suchThat: T(xstar) = xstar
+. forAll:
+  . xstar, x0 "in" \metric.set{M}
+  . iter is \function:on{\naturals}:to{\metric.set{M}}
+  where:
+  . T(xstar) = xstar
+  . iter(\nat.zero) = x0
+  . forAll: n is \natural
+    then: iter(\nat.succ{n}) = T(iter(n))
+  then:
+  . allOf:
+    . \metric.seq.converges:in{M}:of{iter}:to{xstar}
+    . forAll: n is \natural
+      then:
+      . exists: denom is \(positive)::real
+        suchThat:
+        . allOf:
+          . denom = (\real.one \.real.-./ c)
+          . \metric.dist{M}{iter(n), xstar} \.real.le./ (((c \.real.nat.pow./ n) \.real.div./ denom) \.real.*./ \metric.dist{M}{iter(\nat.one), x0})
+Proof: "By induction, $d(x_{k+1}, x_k) \le c^k d(x_1, x_0)$, so for $m > n$, $d(x_m, x_n) \le \sum_{k=n}^{m-1} c^k d(x_1, x_0) \le \frac{c^n}{1 - c} d(x_1, x_0) \to 0$. Thus $(x_n)$ is Cauchy and converges to $x^* \in X$ by completeness. Continuity of $T$ gives $Tx^* = \lim Tx_n = \lim x_{n+1} = x^*$, and letting $m \to \infty$ yields the a priori error bound $d(x_n, x^*) \le \frac{c^n}{1 - c} d(x_1, x_0)$. If $Ty^* = y^*$, then $d(x^*, y^*) = d(Tx^*, Ty^*) \le c\, d(x^*, y^*)$, forcing $d(x^*, y^*) = 0$."
+Appendix:
+. called: "Banach Fixed-Point Theorem (Contraction Mapping Theorem)"
+. description: "Every contraction $T : X \to X$ (with Lipschitz constant
+                $c \in [0, 1)$) on a nonempty complete metric space possesses a
+                unique fixed point $x^*$, obtained as the limit of Picard
+                iterates $x_{n+1} = T(x_n)$ from any starting point $x_0$ with
+                geometric error bound
+                $d(x_n, x^*) \le \frac{c^n}{1 - c} d(x_1, x_0)$."
+. references:
+  . $rudin.1976:chapter{9}
+  . $apostol.1974:chapter{4}
+  . $folland.1999:chapter{0}
+Id: "553f059f-3f80-422a-a423-e0b39060709c"
+
+
+[\real.left.limit:of{f}:on{a, b}:at{x0}:to{L}]
+States:
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f is? \function:on{\real.open.interval:from{a}:to{b}}:to{\reals}
+. x0 "in"? \real.open.interval:from{a}:to{b}
+. L is? \real
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: delta is \(positive)::real
+    suchThat:
+    . forAll: t "in" \real.open.interval:from{a}:to{b}
+      where:
+      . t \.real.lt./ x0
+      . (x0 \.real.-./ t) \.real.lt./ delta
+      then: \real.abs{f(t) \.real.-./ L} \.real.lt./ eps
+Appendix:
+. called: "left-hand limit of $f?$ at $x0?$ equals $L?$"
+. written: "f?({x0?}^-) = L?"
+. description: "The *left-hand limit* $f(x_0^-) := \lim_{t \to x_0^-} f(t)$
+                equals $L$ when $f(t)$ approaches $L$ as $t$ approaches $x_0$
+                strictly from below."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "28694dea-fad0-42e8-8112-989afef12dd3"
+
+
+[\real.right.limit:of{f}:on{a, b}:at{x0}:to{L}]
+States:
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f is? \function:on{\real.open.interval:from{a}:to{b}}:to{\reals}
+. x0 "in"? \real.open.interval:from{a}:to{b}
+. L is? \real
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: delta is \(positive)::real
+    suchThat:
+    . forAll: t "in" \real.open.interval:from{a}:to{b}
+      where:
+      . x0 \.real.lt./ t
+      . (t \.real.-./ x0) \.real.lt./ delta
+      then: \real.abs{f(t) \.real.-./ L} \.real.lt./ eps
+Appendix:
+. called: "right-hand limit of $f?$ at $x0?$ equals $L?$"
+. written: "f?({x0?}^+) = L?"
+. description: "The *right-hand limit* $f(x_0^+) := \lim_{t \to x_0^+} f(t)$
+                equals $L$ when $f(t)$ approaches $L$ as $t$ approaches $x_0$
+                strictly from above."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "abc57308-d099-44db-ae7d-57fa600adc49"
+
+
+[\frodas.theorem]
+Theorem:
+given:
+. a, b is \real
+. f is \function:on{\real.open.interval:from{a}:to{b}}:to{\reals}
+where:
+. a \.real.lt./ b
+. anyOf:
+  . forAll: x, y "in" \real.open.interval:from{a}:to{b}
+    where: x \.real.le./ y
+    then: f(x) \.real.le./ f(y)
+  . forAll: x, y "in" \real.open.interval:from{a}:to{b}
+    where: x \.real.le./ y
+    then: f(y) \.real.le./ f(x)
+then:
+. forAll: x0 "in" \real.open.interval:from{a}:to{b}
+  then:
+  . allOf:
+    . exists: Lm is \real
+      suchThat: \real.left.limit:of{f}:on{a, b}:at{x0}:to{Lm}
+    . exists: Lp is \real
+      suchThat: \real.right.limit:of{f}:on{a, b}:at{x0}:to{Lp}
+. exists:
+  . I \:subset:/ \metric.set{\reals.metric.space}
+  . fm is \function:on{\metric.set{\subspace.metric:of{\reals.metric.space}:on{I}}}:to{\metric.set{\reals.metric.space}}
+  . Disc \:subset:/ \real.open.interval:from{a}:to{b}
+  suchThat:
+  . allOf:
+    . I = \real.open.interval:from{a}:to{b}
+    . fm = f
+    . forAll: x0 "in" I
+      then:
+      . have: x0 "in"? Disc
+        iff:
+        . not: \continuous.at:from{\subspace.metric:of{\reals.metric.space}:on{I}}:to{\reals.metric.space}:at{x0}{fm}
+    . Disc is? \(countable)::set
+Proof: "Assuming $f$ is increasing,
+        $f(x^-) = \sup_{t < x} f(t) \le f(x) \le \inf_{t > x} f(t) = f(x^+)$
+        exist at every $x \in (a, b)$ by the
+        {:\reals.least.upper.bound.property:}. At every point $x$ of
+        discontinuity, the open interval $(f(x^-), f(x^+))$ is nonempty and
+        contains a rational number $q(x) \in \mathbb{Q}$. For distinct
+        discontinuities $x_1 < x_2$, $f(x_1^+) \le f(x_2^-)$, so the intervals
+        are disjoint, giving an injection from the set of discontinuities into
+        the countable set $\mathbb{Q}$ ({:\countability.of.rationals:}). The
+        decreasing case follows by replacing $f$ with $-f$."
+Appendix:
+. called: "Froda's Theorem on Discontinuities of Monotone Functions"
+. description: "Every monotone function $f : (a, b) \to \mathbb{R}$ possesses
+                both one-sided limits $f(x^-)$ and $f(x^+)$ at every point (so
+                its only discontinuities are jump discontinuities), and its set
+                of discontinuities is at most countable."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "739f78b5-665d-4b90-8e21-b2233c0bcb9c"

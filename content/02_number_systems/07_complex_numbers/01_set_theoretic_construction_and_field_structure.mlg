@@ -2,70 +2,390 @@ Title: "Set-Theoretic Construction and Field Structure"
 Id: "66bf6716-5a04-4dc0-a273-920af959ca27"
 
 
-Text: "**Definition 7.1 (The Set of Complex Numbers $\mathbb{C}$).** *Define
-       $\mathbb{C} := \mathbb{R} \times \mathbb{R}$, equipped with binary
-       operations of addition and multiplication:*
-
-       $$
-       (a, b) + (c, d) := (a + c,\; b + d),
-       $$
-
-       $$
-       (a, b) \cdot (c, d) := (ac - bd,\; ad + bc),
-       $$
-
-       *and distinguished constants $0_{\mathbb{C}} := (0, 0)$,
-       $1_{\mathbb{C}} := (1, 0)$, and $i := (0, 1)$.*
-
-       *References:* [Rudin 1976, Ch. 1, Definition 1.24]; [Ahlfors 1979, Ch. 1,
-       §1]; [Landau 1960, Ch. 5]."
-Id: "25edbae3-2744-48c3-b019-75031c9b48ab"
+[\complexes]
+Defines: C := \reals \.cartesian.product./ \reals
+Enables:
+. capability: z_ "in" C :<->: z_ is \complex
+Appendix:
+. called: "set of complex numbers"
+. written: "\mathbb{C}"
+. description: "Because the polynomial equation $x^2 + 1 = 0$ has no solution in
+                $\mathbb{R}$, we extend the real numbers to the plane
+                $\mathbb{C} := \mathbb{R} \times \mathbb{R}$ equipped with
+                Hamilton's pair arithmetic."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+  . $landau.1960:chapter{5}
+Id: "76792622-5630-443f-b635-295b2f20b8e3"
 
 
-Text: "**Theorem 7.2 (Field Structure and Algebraic Realization of
-       $\mathbb{C}$).**
-
-       1. *$(\mathbb{C}, +, \cdot, 0_{\mathbb{C}}, 1_{\mathbb{C}})$ is a field.
-          For every nonzero $(a, b) \in \mathbb{C}$, its multiplicative inverse
-          is*
-
-       $$
-       (a, b)^{-1} = \left(\frac{a}{a^2 + b^2},\; \frac{-b}{a^2 + b^2}\right).
-       $$
-
-       2. *The map $\iota_{\mathbb{R}} : \mathbb{R} \to \mathbb{C}$,
-          $a \mapsto (a, 0)$, is an injective field homomorphism. Identifying
-          $a \in \mathbb{R}$ with $(a, 0)$, we have $i^2 = -1$, and every
-          $z \in \mathbb{C}$ has a unique representation $z = a + bi$ with
-          $a =: \operatorname{Re}(z) \in \mathbb{R}$ and
-          $b =: \operatorname{Im}(z) \in \mathbb{R}$.*
-       3. *As an $\mathbb{R}$-algebra (see Chapter 9), the evaluation map
-          $\mathbb{R}[x] \to \mathbb{C}$, $f(x) \mapsto f(i)$, induces a
-          canonical isomorphism $\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$.*
-
-       *Proof.* Associativity, commutativity, and distributivity follow directly
-       from the field axioms of $\mathbb{R}$ by expanding coordinates; for
-       $(a, b) \neq (0, 0)$, $a^2 + b^2 > 0$ in $\mathbb{R}$, and direct
-       multiplication verifies
-       $(a, b) \cdot \bigl(\frac{a}{a^2+b^2}, \frac{-b}{a^2+b^2}\bigr) = (1, 0)$.
-       Clearly $(a, b) = (a, 0) + (b, 0)(0, 1) = a + bi$, and
-       $i^2 = (0, 1)(0, 1) = (-1, 0) = -1$. Part (3) follows from the First
-       Isomorphism Theorem for Rings (Chapter 9) since $x^2 + 1$ is irreducible
-       over $\mathbb{R}$. $\square$
-
-       *References:* [Rudin 1976, Ch. 1, Theorem 1.25]; [Ahlfors 1979, Ch. 1,
-       §1]; [Dummit–Foote 2004, §13.1]."
-Id: "4667af37-e853-477c-894f-1ad3d9ee95a5"
+[\complex]
+Declares: z
+satisfies: z "in"? \complexes
+Appendix:
+. called: "complex number"
+. description: "A *complex number* is an ordered pair
+                $z = (a, b) \in \mathbb{R} \times \mathbb{R}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+Id: "76c886a7-0319-4ff1-ad42-57ae53eccc4e"
 
 
-Text: "**Proposition 7.3 (Non-Orderability of $\mathbb{C}$).** *There does not
-       exist a total order $\le$ on $\mathbb{C}$ making
-       $(\mathbb{C}, +, \cdot, \le)$ an ordered field.*
+[\complex.pair{a, b}]
+Defines: z is \complex
+when: a, b is? \real
+expresses: z = (a, b)
+Appendix:
+. called: "complex number $(a?, b?)$"
+. written: "(a?, b?)"
+. description: "Constructs the complex number $z := (a, b) \in \mathbb{C}$ from
+                its real part $a \in \mathbb{R}$ and imaginary part
+                $b \in \mathbb{R}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+Id: "ee0481a7-a002-48c5-86e7-1000f506a9fa"
 
-       *Proof.* In any ordered field, $x \neq 0 \implies x^2 > 0$ (if $x > 0$
-       then $x^2 > 0$; if $x < 0$ then $-x > 0$ and $x^2 = (-x)^2 > 0$). Thus
-       $1 = 1^2 > 0$ and $-1 = i^2 > 0$, whence $0 = 1 + (-1) > 0$, a
-       contradiction. $\square$
 
-       *References:* [Rudin 1976, Ch. 1]; [Ahlfors 1979, Ch. 1, §1]."
-Id: "f2a3f562-efb4-415a-bae6-bdcfca17e4f7"
+[\complex.re{z}]
+Defines: a is \real
+when: z is? \complex
+expresses:
+. exists: b is \real
+  suchThat: z = \complex.pair{a, b}
+Appendix:
+. called: "real part of $z?$"
+. written: "\operatorname{Re}(z?)"
+. description: "For a complex number $z = (a, b) \in \mathbb{C}$, its *real
+                part* is $\operatorname{Re}(z) := a$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+Id: "69abdc3c-1f1e-4a76-a1c4-9ad962487f1c"
+
+
+[\complex.im{z}]
+Defines: b is \real
+when: z is? \complex
+expresses:
+. exists: a is \real
+  suchThat: z = \complex.pair{a, b}
+Appendix:
+. called: "imaginary part of $z?$"
+. written: "\operatorname{Im}(z?)"
+. description: "For a complex number $z = (a, b) \in \mathbb{C}$, its *imaginary
+                part* is $\operatorname{Im}(z) := b$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+Id: "f3148d7a-94d8-479b-9fb3-114dfd8ab2c1"
+
+
+[\complex.zero]
+Defines: z := \complex.pair{\real.zero, \real.zero}
+Appendix:
+. called: "complex zero"
+. written: "0_{\mathbb{C}}"
+. description: "The additive identity of $\mathbb{C}$ is
+                $0_{\mathbb{C}} := (0, 0)$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+Id: "17b6f528-2db0-4913-ade2-fdf613aa6c73"
+
+
+[\(nonzero)::complex]
+Refines: z
+satisfies: z != \complex.zero
+Appendix:
+. adjective: "nonzero"
+. description: "A complex number $z \in \mathbb{C}$ is *nonzero* when
+                $z \neq 0_{\mathbb{C}}$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "b3935b7f-7355-44d1-9cff-ea55b24fd5a7"
+
+
+[\complex.one]
+Defines: o is \(nonzero)::complex
+expresses: o = \complex.pair{\real.one, \real.zero}
+Appendix:
+. called: "complex one"
+. written: "1_{\mathbb{C}}"
+. description: "The multiplicative identity of $\mathbb{C}$ is
+                $1_{\mathbb{C}} := (1, 0)$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+Id: "d6d4e1a9-4af7-4226-a56a-01f4eb3ddaf0"
+
+
+[\complex.i]
+Defines: u is \(nonzero)::complex
+expresses: u = \complex.pair{\real.zero, \real.one}
+Appendix:
+. called: "imaginary unit"
+. written: "i"
+. description: "The *imaginary unit* is the complex number $i := (0, 1)$, which
+                satisfies $i^2 = -1_{\mathbb{C}}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+Id: "2582de2a-a2d7-4dce-9695-eb729e77f15a"
+
+
+[z \.complex.+./ w]
+Defines: s := \complex.pair{\complex.re{z} \.real.+./ \complex.re{w}, \complex.im{z} \.real.+./ \complex.im{w}}
+when: z, w is? \complex
+Appendix:
+. called: "sum of complex numbers $z?$ and $w?$"
+. written: "z? + w?"
+. description: "Complex addition acts componentwise:
+                $(a, b) + (c, d) := (a + c, b + d)$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+  . $landau.1960:chapter{5}
+Id: "88c85ae6-e5b6-4a37-87ca-01952dd775f6"
+
+
+[\complex.neg{z}]
+Defines: y := \complex.pair{\real.neg{\complex.re{z}}, \real.neg{\complex.im{z}}}
+when: z is? \complex
+Appendix:
+. called: "negation of complex number $z?$"
+. written: "-z?"
+. description: "The additive inverse of $z = (a, b)$ is $-z := (-a, -b)$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "d210b4c4-6765-4218-9dbb-0fe4c31277bf"
+
+
+[z \.complex.-./ w]
+Defines: d := z \.complex.+./ \complex.neg{w}
+when: z, w is? \complex
+Appendix:
+. called: "difference of complex numbers $z?$ and $w?$"
+. written: "z? - w?"
+. description: "Complex subtraction is given by $z - w := z + (-w)$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "eeaae169-e4aa-454c-b2c1-e5201f15fa35"
+
+
+[z \.complex.*./ w]
+Defines: p := \complex.pair{(\complex.re{z} \.real.*./ \complex.re{w}) \.real.-./ (\complex.im{z} \.real.*./ \complex.im{w}), (\complex.re{z} \.real.*./ \complex.im{w}) \.real.+./ (\complex.im{z} \.real.*./ \complex.re{w})}
+when: z, w is? \complex
+Appendix:
+. called: "product of complex numbers $z?$ and $w?$"
+. written: "z? \cdot w?"
+. description: "Complex multiplication is defined by
+                $(a, b) \cdot (c, d) := (ac - bd, ad + bc)$, encoding the
+                relation $i^2 = -1$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+  . $landau.1960:chapter{5}
+Id: "fd4319a6-c9ed-4862-b239-3f5206c70511"
+
+
+[\complex.inv{z}]
+Defines: w is \(nonzero)::complex
+when: z is? \(nonzero)::complex
+expresses:
+. exists: d is \(positive)::real
+  suchThat:
+  . allOf:
+    . d = ((\complex.re{z} \.real.*./ \complex.re{z}) \.real.+./ (\complex.im{z} \.real.*./ \complex.im{z}))
+    . w = \complex.pair{\complex.re{z} \.real.div./ d, \real.neg{\complex.im{z}} \.real.div./ d}
+Appendix:
+. called: "multiplicative inverse of complex number $z?$"
+. written: "z?^{-1}"
+. description: "For any nonzero complex number $z = (a, b) \neq (0, 0)$, the sum of squares $d = a^2 + b^2$ is strictly positive, giving the multiplicative inverse $(a, b)^{-1} = \bigl(\frac{a}{a^2 + b^2}, \frac{-b}{a^2 + b^2}\bigr)$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+Id: "1bf4e422-16be-4b76-875e-120b2e7eec2e"
+
+
+[z \.complex.div./ w]
+Defines: q := z \.complex.*./ \complex.inv{w}
+when:
+. z is? \complex
+. w is? \(nonzero)::complex
+Appendix:
+. called: "quotient of complex numbers $z?$ by $w?$"
+. written: "\frac{z?}{w?}"
+. description: "Division by a nonzero complex number $w \neq 0_{\mathbb{C}}$ is
+                defined by $z / w := z \cdot w^{-1}$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "61809051-27a2-4113-8bda-13477212f179"
+
+
+[z \.complex.nat.pow./ n]
+Defines: p is \complex
+when:
+. z is? \complex
+. n is? \natural
+expresses:
+. existsUnique: E is \function:on{\naturals}:to{\complexes}
+  suchThat:
+  . allOf:
+    . E(\nat.zero) = \complex.one
+    . forAll: k is \natural
+      then: E(\nat.succ{k}) = (E(k) \.complex.*./ z)
+    . p = E(n)
+Appendix:
+. called: "$z?$ to the $n?$-th power"
+. written: "{z?}^{n?}"
+. description: "Natural-number powers $z^n$ of a complex number
+                $z \in \mathbb{C}$ are defined recursively by
+                $z^0 := 1_{\mathbb{C}}$ and $z^{S(k)} := z^k \cdot z$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "cb8dad5f-99c4-47f0-9e92-8a55303d7437"
+
+
+[\real.to.complex{a}]
+Defines: z := \complex.pair{a, \real.zero}
+when: a is? \real
+Appendix:
+. called: "canonical embedding of $a?$ into $\mathbb{C}$"
+. written: "\iota_{\mathbb{R}}(a?)"
+. description: "The map $\iota_{\mathbb{R}}(a) := (a, 0)$ embeds $\mathbb{R}$
+                canonically as the real axis inside $\mathbb{C}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+Id: "4571e821-d565-4ebe-bd53-4edf9d88d796"
+
+
+[\real.as.complex]
+Views:
+from: a is \real
+to: z is \complex
+through: z := \real.to.complex{a}
+Appendix:
+. called: "real number as complex number"
+. written: "a?"
+. description: "Via $\iota_{\mathbb{R}}(a) = (a, 0)$, every real number is
+                canonically viewed as a complex number."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "d59c3615-371c-4cbb-8853-1ee7c4aef7cd"
+
+
+[\complexes.field.structure]
+Theorem:
+given: z, w, u is \complex
+then:
+. ((z \.complex.+./ w) \.complex.+./ u) = (z \.complex.+./ (w \.complex.+./ u))
+. (z \.complex.+./ w) = (w \.complex.+./ z)
+. (z \.complex.+./ \complex.zero) = z
+. (z \.complex.+./ \complex.neg{z}) = \complex.zero
+. ((z \.complex.*./ w) \.complex.*./ u) = (z \.complex.*./ (w \.complex.*./ u))
+. (z \.complex.*./ w) = (w \.complex.*./ z)
+. (z \.complex.*./ \complex.one) = z
+. \complex.one != \complex.zero
+. (z \.complex.*./ (w \.complex.+./ u)) = ((z \.complex.*./ w) \.complex.+./ (z \.complex.*./ u))
+. if: z != \complex.zero
+  then: (z \.complex.*./ \complex.inv{z}) = \complex.one
+. (\complex.i \.complex.*./ \complex.i) = \complex.neg{\complex.one}
+. existsUnique: a is \real
+  suchThat:
+  . existsUnique: b is \real
+    suchThat: z = (\real.to.complex{a} \.complex.+./ (\real.to.complex{b} \.complex.*./ \complex.i))
+. forAll: a, b is \real
+  then:
+  . allOf:
+    . \real.to.complex{a \.real.+./ b} = (\real.to.complex{a} \.complex.+./ \real.to.complex{b})
+    . \real.to.complex{a \.real.*./ b} = (\real.to.complex{a} \.complex.*./ \real.to.complex{b})
+    . if: \real.to.complex{a} = \real.to.complex{b}
+      then: a = b
+Proof: "Associativity, commutativity, and distributivity follow directly from {:\reals.complete.ordered.field:} by expanding coordinates; for $(a, b) \neq (0, 0)$, $a^2 + b^2 > 0$ in $\mathbb{R}$, and direct multiplication verifies $(a, b) \cdot \bigl(\frac{a}{a^2+b^2}, \frac{-b}{a^2+b^2}\bigr) = (1, 0)$. Clearly $(a, b) = (a, 0) + (b, 0)(0, 1) = a + bi$, and $i^2 = (0, 1)(0, 1) = (-1, 0) = -1$. Moreover, as an $\mathbb{R}$-algebra (see Chapter 9), the evaluation map $\mathbb{R}[x] \to \mathbb{C}$, $f(x) \mapsto f(i)$, induces a canonical isomorphism $\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$ by the First Isomorphism Theorem for Rings since $x^2 + 1$ is irreducible over $\mathbb{R}$."
+Appendix:
+. called: "Field Structure and Algebraic Realization of $\mathbb{C}$"
+. description: "Equipped with componentwise addition and Hamilton's
+                multiplication,
+                $(\mathbb{C}, +, \cdot, 0_{\mathbb{C}}, 1_{\mathbb{C}})$ is a
+                field extending $\mathbb{R}$ via $\iota_{\mathbb{R}}$,
+                satisfying $i^2 = -1$ and admitting the unique decomposition
+                $z = a + bi$ for every $z \in \mathbb{C}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+  . $dummit.foote.2004:section{13.1}
+Id: "8f3fe2cd-0521-4ffd-9176-d012d7ba32b4"
+
+
+[\complexes.quotient.realization]
+Theorem:
+then:
+. exists:
+  . p is \polynomial:over{\reals.field}
+  . I is \ideal:of{\polynomial.ring:over{\reals.field}}
+  . iota is \ring.homomorphism:from{\reals.field}:to{\complexes.field}
+  . phi is \ring.isomorphism:from{\quotient.ring:of{\polynomial.ring:over{\reals.field}}:by{I}}:to{\complexes.field}
+  suchThat:
+  . allOf:
+    . p(\nat.zero) = \real.one
+    . p(\nat.one) = \real.zero
+    . p(\nat.two) = \real.one
+    . forAll: k is \natural
+      where: \nat.two \.nat.lt./ k
+      then: p(k) = \real.zero
+    . I = \principal.ideal:in{\polynomial.ring:over{\reals.field}}:by{p}
+    . forAll: a is \real
+      then: iota(a) = \real.to.complex{a}
+    . forAll: f is \polynomial:over{\reals.field}
+      then: phi(\ring.coset:of{I}:in{\polynomial.ring:over{\reals.field}}:by{f}) = \poly.eval:over{\reals.field}:in{\complexes.field}:along{iota}:at{\complex.i}{f}
+Proof: "The polynomial $p(x) = x^2 + 1 \in \mathbb{R}[x]$ has no real roots and
+        degree $2$, so it is irreducible over $\mathbb{R}$, making $(x^2 + 1)$ a
+        maximal ideal in the PID $\mathbb{R}[x]$
+        ({:\hierarchy.of.factorization.domains:}). Evaluation at
+        $i \in \mathbb{C}$ defines a surjective ring homomorphism
+        $\operatorname{ev}_i : \mathbb{R}[x] \to \mathbb{C}$ with kernel
+        $(x^2 + 1)$, so the First Isomorphism Theorem for Rings
+        ({:\isomorphism.theorems.rings:}) yields the canonical isomorphism
+        $\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$."
+Appendix:
+. called: "Quotient Realization $\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$"
+. description: "Evaluation $f(x) \mapsto f(i)$ induces a canonical ring (and
+                $\mathbb{R}$-algebra) isomorphism
+                $\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$."
+. references:
+  . $dummit.foote.2004:section{13.1}
+Id: "c748ba3d-d301-4bc8-a585-6e3c2348eb9c"
+
+
+[\non.orderability.of.complexes]
+Theorem:
+then:
+. not:
+  . exists: R is \(total)::partial.order:on{\complexes}
+    suchThat:
+    . allOf:
+      . forAll: x, y, z is \complex
+        where: x \.related.by{R}./ y
+        then: (x \.complex.+./ z) \.related.by{R}./ (y \.complex.+./ z)
+      . forAll: x, y, z is \complex
+        where:
+        . x \.related.by{R}./ y
+        . \complex.zero \.related.by{R}./ z
+        then: (x \.complex.*./ z) \.related.by{R}./ (y \.complex.*./ z)
+Proof: "In any ordered field, $x \neq 0 \implies x^2 > 0$ (if $x > 0$ then
+        $x^2 > 0$; if $x < 0$ then $-x > 0$ and $x^2 = (-x)^2 > 0$). Thus
+        $1 = 1^2 > 0$ and $-1 = i^2 > 0$, whence $0 = 1 + (-1) > 0$, a
+        contradiction."
+Appendix:
+. called: "Non-Orderability of $\mathbb{C}$"
+. description: "Extending $\mathbb{R}$ to $\mathbb{C}$ comes at a price: there
+                is no total order $\le$ on $\mathbb{C}$ making
+                $(\mathbb{C}, +, \cdot, \le)$ an ordered field."
+. references:
+  . $rudin.1976:chapter{1}
+  . $ahlfors.1979:chapter{1}:section{1}
+Id: "ce952a63-0844-4dea-8874-ec470951c1f5"

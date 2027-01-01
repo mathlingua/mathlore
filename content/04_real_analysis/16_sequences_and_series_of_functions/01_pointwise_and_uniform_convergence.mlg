@@ -2,107 +2,447 @@ Title: "Pointwise and Uniform Convergence"
 Id: "fd125681-c600-4a2d-a575-2851c0945bdb"
 
 
-Text: "**Definition 16.1 (Pointwise Convergence, Uniform Convergence, Supremum
-       Norm).** *Let $E$ be a set and let $f, f_n : E \to \mathbb{R}$ (or
-       $\mathbb{C}$, or a metric space $(Y, d)$) for $n \in \mathbb{N}_{>0}$.*
-
-       1. *$(f_n)$ converges **pointwise** to $f$ on $E$ if
-          $\lim_{n \to \infty} f_n(x) = f(x)$ for every $x \in E$.*
-       2. *$(f_n)$ converges **uniformly** to $f$ on $E$ if*
-
-       $$
-       \lim_{n \to \infty} \sup_{x \in E} |f_n(x) - f(x)| = 0,
-       $$
-
-       *i.e.,
-       $\forall \varepsilon > 0\,\exists N \in \mathbb{N}\,\forall n \ge N\,\forall x \in E\,(|f_n(x) - f(x)| < \varepsilon)$.
-       On the space $B(E)$ of bounded scalar functions on $E$,
-       $\|f\|_\infty := \sup_{x \in E} |f(x)|$ defines the **uniform (supremum)
-       norm**, and uniform convergence is convergence in
-       $(B(E), \|\cdot\|_\infty)$.*
-
-       *References:* [Rudin 1976, Ch. 7, Definitions 7.1 & 7.7]; [Apostol 1974,
-       Ch. 9]; [Folland 1999, Ch. 0]."
-Id: "6f2574ef-4fa8-43ab-a815-d16289bd322c"
-
-
-Text: "**Theorem 16.2 (Uniform Cauchy Criterion and Weierstrass $M$-Test).**
-
-       1. *(Uniform Cauchy Criterion)* *A sequence $(f_n)$ of scalar (or
-          complete-metric-space-valued) functions on $E$ converges uniformly on
-          $E$ if and only if
-          $\forall \varepsilon > 0\,\exists N\,\forall m, n \ge N\,\forall x \in E\,(|f_m(x) - f_n(x)| < \varepsilon)$.
-          In particular, $(B(E), \|\cdot\|_\infty)$ and
-          $(C_b(E), \|\cdot\|_\infty)$ are complete metric spaces (Banach
-          spaces).*
-       2. *(Weierstrass $M$-Test)* *If $f_n : E \to \mathbb{C}$ satisfy
-          $|f_n(x)| \le M_n$ for all $x \in E$ and
-          $\sum_{n=1}^{\infty} M_n < \infty$, then $\sum_{n=1}^{\infty} f_n$
-          converges uniformly and absolutely on $E$.*
-
-       *Proof.* (1) Completeness of $\mathbb{R}$ (or $\mathbb{C}$) yields a
-       pointwise limit $f(x) := \lim_{n \to \infty} f_n(x)$; letting
-       $m \to \infty$ in $|f_m(x) - f_n(x)| < \varepsilon$ gives
-       $|f(x) - f_n(x)| \le \varepsilon$ uniformly for all $x \in E$. (2)
-       Immediate from (1) since
-       $\bigl|\sum_{k=n+1}^m f_k(x)\bigr| \le \sum_{k=n+1}^m M_k \to 0$.
-       $\square$
-
-       *References:* [Rudin 1976, Ch. 7, Theorems 7.8, 7.10, 7.15]; [Apostol
-       1974, Ch. 9, Theorems 9.4 & 9.6]."
-Id: "a20ca57f-30c7-4628-ba99-cdd4cd719169"
+[\fn.pointwise.converges:on{E}:to{Y}:seq{fs}:lim{f}]
+States:
+when:
+. E is? \set
+. Y is? \metric.space
+. fs is? \function:on{\naturals}:to{\function.space:from{E}:to{\metric.set{Y}}}
+. f is? \function:on{E}:to{\metric.set{Y}}
+that:
+. forAll: x "in" E
+  then:
+  . exists: seqx is \function:on{\naturals}:to{\metric.set{Y}}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then:
+        . exists: fn is \function:on{E}:to{\metric.set{Y}}
+          suchThat: (fn = fs(n)) \.and./ (seqx(n) = fn(x))
+      . \metric.seq.converges:in{Y}:of{seqx}:to{f(x)}
+Appendix:
+. called: "$fs?$ converges pointwise to $f?$ on $E?$"
+. description: "A sequence of functions $f_n : E \to (Y, d_Y)$ *converges
+                pointwise* to $f : E \to Y$ on $E$ if
+                $\lim_{n \to \infty} f_n(x) = f(x)$ for every $x \in E$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $apostol.1974:chapter{9}
+  . $folland.1999:chapter{0}
+Id: "69771342-7700-4b38-b496-22c315b472fc"
 
 
-Text: "**Theorem 16.3 (Uniform Convergence and Continuity, Integration, and
-       Differentiation).** *Let $f_n : [a, b] \to \mathbb{R}$.*
-
-       1. *(Preservation of Continuity)* *If each $f_n$ is continuous on a
-          metric space $X$ and $f_n \to f$ uniformly on $X$, then $f$ is
-          continuous on $X$.*
-       2. *(Term-by-Term Integration)* *If $f_n \in \mathcal{R}([a, b])$ and
-          $f_n \to f$ uniformly on $[a, b]$, then $f \in \mathcal{R}([a, b])$
-          and*
-
-       $$
-       \lim_{n \to \infty} \int_a^b f_n(x)\,dx = \int_a^b f(x)\,dx.
-       $$
-
-       3. *(Term-by-Term Differentiation)* *Suppose each $f_n$ is differentiable
-          on $[a, b]$, the sequence $(f_n(x_0))$ converges for at least one
-          point $x_0 \in [a, b]$, and $(f_n')$ converges uniformly on $[a, b]$
-          to a function $g$. Then $(f_n)$ converges uniformly on $[a, b]$ to a
-          differentiable function $f$, and
-          $f'(x) = g(x) = \lim_{n \to \infty} f_n'(x)$ for all $x \in [a, b]$.*
-
-       *Proof outline.* (1) The classic $\varepsilon/3$ estimate:
-       $|f(x) - f(x_0)| \le |f(x) - f_N(x)| + |f_N(x) - f_N(x_0)| + |f_N(x_0) - f(x_0)|$.
-       (2) Set $\varepsilon_n := \|f_n - f\|_\infty \to 0$; then
-       $f_n - \varepsilon_n \le f \le f_n + \varepsilon_n$, giving
-       $0 \le \overline{\int} f - \underline{\int} f \le 2\varepsilon_n(b - a) \to 0$
-       and $\bigl|\int f_n - \int f\bigr| \le \varepsilon_n(b - a) \to 0$. (3)
-       Apply Lagrange's MVT (Theorem 14.7(2)) to $f_m - f_n$ to show $(f_n)$ is
-       uniformly Cauchy, and apply the MVT again to $(f_m - f_n)$ on $[x, t]$ to
-       control the difference quotients uniformly in $t \neq x$. $\square$
-
-       *References:* [Rudin 1976, Ch. 7, Theorems 7.12, 7.16, 7.17]; [Apostol
-       1974, Ch. 9, Theorems 9.2, 9.8, 9.13]."
-Id: "c4c4c7df-e789-4a84-93c1-3685a858d20b"
+[\fn.uniformly.converges:on{E}:to{Y}:seq{fs}:lim{f}]
+States:
+when:
+. E is? \set
+. Y is? \metric.space
+. fs is? \function:on{\naturals}:to{\function.space:from{E}:to{\metric.set{Y}}}
+. f is? \function:on{E}:to{\metric.set{Y}}
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: N is \natural
+    suchThat:
+    . forAll:
+      . n is \natural
+      . x "in" E
+      where: N \.nat.le./ n
+      then:
+      . exists: fn is \function:on{E}:to{\metric.set{Y}}
+        suchThat: (fn = fs(n)) \.and./ (\metric.dist{Y}{fn(x), f(x)} \.real.lt./ eps)
+Appendix:
+. called: "$fs?$ converges uniformly to $f?$ on $E?$"
+. description: "A sequence of functions $f_n : E \to (Y, d_Y)$ *converges
+                uniformly* to $f : E \to Y$ on $E$ if
+                $\sup_{x \in E} d_Y(f_n(x), f(x)) \to 0$, i.e., for every
+                $\varepsilon > 0$ there exists $N \in \mathbb{N}$ such that
+                $d_Y(f_n(x), f(x)) < \varepsilon$ for all $n \ge N$ and all
+                $x \in E$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $apostol.1974:chapter{9}
+  . $folland.1999:chapter{0}
+Id: "52385416-c28b-4662-96d1-17d9caeef6e4"
 
 
-Text: "**Theorem 16.4 (Dini's Theorem).** *Let $K$ be a compact metric space and
-       let $(f_n)$ be a monotone sequence in $C(K, \mathbb{R})$ (i.e.,
-       $f_n(x) \ge f_{n+1}(x)$ for all $n, x$, or $f_n \le f_{n+1}$) converging
-       pointwise to a continuous function $f \in C(K, \mathbb{R})$. Then
-       $f_n \to f$ uniformly on $K$.*
+[\complex.bounded.on{E}{f}]
+States:
+when:
+. E is? \set
+. f is? \function:on{E}:to{\complexes}
+that:
+. exists: M is \(nonnegative)::real
+  suchThat:
+  . forAll: x "in" E
+    then: \complex.abs{f(x)} \.real.le./ M
+Appendix:
+. called: "$f?$ is bounded on $E?$"
+. description: "A complex-valued function $f : E \to \mathbb{C}$ is *bounded* on
+                $E$ if $\sup_{x \in E} |f(x)| < \infty$."
+. references:
+  . $rudin.1976:chapter{7}
+Id: "6dffef3d-8042-42af-9589-ff02a6e0370d"
 
-       *Proof.* Replacing $f_n$ by $|f_n - f|$, assume $f_n \downarrow 0$
-       pointwise. Given $\varepsilon > 0$, the sets
-       $K_n := \{x \in K : f_n(x) \ge \varepsilon\}$ are closed (hence compact),
-       satisfy $K_{n+1} \subseteq K_n$, and have
-       $\bigcap_{n=1}^{\infty} K_n = \emptyset$. By the finite intersection
-       property of compact sets, $K_N = \emptyset$ for some $N$, so
-       $0 \le f_n(x) < \varepsilon$ for all $n \ge N$ and $x \in K$. $\square$
 
-       *References:* [Rudin 1976, Ch. 7, Theorem 7.13]; [Apostol 1974, Ch. 9,
-       Theorem 9.11]."
-Id: "3bbcb6fe-5f3a-4292-a052-69ff479a6eea"
+[\sup.norm:on{E}{f}]
+Defines: nrm is \(nonnegative)::real
+when:
+. E is? \set
+. f is? \function:on{E}:to{\complexes}
+. \complex.bounded.on{E}{f}
+expresses:
+. forAll: x "in" E
+  then: \complex.abs{f(x)} \.real.le./ nrm
+. forAll: u is \(nonnegative)::real
+  where:
+  . forAll: x "in" E
+    then: \complex.abs{f(x)} \.real.le./ u
+  then: nrm \.real.le./ u
+Appendix:
+. called: "supremum norm of $f?$ on $E?$"
+. written: "\|f?\|_{\infty}"
+. description: "The *uniform (supremum) norm*
+                $\|f\|_\infty := \sup_{x \in E} |f(x)|$ on the space $B(E)$ of
+                bounded scalar-valued functions on $E$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{0}
+Id: "ea5de53f-dc2c-4d70-ab97-bae1878cef73"
+
+
+[\bounded.fn.space:on{E}]
+Defines: B is \metric.space
+when: E is? \set
+expresses:
+. forAll: f is \function:on{E}:to{\complexes}
+  then:
+  . have: f "in"? \metric.set{B}
+    iff: \complex.bounded.on{E}{f}
+. forAll: f, g is \function:on{E}:to{\complexes}
+  where:
+  . \complex.bounded.on{E}{f}
+  . \complex.bounded.on{E}{g}
+  then:
+  . exists: diff is \function:on{E}:to{\complexes}
+    suchThat:
+    . allOf:
+      . forAll: x "in" E
+        then: diff(x) = (f(x) \.complex.-./ g(x))
+      . \complex.bounded.on{E}{diff}
+      . \metric.dist{B}{f, g} = \sup.norm:on{E}{diff}
+Appendix:
+. called: "space of bounded functions $B(E?)$"
+. written: "(B(E?), \|\cdot\|_{\infty})"
+. description: "The metric space $B(E)$ of bounded complex-valued functions on
+                $E$ equipped with the uniform metric
+                $d_\infty(f, g) := \|f - g\|_\infty$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{0}
+Id: "27a024ea-54b2-41b3-b0ce-2eac0885db94"
+
+
+[\continuous.bounded.fn.space:on{M}]
+Defines: Cb is \metric.space
+when: M is? \metric.space
+expresses:
+. exists: S \:subset:/ \metric.set{\bounded.fn.space:on{\metric.set{M}}}
+  suchThat:
+  . allOf:
+    . forAll: f is \function:on{\metric.set{M}}:to{\complexes}
+      then:
+      . have: f "in"? S
+        iff:
+        . exists: fm is \function:on{\metric.set{M}}:to{\metric.set{\complexes.metric.space}}
+          suchThat:
+          . allOf:
+            . fm = f
+            . \complex.bounded.on{\metric.set{M}}{f}
+            . \continuous.map:from{M}:to{\complexes.metric.space}{fm}
+    . Cb = \subspace.metric:of{\bounded.fn.space:on{\metric.set{M}}}:on{S}
+Appendix:
+. called: "space of bounded continuous functions $C_b(M?, \mathbb{C})$"
+. written: "(C_b(M?, \mathbb{C}), \|\cdot\|_{\infty})"
+. description: "The metric space $C_b(X, \mathbb{C})$ of bounded continuous
+                complex-valued functions on a metric space $X$ with the uniform
+                metric $\|\cdot\|_\infty$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{4}
+Id: "73836b32-3334-4500-9dfa-b9d7a4778452"
+
+
+[\uniform.cauchy.and.weierstrass.m.test]
+Theorem:
+given:
+. E is \set
+. Y is \(complete)::metric.space
+. M is \metric.space
+then:
+. forAll: fs is \function:on{\naturals}:to{\function.space:from{E}:to{\metric.set{Y}}}
+  then:
+  . have:
+    . exists: f is \function:on{E}:to{\metric.set{Y}}
+      suchThat: \fn.uniformly.converges:on{E}:to{Y}:seq{fs}:lim{f}
+    iff:
+    . forAll: eps is \(positive)::real
+      then:
+      . exists: N is \natural
+        suchThat:
+        . forAll:
+          . m, n is \natural
+          . x "in" E
+          where:
+          . N \.nat.le./ m
+          . N \.nat.le./ n
+          then:
+          . exists: fm, fn is \function:on{E}:to{\metric.set{Y}}
+            suchThat:
+            . allOf:
+              . fm = fs(m)
+              . fn = fs(n)
+              . \metric.dist{Y}{fm(x), fn(x)} \.real.lt./ eps
+. \bounded.fn.space:on{E} is? \(complete)::metric.space
+. \continuous.bounded.fn.space:on{M} is? \(complete)::metric.space
+. forAll:
+  . fs is \function:on{\naturals}:to{\function.space:from{E}:to{\complexes}}
+  . Ms is \function:on{\naturals}:to{\reals}
+  where:
+  . forAll:
+    . n is \natural
+    . x "in" E
+    then:
+    . exists: fn is \function:on{E}:to{\complexes}
+      suchThat:
+      . allOf:
+        . fn = fs(n)
+        . \complex.abs{fn(x)} \.real.le./ Ms(n)
+  . \real.series.convergent{Ms}
+  then:
+  . exists:
+    . S is \function:on{E}:to{\metric.set{\complexes.metric.space}}
+    . psums is \function:on{\naturals}:to{\function.space:from{E}:to{\metric.set{\complexes.metric.space}}}
+    suchThat:
+    . allOf:
+      . forAll: x "in" E
+        then:
+        . exists: ax is \function:on{\naturals}:to{\complexes}
+          suchThat:
+          . allOf:
+            . forAll: n is \natural
+              then:
+              . exists: fn is \function:on{E}:to{\complexes}
+                suchThat: (fn = fs(n)) \.and./ (ax(n) = fn(x))
+            . \complex.series.abs.convergent{ax}
+      . forAll: N is \natural
+        then:
+        . exists: sN is \function:on{E}:to{\metric.set{\complexes.metric.space}}
+          suchThat:
+          . allOf:
+            . sN = psums(N)
+            . forAll: x "in" E
+              then:
+              . exists: prefix is \function:on{\nat.succ{N}}:to{\complexes}
+                suchThat:
+                . allOf:
+                  . forAll: k "in" \nat.succ{N}
+                    then:
+                    . exists: fk is \function:on{E}:to{\complexes}
+                      suchThat: (fk = fs(k)) \.and./ (prefix(k) = fk(x))
+                  . sN(x) = \complex.fin.sum:length{\nat.succ{N}}:of{prefix}
+      . \fn.uniformly.converges:on{E}:to{\complexes.metric.space}:seq{psums}:lim{S}
+Proof: "(1) Completeness of $Y$ yields a pointwise limit
+        $f(x) := \lim_{n \to \infty} f_n(x)$; letting $m \to \infty$ in
+        $d_Y(f_m(x), f_n(x)) < \varepsilon$ gives
+        $d_Y(f(x), f_n(x)) \le \varepsilon$ uniformly for all $x \in E$. Hence
+        $(B(E), \|\cdot\|_\infty)$ is complete, and
+        $(C_b(M, \mathbb{C}), \|\cdot\|_\infty)$ is complete as a closed
+        subspace ({:\uniform.convergence.interchange.theorems:}(1)). (2)
+        Immediate from (1) since
+        $|\sum_{k=n+1}^m f_k(x)| \le \sum_{k=n+1}^m M_k \to 0$ uniformly on $E$."
+Appendix:
+. called: "Uniform Cauchy Criterion and Weierstrass $M$-Test"
+. description: "A sequence of functions into a complete metric space converges
+                uniformly if and only if it is uniformly Cauchy (making $B(E)$
+                and $C_b(M)$ complete); in particular, if $|f_n(x)| \le M_n$ on
+                $E$ with $\sum M_n < \infty$, then $\sum f_n$ converges
+                uniformly and absolutely on $E$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $apostol.1974:chapter{9}
+Id: "324d308c-2907-41f2-b741-733d371dd2e5"
+
+
+[\uniform.convergence.interchange.theorems]
+Theorem:
+given:
+. X, Y is \metric.space
+. a, b is \real
+where: a \.real.lt./ b
+then:
+. forAll:
+  . fs is \function:on{\naturals}:to{\function.space:from{\metric.set{X}}:to{\metric.set{Y}}}
+  . f is \function:on{\metric.set{X}}:to{\metric.set{Y}}
+  where:
+  . forAll: n is \natural
+    then:
+    . exists: fn is \function:on{\metric.set{X}}:to{\metric.set{Y}}
+      suchThat: (fn = fs(n)) \.and./ \continuous.map:from{X}:to{Y}{fn}
+  . \fn.uniformly.converges:on{\metric.set{X}}:to{Y}:seq{fs}:lim{f}
+  then: \continuous.map:from{X}:to{Y}{f}
+. forAll:
+  . fs is \function:on{\naturals}:to{\function.space:from{\real.closed.interval:from{a}:to{b}}:to{\reals}}
+  . f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+  where:
+  . forAll: n is \natural
+    then:
+    . exists: fn is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+      suchThat: (fn = fs(n)) \.and./ \riemann.integrable:on{a, b}{fn}
+  . exists:
+    . fsm is \function:on{\naturals}:to{\function.space:from{\real.closed.interval:from{a}:to{b}}:to{\metric.set{\reals.metric.space}}}
+    . fm is \function:on{\real.closed.interval:from{a}:to{b}}:to{\metric.set{\reals.metric.space}}
+    suchThat:
+    . allOf:
+      . fsm = fs
+      . fm = f
+      . \fn.uniformly.converges:on{\real.closed.interval:from{a}:to{b}}:to{\reals.metric.space}:seq{fsm}:lim{fm}
+  then:
+  . allOf:
+    . \riemann.integrable:on{a, b}{f}
+    . exists: ints is \function:on{\naturals}:to{\metric.set{\reals.metric.space}}
+      suchThat:
+      . allOf:
+        . forAll: n is \natural
+          then:
+          . exists: fn is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+            suchThat:
+            . allOf:
+              . fn = fs(n)
+              . \riemann.integrable:on{a, b}{fn}
+              . ints(n) = \riemann.integral:on{a, b}{fn}
+        . \metric.seq.converges:in{\reals.metric.space}:of{ints}:to{\riemann.integral:on{a, b}{f}}
+. forAll:
+  . fs, dfs is \function:on{\naturals}:to{\function.space:from{\real.closed.interval:from{a}:to{b}}:to{\reals}}
+  . g is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+  . x0 "in" \real.closed.interval:from{a}:to{b}
+  where:
+  . forAll: n is \natural
+    then:
+    . exists: fn, dfn is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+      suchThat:
+      . allOf:
+        . fn = fs(n)
+        . dfn = dfs(n)
+        . \real.differentiable.on{\real.closed.interval:from{a}:to{b}}{fn}
+        . dfn = \real.deriv:on{\real.closed.interval:from{a}:to{b}}{fn}
+  . exists: vals0 is \function:on{\naturals}:to{\metric.set{\reals.metric.space}}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then:
+        . exists: fn is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+          suchThat: (fn = fs(n)) \.and./ (vals0(n) = fn(x0))
+      . \metric.seq.convergent:in{\reals.metric.space}{vals0}
+  . exists:
+    . dfsm is \function:on{\naturals}:to{\function.space:from{\real.closed.interval:from{a}:to{b}}:to{\metric.set{\reals.metric.space}}}
+    . gm is \function:on{\real.closed.interval:from{a}:to{b}}:to{\metric.set{\reals.metric.space}}
+    suchThat:
+    . allOf:
+      . dfsm = dfs
+      . gm = g
+      . \fn.uniformly.converges:on{\real.closed.interval:from{a}:to{b}}:to{\reals.metric.space}:seq{dfsm}:lim{gm}
+  then:
+  . exists:
+    . f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+    . fsm is \function:on{\naturals}:to{\function.space:from{\real.closed.interval:from{a}:to{b}}:to{\metric.set{\reals.metric.space}}}
+    . fm is \function:on{\real.closed.interval:from{a}:to{b}}:to{\metric.set{\reals.metric.space}}
+    suchThat:
+    . allOf:
+      . fsm = fs
+      . fm = f
+      . \fn.uniformly.converges:on{\real.closed.interval:from{a}:to{b}}:to{\reals.metric.space}:seq{fsm}:lim{fm}
+      . \real.differentiable.on{\real.closed.interval:from{a}:to{b}}{f}
+      . \real.deriv:on{\real.closed.interval:from{a}:to{b}}{f} = g
+Proof: "(1) The classic $\varepsilon/3$ estimate: $d_Y(f(x), f(x_0)) \le d_Y(f(x), f_N(x)) + d_Y(f_N(x), f_N(x_0)) + d_Y(f_N(x_0), f(x_0))$. (2) Set $\varepsilon_n := \|f_n - f\|_\infty \to 0$; then $f_n - \varepsilon_n \le f \le f_n + \varepsilon_n$, giving $0 \le \overline{\int} f - \underline{\int} f \le 2\varepsilon_n(b - a) \to 0$ and $|\int f_n - \int f| \le \varepsilon_n(b - a) \to 0$. (3) Apply Lagrange's MVT ({:\cauchy.and.lagrange.mvt:}) to $f_m - f_n$ to show $(f_n)$ is uniformly Cauchy, and apply the MVT again to $(f_m - f_n)$ on $[x, t]$ to control the difference quotients uniformly in $t \neq x$."
+Appendix:
+. called: "Uniform Convergence and Continuity, Integration, and Differentiation"
+. description: "Uniform convergence preserves continuity on any metric space,
+                justifies interchanging limits with Riemann integrals on
+                $[a, b]$, and—when $(f_n')$ converges uniformly and $(f_n(x_0))$
+                converges at one point—yields uniform convergence $f_n \to f$
+                with $f' = \lim f_n'$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $apostol.1974:chapter{9}
+Id: "6700e9a6-71c6-4ceb-b4d0-03cc09cb9c33"
+
+
+[\dinis.theorem]
+Theorem:
+given:
+. K is \metric.space
+. fs is \function:on{\naturals}:to{\function.space:from{\metric.set{K}}:to{\reals}}
+. f is \function:on{\metric.set{K}}:to{\reals}
+where:
+. \metric.compact:in{K}{\metric.set{K}}
+. exists: fm is \function:on{\metric.set{K}}:to{\metric.set{\reals.metric.space}}
+  suchThat: (fm = f) \.and./ \continuous.map:from{K}:to{\reals.metric.space}{fm}
+. forAll: n is \natural
+  then:
+  . exists: fn is \function:on{\metric.set{K}}:to{\metric.set{\reals.metric.space}}
+    suchThat: (fn = fs(n)) \.and./ \continuous.map:from{K}:to{\reals.metric.space}{fn}
+. anyOf:
+  . forAll:
+    . n is \natural
+    . x "in" \metric.set{K}
+    then:
+    . exists: fn, fnext is \function:on{\metric.set{K}}:to{\reals}
+      suchThat:
+      . allOf:
+        . fn = fs(n)
+        . fnext = fs(\nat.succ{n})
+        . fnext(x) \.real.le./ fn(x)
+  . forAll:
+    . n is \natural
+    . x "in" \metric.set{K}
+    then:
+    . exists: fn, fnext is \function:on{\metric.set{K}}:to{\reals}
+      suchThat:
+      . allOf:
+        . fn = fs(n)
+        . fnext = fs(\nat.succ{n})
+        . fn(x) \.real.le./ fnext(x)
+. exists:
+  . fsm is \function:on{\naturals}:to{\function.space:from{\metric.set{K}}:to{\metric.set{\reals.metric.space}}}
+  . fm is \function:on{\metric.set{K}}:to{\metric.set{\reals.metric.space}}
+  suchThat:
+  . allOf:
+    . fsm = fs
+    . fm = f
+    . \fn.pointwise.converges:on{\metric.set{K}}:to{\reals.metric.space}:seq{fsm}:lim{fm}
+then:
+. exists:
+  . fsm is \function:on{\naturals}:to{\function.space:from{\metric.set{K}}:to{\metric.set{\reals.metric.space}}}
+  . fm is \function:on{\metric.set{K}}:to{\metric.set{\reals.metric.space}}
+  suchThat:
+  . allOf:
+    . fsm = fs
+    . fm = f
+    . \fn.uniformly.converges:on{\metric.set{K}}:to{\reals.metric.space}:seq{fsm}:lim{fm}
+Proof: "Replacing $f_n$ by $|f_n - f|$, assume $f_n \downarrow 0$ pointwise.
+        Given $\varepsilon > 0$, the sets
+        $K_n := \{x \in K : f_n(x) \ge \varepsilon\}$ are closed (hence
+        compact), satisfy $K_{n+1} \subseteq K_n$, and have
+        $\bigcap_{n=0}^{\infty} K_n = \emptyset$. By the finite intersection
+        property of compact sets, $K_N = \emptyset$ for some $N$, so
+        $0 \le f_n(x) < \varepsilon$ for all $n \ge N$ and $x \in K$."
+Appendix:
+. called: "Dini's Theorem"
+. description: "On a compact metric space $K$, any monotone sequence of
+                continuous real-valued functions converging pointwise to a
+                continuous limit necessarily converges uniformly."
+. references:
+  . $rudin.1976:chapter{7}
+  . $apostol.1974:chapter{9}
+Id: "c5541d28-1266-4b2c-b0fe-2d5d8b00fbab"

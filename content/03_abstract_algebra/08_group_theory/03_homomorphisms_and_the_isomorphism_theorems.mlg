@@ -2,94 +2,277 @@ Title: "Homomorphisms and the Isomorphism Theorems"
 Id: "1afbe8e1-5d15-4240-9e13-1127aefb30d0"
 
 
-Text: "**Definition 8.10 (Group Homomorphism, Kernel, Image, Automorphism).** *A
-       function $\varphi : G \to H$ between groups is a **group homomorphism**
-       if $\varphi(xy) = \varphi(x)\varphi(y)$ for all $x, y \in G$. Its
-       **kernel** is
-       $\ker(\varphi) := \{g \in G : \varphi(g) = e_H\} \trianglelefteq G$, and
-       its **image** is $\operatorname{im}(\varphi) := \varphi(G) \le H$. A
-       bijective homomorphism is an **isomorphism** (written $G \cong H$). An
-       isomorphism $G \to G$ is an **automorphism**, and the set of all
-       automorphisms of $G$ forms a group $\operatorname{Aut}(G)$ under
-       composition.*
-
-       *References:* [Dummit–Foote 2004, §§1.6, 3.1, 4.4]; [Lang 2002, Ch. I,
-       §2]."
-Id: "8bb458f8-0650-46ef-a8f6-bea0adfb17dc"
-
-
-Text: "**Theorem 8.11 (First Isomorphism Theorem for Groups).** *Let
-       $\varphi : G \to H$ be a group homomorphism. Then
-       $\ker(\varphi) \trianglelefteq G$, and the induced map
-       $\bar{\varphi} : G/\ker(\varphi) \to \operatorname{im}(\varphi)$ defined
-       by $\bar{\varphi}(g\ker(\varphi)) := \varphi(g)$ is a group isomorphism:*
-
-       $$
-       G / \ker(\varphi) \cong \operatorname{im}(\varphi).
-       $$
-
-       *Proof.* Setting $K := \ker(\varphi)$, we have
-       $g_1 K = g_2 K \iff g_2^{-1}g_1 \in K \iff \varphi(g_1) = \varphi(g_2)$,
-       showing simultaneously that $\bar{\varphi}$ is well-defined and
-       injective. Surjectivity onto $\operatorname{im}(\varphi)$ and the
-       homomorphism property are immediate. $\square$
-
-       *References:* [Dummit–Foote 2004, §3.3, Theorem 16]; [Lang 2002, Ch. I,
-       §2]; [Bourbaki 1989, Ch. I, §4]."
-Id: "a9678bb8-3daf-404a-bc79-9cf66223e126"
+[\group.homomorphism:from{G}:to{H}]
+Declares: phi is \function:on{\group.set{G}}:to{\group.set{H}}
+when: G, H is? \group
+satisfies:
+. forAll: x, y "in" \group.set{G}
+  then: phi(\group.mul{G}{x, y}) = \group.mul{H}{phi(x), phi(y)}
+Appendix:
+. called: "group homomorphism from $G?$ to $H?$"
+. description: "A *group homomorphism* $\varphi : G \to H$ is a function between
+                the underlying sets that preserves the group operation:
+                $\varphi(x \cdot_G y) = \varphi(x) \cdot_H \varphi(y)$."
+. references:
+  . $dummit.foote.2004:section{1.6}
+  . $dummit.foote.2004:section{3.1}
+  . $lang.2002:chapter{I}:section{2}
+Id: "18d54761-007b-49b7-b2cf-a85daab78f2e"
 
 
-Text: "**Theorem 8.12 (Second, Third, and Fourth / Lattice Isomorphism
-       Theorems).** *Let $G$ be a group.*
-
-       1. *(Second / Diamond Isomorphism Theorem)* *If $A \le G$ and $B \le G$
-          with $A \le N_G(B) := \{g \in G : gBg^{-1} = B\}$, then
-          $AB := \{ab : a \in A, b \in B\}$ is a subgroup of $G$,
-          $B \trianglelefteq AB$, $A \cap B \trianglelefteq A$, and*
-
-       $$
-       AB / B \cong A / (A \cap B).
-       $$
-
-       2. *(Third Isomorphism Theorem)* *If $H, K \trianglelefteq G$ with
-          $H \le K$, then $K/H \trianglelefteq G/H$ and*
-
-       $$
-       (G/H) / (K/H) \cong G/K.
-       $$
-
-       3. *(Fourth / Correspondence / Lattice Isomorphism Theorem)* *If
-          $N \trianglelefteq G$ and $\pi : G \to G/N$ is the canonical
-          projection, then $A \mapsto A/N = \pi(A)$ defines an
-          inclusion-preserving bijection between the set of subgroups $A$ of $G$
-          containing $N$ and the set of all subgroups of $G/N$. This bijection
-          preserves indices ($[B:A] = [B/N : A/N]$), joins, intersections, and
-          normality ($A \trianglelefteq G \iff A/N \trianglelefteq G/N$).*
-
-       *Proof outline.* (1) Apply Theorem 8.11 to the restriction
-       $\pi|_A : A \to AB/B$, which is surjective with kernel $A \cap B$. (2)
-       Apply Theorem 8.11 to $G/H \to G/K$, $gH \mapsto gK$, which is
-       well-defined because $H \le K$, surjective, and has kernel $K/H$. (3) The
-       inverse bijection sends $\bar{A} \le G/N$ to $\pi^{-1}(\bar{A})$.
-       $\square$
-
-       *References:* [Dummit–Foote 2004, §3.3, Theorems 18–20]; [Lang 2002, Ch.
-       I, §2]."
-Id: "e7724006-f2d9-4afb-a2a4-43867708a20b"
+[\group.kernel:of{phi}:from{G}:to{H}]
+Defines: K is \normal.subgroup:of{G}
+when:
+. G, H is? \group
+. phi is? \group.homomorphism:from{G}:to{H}
+expresses: K = \set@{g_ : g_ "in" \group.set{G} | phi(g_) = \group.id{H}}
+Appendix:
+. called: "kernel of $phi?$"
+. written: "\ker(phi?)"
+. description: "The *kernel* $\ker(\varphi) := \{g \in G : \varphi(g) = e_H\}$
+                of a group homomorphism measures its failure to be injective and
+                always forms a normal subgroup of $G$."
+. references:
+  . $dummit.foote.2004:section{3.1}
+  . $lang.2002:chapter{I}:section{2}
+Id: "6977a034-3855-48b5-9b0c-90ba07a1531b"
 
 
-Text: "**Theorem 8.13 (Cayley's Theorem).** *Every group $G$ is isomorphic to a
-       subgroup of the symmetric group $\operatorname{Sym}(G)$ of all bijections
-       $G \to G$. In particular, every finite group of order $n$ embeds into
-       $S_n$.*
+[\group.isomorphism:from{G}:to{H}]
+Declares: phi is \group.homomorphism:from{G}:to{H}
+when: G, H is? \group
+satisfies: phi is? \(bijective)::function:on{\group.set{G}}:to{\group.set{H}}
+Appendix:
+. called: "group isomorphism from $G?$ to $H?$"
+. description: "A bijective group homomorphism $\varphi : G \to H$ is a *group
+                isomorphism*, witnessing that $G$ and $H$ have identical group
+                structure."
+. references:
+  . $dummit.foote.2004:section{1.6}
+  . $lang.2002:chapter{I}:section{2}
+Id: "65003cb7-d8c1-4e76-8221-d86b5f5b59b9"
 
-       *Proof.* Define $\lambda : G \to \operatorname{Sym}(G)$ by
-       $\lambda(g)(x) := gx$ (left translation). Associativity gives
-       $\lambda(gh) = \lambda(g) \circ \lambda(h)$, each $\lambda(g)$ is
-       bijective with inverse $\lambda(g^{-1})$, and
-       $\lambda(g) = \operatorname{id}_G \implies g = ge = e$, so $\lambda$ is
-       injective. $\square$
 
-       *References:* [Dummit–Foote 2004, §4.2, Corollary 4]; [Lang 2002, Ch. I,
-       §5]."
-Id: "ec29d695-44de-46e4-890c-e0cab9b2ce30"
+[G \.group.isomorphic./ H]
+States:
+when: G, H is? \group
+that:
+. exists: phi is \group.isomorphism:from{G}:to{H}
+Appendix:
+. called: "$G?$ is isomorphic to $H?$"
+. written: "G? \cong H?"
+. description: "Two groups $G$ and $H$ are *isomorphic*, written $G \cong H$,
+                when there exists a group isomorphism $\varphi : G \to H$."
+. references:
+  . $dummit.foote.2004:section{1.6}
+  . $lang.2002:chapter{I}:section{2}
+Id: "54d80b52-44d7-44a0-b1a8-74e2f4d5efbc"
+
+
+[\group.automorphism.group:of{G}]
+Defines: AutG is \group
+when: G is? \group
+expresses:
+. forAll: phi is \function:on{\group.set{G}}:to{\group.set{G}}
+  then:
+  . have: phi "in"? \group.set{AutG}
+    iff: phi is? \group.isomorphism:from{G}:to{G}
+. \group.id{AutG} = \identity.map:on{\group.set{G}}
+. forAll: f, g is \function:on{\group.set{G}}:to{\group.set{G}}
+  where:
+  . f is? \group.isomorphism:from{G}:to{G}
+  . g is? \group.isomorphism:from{G}:to{G}
+  then: \group.mul{AutG}{f, g} = (f \.compose./ g)
+Appendix:
+. called: "automorphism group of $G?$"
+. written: "\operatorname{Aut}(G?)"
+. description: "The isomorphisms from a group $G$ to itself—called
+                *automorphisms*—form a group $\operatorname{Aut}(G)$ under
+                function composition."
+. references:
+  . $dummit.foote.2004:section{4.4}
+  . $lang.2002:chapter{I}:section{2}
+Id: "6ec42ff4-2b92-42dc-a536-d0bb6216dd27"
+
+
+[\first.isomorphism.theorem.groups]
+Theorem:
+given:
+. G, H is \group
+. phi is \group.homomorphism:from{G}:to{H}
+then:
+. \group.kernel:of{phi}:from{G}:to{H} is? \normal.subgroup:of{G}
+. \function.image:of{phi} is? \subgroup:of{H}
+. exists: Im is \subgroup:of{H}
+  suchThat:
+  . allOf:
+    . Im = \function.image:of{phi}
+    . \quotient.group:of{G}:by{\group.kernel:of{phi}:from{G}:to{H}} \.group.isomorphic./ \subgroup.as.group:of{H}{Im}
+Proof: "Setting $K := \ker(\varphi)$, we have
+        $g_1 K = g_2 K \iff g_2^{-1}g_1 \in K \iff \varphi(g_1) = \varphi(g_2)$,
+        showing simultaneously that $\bar{\varphi}(gK) := \varphi(g)$ is
+        well-defined and injective. Surjectivity onto
+        $\operatorname{im}(\varphi)$ and the homomorphism property are
+        immediate."
+Appendix:
+. called: "First Isomorphism Theorem for Groups"
+. description: "Every group homomorphism $\varphi : G \to H$ factors through its
+                kernel to yield a canonical isomorphism
+                $G / \ker(\varphi) \cong \operatorname{im}(\varphi)$."
+. references:
+  . $dummit.foote.2004:section{3.3}
+  . $lang.2002:chapter{I}:section{2}
+  . $bourbaki.1989:chapter{I}:section{4}
+Id: "8786a9d0-191a-46e6-85bb-a089aeefc3c4"
+
+
+[\normalizer:of{B}:in{G}]
+Defines: N is \subgroup:of{G}
+when:
+. G is? \group
+. B \:subset?:/ \group.set{G}
+expresses: N = \set@{g_ : g_ "in" \group.set{G} | \\forAll{b "in" B}:then{\group.mul{G}{\group.mul{G}{g_, b}, \group.inv{G}{g_}} "in"? B} \.and./ \\forAll{b "in" B}:then{\group.mul{G}{\group.mul{G}{\group.inv{G}{g_}, b}, g_} "in"? B}}
+Appendix:
+. called: "normalizer of $B?$ in $G?$"
+. written: "N_{G?}(B?)"
+. description: "For any subset $B \subseteq G$, the *normalizer*
+                $N_G(B) := \{g \in G : gBg^{-1} = B\}$ is the largest subgroup
+                of $G$ in which $B$ is closed under conjugation."
+. references:
+  . $dummit.foote.2004:section{2.2}
+  . $dummit.foote.2004:section{3.3}
+Id: "833e4fb1-2a02-4387-a36b-a9197f29e5f3"
+
+
+[\subgroup.product:in{G}:of{A, B}]
+Defines: AB := \set@{x_ : x_ "in" \group.set{G} | \\exists{a "in" A}:suchThat{\\exists{b "in" B}:suchThat{x_ = \group.mul{G}{a, b}}}}
+when:
+. G is? \group
+. A, B \:subset?:/ \group.set{G}
+Appendix:
+. called: "product $A?B?$ in $G?$"
+. written: "A?B?"
+. description: "Given subsets $A, B \subseteq G$, their setwise product is
+                $AB := \{ab : a \in A,\; b \in B\}$."
+. references:
+  . $dummit.foote.2004:section{3.3}
+Id: "122378da-8e67-4ddf-af82-df5f06b284e2"
+
+
+[\second.third.fourth.isomorphism.theorems.groups]
+Theorem:
+given: G is \group
+then:
+. forAll: A, B is \subgroup:of{G}
+  where: A \:subset?:/ \normalizer:of{B}:in{G}
+  then:
+  . exists:
+    . AB is \subgroup:of{G}
+    . Bn is \normal.subgroup:of{\subgroup.as.group:of{G}{AB}}
+    . AnB is \normal.subgroup:of{\subgroup.as.group:of{G}{A}}
+    suchThat:
+    . allOf:
+      . AB = \subgroup.product:in{G}:of{A, B}
+      . Bn = B
+      . AnB = (A \.set.intersect./ B)
+      . \quotient.group:of{\subgroup.as.group:of{G}{AB}}:by{Bn} \.group.isomorphic./ \quotient.group:of{\subgroup.as.group:of{G}{A}}:by{AnB}
+. forAll: H, K is \normal.subgroup:of{G}
+  where: H \:subset?:/ K
+  then:
+  . exists: KH is \normal.subgroup:of{\quotient.group:of{G}:by{H}}
+    suchThat:
+    . allOf:
+      . KH = \set.of.sets@{C_ : C_ "in" \left.cosets:of{H}:in{G} | \\exists{k "in" K}:suchThat{C_ = \left.coset:of{H}:in{G}:by{k}}}
+      . \quotient.group:of{\quotient.group:of{G}:by{H}}:by{KH} \.group.isomorphic./ \quotient.group:of{G}:by{K}
+. forAll: N is \normal.subgroup:of{G}
+  then:
+  . let:
+    . Up := \set.of.sets@{A_ : A_ "in" \powerset:of{\group.set{G}} | (A_ is? \subgroup:of{G}) \.and./ (N \:subset?:/ A_)}
+    . Down := \set.of.sets@{B_ : B_ "in" \powerset:of{\left.cosets:of{N}:in{G}} | B_ is? \subgroup:of{\quotient.group:of{G}:by{N}}}
+    then:
+    . exists: Phi is \function:on{Up}:to{Down}
+      suchThat:
+      . allOf:
+        . Phi is? \(bijective)::function:on{Up}:to{Down}
+        . forAll: A1, A2 "in" Up
+          then:
+          . exists: S1, S2 is \set
+            suchThat:
+            . allOf:
+              . S1 = Phi(A1)
+              . S2 = Phi(A2)
+              . have: A1 \:subset?:/ A2
+                iff: S1 \:subset?:/ S2
+              . have: A1 is? \normal.subgroup:of{G}
+                iff: S1 is? \normal.subgroup:of{\quotient.group:of{G}:by{N}}
+Proof: "(1) Apply {:\first.isomorphism.theorem.groups:} to the restriction
+        $\pi|_A : A \to AB/B$, which is surjective with kernel $A \cap B$. (2)
+        Apply {:\first.isomorphism.theorem.groups:} to $G/H \to G/K$,
+        $gH \mapsto gK$, which is well-defined because $H \le K$, surjective,
+        and has kernel $K/H$. (3) Sending $A \mapsto A/N$ and
+        $\bar{A} \mapsto \pi^{-1}(\bar{A})$ establishes an inclusion-preserving
+        bijection between subgroups of $G$ containing $N$ and subgroups of
+        $G/N$, preserving indices, joins, intersections, and normality."
+Appendix:
+. called: "Second, Third, and Fourth (Lattice) Isomorphism Theorems"
+. description: "Building on the {:\first.isomorphism.theorem.groups:}, the
+                remaining three isomorphism theorems describe intersections and
+                joins ($AB/B \cong A/(A \cap B)$), iterated quotients
+                ($(G/H)/(K/H) \cong G/K$), and the inclusion- and
+                normality-preserving lattice correspondence between subgroups of
+                $G$ containing $N$ and subgroups of $G/N$."
+. references:
+  . $dummit.foote.2004:section{3.3}
+  . $lang.2002:chapter{I}:section{2}
+Id: "1292b98b-1afd-4e3f-a642-2ceef3aefc61"
+
+
+[\symmetric.group:on{A}]
+Defines: SymA is \group
+when: A is? \set
+expresses:
+. forAll: f is \function:on{A}:to{A}
+  then:
+  . have: f "in"? \group.set{SymA}
+    iff: f is? \(bijective)::function:on{A}:to{A}
+. \group.id{SymA} = \identity.map:on{A}
+. forAll: f, g is \function:on{A}:to{A}
+  where:
+  . f is? \(bijective)::function:on{A}:to{A}
+  . g is? \(bijective)::function:on{A}:to{A}
+  then: \group.mul{SymA}{f, g} = (f \.compose./ g)
+Appendix:
+. called: "symmetric group on $A?$"
+. written: "\operatorname{Sym}(A?)"
+. description: "For any set $A$, the set of all bijections $A \to A$ forms the
+                *symmetric group* $\operatorname{Sym}(A)$ under function
+                composition."
+. references:
+  . $dummit.foote.2004:section{1.3}
+  . $dummit.foote.2004:section{4.2}
+  . $lang.2002:chapter{I}:section{5}
+Id: "c66ba5c2-68af-42ae-a46f-cc071339d9c1"
+
+
+[\cayleys.theorem]
+Theorem:
+given: G is \group
+then:
+. exists: H is \subgroup:of{\symmetric.group:on{\group.set{G}}}
+  suchThat: G \.group.isomorphic./ \subgroup.as.group:of{\symmetric.group:on{\group.set{G}}}{H}
+Proof: "Define $\lambda : G \to \operatorname{Sym}(G)$ by $\lambda(g)(x) := gx$
+        (left translation). Associativity gives
+        $\lambda(gh) = \lambda(g) \circ \lambda(h)$, each $\lambda(g)$ is
+        bijective with inverse $\lambda(g^{-1})$, and
+        $\lambda(g) = \operatorname{id}_G \implies g = ge = e$, so $\lambda$ is
+        injective and embeds $G$ onto a subgroup of $\operatorname{Sym}(G)$ (in
+        particular, every finite group of order $n$ embeds into $S_n$)."
+Appendix:
+. called: "Cayley's Theorem"
+. description: "Every abstract group $G$—however it is defined—is isomorphic to
+                a concrete group of permutations, namely a subgroup of
+                $\operatorname{Sym}(G)$."
+. references:
+  . $dummit.foote.2004:section{4.2}
+  . $lang.2002:chapter{I}:section{5}
+Id: "6fe382cf-b5b7-4675-8567-4e800aca086a"

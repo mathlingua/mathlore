@@ -2,73 +2,443 @@ Title: "Functions"
 Id: "0669c95a-5fb5-41c9-8629-36f22a9a042a"
 
 
-Text: "**Definition 2.8 (Function).** *A **function** (or **map**) $f : A \to B$
-       is a binary relation $f \subseteq A \times B$ such that for every
-       $a \in A$ there exists a unique $b \in B$ with $(a, b) \in f$; this
-       unique $b$ is denoted $f(a)$. The set $A$ is the **domain**, $B$ is the
-       **codomain**, and $f(A) := \{f(a) : a \in A\}$ is the **image** (or
-       **range**) of $f$. The set of all functions from $A$ to $B$ is denoted
-       $B^A \subseteq \mathcal{P}(A \times B)$.*
-
-       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §8]; [Lang 2002, Ch.
-       I, §1]."
-Id: "a9f10596-72fa-4016-af2f-f746e6d143de"
-
-
-Text: "**Definition 2.9 (Composition, Identity, Injectivity, Surjectivity,
-       Bijectivity).** *Let $f : A \to B$ and $g : B \to C$ be functions.*
-
-       1. *The **composition** $g \circ f : A \to C$ is defined by
-          $(g \circ f)(a) := g(f(a))$.*
-       2. *The **identity map** $\operatorname{id}_A : A \to A$ is defined by
-          $\operatorname{id}_A(a) := a$.*
-       3. *$f$ is **injective** (one-to-one) if
-          $\forall a_1, a_2 \in A\,(f(a_1) = f(a_2) \implies a_1 = a_2)$.*
-       4. *$f$ is **surjective** (onto) if
-          $\forall b \in B\,\exists a \in A\,(f(a) = b)$.*
-       5. *$f$ is **bijective** if it is both injective and surjective.*
-       6. *For $S \subseteq A$ and $T \subseteq B$, the **direct image** is
-          $f[S] := \{f(s) : s \in S\}$ and the **preimage** is
-          $f^{-1}[T] := \{a \in A : f(a) \in T\}$.*
-
-       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §§8–10];
-       [Dummit–Foote 2004, §0.1]."
-Id: "33063deb-8108-4c15-bcb0-40d52bd754e7"
+[\functional.relation:from{A}:to{B}]
+Declares: R is \binary.relation:from{A}:to{B}
+when: A, B is? \set
+satisfies:
+. forAll: a "in" A
+  then:
+  . existsUnique: b "in" B
+    suchThat: a \.related.by{R}./ b
+Appendix:
+. called: "functional relation from $A?$ to $B?$"
+. description: "In set theory, a *function* (or *map*) from $A$ to $B$ is
+                realized as a special kind of binary relation
+                $R \subseteq A \times B$ that assigns to every input $a \in A$
+                one and only one output $b \in B$. We begin by isolating these
+                *functional relations*."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+  . $lang.2002:chapter{I}:section{1}
+Id: "8cb5dd96-b954-49e0-a915-748c3f360195"
 
 
-Text: "**Proposition 2.10 (Characterization of Inverses).** *Let $f : A \to B$
-       be a function with $A \neq \emptyset$.*
-
-       1. *$f$ is injective if and only if $f$ has a left inverse $g : B \to A$
-          satisfying $g \circ f = \operatorname{id}_A$.*
-       2. *(Assuming $\mathsf{AC}$) $f$ is surjective if and only if $f$ has a
-          right inverse $h : B \to A$ satisfying
-          $f \circ h = \operatorname{id}_B$.*
-       3. *$f$ is bijective if and only if $f$ has a unique two-sided inverse
-          $f^{-1} : B \to A$ satisfying $f^{-1} \circ f = \operatorname{id}_A$
-          and $f \circ f^{-1} = \operatorname{id}_B$ (and no choice axiom is
-          needed for (3)).*
-
-       *Proof.* (1) Fix $a_0 \in A$; if $f$ is injective, define $g(b) = a$ when
-       $b = f(a)$ and $g(b) = a_0$ otherwise. (2) If $f$ is surjective, the
-       fibers $\{f^{-1}[\{b\}]\}_{b \in B}$ are nonempty; $\mathsf{AC}$ yields a
-       choice function $h(b) \in f^{-1}[\{b\}]$. (3) If $f$ is bijective, its
-       inverse relation $f^{-1}$ is itself a function satisfying both
-       identities; uniqueness follows from
-       $g = g \circ (f \circ h) = (g \circ f) \circ h = h$. $\square$
-
-       *References:* [Enderton 1977, Ch. 3 & Ch. 6]; [Bourbaki 1989, Set Theory
-       Ch. II]; [Dummit–Foote 2004, §0.1, Proposition 1]."
-Id: "a1f85e4d-98ae-4074-b9c3-37f546004fbc"
+[\function:on{A}:to{B}]
+Declares: f(a_) ::= b_
+when: A, B is? \set
+specifies:
+. a_ "in" A
+. b_ "in" B
+Appendix:
+. called: "function from $A?$ to $B?$"
+. written: "A? \to B?"
+. description: "Because every input $a \in A$ determines a unique output
+                $b \in B$, we write that output directly as $f(a)$ and treat
+                $f : A \to B$ as a mapping from its *domain* $A$ to its
+                *codomain* $B$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+  . $lang.2002:chapter{I}:section{1}
+Id: "bcf45b5e-2bbc-42c5-91fa-d5fcf389cfb2"
 
 
-Text: "**Definition 2.11 (Indexed Product).** *Given an index set $I$ and a
-       family of sets $\{A_i\}_{i \in I}$, the **generalized Cartesian product**
-       is*
+[\function.as.functional.relation]
+Views:
+using: A, B is \set
+between: f is \function:on{A}:to{B}
+and: R is \functional.relation:from{A}:to{B}
+means:
+. forAll:
+  . a "in" A
+  . b "in" B
+  then:
+  . have: a \.related.by{R}./ b
+    iff: f(a) = b
+Appendix:
+. called: "identification of functions with functional relations"
+. description: "A mapping $f : A \to B$ and its graph
+                $\{(a, f(a)) : a \in A\} \subseteq A \times B$ carry the exact
+                same information. This canonical bidirectional view identifies
+                every function $f : A \to B$ with its corresponding functional
+                relation $R \subseteq A \times B$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+Id: "8c703e86-67e7-42e1-b1b4-d2c58a6f823e"
 
-       $$
-       \prod_{i \in I} A_i := \Bigl\{f : I \to \bigcup_{i \in I} A_i \;\Big|\; \forall i \in I\,(f(i) \in A_i)\Bigr\}.
-       $$
 
-       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §9]."
-Id: "e37390ea-42e6-48e5-85dc-d8e26c3d0245"
+[\function.image:of{f}]
+Defines: Img := \set@{b_ : b_ "in" B | \\exists{a "in" A}:suchThat{f(a) = b_}}
+using: A, B is \set
+when: f is? \function:on{A}:to{B}
+Appendix:
+. called: "image of $f?$"
+. written: "\operatorname{im}(f?)"
+. description: "While the codomain $B$ specifies where the outputs of
+                $f : A \to B$ live, not every element of $B$ need actually be
+                attained. The *image* (or *range*) of $f$ is the subset of $B$
+                consisting of all values $f(a)$ as $a$ ranges over $A$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+Id: "46f34f57-78b4-4c32-af2f-bdc3f65edc32"
+
+
+[\function.space:from{A}:to{B}]
+Defines: Fs := \set@{f_ : f_ is \function:on{A}:to{B}}
+when: A, B is? \set
+Appendix:
+. called: "set of all functions from $A?$ to $B?$"
+. written: "{B?}^{A?}"
+. description: "Because every function $f : A \to B$ corresponds to a subset of
+                $A \times B$, the {:\axiom.of.power.set:} and the
+                {:\axiom.of.separability:} guarantee that the collection of all
+                functions from $A$ to $B$ forms a legitimate set—a subset of
+                $\mathcal{P}(A \times B)$—traditionally denoted $B^A$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+Id: "d93e511b-de03-499a-b204-4f9cba245854"
+
+
+[g \.compose./ f]
+Defines: h is \function:on{A}:to{C}
+using: A, B, C is \set
+when:
+. f is? \function:on{A}:to{B}
+. g is? \function:on{B}:to{C}
+expresses:
+. forAll: a "in" A
+  then: h(a) = g(f(a))
+Appendix:
+. called: "composition of $g?$ and $f?$"
+. written: "g? \circ f?"
+. description: "Whenever the codomain of a function $f : A \to B$ matches the
+                domain of a second function $g : B \to C$, we can apply $f$
+                first and then feed its output into $g$. The resulting map
+                $g \circ f : A \to C$, sending each $a \in A$ to $g(f(a))$, is
+                called the *composition* of $g$ and $f$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+  . $dummit.foote.2004:section{0.1}
+Id: "1b894f2e-952a-4ab9-9055-07275dd0a2b3"
+
+
+[\identity.map:on{A}]
+Defines: id is \function:on{A}:to{A}
+when: A is? \set
+expresses:
+. forAll: a "in" A
+  then: id(a) = a
+Appendix:
+. called: "identity map on $A?$"
+. written: "\operatorname{id}_{A?}"
+. description: "On every set $A$ there is one distinguished function that leaves
+                every element unchanged: the *identity map*
+                $\operatorname{id}_A : A \to A$, defined by
+                $\operatorname{id}_A(a) := a$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+  . $dummit.foote.2004:section{0.1}
+Id: "550f22fd-69d9-4cb3-b5f3-289cd64dc35d"
+
+
+[\(injective)::function:?on{A}:?to{B}]
+Refines: f(a_)
+when: A, B is? \set
+satisfies:
+. forAll: a_1, a_2 "in" A
+  where: f(a_1) = f(a_2)
+  then: a_1 = a_2
+Appendix:
+. adjective: "injective"
+. description: "Three fundamental adjectives classify how a function
+                $f : A \to B$ maps elements from its domain to its codomain.
+                First, $f$ is *injective* (or *one-to-one*) if distinct inputs
+                always produce distinct outputs—equivalently, whenever
+                $f(a_1) = f(a_2)$, we must have $a_1 = a_2$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+  . $dummit.foote.2004:section{0.1}
+Id: "a4c84993-ccbe-49f9-8d80-1f8c7bf994c8"
+
+
+[\(surjective)::function:?on{A}:?to{B}]
+Refines: f(a_)
+when: A, B is? \set
+satisfies:
+. forAll: b "in" B
+  then:
+  . exists: a "in" A
+    suchThat: f(a) = b
+Appendix:
+. adjective: "surjective"
+. description: "Second, $f : A \to B$ is *surjective* (or *onto*) if its image
+                exhausts the entire codomain $B$—that is, every $b \in B$ arises
+                as $f(a)$ for at least one $a \in A$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+  . $dummit.foote.2004:section{0.1}
+Id: "4e60149d-1761-4ad0-b6ae-5e06dd063101"
+
+
+[\(bijective)::function:?on{A}:?to{B}]
+Refines: f
+when: A, B is? \set
+specifies: f is \(injective, surjective)::function:on{A}:to{B}
+Appendix:
+. adjective: "bijective"
+. description: "Third, a function is *bijective* when it is both injective and
+                surjective, establishing an exact one-to-one correspondence
+                between the elements of $A$ and those of $B$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+  . $dummit.foote.2004:section{0.1}
+Id: "00290447-78d4-4d73-88fa-fb25de393a63"
+
+
+[\direct.image:of{S}:under{f}]
+Defines: Img := \set@{b_ : b_ "in" B | \\exists{s "in" S}:suchThat{f(s) = b_}}
+using: A, B is \set
+when:
+. f is? \function:on{A}:to{B}
+. S \:subset?:/ A
+Appendix:
+. called: "direct image of $S?$ under $f?$"
+. written: "f?[S?]"
+. description: "Any function $f : A \to B$ acts naturally not only on individual
+                elements, but also on subsets of $A$ and $B$. For a subset
+                $S \subseteq A$, its *direct image* $f[S] \subseteq B$ collects
+                all outputs $f(s)$ as $s$ varies over $S$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{10}
+  . $dummit.foote.2004:section{0.1}
+Id: "f46ae255-aa8e-49fb-a346-c9aec06e66f5"
+
+
+[\preimage:of{T}:under{f}]
+Defines: Pre := \set@{a_ : a_ "in" A | f(a_) "in"? T}
+using: A, B is \set
+when:
+. f is? \function:on{A}:to{B}
+. T \:subset?:/ B
+Appendix:
+. called: "preimage of $T?$ under $f?$"
+. written: "f?^{-1}[T?]"
+. description: "In the reverse direction, for any subset $T \subseteq B$, its
+                *preimage* (or *inverse image*) $f^{-1}[T] \subseteq A$ gathers
+                all elements of $A$ whose image under $f$ falls into $T$. Notice
+                that preimages are defined for *every* function $f$, whether or
+                not $f$ has an inverse function."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{10}
+  . $dummit.foote.2004:section{0.1}
+Id: "a95d0691-79fb-40df-837b-cd5f1e28455d"
+
+
+[\inverse.function:of{f}]
+Defines: inv is \function:on{B}:to{A}
+using: A, B is \set
+when: f is? \(bijective)::function:on{A}:to{B}
+expresses:
+. allOf:
+  . (inv \.compose./ f) = \identity.map:on{A}
+  . (f \.compose./ inv) = \identity.map:on{B}
+Appendix:
+. called: "inverse function of $f?$"
+. written: "f?^{-1}"
+. description: "When a function $f : A \to B$ is bijective, each $b \in B$ comes
+                from a unique $a \in A$, so reversing the mapping produces a
+                uniquely determined *inverse function* $f^{-1} : B \to A$
+                satisfying $f^{-1} \circ f = \operatorname{id}_A$ and
+                $f \circ f^{-1} = \operatorname{id}_B$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $dummit.foote.2004:section{0.1}
+Id: "7f849097-bc6c-46ef-850d-66ef95df77fe"
+
+
+[\characterization.of.function.inverses]
+Theorem:
+given:
+. A is \(nonempty)::set
+. B is \set
+. f is \function:on{A}:to{B}
+then:
+. allOf:
+  . have: f is? \(injective)::function:on{A}:to{B}
+    iff:
+    . exists: g is \function:on{B}:to{A}
+      suchThat: (g \.compose./ f) = \identity.map:on{A}
+  . have: f is? \(surjective)::function:on{A}:to{B}
+    iff:
+    . exists: h is \function:on{B}:to{A}
+      suchThat: (f \.compose./ h) = \identity.map:on{B}
+  . have: f is? \(bijective)::function:on{A}:to{B}
+    iff:
+    . existsUnique: inv is \function:on{B}:to{A}
+      suchThat:
+      . allOf:
+        . (inv \.compose./ f) = \identity.map:on{A}
+        . (f \.compose./ inv) = \identity.map:on{B}
+Proof: "(1) Fix $a_0 \in A$; if $f$ is injective, define $g(b) = a$ when
+        $b = f(a)$ and $g(b) = a_0$ otherwise. Conversely, if
+        $g \circ f = \operatorname{id}_A$ and $f(a_1) = f(a_2)$, then
+        $a_1 = g(f(a_1)) = g(f(a_2)) = a_2$. (2) If $f$ is surjective, the
+        fibers $\{f^{-1}[\{b\}]\}_{b \in B}$ are nonempty; the
+        {:\axiom.of.choice:} yields a choice function $h(b) \in f^{-1}[\{b\}]$
+        with $f \circ h = \operatorname{id}_B$, and the converse is immediate.
+        (3) If $f$ is bijective, its inverse relation $f^{-1}$ is itself a
+        function satisfying both identities (without needing choice); uniqueness
+        follows from $g = g \circ (f \circ h) = (g \circ f) \circ h = h$."
+Appendix:
+. called: "Characterization of Inverses"
+. description: "Injectivity, surjectivity, and bijectivity can each be
+                characterized purely algebraically in terms of composition with
+                the identity map—showing how one-sided inverses govern
+                injectivity and surjectivity (with the {:\axiom.of.choice:}
+                entering only for right inverses of surjections), while
+                two-sided invertibility characterizes bijections."
+. references:
+  . $enderton.1977:chapter{3}
+  . $enderton.1977:chapter{6}
+  . $bourbaki.1989
+  . $dummit.foote.2004:section{0.1}
+Id: "ede4f607-9906-488d-9861-f77969422823"
+
+
+[\function.restriction:of{f}:to{S}]
+Defines: r is \function:on{S}:to{B}
+using: A, B is \set
+when:
+. f is? \function:on{A}:to{B}
+. S \:subset?:/ A
+expresses:
+. forAll: s "in" S
+  then: r(s) = f(s)
+Appendix:
+. called: "restriction of $f?$ to $S?$"
+. written: "f?|_{S?}"
+. description: "Often we wish to narrow the domain of a function $f : A \to B$
+                to a subset $S \subseteq A$ while leaving its outputs unchanged
+                on $S$. This produces the *restriction* $f|_S : S \to B$,
+                defined by $f|_S(s) := f(s)$ for all $s \in S$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{8}
+Id: "d9add0ea-6b7f-45e1-b4b5-a0f570d304f9"
+
+
+[\set.family:indexed.by{I}]
+Declares: F(i_) is \set
+when: I is? \set
+specifies:
+. i_ "in" I
+Appendix:
+. called: "indexed family of sets over $I?$"
+. written: "\{F?(i)\}_{i \in I?}"
+. description: "Often a collection of sets is most naturally presented by
+                assigning a set $F(i)$ to each index $i$ in an index set $I$.
+                Formalizing such an *indexed family of sets* as a mapping
+                sending each $i \in I$ to a set $F(i)$ allows us to form indexed
+                unions, intersections, and generalized Cartesian products."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{9}
+Id: "ced08ee7-64e7-401e-b505-5097c669e0e1"
+
+
+[\family.term:of{F}:at{i}]
+Defines: A is \set
+using: I is \set
+when:
+. F is? \set.family:indexed.by{I}
+. i "in"? I
+expresses: A = F(i)
+Appendix:
+. called: "set indexed by $i?$ in $F?$"
+. written: "F?(i?)"
+. description: "For an indexed family of sets $F$ over $I$ and an index
+                $i \in I$, we denote the set assigned to $i$ by $F(i)$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{9}
+Id: "9ae10a37-eec0-4ad0-ba77-21bab63a9c27"
+
+
+[\indexed.union:over{I}:of{F}]
+Defines: U := \set@{x_ : x_ is \\anything | \\exists{i "in" I}:suchThat{x_ "in"? \family.term:of{F}:at{i}}}
+when:
+. I is? \set
+. F is? \set.family:indexed.by{I}
+Appendix:
+. called: "indexed union of $F?$ over $I?$"
+. written: "\displaystyle \bigcup_{i \in I?} F?(i)"
+. description: "For any indexed family of sets $\{F(i)\}_{i \in I}$, the
+                *indexed union* $\bigcup_{i \in I} F(i)$ collects every element
+                belonging to $F(i)$ for at least one index $i \in I$ (which
+                exists by the {:\axiom.of.replacement:} and the
+                {:\axiom.of.union:})."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{9}
+Id: "16fb14e1-6604-457a-a3b5-fd8dae10aba0"
+
+
+[\indexed.intersection:over{I}:of{F}]
+Defines: Int is \set
+when:
+. I is? \(nonempty)::set
+. F is? \set.family:indexed.by{I}
+expresses:
+. forArbitrary: i_0 "in" I
+  then: Int = \set@{x_ : x_ "in" \family.term:of{F}:at{i_0} | \\forAll{i "in" I}:then{x_ "in"? \family.term:of{F}:at{i}}}
+Appendix:
+. called: "indexed intersection of $F?$ over $I?$"
+. written: "\displaystyle \bigcap_{i \in I?} F?(i)"
+. description: "Dually, for any nonempty index set $I$ and indexed family
+                $\{F(i)\}_{i \in I}$, the *indexed intersection*
+                $\bigcap_{i \in I} F(i)$ collects the elements common to every
+                $F(i)$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{9}
+Id: "d0ef39fa-20b5-44fb-a2e6-ec4239b1279f"
+
+
+[\indexed.product:over{I}:of{F}]
+Defines: P is \set
+when:
+. I is? \set
+. F is? \set.family:indexed.by{I}
+expresses:
+. forAll: f is \function:on{I}:to{\indexed.union:over{I}:of{F}}
+  then:
+  . have: f "in"? P
+    iff:
+    . forAll: i "in" I
+      then: f(i) "in"? \family.term:of{F}:at{i}
+Appendix:
+. called: "generalized Cartesian product of $F?$ over $I?$"
+. written: "\displaystyle \prod_{i \in I?} F?(i)"
+. description: "With indexed families and indexed unions in place, we can
+                generalize the finite Cartesian product
+                $A_1 \times \dots \times A_n$ to an arbitrary—possibly
+                infinite—index set $I$. Given an indexed family
+                $\{F(i)\}_{i \in I}$, an element of the *generalized Cartesian
+                product* $\prod_{i \in I} F(i)$ is simply a function
+                $f : I \to \bigcup_{i \in I} F(i)$ choosing one element
+                $f(i) \in F(i)$ for every index $i \in I$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{9}
+Id: "db6c6642-01c3-419c-9e85-56e366577dee"

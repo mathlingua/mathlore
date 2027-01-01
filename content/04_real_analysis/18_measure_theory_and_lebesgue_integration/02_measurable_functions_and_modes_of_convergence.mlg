@@ -2,102 +2,515 @@ Title: "Measurable Functions and Modes of Convergence"
 Id: "646c1cab-1dc0-4d2c-aa36-bc74c94f565f"
 
 
-Text: "**Definition 18.6 (Measurable Function, Simple Function, Almost
-       Everywhere).** *Let $(X, \mathcal{M}, \mu)$ be a measure space.*
-
-       1. *A function $f : X \to \overline{\mathbb{R}}$ (or $\mathbb{C}$) is
-          **$\mathcal{M}$-measurable** if $f^{-1}[B] \in \mathcal{M}$ for every
-          Borel set $B$ (equivalently for real/extended-real $f$,
-          $\{x \in X : f(x) > a\} \in \mathcal{M}$ for all $a \in \mathbb{R}$).*
-       2. *A **simple function** is a measurable function taking finitely many
-          values, written in canonical form
-          $\varphi = \sum_{k=1}^m c_k \mathbf{1}_{E_k}$ where $\mathbf{1}_{E}$
-          is the indicator function of $E \in \mathcal{M}$.*
-       3. *A property holds **$\mu$-almost everywhere** ($\mu$-a.e.) if the set
-          of points where it fails is contained in a set $N \in \mathcal{M}$
-          with $\mu(N) = 0$.*
-
-       *References:* [Folland 1999, Ch. 2, §2.1]; [Rudin 1987, Ch. 1,
-       §§1.3–1.17]; [Stein–Shakarchi 2005, Ch. 1, §4]."
-Id: "2acf0ef6-0b9a-4fc0-948a-4171a902ddcc"
-
-
-Text: "**Theorem 18.7 (Simple Function Approximation).** *If
-       $f : X \to [0, \infty]$ is measurable, there exists a sequence
-       $(\varphi_n)$ of nonnegative measurable simple functions such that
-       $0 \le \varphi_1 \le \varphi_2 \le \dots \le f$ and
-       $\varphi_n(x) \to f(x)$ for every $x \in X$ (and uniformly on any set
-       where $f$ is bounded). For complex measurable $f$, there exist simple
-       functions $\varphi_n \to f$ pointwise with $|\varphi_n| \le |f|$.*
-
-       *Proof.* Set
-       $\varphi_n(x) := \sum_{k=0}^{n 2^n - 1} \frac{k}{2^n} \mathbf{1}_{\{k 2^{-n} \le f < (k+1)2^{-n}\}}(x) + n \mathbf{1}_{\{f \ge n\}}(x)$,
-       which increases monotonically to $f$ pointwise and satisfies
-       $0 \le f - \varphi_n \le 2^{-n}$ wherever $f \le n$. $\square$
-
-       *References:* [Folland 1999, Ch. 2, Theorem 2.10]; [Rudin 1987, Ch. 1,
-       Theorem 1.17]; [Stein–Shakarchi 2005, Ch. 1, Theorem 4.3]."
-Id: "cfc1db8f-ca25-4964-8c23-b7e846f685ea"
+[\ext.measurable.fn:on{X}:sigma{Mc}{f}]
+States:
+when:
+. X is? \set
+. Mc is? \sigma.algebra:on{X}
+. f is? \function:on{X}:to{\extended.reals}
+that:
+. forAll: a is \real
+  then:
+  . exists: Super \:subset:/ X
+    suchThat:
+    . allOf:
+      . forAll: x "in" X
+        then:
+        . have: x "in"? Super
+          iff: a \.ext.lt./ f(x)
+      . Super "in"? Mc
+Appendix:
+. called: "$f?$ is $\mathcal{M}$-measurable ($\overline{\mathbb{R}}$-valued)"
+. description: "A function $f : X \to \overline{\mathbb{R}}$ is
+                *$\mathcal{M}$-measurable* if
+                $\{x \in X : f(x) > a\} \in \mathcal{M}$ for every
+                $a \in \mathbb{R}$."
+. references:
+  . $folland.1999:chapter{2}:section{2.1}
+  . $rudin.1987:chapter{1}
+  . $stein.shakarchi.2005:chapter{1}:section{4}
+Id: "5a8d4d8b-237b-4ecc-b52d-1a2dee17e9a3"
 
 
-Text: "**Theorem 18.8 (Egorov's Theorem).** *Let $(X, \mathcal{M}, \mu)$ be a
-       finite measure space ($\mu(X) < \infty$) and let
-       $f_n, f : X \to \mathbb{C}$ be measurable functions such that $f_n \to f$
-       $\mu$-a.e. Then for every $\varepsilon > 0$, there exists
-       $E \in \mathcal{M}$ with $\mu(X \setminus E) < \varepsilon$ such that
-       $f_n \to f$ uniformly on $E$.*
-
-       *Proof.* Discarding a null set, assume $f_n \to f$ everywhere. For
-       integers $k, m \ge 1$, set
-       $A_{k,m} := \bigcup_{n=m}^\infty \{x \in X : |f_n(x) - f(x)| \ge 1/k\}$.
-       For each fixed $k$, $A_{k,1} \supseteq A_{k,2} \supseteq \dots$ and
-       $\bigcap_{m=1}^\infty A_{k,m} = \emptyset$. Since $\mu(X) < \infty$,
-       continuity from above gives $\lim_{m \to \infty} \mu(A_{k,m}) = 0$, so
-       choose $m_k$ with $\mu(A_{k, m_k}) < \varepsilon 2^{-k}$. Setting
-       $E := X \setminus \bigcup_{k=1}^\infty A_{k, m_k}$ gives
-       $\mu(X \setminus E) < \varepsilon$ and $|f_n(x) - f(x)| < 1/k$ for all
-       $x \in E$ and $n \ge m_k$. $\square$
-
-       *References:* [Folland 1999, Ch. 2, Theorem 2.33]; [Stein–Shakarchi 2005,
-       Ch. 1, Theorem 4.4]; [Rudin 1987, Ch. 3, Exercise 16]."
-Id: "ef72e514-2098-4b4b-b4f1-8e0773f5d417"
-
-
-Text: "**Theorem 18.9 (Lusin's Theorem).** *Let $f : E \to \mathbb{C}$ be
-       Lebesgue measurable on $E \in \mathcal{L}(\mathbb{R}^n)$ with
-       $m(E) < \infty$ (or more generally on a Radon measure space). Then for
-       every $\varepsilon > 0$, there exists a compact set $K \subseteq E$ with
-       $m(E \setminus K) < \varepsilon$ such that the restriction $f|_K$ is
-       continuous (and by the Tietze Extension Theorem, $f|_K$ extends to a
-       continuous function $g \in C_c(\mathbb{R}^n)$ agreeing with $f$ on $K$).*
-
-       *References:* [Rudin 1987, Ch. 2, Theorem 2.24]; [Folland 1999, Ch. 7,
-       Theorem 7.10]; [Stein–Shakarchi 2005, Ch. 1, Theorem 4.5]."
-Id: "1b4efdee-f60e-4548-a935-11051d0c275c"
+[\real.measurable.fn:on{X}:sigma{Mc}{f}]
+States:
+when:
+. X is? \set
+. Mc is? \sigma.algebra:on{X}
+. f is? \function:on{X}:to{\reals}
+that:
+. forAll: a is \real
+  then:
+  . exists: Super \:subset:/ X
+    suchThat:
+    . allOf:
+      . forAll: x "in" X
+        then:
+        . have: x "in"? Super
+          iff: a \.real.lt./ f(x)
+      . Super "in"? Mc
+Appendix:
+. called: "$f?$ is $\mathcal{M}$-measurable (real-valued)"
+. description: "A function $f : X \to \mathbb{R}$ is *$\mathcal{M}$-measurable*
+                if $f^{-1}[B] \in \mathcal{M}$ for every Borel set
+                $B \in \mathcal{B}(\mathbb{R})$—equivalently,
+                $\{x \in X : f(x) > a\} \in \mathcal{M}$ for all
+                $a \in \mathbb{R}$."
+. references:
+  . $folland.1999:chapter{2}:section{2.1}
+  . $rudin.1987:chapter{1}
+Id: "8a6a5248-c419-4c5f-8665-a6dee35ab1f0"
 
 
-Text: "**Definition 18.10 (Convergence in Measure).** *A sequence of measurable
-       functions $f_n : X \to \mathbb{C}$ **converges in measure** to $f$ if for
-       every $\delta > 0$,
-       $\lim_{n \to \infty} \mu(\{x \in X : |f_n(x) - f(x)| \ge \delta\}) = 0$.*
+[\complex.measurable.fn:on{X}:sigma{Mc}{f}]
+States:
+when:
+. X is? \set
+. Mc is? \sigma.algebra:on{X}
+. f is? \function:on{X}:to{\complexes}
+that:
+. forAll: B \:subset:/ \metric.set{\complexes.metric.space}
+  where: B "in"? \borel.sigma.algebra:of{\complexes.metric.space}
+  then:
+  . exists:
+    . fm is \function:on{X}:to{\metric.set{\complexes.metric.space}}
+    . Pre \:subset:/ X
+    suchThat:
+    . allOf:
+      . fm = f
+      . Pre = \preimage:of{B}:under{fm}
+      . Pre "in"? Mc
+Appendix:
+. called: "$f?$ is $\mathcal{M}$-measurable (complex-valued)"
+. description: "A function $f : X \to \mathbb{C}$ is *$\mathcal{M}$-measurable*
+                if $f^{-1}[B] \in \mathcal{M}$ for every Borel set
+                $B \in \mathcal{B}(\mathbb{C})$ (equivalently,
+                $\operatorname{Re} f$ and $\operatorname{Im} f$ are real
+                measurable)."
+. references:
+  . $folland.1999:chapter{2}:section{2.1}
+  . $rudin.1987:chapter{1}
+Id: "c0d86ac3-80e3-497a-bd34-18672b780538"
 
-       *References:* [Folland 1999, Ch. 2, §2.4]."
-Id: "91004a55-61bf-4db9-9625-3ac48c4b6a3c"
+
+[\indicator.fn:on{X}:of{E}]
+Defines: ind is \function:on{X}:to{\reals}
+when:
+. X is? \set
+. E \:subset?:/ X
+expresses:
+. forAll: x "in" X
+  then:
+  . piecewise:
+    if: x "in"? E
+    then: ind(x) = \real.one
+    else: ind(x) = \real.zero
+Appendix:
+. called: "indicator function $\mathbf{1}_{E?}$ on $X?$"
+. written: "\mathbf{1}_{E?}"
+. description: "The *indicator (characteristic) function*
+                $\mathbf{1}_E : X \to \mathbb{R}$ takes value $1$ on $E$ and $0$
+                on $X \setminus E$."
+. references:
+  . $folland.1999:chapter{2}:section{2.1}
+Id: "949ec0b1-c0dd-4c5a-b4f8-712209b9e902"
 
 
-Text: "**Theorem 18.11 (Riesz's Subsequence Theorem).** *If $f_n \to f$ in
-       measure (in particular, if $f_n \to f$ in $L^p(\mu)$ for
-       $1 \le p < \infty$, by Chebyshev's inequality), then there exists a
-       subsequence $(f_{n_k})$ such that $f_{n_k} \to f$ $\mu$-a.e.*
+[\simple.nonneg.fn:on{X}:sigma{Mc}{phi}]
+States:
+when:
+. X is? \set
+. Mc is? \sigma.algebra:on{X}
+. phi is? \function:on{X}:to{\reals}
+that:
+. \real.measurable.fn:on{X}:sigma{Mc}{phi}
+. forAll: x "in" X
+  then: \real.zero \.real.le./ phi(x)
+. \function.image:of{phi} is? \(finite)::set
+Appendix:
+. called: "$phi?$ is a nonnegative measurable simple function"
+. description: "A *nonnegative simple function* is a measurable function
+                $\varphi : X \to [0, \infty)$ taking only finitely many distinct
+                values, expressible in canonical form
+                $\varphi = \sum_{k=1}^m c_k \mathbf{1}_{E_k}$ with
+                $E_k \in \mathcal{M}$."
+. references:
+  . $folland.1999:chapter{2}:section{2.1}
+  . $rudin.1987:chapter{1}
+Id: "9f1da8b5-3978-413c-a7d5-62f5dd2fb9df"
 
-       *Proof.* Choose $n_1 < n_2 < \dots$ such that
-       $E_k := \{|f_{n_k} - f| \ge 2^{-k}\}$ satisfies $\mu(E_k) < 2^{-k}$. By
-       the **Borel–Cantelli Lemma**, since
-       $\sum_{k=1}^\infty \mu(E_k) < \infty$, the set
-       $E := \limsup_{k \to \infty} E_k = \bigcap_{m=1}^\infty \bigcup_{k=m}^\infty E_k$
-       has $\mu(E) = 0$. For every $x \notin E$, $|f_{n_k}(x) - f(x)| < 2^{-k}$
-       for all sufficiently large $k$, hence $f_{n_k}(x) \to f(x)$. $\square$
 
-       *References:* [Folland 1999, Ch. 2, Theorem 2.30]; [Rudin 1987, Ch. 3,
-       Theorem 3.12]."
-Id: "343fb8b5-ae15-401e-acb6-b4da8a8e3664"
+[\simple.complex.fn:on{X}:sigma{Mc}{phi}]
+States:
+when:
+. X is? \set
+. Mc is? \sigma.algebra:on{X}
+. phi is? \function:on{X}:to{\complexes}
+that:
+. \complex.measurable.fn:on{X}:sigma{Mc}{phi}
+. \function.image:of{phi} is? \(finite)::set
+Appendix:
+. called: "$phi?$ is a complex measurable simple function"
+. description: "A *complex simple function* is a measurable function
+                $\varphi : X \to \mathbb{C}$ whose range is finite."
+. references:
+  . $folland.1999:chapter{2}:section{2.1}
+  . $rudin.1987:chapter{1}
+Id: "4b3a3afd-6862-4718-b9b4-1eaca3776f4f"
+
+
+[\measure.null.set:on{Mu}{S}]
+States:
+when:
+. Mu is? \measure.space
+. S \:subset?:/ \measure.set{Mu}
+that:
+. exists: N \:subset:/ \measure.set{Mu}
+  suchThat:
+  . allOf:
+    . S \:subset?:/ N
+    . N "in"? \measure.sigma{Mu}
+    . \measure.val{Mu}{N} = \real.zero
+Appendix:
+. called: "$S?$ is a $Mu?$-null set"
+. description: "A subset $S \subseteq X$ is *$\mu$-null* if $S \subseteq N$ for
+                some $N \in \mathcal{M}$ with $\mu(N) = 0$. A property holds
+                *$\mu$-almost everywhere* ($\mu$-a.e.) when the set of points
+                where it fails is a $\mu$-null set."
+. references:
+  . $folland.1999:chapter{2}:section{2.1}
+  . $rudin.1987:chapter{1}
+Id: "d50f6084-0eab-4063-9fed-ce815e8c8fa9"
+
+
+[\simple.function.approximation]
+Theorem:
+given:
+. X is \set
+. Mc is \sigma.algebra:on{X}
+then:
+. forAll: f is \function:on{X}:to{\ext.nonneg.reals}
+  where:
+  . exists: fe is \function:on{X}:to{\extended.reals}
+    suchThat: (fe = f) \.and./ \ext.measurable.fn:on{X}:sigma{Mc}{fe}
+  then:
+  . exists: phis is \function:on{\naturals}:to{\function.space:from{X}:to{\reals}}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then:
+        . exists: phin is \function:on{X}:to{\reals}
+          suchThat:
+          . allOf:
+            . phin = phis(n)
+            . \simple.nonneg.fn:on{X}:sigma{Mc}{phin}
+            . forAll: x "in" X
+              then: phin(x) \.ext.le./ f(x)
+      . forAll:
+        . n is \natural
+        . x "in" X
+        then:
+        . exists: phin, phinext is \function:on{X}:to{\reals}
+          suchThat:
+          . allOf:
+            . phin = phis(n)
+            . phinext = phis(\nat.succ{n})
+            . phin(x) \.real.le./ phinext(x)
+      . forAll: x "in" X
+        then:
+        . exists: seqx is \function:on{\naturals}:to{\extended.reals}
+          suchThat:
+          . allOf:
+            . forAll: n is \natural
+              then:
+              . exists: phin is \function:on{X}:to{\reals}
+                suchThat: (phin = phis(n)) \.and./ (seqx(n) = phin(x))
+            . \ext.seq.converges:of{seqx}:to{f(x)}
+      . forAll:
+        . E \:subset:/ X
+        . M is \(nonnegative)::real
+        where:
+        . forAll: x "in" E
+          then: f(x) \.ext.le./ M
+        then:
+        . forAll: eps is \(positive)::real
+          then:
+          . exists: N is \natural
+            suchThat:
+            . forAll:
+              . n is \natural
+              . x "in" E
+              where: N \.nat.le./ n
+              then:
+              . exists:
+                . phin is \function:on{X}:to{\reals}
+                . fx is \real
+                suchThat:
+                . allOf:
+                  . phin = phis(n)
+                  . fx = f(x)
+                  . \real.abs{fx \.real.-./ phin(x)} \.real.lt./ eps
+. forAll: f is \function:on{X}:to{\complexes}
+  where: \complex.measurable.fn:on{X}:sigma{Mc}{f}
+  then:
+  . exists: phis is \function:on{\naturals}:to{\function.space:from{X}:to{\complexes}}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then:
+        . exists: phin is \function:on{X}:to{\complexes}
+          suchThat:
+          . allOf:
+            . phin = phis(n)
+            . \simple.complex.fn:on{X}:sigma{Mc}{phin}
+            . forAll: x "in" X
+              then: \complex.abs{phin(x)} \.real.le./ \complex.abs{f(x)}
+      . exists:
+        . phism is \function:on{\naturals}:to{\function.space:from{X}:to{\metric.set{\complexes.metric.space}}}
+        . fm is \function:on{X}:to{\metric.set{\complexes.metric.space}}
+        suchThat:
+        . allOf:
+          . phism = phis
+          . fm = f
+          . \fn.pointwise.converges:on{X}:to{\complexes.metric.space}:seq{phism}:lim{fm}
+Proof: "For nonnegative measurable $f : X \to [0, \infty]$, set $\varphi_n(x) := \sum_{k=0}^{n 2^n - 1} \frac{k}{2^n} \mathbf{1}_{\{k 2^{-n} \le f < (k+1)2^{-n}\}}(x) + n \mathbf{1}_{\{f \ge n\}}(x)$, which increases monotonically to $f$ pointwise and satisfies $0 \le f - \varphi_n \le 2^{-n}$ wherever $f \le n$ (giving uniform convergence on any set where $f$ is bounded). For complex measurable $f$, apply the nonnegative construction separately to the positive and negative parts of $\operatorname{Re} f$ and $\operatorname{Im} f$."
+Appendix:
+. called: "Simple Function Approximation"
+. description: "Every measurable $f : X \to [0, \infty]$ is the pointwise limit
+                of an increasing sequence of nonnegative simple functions
+                (converging uniformly where $f$ is bounded), and every complex
+                measurable $f$ is a pointwise limit of complex simple functions
+                dominated by $|f|$."
+. references:
+  . $folland.1999:chapter{2}
+  . $rudin.1987:chapter{1}
+  . $stein.shakarchi.2005:chapter{1}
+Id: "c3d831d7-7fba-4591-9809-795fd3646e49"
+
+
+[\egorovs.theorem]
+Theorem:
+given:
+. Mu is \measure.space
+. fs is \function:on{\naturals}:to{\function.space:from{\measure.set{Mu}}:to{\complexes}}
+. f is \function:on{\measure.set{Mu}}:to{\complexes}
+. Bad \:subset:/ \measure.set{Mu}
+where:
+. \finite.measure.space{Mu}
+. \complex.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{f}
+. forAll: n is \natural
+  then:
+  . exists: fn is \function:on{\measure.set{Mu}}:to{\complexes}
+    suchThat: (fn = fs(n)) \.and./ \complex.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{fn}
+. \measure.null.set:on{Mu}{Bad}
+. forAll: x "in" \measure.set{Mu}
+  where:
+  . not: x "in"? Bad
+  then:
+  . exists: seqx is \function:on{\naturals}:to{\metric.set{\complexes.metric.space}}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then:
+        . exists: fn is \function:on{\measure.set{Mu}}:to{\complexes}
+          suchThat: (fn = fs(n)) \.and./ (seqx(n) = fn(x))
+      . \metric.seq.converges:in{\complexes.metric.space}:of{seqx}:to{f(x)}
+then:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: E \:subset:/ \measure.set{Mu}
+    suchThat:
+    . allOf:
+      . E "in"? \measure.sigma{Mu}
+      . \measure.val{Mu}{\measure.set{Mu} \.set.minus./ E} \.ext.lt./ eps
+      . forAll: eta is \(positive)::real
+        then:
+        . exists: N is \natural
+          suchThat:
+          . forAll:
+            . n is \natural
+            . x "in" E
+            where: N \.nat.le./ n
+            then:
+            . exists: fn is \function:on{\measure.set{Mu}}:to{\complexes}
+              suchThat: (fn = fs(n)) \.and./ (\complex.abs{fn(x) \.complex.-./ f(x)} \.real.lt./ eta)
+Proof: "Discarding a null set, assume $f_n \to f$ everywhere. For integers
+        $k, m \ge 1$, set
+        $A_{k,m} := \bigcup_{n=m}^\infty \{x \in X : |f_n(x) - f(x)| \ge 1/k\}$.
+        For each fixed $k$, $A_{k,1} \supseteq A_{k,2} \supseteq \dots$ and
+        $\bigcap_{m=1}^\infty A_{k,m} = \emptyset$. Since $\mu(X) < \infty$,
+        continuity from above ({:\measure.basic.properties:}) gives
+        $\lim_{m \to \infty} \mu(A_{k,m}) = 0$, so choose $m_k$ with
+        $\mu(A_{k, m_k}) < \varepsilon 2^{-k}$. Setting
+        $E := X \setminus \bigcup_{k=1}^\infty A_{k, m_k}$ gives
+        $\mu(X \setminus E) < \varepsilon$ and $|f_n(x) - f(x)| < 1/k$ for all
+        $x \in E$ and $n \ge m_k$."
+Appendix:
+. called: "Egorov's Theorem"
+. description: "On a finite measure space, almost-everywhere convergence of
+                measurable functions implies uniform convergence outside a
+                measurable set of arbitrarily small measure."
+. references:
+  . $folland.1999:chapter{2}
+  . $stein.shakarchi.2005:chapter{1}
+  . $rudin.1987:chapter{3}
+Id: "b2549714-a015-499b-b615-13f5c8edb7e0"
+
+
+[\compactly.supported.continuous:dim{n}{g}]
+States:
+when:
+. n is? \(positive)::natural
+. g is? \function:on{\metric.set{\euclidean.space{n}}}:to{\complexes}
+that:
+. exists:
+  . gm is \function:on{\metric.set{\euclidean.space{n}}}:to{\metric.set{\complexes.metric.space}}
+  . K \:subset:/ \metric.set{\euclidean.space{n}}
+  suchThat:
+  . allOf:
+    . gm = g
+    . \continuous.map:from{\euclidean.space{n}}:to{\complexes.metric.space}{gm}
+    . \metric.compact:in{\euclidean.space{n}}{K}
+    . forAll: x "in" \metric.set{\euclidean.space{n}}
+      where:
+      . not: x "in"? K
+      then: g(x) = \complex.zero
+Appendix:
+. called: "$g?$ belongs to $C_c(\mathbb{R}^{n?})$"
+. written: "g? \in C_c(\mathbb{R}^{n?})"
+. description: "A continuous function $g : \mathbb{R}^n \to \mathbb{C}$ whose
+                support $\overline{\{x : g(x) \neq 0\}}$ is compact."
+. references:
+  . $rudin.1987:chapter{2}
+  . $folland.1999:chapter{7}
+Id: "75b30ef9-2cdf-4f40-93d2-47f8fec8cab4"
+
+
+[\lusins.theorem]
+Theorem:
+given:
+. n is \(positive)::natural
+. E \:subset:/ \metric.set{\euclidean.space{n}}
+. f is \function:on{\metric.set{\euclidean.space{n}}}:to{\complexes}
+where:
+. E "in"? \measure.sigma{\lebesgue.measure.space{n}}
+. \measure.val{\lebesgue.measure.space{n}}{E} \.ext.lt./ \ext.pos.inf
+. exists: fl is \function:on{\measure.set{\lebesgue.measure.space{n}}}:to{\complexes}
+  suchThat: (fl = f) \.and./ \complex.measurable.fn:on{\measure.set{\lebesgue.measure.space{n}}}:sigma{\measure.sigma{\lebesgue.measure.space{n}}}{fl}
+then:
+. forAll: eps is \(positive)::real
+  then:
+  . exists:
+    . K \:subset:/ \metric.set{\euclidean.space{n}}
+    . fK is \function:on{\metric.set{\subspace.metric:of{\euclidean.space{n}}:on{K}}}:to{\metric.set{\complexes.metric.space}}
+    . g is \function:on{\metric.set{\euclidean.space{n}}}:to{\complexes}
+    suchThat:
+    . allOf:
+      . K \:subset?:/ E
+      . \metric.compact:in{\euclidean.space{n}}{K}
+      . \measure.val{\lebesgue.measure.space{n}}{E \.set.minus./ K} \.ext.lt./ eps
+      . forAll: x "in" K
+        then: (fK(x) = f(x)) \.and./ (g(x) = f(x))
+      . \continuous.map:from{\subspace.metric:of{\euclidean.space{n}}:on{K}}:to{\complexes.metric.space}{fK}
+      . \compactly.supported.continuous:dim{n}{g}
+Proof: "Approximate $f$ pointwise on $E$ by simple functions
+        ({:\simple.function.approximation:}), apply inner compact regularity
+        ({:\lebesgue.measure.theorem:}) to each level set to obtain a compact
+        subset on which each simple function is continuous, and apply
+        {:\egorovs.theorem:} to secure uniform convergence of a sequence of
+        continuous functions on a compact set $K \subseteq E$ with
+        $m(E \setminus K) < \varepsilon$. Extending $f|_K$ via the Tietze
+        Extension Theorem and multiplying by a continuous cutoff yields
+        $g \in C_c(\mathbb{R}^n)$ matching $f$ on $K$."
+Appendix:
+. called: "Lusin's Theorem"
+. description: "Every Lebesgue measurable function on a set
+                $E \subseteq \mathbb{R}^n$ of finite measure agrees with a
+                continuous function $g \in C_c(\mathbb{R}^n)$ on a compact
+                subset $K \subseteq E$ with $m(E \setminus K) < \varepsilon$."
+. references:
+  . $rudin.1987:chapter{2}
+  . $folland.1999:chapter{7}
+  . $stein.shakarchi.2005:chapter{1}
+Id: "a5184cba-908f-4eff-89ce-64bbbfc3b653"
+
+
+[\converges.in.measure:on{Mu}:seq{fs}:lim{f}]
+States:
+when:
+. Mu is? \measure.space
+. fs is? \function:on{\naturals}:to{\function.space:from{\measure.set{Mu}}:to{\complexes}}
+. f is? \function:on{\measure.set{Mu}}:to{\complexes}
+that:
+. \complex.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{f}
+. forAll: n is \natural
+  then:
+  . exists: fn is \function:on{\measure.set{Mu}}:to{\complexes}
+    suchThat: (fn = fs(n)) \.and./ \complex.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{fn}
+. forAll: delta is \(positive)::real
+  then:
+  . exists: meas is \function:on{\naturals}:to{\extended.reals}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then:
+        . exists:
+          . fn is \function:on{\measure.set{Mu}}:to{\complexes}
+          . Exc \:subset:/ \measure.set{Mu}
+          suchThat:
+          . allOf:
+            . fn = fs(n)
+            . forAll: x "in" \measure.set{Mu}
+              then:
+              . have: x "in"? Exc
+                iff: delta \.real.le./ \complex.abs{fn(x) \.complex.-./ f(x)}
+            . Exc "in"? \measure.sigma{Mu}
+            . meas(n) = \measure.val{Mu}{Exc}
+      . \ext.seq.converges:of{meas}:to{\real.zero}
+Appendix:
+. called: "$fs?$ converges in measure to $f?$ on $Mu?$"
+. description: "A sequence of measurable functions $f_n : X \to \mathbb{C}$ *converges in measure* to $f$ if $\lim_{n \to \infty} \mu(\{x \in X : |f_n(x) - f(x)| \ge \delta\}) = 0$ for every $\delta > 0$."
+. references:
+  . $folland.1999:chapter{2}:section{2.4}
+Id: "7ebb49cb-f9e7-428f-860f-be766346e889"
+
+
+[\rieszs.subsequence.theorem]
+Theorem:
+given:
+. Mu is \measure.space
+. fs is \function:on{\naturals}:to{\function.space:from{\measure.set{Mu}}:to{\complexes}}
+. f is \function:on{\measure.set{Mu}}:to{\complexes}
+where: \converges.in.measure:on{Mu}:seq{fs}:lim{f}
+then:
+. exists:
+  . nk is \function:on{\naturals}:to{\naturals}
+  . Bad \:subset:/ \measure.set{Mu}
+  suchThat:
+  . allOf:
+    . forAll: k is \natural
+      then: nk(k) \.nat.lt./ nk(\nat.succ{k})
+    . \measure.null.set:on{Mu}{Bad}
+    . forAll: x "in" \measure.set{Mu}
+      where:
+      . not: x "in"? Bad
+      then:
+      . exists: seqx is \function:on{\naturals}:to{\metric.set{\complexes.metric.space}}
+        suchThat:
+        . allOf:
+          . forAll: k is \natural
+            then:
+            . exists: fnk is \function:on{\measure.set{Mu}}:to{\complexes}
+              suchThat: (fnk = fs(nk(k))) \.and./ (seqx(k) = fnk(x))
+          . \metric.seq.converges:in{\complexes.metric.space}:of{seqx}:to{f(x)}
+Proof: "Choose $n_0 < n_1 < \dots$ such that $E_k := \{|f_{n_k} - f| \ge 2^{-k}\}$ satisfies $\mu(E_k) < 2^{-k}$. By the Borel–Cantelli Lemma, since $\sum_{k=0}^\infty \mu(E_k) < \infty$, the set $E := \limsup_{k \to \infty} E_k = \bigcap_{m=0}^\infty \bigcup_{k=m}^\infty E_k$ has $\mu(E) = 0$. For every $x \notin E$, $|f_{n_k}(x) - f(x)| < 2^{-k}$ for all sufficiently large $k$, hence $f_{n_k}(x) \to f(x)$. In particular, by Chebyshev's inequality, any sequence converging in $L^p(\mu)$ ($1 \le p < \infty$) converges in measure and thus has a $\mu$-a.e. convergent subsequence."
+Appendix:
+. called: "Riesz's Subsequence Theorem"
+. description: "Every sequence of measurable functions converging in measure
+                (and in particular every $L^p$-convergent sequence for
+                $1 \le p < \infty$) possesses a subsequence converging
+                $\mu$-almost everywhere."
+. references:
+  . $folland.1999:chapter{2}
+  . $rudin.1987:chapter{3}
+Id: "7d0ab9ed-d87e-434e-8c37-e9f536ef0904"

@@ -2,55 +2,417 @@ Title: "Sequences in $\mathbb{R}$"
 Id: "b3e5a4d4-c9ab-4465-9299-1254b8ac707e"
 
 
-Text: "**Theorem 13.1 (Monotone Convergence Theorem and Cauchy Criterion in
-       $\mathbb{R}$).**
+[\monotone.convergence.and.cauchy.criterion]
+Theorem:
+then:
+. forAll: a is \function:on{\naturals}:to{\reals}
+  where:
+  . forAll: n is \natural
+    then: a(n) \.real.le./ a(\nat.succ{n})
+  then:
+  . exists:
+    . am is \function:on{\naturals}:to{\metric.set{\reals.metric.space}}
+    . Img \:(nonempty)::subset:/ \reals
+    suchThat:
+    . allOf:
+      . am = a
+      . Img = \function.image:of{a}
+      . have: \metric.seq.convergent:in{\reals.metric.space}{am}
+        iff: \real.bounded.above{Img}
+      . if: \real.bounded.above{Img}
+        then: \metric.seq.converges:in{\reals.metric.space}:of{am}:to{\real.sup{Img}}
+. forAll: a is \function:on{\naturals}:to{\reals}
+  where:
+  . forAll: n is \natural
+    then: a(\nat.succ{n}) \.real.le./ a(n)
+  then:
+  . exists:
+    . am is \function:on{\naturals}:to{\metric.set{\reals.metric.space}}
+    . Img \:(nonempty)::subset:/ \reals
+    suchThat:
+    . allOf:
+      . am = a
+      . Img = \function.image:of{a}
+      . have: \metric.seq.convergent:in{\reals.metric.space}{am}
+        iff: \real.bounded.below{Img}
+      . if: \real.bounded.below{Img}
+        then: \metric.seq.converges:in{\reals.metric.space}:of{am}:to{\real.inf{Img}}
+. \reals.metric.space is? \(complete)::metric.space
+. \complexes.metric.space is? \(complete)::metric.space
+. forAll: k is \(positive)::natural
+  then: \euclidean.space{k} is? \(complete)::metric.space
+Proof: "(1) If $(a_n)$ is increasing and bounded above, let
+        $L := \sup_n a_n \in \mathbb{R}$ by the
+        {:\reals.least.upper.bound.property:}. For any $\varepsilon > 0$, there
+        exists $N$ with $L - \varepsilon < a_N$; monotonicity then gives
+        $L - \varepsilon < a_n \le L$ for all $n \ge N$, so $a_n \to L$. The
+        decreasing case is symmetric via $\inf_n a_n$. (2) Every Cauchy sequence
+        in $\mathbb{R}^k$ (and $\mathbb{R}, \mathbb{C}$) is bounded, hence has a
+        convergent subsequence by the {:\bolzano.weierstrass.theorem:}, and a
+        Cauchy sequence with a convergent subsequence converges to that same
+        limit."
+Appendix:
+. called: "Monotone Convergence Theorem and Cauchy Criterion in $\mathbb{R}$"
+. description: "Every monotonically increasing (resp. decreasing) real sequence
+                converges if and only if it is bounded above (resp. below), with
+                limit $\sup_n a_n$ (resp. $\inf_n a_n$); moreover, $\mathbb{R}$,
+                $\mathbb{C}$, and every Euclidean space $\mathbb{R}^k$ are
+                complete metric spaces."
+. references:
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{3}
+Id: "6100fcbb-a99b-4120-b5f0-82456f2aae7b"
 
-       1. *(Monotone Convergence)* *Every monotonically increasing (resp.
-          decreasing) sequence $(a_n)$ in $\mathbb{R}$ converges if and only if
-          it is bounded above (resp. below), in which case
-          $\lim_{n \to \infty} a_n = \sup_n a_n$ (resp. $\inf_n a_n$).*
-       2. *(Completeness / Cauchy Criterion)* *A sequence $(a_n)$ in
-          $\mathbb{R}$ (or $\mathbb{R}^k$, or $\mathbb{C}$) converges if and
-          only if it is a Cauchy sequence.*
 
-       *Proof.* (1) If $(a_n)$ is increasing and bounded above, let
-       $L := \sup_n a_n \in \mathbb{R}$. For any $\varepsilon > 0$, there exists
-       $N$ with $L - \varepsilon < a_N$; monotonicity then gives
-       $L - \varepsilon < a_n \le L$ for all $n \ge N$. (2) Every Cauchy
-       sequence is bounded, hence has a convergent subsequence by
-       Bolzano–Weierstrass (Corollary 12.12), and a Cauchy sequence with a
-       convergent subsequence converges to the same limit. $\square$
-
-       *References:* [Rudin 1976, Ch. 3, Theorems 3.11 & 3.14]; [Apostol 1974,
-       Ch. 3]."
-Id: "1a6ac6e4-ac46-4743-8000-30284b707849"
+[\ext.pos.inf]
+Defines: pinf is \set
+expresses:
+. not: pinf "in"? \reals
+Appendix:
+. called: "positive infinity $+\infty$"
+. written: "+\infty"
+. description: "The adjoined upper endpoint $+\infty$ of the extended real line
+                $\overline{\mathbb{R}} := \mathbb{R} \cup \{-\infty, +\infty\}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "464c4d43-c498-444f-83cf-b106cb0f58f4"
 
 
-Text: "**Definition 13.2 (Limit Superior and Limit Inferior).** *For a sequence
-       $(a_n)$ in $\mathbb{R}$, working in the extended real line
-       $\overline{\mathbb{R}} := \mathbb{R} \cup \{-\infty, +\infty\}$, define*
+[\ext.neg.inf]
+Defines: ninf is \set
+expresses:
+. not: ninf "in"? \reals
+. ninf != \ext.pos.inf
+Appendix:
+. called: "negative infinity $-\infty$"
+. written: "-\infty"
+. description: "The adjoined lower endpoint $-\infty$ of the extended real line
+                $\overline{\mathbb{R}} := \mathbb{R} \cup \{-\infty, +\infty\}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "04b934ba-399c-416a-b583-1968ad07bd12"
 
-       $$
-       \limsup_{n \to \infty} a_n := \inf_{N \ge 1} \sup_{n \ge N} a_n = \lim_{N \to \infty} \sup_{n \ge N} a_n, \qquad \liminf_{n \to \infty} a_n := \sup_{N \ge 1} \inf_{n \ge N} a_n = \lim_{N \to \infty} \inf_{n \ge N} a_n.
-       $$
 
-       *References:* [Rudin 1976, Ch. 3, Definition 3.16]; [Folland 1999, Ch. 0,
-       §0.5]."
-Id: "1d16db77-f45c-42e3-b77a-8167bf607678"
+[\extended.reals]
+Defines: Rbar is \set
+expresses:
+. forAll: x is \set
+  then:
+  . have: x "in"? Rbar
+    iff: (x "in"? \reals) \.or./ ((x = \ext.neg.inf) \.or./ (x = \ext.pos.inf))
+Appendix:
+. called: "extended real line $\overline{\mathbb{R}}$"
+. written: "\overline{\mathbb{R}}"
+. description: "The *extended real line*
+                $\overline{\mathbb{R}} := \mathbb{R} \cup \{-\infty, +\infty\}$
+                obtained by adjoining two endpoints to $\mathbb{R}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "28ee38ee-572a-4e71-9eac-351d9ed5183e"
 
 
-Text: "**Proposition 13.3 (Properties of $\limsup$ and $\liminf$).** *For any
-       real sequence $(a_n)$:*
+[a \.ext.le./ b]
+States:
+when: a, b is? \\anything
+that:
+. a "in"? \extended.reals
+. b "in"? \extended.reals
+. anyOf:
+  . a = \ext.neg.inf
+  . b = \ext.pos.inf
+  . exists: ar, br is \real
+    suchThat:
+    . allOf:
+      . ar = a
+      . br = b
+      . ar \.real.le./ br
+Appendix:
+. called: "$a?$ is at most $b?$ in $\overline{\mathbb{R}}$"
+. written: "a? \le b?"
+. description: "Extends the standard linear order on $\mathbb{R}$ to
+                $\overline{\mathbb{R}}$ by placing $-\infty \le x \le +\infty$
+                for all $x \in \overline{\mathbb{R}}$."
+. references:
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "f0686a29-1b69-4fde-87ac-1851fb3fc412"
 
-       1. *$\liminf_{n \to \infty} a_n \le \limsup_{n \to \infty} a_n$, with
-          equality iff $\lim_{n \to \infty} a_n$ exists in
-          $\overline{\mathbb{R}}$.*
-       2. *$\limsup_{n \to \infty} a_n$ (resp. $\liminf_{n \to \infty} a_n$) is
-          the greatest (resp. least) subsequential limit of $(a_n)$ in
-          $\overline{\mathbb{R}}$.*
-       3. *$\limsup (a_n + b_n) \le \limsup a_n + \limsup b_n$ whenever the
-          right-hand side is not of the indeterminate form $\infty - \infty$.*
 
-       *References:* [Rudin 1976, Ch. 3, Theorems 3.17 & 3.19]; [Folland 1999,
-       Ch. 0, §0.5]."
-Id: "f46fa79f-24ec-44a8-98e2-562186766990"
+[a \.ext.lt./ b]
+States:
+when: a, b is? \\anything
+that:
+. a \.ext.le./ b
+. a != b
+Appendix:
+. called: "$a?$ is strictly less than $b?$ in $\overline{\mathbb{R}}$"
+. written: "a? < b?"
+. description: "Strict order relation on the extended real line
+                $\overline{\mathbb{R}}$."
+. references:
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "7303b2c2-71ea-4fe1-a7f1-feb35a1468e9"
+
+
+[\ext.sup{A}]
+Defines: s "in" \extended.reals
+when: A \:subset?:/ \extended.reals
+expresses:
+. forAll: x "in" A
+  then: x \.ext.le./ s
+. forAll: u "in" \extended.reals
+  where:
+  . forAll: x "in" A
+    then: x \.ext.le./ u
+  then: s \.ext.le./ u
+Appendix:
+. called: "extended supremum of $A?$"
+. written: "\sup A?"
+. description: "In $\overline{\mathbb{R}}$, every subset
+                $A \subseteq \overline{\mathbb{R}}$ (even empty or unbounded)
+                has a unique least upper bound
+                $\sup A \in \overline{\mathbb{R}}$, with
+                $\sup \emptyset = -\infty$."
+. references:
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "64050630-c394-4900-acce-68bc405b88b0"
+
+
+[\ext.inf{A}]
+Defines: s "in" \extended.reals
+when: A \:subset?:/ \extended.reals
+expresses:
+. forAll: x "in" A
+  then: s \.ext.le./ x
+. forAll: l "in" \extended.reals
+  where:
+  . forAll: x "in" A
+    then: l \.ext.le./ x
+  then: l \.ext.le./ s
+Appendix:
+. called: "extended infimum of $A?$"
+. written: "\inf A?"
+. description: "In $\overline{\mathbb{R}}$, every subset
+                $A \subseteq \overline{\mathbb{R}}$ has a unique greatest lower
+                bound $\inf A \in \overline{\mathbb{R}}$, with
+                $\inf \emptyset = +\infty$."
+. references:
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "f1f29e36-d79f-4c47-a710-cbedb74b88a0"
+
+
+[\ext.add{a, b}]
+Defines: s "in" \extended.reals
+when: a, b is? \\anything
+expresses:
+. forAll: ar, br is \real
+  where:
+  . ar = a
+  . br = b
+  then: s = (ar \.real.+./ br)
+. if: (a = \ext.pos.inf) \.or./ (b = \ext.pos.inf)
+  then: s = \ext.pos.inf
+. if: (a = \ext.neg.inf) \.or./ (b = \ext.neg.inf)
+  then: s = \ext.neg.inf
+Appendix:
+. called: "extended real sum $a? + b?$"
+. written: "a? + b?"
+. description: "Addition on $\overline{\mathbb{R}}$, defined for all pairs
+                except the indeterminate forms $(+\infty) + (-\infty)$ and
+                $(-\infty) + (+\infty)$."
+. references:
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "c73df778-8a5a-4222-9d07-f8930270df30"
+
+
+[\ext.seq.converges:of{a}:to{L}]
+States:
+when:
+. a is? \function:on{\naturals}:to{\extended.reals}
+. L is? \\anything
+that:
+. forAll: Lr is \real
+  where: Lr = L
+  then:
+  . forAll: eps is \(positive)::real
+    then:
+    . exists: N is \natural
+      suchThat:
+      . forAll: n is \natural
+        where: N \.nat.le./ n
+        then:
+        . exists: an is \real
+          suchThat:
+          . allOf:
+            . an = a(n)
+            . \real.abs{an \.real.-./ Lr} \.real.lt./ eps
+. if: L = \ext.pos.inf
+  then:
+  . forAll: M is \real
+    then:
+    . exists: N is \natural
+      suchThat:
+      . forAll: n is \natural
+        where: N \.nat.le./ n
+        then: M \.ext.lt./ a(n)
+. if: L = \ext.neg.inf
+  then:
+  . forAll: M is \real
+    then:
+    . exists: N is \natural
+      suchThat:
+      . forAll: n is \natural
+        where: N \.nat.le./ n
+        then: a(n) \.ext.lt./ M
+Appendix:
+. called: "sequence $a?$ converges to $L?$ in $\overline{\mathbb{R}}$"
+. written: "\lim_{n \to \infty} a?(n) = L?"
+. description: "Convergence of a sequence $(a_n)$ to a finite real limit or to
+                $\pm\infty$ in the extended real line $\overline{\mathbb{R}}$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "472c7bd1-64b4-4dfa-bd28-594c26a8c44e"
+
+
+[\real.limsup{a}]
+Defines: L "in" \extended.reals
+when: a is? \function:on{\naturals}:to{\reals}
+expresses:
+. exists:
+  . tails is \function:on{\naturals}:to{\extended.reals}
+  . TailVals \:subset:/ \extended.reals
+  suchThat:
+  . allOf:
+    . forAll: N is \natural
+      then:
+      . exists: TN \:subset:/ \extended.reals
+        suchThat:
+        . allOf:
+          . forAll: x "in" \extended.reals
+            then:
+            . have: x "in"? TN
+              iff:
+              . exists: n is \natural
+                suchThat: (N \.nat.le./ n) \.and./ (x = a(n))
+          . tails(N) = \ext.sup{TN}
+    . TailVals = \function.image:of{tails}
+    . L = \ext.inf{TailVals}
+Appendix:
+. called: "limit superior of $a?$"
+. written: "\limsup_{n \to \infty} a?(n)"
+. description: "For a real sequence $(a_n)$, the *limit superior* is $\limsup_{n \to \infty} a_n := \inf_{N \ge 0} \sup_{n \ge N} a_n = \lim_{N \to \infty} \sup_{n \ge N} a_n \in \overline{\mathbb{R}}$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "39f5ecbd-53a0-4e3f-a1ac-afbad374dcf9"
+
+
+[\real.liminf{a}]
+Defines: L "in" \extended.reals
+when: a is? \function:on{\naturals}:to{\reals}
+expresses:
+. exists:
+  . tails is \function:on{\naturals}:to{\extended.reals}
+  . TailVals \:subset:/ \extended.reals
+  suchThat:
+  . allOf:
+    . forAll: N is \natural
+      then:
+      . exists: TN \:subset:/ \extended.reals
+        suchThat:
+        . allOf:
+          . forAll: x "in" \extended.reals
+            then:
+            . have: x "in"? TN
+              iff:
+              . exists: n is \natural
+                suchThat: (N \.nat.le./ n) \.and./ (x = a(n))
+          . tails(N) = \ext.inf{TN}
+    . TailVals = \function.image:of{tails}
+    . L = \ext.sup{TailVals}
+Appendix:
+. called: "limit inferior of $a?$"
+. written: "\liminf_{n \to \infty} a?(n)"
+. description: "For a real sequence $(a_n)$, the *limit inferior* is $\liminf_{n \to \infty} a_n := \sup_{N \ge 0} \inf_{n \ge N} a_n = \lim_{N \to \infty} \inf_{n \ge N} a_n \in \overline{\mathbb{R}}$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "64730535-4b1e-4983-912d-0e249e4b2fcb"
+
+
+[\limsup.liminf.properties]
+Theorem:
+given: a, b is \function:on{\naturals}:to{\reals}
+then:
+. \real.liminf{a} \.ext.le./ \real.limsup{a}
+. exists: ae is \function:on{\naturals}:to{\extended.reals}
+  suchThat:
+  . allOf:
+    . forAll: n is \natural
+      then: ae(n) = a(n)
+    . have: \real.liminf{a} = \real.limsup{a}
+      iff:
+      . exists: L "in" \extended.reals
+        suchThat: \ext.seq.converges:of{ae}:to{L}
+. exists: SubLims \:subset:/ \extended.reals
+  suchThat:
+  . allOf:
+    . forAll: L "in" \extended.reals
+      then:
+      . have: L "in"? SubLims
+        iff:
+        . exists:
+          . nk is \function:on{\naturals}:to{\naturals}
+          . sub is \function:on{\naturals}:to{\extended.reals}
+          suchThat:
+          . allOf:
+            . forAll: k is \natural
+              then:
+              . allOf:
+                . nk(k) \.nat.lt./ nk(\nat.succ{k})
+                . sub(k) = a(nk(k))
+            . \ext.seq.converges:of{sub}:to{L}
+    . \real.limsup{a} "in"? SubLims
+    . \real.liminf{a} "in"? SubLims
+    . \real.limsup{a} = \ext.sup{SubLims}
+    . \real.liminf{a} = \ext.inf{SubLims}
+. if:
+  . allOf:
+    . not: (\real.limsup{a} = \ext.pos.inf) \.and./ (\real.limsup{b} = \ext.neg.inf)
+    . not: (\real.limsup{a} = \ext.neg.inf) \.and./ (\real.limsup{b} = \ext.pos.inf)
+  then:
+  . exists: s is \function:on{\naturals}:to{\reals}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then: s(n) = (a(n) \.real.+./ b(n))
+      . \real.limsup{s} \.ext.le./ \ext.add{\real.limsup{a}, \real.limsup{b}}
+Proof: "(1) Since $\inf_{n \ge N} a_n \le \sup_{n \ge N} a_n$ for every $N$ and
+        both tail sequences are monotone in $\overline{\mathbb{R}}$,
+        $\liminf a_n \le \limsup a_n$, with equality iff all tails squeeze into
+        arbitrarily small neighborhoods of the common extended value $L$. (2)
+        Every subsequential limit lies between $\inf_{n \ge N} a_n$ and
+        $\sup_{n \ge N} a_n$ for all $N$, hence in $[\liminf a_n, \limsup a_n]$,
+        while greedily choosing $n_k > n_{k-1}$ near
+        $\sup_{n \ge n_{k-1}+1} a_n$ produces a subsequence converging to
+        $\limsup a_n$ (and symmetrically for $\liminf a_n$). (3) For every $N$,
+        $\sup_{n \ge N}(a_n + b_n) \le \sup_{n \ge N} a_n + \sup_{n \ge N} b_n$;
+        passing to the limit as $N \to \infty$ gives
+        $\limsup(a_n + b_n) \le \limsup a_n + \limsup b_n$ whenever the
+        right-hand side is defined."
+Appendix:
+. called: "Properties of $\limsup$ and $\liminf$"
+. description: "For any real sequence $(a_n)$, $\liminf a_n \le \limsup a_n$
+                with equality if and only if $\lim a_n$ exists in
+                $\overline{\mathbb{R}}$; $\limsup a_n$ and $\liminf a_n$ are the
+                greatest and least subsequential limits in
+                $\overline{\mathbb{R}}$; and
+                $\limsup(a_n + b_n) \le \limsup a_n + \limsup b_n$ whenever the
+                sum is not $\infty - \infty$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.5}
+Id: "e7f3c865-d898-4767-8696-2d7227b7dd45"

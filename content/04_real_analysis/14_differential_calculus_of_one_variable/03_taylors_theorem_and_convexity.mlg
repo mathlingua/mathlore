@@ -2,92 +2,327 @@ Title: "Taylor's Theorem and Convexity"
 Id: "7bd623f3-15db-4c4c-bef7-51467bf42404"
 
 
-Text: "**Theorem 14.10 (Taylor's Theorem).** *Let $n \in \mathbb{N}$ and let
-       $f : [a, b] \to \mathbb{R}$ be $n$-times differentiable at
-       $x_0 \in [a, b]$. Define the $n$-th **Taylor polynomial** of $f$ at $x_0$
-       and its **remainder** by*
-
-       $$
-       P_n(x) := \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k, \qquad R_n(x) := f(x) - P_n(x).
-       $$
-
-       1. *(Peano Remainder)* *If $f^{(n)}(x_0)$ exists, then
-          $R_n(x) = o\bigl((x - x_0)^n\bigr)$ as $x \to x_0$, i.e.,
-          $\lim_{x \to x_0} \frac{R_n(x)}{(x - x_0)^n} = 0$.*
-       2. *(Lagrange and Cauchy Remainders)* *If $f \in C^n([a, b])$ and
-          $f^{(n+1)}$ exists on $(a, b)$, then for every
-          $x \in [a, b] \setminus \{x_0\}$ there exists $\xi$ strictly between
-          $x_0$ and $x$ such that*
-
-       $$
-       R_n(x) = \frac{f^{(n+1)}(\xi)}{(n + 1)!}(x - x_0)^{n+1} \qquad (\text{Lagrange form}),
-       $$
-
-       *and there exists $\eta$ strictly between $x_0$ and $x$ such that
-       $R_n(x) = \frac{f^{(n+1)}(\eta)}{n!}(x - \eta)^n (x - x_0)$ (Cauchy
-       form).*
-
-       3. *(Integral Remainder)* *If $f \in C^{n+1}([a, b])$, then*
-
-       $$
-       R_n(x) = \frac{1}{n!} \int_{x_0}^{x} f^{(n+1)}(t)(x - t)^n \, dt.
-       $$
-
-       *Proof outline.* (1) Follows by $n - 1$ applications of L'Hôpital's Rule
-       and the definition of $f^{(n)}(x_0)$. (2) Fix $x \neq x_0$, define
-       $g(t) := f(x) - \sum_{k=0}^n \frac{f^{(k)}(t)}{k!}(x - t)^k$, and apply
-       Cauchy's MVT (Theorem 14.7(1)) on the interval between $x_0$ and $x$ to
-       $g(t)$ and $h(t) := (x - t)^{n+1}$ (for Lagrange) or $h(t) := x - t$ (for
-       Cauchy), noting $g'(t) = -\frac{f^{(n+1)}(t)}{n!}(x - t)^n$. (3) Follows
-       by induction on $n$ via integration by parts (Theorem 15.7). $\square$
-
-       *References:* [Rudin 1976, Ch. 5, Theorem 5.15]; [Apostol 1974, Ch. 5,
-       Theorem 5.19 & Ch. 7]."
-Id: "d7c72ddc-3ca0-485a-b554-2feb4bbe6c2d"
+[\nat.to.real{n}]
+Defines: r := \rat.to.real{\int.to.rat{\nat.to.int{n}}}
+when: n is? \natural
+Appendix:
+. called: "natural number $n?$ embedded in $\mathbb{R}$"
+. written: "n?"
+. description: "Canonically embeds a natural number $n \in \mathbb{N}$ into $\mathbb{R}$ via $\mathbb{N} \hookrightarrow \mathbb{Z} \hookrightarrow \mathbb{Q} \hookrightarrow \mathbb{R}$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "5a55d05f-c06d-4316-8eff-66ae7ace7ee2"
 
 
-Text: "**Definition 14.11 (Convex Function).** *A function
-       $\varphi : I \to \mathbb{R}$ on an interval $I$ is **convex** if for all
-       $x, y \in I$ and all $t \in [0, 1]$,*
+[\taylor.polynomial:of{f}:on{I}:at{x0}:order{n}]
+Defines: Pn is \function:on{\reals}:to{\reals}
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. n is? \natural
+. f is? \function:on{I}:to{\reals}
+. x0 is? \real
+. x0 "in"? I
+. \real.nth.differentiable.on{I}:order{n}{f}
+expresses:
+. forAll: x is \real
+  then:
+  . exists: terms is \function:on{\nat.succ{n}}:to{\reals}
+    suchThat:
+    . allOf:
+      . forAll: k is \natural
+        where: k \.nat.le./ n
+        then:
+        . exists:
+          . fk is \function:on{I}:to{\reals}
+          . kfact is \(nonzero)::real
+          suchThat:
+          . allOf:
+            . \real.nth.differentiable.on{I}:order{k}{f}
+            . fk = \real.nth.deriv:on{I}:order{k}{f}
+            . kfact = \nat.to.real{\nat.factorial{k}}
+            . terms(k) = ((fk(x0) \.real.div./ kfact) \.real.*./ ((x \.real.-./ x0) \.real.nat.pow./ k))
+      . Pn(x) = \real.fin.sum:length{\nat.succ{n}}:of{terms}
+Appendix:
+. called: "$n?$-th Taylor polynomial of $f?$ at $x0?$"
+. written: "P_{n?}(x)"
+. description: "The $n$-th *Taylor polynomial*
+                $P_n(x) := \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k$
+                approximates $f$ to order $n$ around $x_0$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "39c6aca2-b36a-41c4-9c98-a56f72cb1909"
 
-       $$
-       \varphi\bigl((1 - t)x + ty\bigr) \le (1 - t)\varphi(x) + t\varphi(y).
-       $$
 
-       *References:* [Rudin 1987, Ch. 3, §3.1]; [Folland 1999, Ch. 3, §3.5]."
-Id: "7d432a49-e686-4725-866c-a9fa2c17781f"
+[\taylors.theorem]
+Theorem:
+given:
+. a, b is \real
+. n is \natural
+. f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. x0 is \real
+where:
+. a \.real.lt./ b
+. x0 "in"? \real.closed.interval:from{a}:to{b}
+. \real.nth.differentiable.on{\real.closed.interval:from{a}:to{b}}:order{n}{f}
+then:
+. exists:
+  . Pn is \function:on{\reals}:to{\reals}
+  suchThat:
+  . allOf:
+    . Pn = \taylor.polynomial:of{f}:on{\real.closed.interval:from{a}:to{b}}:at{x0}:order{n}
+    . forAll: eps is \(positive)::real
+      then:
+      . exists: delta is \(positive)::real
+        suchThat:
+        . forAll: x is \real
+          where:
+          . x "in"? \real.closed.interval:from{a}:to{b}
+          . x != x0
+          . \real.abs{x \.real.-./ x0} \.real.lt./ delta
+          then:
+          . exists: powd is \(nonzero)::real
+            suchThat:
+            . allOf:
+              . powd = ((x \.real.-./ x0) \.real.nat.pow./ n)
+              . \real.abs{(f(x) \.real.-./ Pn(x)) \.real.div./ powd} \.real.lt./ eps
+. if:
+  . allOf:
+    . \real.ck.on{\real.closed.interval:from{a}:to{b}}:order{n}{f}
+    . forAll: t is \real
+      where: t "in"? \real.open.interval:from{a}:to{b}
+      then: \real.differentiable.at:on{\real.closed.interval:from{a}:to{b}}:at{t}{\real.nth.deriv:on{\real.closed.interval:from{a}:to{b}}:order{n}{f}}
+  then:
+  . forAll: x is \real
+    where:
+    . x "in"? \real.closed.interval:from{a}:to{b}
+    . x != x0
+    then:
+    . exists:
+      . Pn is \function:on{\reals}:to{\reals}
+      . xi, eta is \real
+      . n1fact, nfact is \(nonzero)::real
+      suchThat:
+      . allOf:
+        . Pn = \taylor.polynomial:of{f}:on{\real.closed.interval:from{a}:to{b}}:at{x0}:order{n}
+        . n1fact = \nat.to.real{\nat.factorial{\nat.succ{n}}}
+        . nfact = \nat.to.real{\nat.factorial{n}}
+        . anyOf:
+          . (x0 \.real.lt./ xi) \.and./ (xi \.real.lt./ x)
+          . (x \.real.lt./ xi) \.and./ (xi \.real.lt./ x0)
+        . anyOf:
+          . (x0 \.real.lt./ eta) \.and./ (eta \.real.lt./ x)
+          . (x \.real.lt./ eta) \.and./ (eta \.real.lt./ x0)
+        . xi "in"? \real.open.interval:from{a}:to{b}
+        . eta "in"? \real.open.interval:from{a}:to{b}
+        . (f(x) \.real.-./ Pn(x)) = ((\real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{xi}{\real.nth.deriv:on{\real.closed.interval:from{a}:to{b}}:order{n}{f}} \.real.div./ n1fact) \.real.*./ ((x \.real.-./ x0) \.real.nat.pow./ \nat.succ{n}))
+        . (f(x) \.real.-./ Pn(x)) = (((\real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{eta}{\real.nth.deriv:on{\real.closed.interval:from{a}:to{b}}:order{n}{f}} \.real.div./ nfact) \.real.*./ ((x \.real.-./ eta) \.real.nat.pow./ n)) \.real.*./ (x \.real.-./ x0))
+. if: \real.ck.on{\real.closed.interval:from{a}:to{b}}:order{\nat.succ{n}}{f}
+  then:
+  . forAll: x is \real
+    where: x "in"? \real.closed.interval:from{a}:to{b}
+    then:
+    . exists:
+      . Pn is \function:on{\reals}:to{\reals}
+      . fn1 is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+      . integ is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+      . nfact is \(nonzero)::real
+      suchThat:
+      . allOf:
+        . Pn = \taylor.polynomial:of{f}:on{\real.closed.interval:from{a}:to{b}}:at{x0}:order{n}
+        . fn1 = \real.nth.deriv:on{\real.closed.interval:from{a}:to{b}}:order{\nat.succ{n}}{f}
+        . nfact = \nat.to.real{\nat.factorial{n}}
+        . forAll: t "in" \real.closed.interval:from{a}:to{b}
+          then: integ(t) = (fn1(t) \.real.*./ ((x \.real.-./ t) \.real.nat.pow./ n))
+        . (f(x) \.real.-./ Pn(x)) = (\riemann.integral.signed:on{a, b}:from{x0}:to{x}{integ} \.real.div./ nfact)
+Proof: "(1) Follows by $n - 1$ applications of {:\lhopitals.rule:} and the
+        definition of $f^{(n)}(x_0)$. (2) Fix $x \neq x_0$, define
+        $g(t) := f(x) - \sum_{k=0}^n \frac{f^{(k)}(t)}{k!}(x - t)^k$, and apply
+        Cauchy's MVT ({:\cauchy.and.lagrange.mvt:}) on the interval between
+        $x_0$ and $x$ to $g(t)$ and $h(t) := (x - t)^{n+1}$ (for Lagrange's
+        remainder) or $h(t) := x - t$ (for Cauchy's remainder), noting
+        $g'(t) = -\frac{f^{(n+1)}(t)}{n!}(x - t)^n$. (3) Follows by induction on
+        $n$ via integration by parts
+        ({:\integration.by.parts.and.substitution:})."
+Appendix:
+. called: "Taylor's Theorem"
+. description: "Quantifies the Taylor remainder $R_n(x) = f(x) - P_n(x)$ in
+                Peano form ($o((x-x_0)^n)$), Lagrange form
+                ($\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$), Cauchy form
+                ($\frac{f^{(n+1)}(\eta)}{n!}(x-\eta)^n(x-x_0)$), and integral
+                form ($\frac{1}{n!}\int_{x_0}^x f^{(n+1)}(t)(x-t)^n\,dt$)."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+  . $apostol.1974:chapter{7}
+Id: "f8091e3e-3f32-4187-a47b-bae1567f4aac"
 
 
-Text: "**Theorem 14.12 (Properties of Convex Functions and Jensen's
-       Inequality).** *Let $\varphi : (a, b) \to \mathbb{R}$ be convex.*
+[\convex.function:on{I}{phi}]
+States:
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. phi is? \function:on{I}:to{\reals}
+that:
+. forAll:
+  . x, y is \real
+  . t is \real
+  where:
+  . x, y "in"? I
+  . t "in"? \real.closed.interval:from{\real.zero}:to{\real.one}
+  then: phi(((\real.one \.real.-./ t) \.real.*./ x) \.real.+./ (t \.real.*./ y)) \.real.le./ (((\real.one \.real.-./ t) \.real.*./ phi(x)) \.real.+./ (t \.real.*./ phi(y)))
+Appendix:
+. called: "$phi?$ is convex on $I?$"
+. description: "A function $\varphi : I \to \mathbb{R}$ on an interval $I$ is
+                *convex* if every chord lies on or above its graph:
+                $\varphi((1 - t)x + ty) \le (1 - t)\varphi(x) + t\varphi(y)$ for
+                all $x, y \in I$ and $t \in [0, 1]$."
+. references:
+  . $rudin.1987:chapter{3}
+  . $folland.1999:chapter{3}:section{3.5}
+Id: "58c475d4-e550-4e75-a78d-a31952661eae"
 
-       1. *$\varphi$ is continuous on $(a, b)$ (in fact locally Lipschitz), has
-          nondecreasing left and right derivatives
-          $\varphi'_-(x) \le \varphi'_+(x)$ everywhere, and is differentiable at
-          all but at most countably many points. If $\varphi$ is twice
-          differentiable on $(a, b)$, then $\varphi$ is convex iff
-          $\varphi'' \ge 0$ on $(a, b)$.*
-       2. *(Discrete Jensen's Inequality)* *For all $x_1, \dots, x_n \in (a, b)$
-          and weights $\lambda_1, \dots, \lambda_n \ge 0$ with
-          $\sum_{i=1}^n \lambda_i = 1$,*
 
-       $$
-       \varphi\!\left(\sum_{i=1}^{n} \lambda_i x_i\right) \le \sum_{i=1}^{n} \lambda_i \varphi(x_i).
-       $$
-
-       3. *(Integral Jensen's Inequality)* *If $(X, \mathcal{M}, \mu)$ is a
-          probability measure space ($\mu(X) = 1$, Chapter 18) and
-          $f \in L^1(\mu)$ takes values in $(a, b)$, then
-          $\varphi\bigl(\int_X f \, d\mu\bigr) \le \int_X (\varphi \circ f) \, d\mu$.*
-
-       *Proof outline.* Convexity is equivalent to monotonicity of difference
-       quotients $\frac{\varphi(y) - \varphi(x)}{y - x}$, which gives (1) and
-       existence of a supporting affine line
-       $\varphi(t) \ge \varphi(x_0) + m(t - x_0)$ at $x_0 = \int_X f \, d\mu$
-       for any $m \in [\varphi'_-(x_0), \varphi'_+(x_0)]$. Integrating
-       $\varphi(f(x)) \ge \varphi(x_0) + m(f(x) - x_0)$ against $\mu$ yields
-       (3), and (2) is the discrete case (or induction on $n$). $\square$
-
-       *References:* [Rudin 1987, Ch. 3, Theorem 3.3]; [Folland 1999, Ch. 3,
-       Exercise 42]; [Rudin 1976, Ch. 4, Exercise 23]."
-Id: "798d8029-158f-4022-acba-53e984d5e18f"
+[\convex.properties.and.jensens.inequality]
+Theorem:
+given:
+. a, b is \real
+. phi is \function:on{\real.open.interval:from{a}:to{b}}:to{\reals}
+where: a \.real.lt./ b
+then:
+. if: \convex.function:on{\real.open.interval:from{a}:to{b}}{phi}
+  then:
+  . allOf:
+    . \real.continuous.on{\real.open.interval:from{a}:to{b}}{phi}
+    . forAll: c, d is \real
+      where:
+      . a \.real.lt./ c
+      . c \.real.lt./ d
+      . d \.real.lt./ b
+      then:
+      . exists: L is \(nonnegative)::real
+        suchThat:
+        . forAll: x, y "in" \real.closed.interval:from{c}:to{d}
+          then: \real.abs{phi(x) \.real.-./ phi(y)} \.real.le./ (L \.real.*./ \real.abs{x \.real.-./ y})
+    . exists:
+      . dleft, dright is \function:on{\real.open.interval:from{a}:to{b}}:to{\reals}
+      suchThat:
+      . allOf:
+        . forAll: x, y "in" \real.open.interval:from{a}:to{b}
+          where: x \.real.le./ y
+          then:
+          . allOf:
+            . dleft(x) \.real.le./ dright(x)
+            . dleft(x) \.real.le./ dleft(y)
+            . dright(x) \.real.le./ dright(y)
+        . forAll: x0 "in" \real.open.interval:from{a}:to{b}
+          then:
+          . allOf:
+            . forAll: eps is \(positive)::real
+              then:
+              . exists: delta is \(positive)::real
+                suchThat:
+                . forAll: t "in" \real.open.interval:from{a}:to{b}
+                  where:
+                  . t \.real.lt./ x0
+                  . (x0 \.real.-./ t) \.real.lt./ delta
+                  then:
+                  . exists: dx is \(nonzero)::real
+                    suchThat:
+                    . allOf:
+                      . dx = (t \.real.-./ x0)
+                      . \real.abs{((phi(t) \.real.-./ phi(x0)) \.real.div./ dx) \.real.-./ dleft(x0)} \.real.lt./ eps
+            . forAll: eps is \(positive)::real
+              then:
+              . exists: delta is \(positive)::real
+                suchThat:
+                . forAll: t "in" \real.open.interval:from{a}:to{b}
+                  where:
+                  . x0 \.real.lt./ t
+                  . (t \.real.-./ x0) \.real.lt./ delta
+                  then:
+                  . exists: dx is \(nonzero)::real
+                    suchThat:
+                    . allOf:
+                      . dx = (t \.real.-./ x0)
+                      . \real.abs{((phi(t) \.real.-./ phi(x0)) \.real.div./ dx) \.real.-./ dright(x0)} \.real.lt./ eps
+    . exists: NonDiff \:subset:/ \real.open.interval:from{a}:to{b}
+      suchThat:
+      . allOf:
+        . forAll: x "in" \real.open.interval:from{a}:to{b}
+          then:
+          . have: x "in"? NonDiff
+            iff:
+            . not: \real.differentiable.at:on{\real.open.interval:from{a}:to{b}}:at{x}{phi}
+        . NonDiff is? \(countable)::set
+. if: \real.nth.differentiable.on{\real.open.interval:from{a}:to{b}}:order{\nat.two}{phi}
+  then:
+  . exists: d2 is \function:on{\real.open.interval:from{a}:to{b}}:to{\reals}
+    suchThat:
+    . allOf:
+      . d2 = \real.nth.deriv:on{\real.open.interval:from{a}:to{b}}:order{\nat.two}{phi}
+      . have: \convex.function:on{\real.open.interval:from{a}:to{b}}{phi}
+        iff:
+        . forAll: x "in" \real.open.interval:from{a}:to{b}
+          then: \real.zero \.real.le./ d2(x)
+. if: \convex.function:on{\real.open.interval:from{a}:to{b}}{phi}
+  then:
+  . forAll:
+    . n is \(positive)::natural
+    . xs is \function:on{n}:to{\real.open.interval:from{a}:to{b}}
+    . lams is \function:on{n}:to{\reals}
+    . wxs, wphis is \function:on{n}:to{\reals}
+    where:
+    . forAll: i "in" n
+      then:
+      . allOf:
+        . \real.zero \.real.le./ lams(i)
+        . wxs(i) = (lams(i) \.real.*./ xs(i))
+        . wphis(i) = (lams(i) \.real.*./ phi(xs(i)))
+    . \real.fin.sum:length{n}:of{lams} = \real.one
+    then: phi(\real.fin.sum:length{n}:of{wxs}) \.real.le./ \real.fin.sum:length{n}:of{wphis}
+. if: \convex.function:on{\real.open.interval:from{a}:to{b}}{phi}
+  then:
+  . forAll:
+    . Mu is \measure.space
+    . f is \function:on{\measure.set{Mu}}:to{\reals}
+    . comp is \function:on{\measure.set{Mu}}:to{\reals}
+    where:
+    . \measure.val{Mu}{\measure.set{Mu}} = \real.one
+    . forAll: x "in" \measure.set{Mu}
+      then:
+      . allOf:
+        . f(x) "in"? \real.open.interval:from{a}:to{b}
+        . comp(x) = phi(f(x))
+    . \lebesgue.integrable:on{Mu}{f}
+    . \lebesgue.integrable:on{Mu}{comp}
+    then: phi(\lebesgue.integral:on{Mu}{f}) \.real.le./ \lebesgue.integral:on{Mu}{comp}
+Proof: "Convexity is equivalent to monotonicity of difference quotients
+        $\frac{\varphi(y) - \varphi(x)}{y - x}$, which yields local Lipschitz
+        continuity on compact subintervals $[c, d] \subset (a, b)$, existence
+        and monotonicity of one-sided derivatives
+        $\varphi'_-(x) \le \varphi'_+(x)$, countability of non-differentiability
+        points by {:\frodas.theorem:}, and the second-derivative test
+        $\varphi'' \ge 0$ for twice-differentiable functions. Monotonicity of
+        difference quotients also yields a supporting affine line
+        $\varphi(t) \ge \varphi(x_0) + m(t - x_0)$ at $x_0 = \int_X f\,d\mu$ for
+        any $m \in [\varphi'_-(x_0), \varphi'_+(x_0)]$. Integrating
+        $\varphi(f(x)) \ge \varphi(x_0) + m(f(x) - x_0)$ against a probability
+        measure $\mu$ yields integral Jensen's inequality, and discrete Jensen's
+        inequality follows by induction on $n$ (or taking a finite atomic
+        probability measure)."
+Appendix:
+. called: "Properties of Convex Functions and Jensen's Inequality"
+. description: "Every convex function $\varphi : (a, b) \to \mathbb{R}$ is
+                locally Lipschitz continuous, has monotone one-sided derivatives
+                $\varphi'_- \le \varphi'_+$, is differentiable outside a
+                countable set, satisfies $\varphi'' \ge 0$ when twice
+                differentiable, and obeys both discrete and integral Jensen's
+                inequalities."
+. references:
+  . $rudin.1987:chapter{3}
+  . $folland.1999:chapter{3}
+  . $rudin.1976:chapter{4}
+Id: "6c8a6200-7aa7-4f5e-9bab-2d4e9e78af27"

@@ -2,70 +2,250 @@ Title: "Prime Ideals, Maximal Ideals, and Localization"
 Id: "acb143a1-4765-44f3-a032-71f9218336c1"
 
 
-Text: "**Definition 9.5 (Prime and Maximal Ideals).** *Let $R$ be a commutative
-       unital ring and $I \subsetneq R$ a proper ideal.*
-
-       1. *$I$ is a **prime ideal** if
-          $\forall a, b \in R\,(ab \in I \implies a \in I \lor b \in I)$.*
-       2. *$I$ is a **maximal ideal** if there is no ideal $J$ with
-          $I \subsetneq J \subsetneq R$.*
-
-       *References:* [Dummit–Foote 2004, §7.4]; [Lang 2002, Ch. II, §2]."
-Id: "a1e1f438-d69c-42f7-814b-a47cf25d4a53"
-
-
-Text: "**Proposition 9.6 (Quotient Characterization of Prime and Maximal
-       Ideals).** *Let $R$ be a commutative ring with $1 \neq 0$ and
-       $I \subsetneq R$ an ideal.*
-
-       1. *$I$ is prime if and only if $R/I$ is an integral domain.*
-       2. *$I$ is maximal if and only if $R/I$ is a field.* *In particular,
-          every maximal ideal is prime.*
-
-       *Proof.* (1) $(a + I)(b + I) = 0 + I \iff ab \in I$, which directly
-       translates to absence of zero divisors in $R/I$. (2) By the
-       Correspondence Theorem (Theorem 9.3(4)), $I$ is maximal iff $R/I$ has
-       exactly two ideals ($\{0\}$ and $R/I$). A nonzero commutative ring $S$
-       has only trivial ideals iff every nonzero $x \in S$ satisfies $(x) = S$,
-       i.e., $x$ is a unit—precisely the definition of a field. $\square$
-
-       *References:* [Dummit–Foote 2004, §7.4, Propositions 12–13]; [Lang 2002,
-       Ch. II, §2]."
-Id: "08255418-9927-45a1-9418-786dbb8e5ba4"
+[\prime.ideal:of{R}]
+Declares: P is \ideal:of{R}
+when: R is? \(commutative)::ring
+satisfies:
+. P != \ring.set{R}
+. forAll: a, b "in" \ring.set{R}
+  where: \ring.mul{R}{a, b} "in"? P
+  then: (a "in"? P) \.or./ (b "in"? P)
+Appendix:
+. called: "prime ideal of $R?$"
+. description: "A proper ideal $P \subsetneq R$ of a commutative unital ring $R$
+                is *prime* if whenever a product $ab$ lies in $P$, at least one
+                factor $a$ or $b$ already lies in $P$."
+. references:
+  . $dummit.foote.2004:section{7.4}
+  . $lang.2002:chapter{II}:section{2}
+Id: "b0999357-8027-4442-a4c0-f80e20e06619"
 
 
-Text: "**Theorem 9.7 (Krull's Theorem).** *In any nonzero ring $R$ with unity,
-       every proper ideal $I \subsetneq R$ is contained in at least one maximal
-       ideal of $R$.*
+[\maximal.ideal:of{R}]
+Declares: M is \ideal:of{R}
+when: R is? \ring
+satisfies:
+. M != \ring.set{R}
+. forAll: J is \ideal:of{R}
+  where: M \:subset?:/ J
+  then: (J = M) \.or./ (J = \ring.set{R})
+Appendix:
+. called: "maximal ideal of $R?$"
+. description: "A proper ideal $M \subsetneq R$ is *maximal* if there is no
+                ideal strictly between $M$ and $R$."
+. references:
+  . $dummit.foote.2004:section{7.4}
+  . $lang.2002:chapter{II}:section{2}
+Id: "334e6e8a-8814-4f86-9fba-2756723ccbcb"
 
-       *Proof.* Let $\mathcal{P}$ be the poset of all proper ideals
-       $J \trianglelefteq R$ containing $I$, ordered by $\subseteq$. Since
-       $I \in \mathcal{P}$, $\mathcal{P} \neq \emptyset$. For any nonempty chain
-       $\mathcal{C} \subseteq \mathcal{P}$, the union $U := \bigcup \mathcal{C}$
-       is an ideal containing $I$, and $1 \notin U$ because $1 \notin J$ for
-       every $J \in \mathcal{C}$; hence $U \in \mathcal{P}$ is an upper bound of
-       $\mathcal{C}$. By Zorn's Lemma (Theorem 2.15), $\mathcal{P}$ has a
-       maximal element, which is a maximal ideal of $R$ containing $I$.
-       $\square$
 
-       *References:* [Dummit–Foote 2004, §7.4, Proposition 11]; [Lang 2002, Ch.
-       II, §2, Theorem 2.2]."
-Id: "02ec4f66-ada3-4df9-a13c-74c72feef6b1"
+[\prime.and.maximal.ideal.quotients]
+Theorem:
+given:
+. R is \(commutative)::ring
+. I is \ideal:of{R}
+where:
+. \ring.one{R} != \ring.zero{R}
+. I != \ring.set{R}
+then:
+. have: I is? \prime.ideal:of{R}
+  iff: \quotient.ring:of{R}:by{I} is? \integral.domain
+. have: I is? \maximal.ideal:of{R}
+  iff: \quotient.ring:of{R}:by{I} is? \field
+. if: I is? \maximal.ideal:of{R}
+  then: I is? \prime.ideal:of{R}
+Proof: "(1) $(a + I)(b + I) = 0 + I \iff ab \in I$, which directly translates to
+        absence of zero divisors in $R/I$. (2) By the Correspondence Theorem
+        ({:\isomorphism.theorems.rings:}), $I$ is maximal iff $R/I$ has exactly
+        two ideals ($\{0\}$ and $R/I$). A nonzero commutative ring $S$ has only
+        trivial ideals iff every nonzero $x \in S$ satisfies $(x) = S$, i.e.,
+        $x$ is a unit—precisely the definition of a field. Since every field is
+        an integral domain, every maximal ideal is prime."
+Appendix:
+. called: "Quotient Characterization of Prime and Maximal Ideals"
+. description: "Passing to the quotient $R/I$ translates ideal-theoretic
+                properties into ring-theoretic ones: $I$ is prime if and only if
+                $R/I$ is an integral domain, and $I$ is maximal if and only if
+                $R/I$ is a field; hence every maximal ideal is prime."
+. references:
+  . $dummit.foote.2004:section{7.4}
+  . $lang.2002:chapter{II}:section{2}
+Id: "4451c159-e124-42fb-b3b7-9712abcf0235"
 
 
-Text: "**Theorem 9.8 (Localization and Field of Fractions).** *Let $R$ be a
-       commutative unital ring and $S \subseteq R$ a **multiplicatively closed
-       subset** ($1 \in S$ and $s, t \in S \implies st \in S$). Define
-       $(r, s) \sim (r', s') \iff \exists u \in S\,(u(rs' - r's) = 0)$ on
-       $R \times S$. The quotient $S^{-1}R := (R \times S)/{\sim}$ is a
-       commutative unital ring (the **localization** of $R$ at $S$) with
-       canonical homomorphism $\iota : R \to S^{-1}R$, $r \mapsto r/1$,
-       satisfying the universal property that any ring homomorphism
-       $\varphi : R \to T$ with $\varphi(S) \subseteq T^\times$ factors uniquely
-       through $\iota$. When $R$ is an integral domain and
-       $S = R \setminus \{0\}$, $S^{-1}R =: \operatorname{Frac}(R)$ is a field
-       into which $R$ embeds—the **field of fractions** of $R$ (generalizing
-       $\mathbb{Q} = \operatorname{Frac}(\mathbb{Z})$ in Chapter 5).*
+[\krulls.theorem]
+Theorem:
+given:
+. R is \ring
+. I is \ideal:of{R}
+where:
+. \ring.one{R} != \ring.zero{R}
+. I != \ring.set{R}
+then:
+. exists: M is \maximal.ideal:of{R}
+  suchThat: I \:subset?:/ M
+Proof: "Let $\mathcal{P}$ be the poset of all proper ideals
+        $J \trianglelefteq R$ containing $I$, ordered by $\subseteq$. Since
+        $I \in \mathcal{P}$, $\mathcal{P} \neq \emptyset$. For any nonempty
+        chain $\mathcal{C} \subseteq \mathcal{P}$, the union
+        $U := \bigcup \mathcal{C}$ is an ideal containing $I$, and $1 \notin U$
+        because $1 \notin J$ for every $J \in \mathcal{C}$; hence
+        $U \in \mathcal{P}$ is an upper bound of $\mathcal{C}$. By Zorn's Lemma
+        ({:\equivalences.of.axiom.of.choice:}), $\mathcal{P}$ has a maximal
+        element, which is a maximal ideal of $R$ containing $I$."
+Appendix:
+. called: "Krull's Theorem"
+. description: "Using Zorn's Lemma, every proper ideal $I \subsetneq R$ in a
+                nonzero unital ring is contained in at least one maximal ideal."
+. references:
+  . $dummit.foote.2004:section{7.4}
+  . $lang.2002:chapter{II}:section{2}
+Id: "87f1aa81-c91a-468c-b18d-f4d855fa61f4"
 
-       *References:* [Dummit–Foote 2004, §§7.5, 15.4]; [Lang 2002, Ch. II, §4]."
-Id: "2096712e-d1fb-4f58-a8e6-29bb9608f594"
+
+[\multiplicatively.closed.subset:of{R}]
+Declares: S \:subset:/ \ring.set{R}
+when: R is? \(commutative)::ring
+satisfies:
+. \ring.one{R} "in"? S
+. forAll: s, t "in" S
+  then: \ring.mul{R}{s, t} "in"? S
+Appendix:
+. called: "multiplicatively closed subset of $R?$"
+. description: "A subset $S \subseteq R$ of a commutative unital ring is
+                *multiplicatively closed* if $1_R \in S$ and
+                $s, t \in S \implies st \in S$."
+. references:
+  . $dummit.foote.2004:section{15.4}
+  . $lang.2002:chapter{II}:section{4}
+Id: "cbc0f7d4-4439-4d7f-9abf-1b119e4c7dc4"
+
+
+[\localization.equiv:of{R}:at{S}]
+Defines: E is \equivalence.relation:on{\ring.set{R} \.cartesian.product./ S}
+when:
+. R is? \(commutative)::ring
+. S is? \multiplicatively.closed.subset:of{R}
+expresses:
+. forAll:
+  . r, r' "in" \ring.set{R}
+  . s, s' "in" S
+  then:
+  . have: (r, s) \.related.by{E}./ (r', s')
+    iff:
+    . exists: u "in" S
+      suchThat: \ring.mul{R}{u, \ring.sub{R}{\ring.mul{R}{r, s'}, \ring.mul{R}{r', s}}} = \ring.zero{R}
+Appendix:
+. called: "localization equivalence relation for $R?$ at $S?$"
+. written: "\sim_{S?}"
+. description: "Generalizing the construction of $\mathbb{Q}$ from $\mathbb{Z}$
+                even in the presence of zero divisors, $(r, s) \sim_S (r', s')$
+                iff there exists $u \in S$ with $u(rs' - r's) = 0$."
+. references:
+  . $dummit.foote.2004:section{15.4}
+  . $lang.2002:chapter{II}:section{4}
+Id: "afd93e33-f62a-4642-aa2b-226da0dbcefa"
+
+
+[\localization:of{R}:at{S}]
+Defines: L is \(commutative)::ring
+when:
+. R is? \(commutative)::ring
+. S is? \multiplicatively.closed.subset:of{R}
+expresses:
+. \ring.set{L} = \quotient.set:of{\ring.set{R} \.cartesian.product./ S}:by{\localization.equiv:of{R}:at{S}}
+. forAll:
+  . r, r' "in" \ring.set{R}
+  . s, s' "in" S
+  then:
+  . exists:
+    . zpair, opair, p1, p2, psum, pprod "in" (\ring.set{R} \.cartesian.product./ S)
+    suchThat:
+    . allOf:
+      . zpair = (\ring.zero{R}, \ring.one{R})
+      . opair = (\ring.one{R}, \ring.one{R})
+      . p1 = (r, s)
+      . p2 = (r', s')
+      . psum = (\ring.add{R}{\ring.mul{R}{r, s'}, \ring.mul{R}{r', s}}, \ring.mul{R}{s, s'})
+      . pprod = (\ring.mul{R}{r, r'}, \ring.mul{R}{s, s'})
+      . \ring.zero{L} = \equivalence.class:of{zpair}:mod{\localization.equiv:of{R}:at{S}}
+      . \ring.one{L} = \equivalence.class:of{opair}:mod{\localization.equiv:of{R}:at{S}}
+      . \ring.add{L}{\equivalence.class:of{p1}:mod{\localization.equiv:of{R}:at{S}}, \equivalence.class:of{p2}:mod{\localization.equiv:of{R}:at{S}}} = \equivalence.class:of{psum}:mod{\localization.equiv:of{R}:at{S}}
+      . \ring.mul{L}{\equivalence.class:of{p1}:mod{\localization.equiv:of{R}:at{S}}, \equivalence.class:of{p2}:mod{\localization.equiv:of{R}:at{S}}} = \equivalence.class:of{pprod}:mod{\localization.equiv:of{R}:at{S}}
+Appendix:
+. called: "localization $S?^{-1}R?$"
+. written: "S?^{-1}R?"
+. description: "Taking the quotient $(R \times S)/{\sim_S}$ with fraction
+                addition and multiplication produces the *localization*
+                $S^{-1}R$ of $R$ at $S$."
+. references:
+  . $dummit.foote.2004:section{15.4}
+  . $lang.2002:chapter{II}:section{4}
+Id: "b5077b6e-fd86-4a56-9aa8-0f43637d8c60"
+
+
+[\field.of.fractions:of{R}]
+Defines: F is \field
+when: R is? \integral.domain
+expresses:
+. exists:
+  . Rc is \(commutative)::ring
+  . S is \multiplicatively.closed.subset:of{Rc}
+  suchThat:
+  . allOf:
+    . Rc = R
+    . S = (\ring.set{R} \.set.minus./ \set.singleton:of{\ring.zero{R}})
+    . F = \localization:of{Rc}:at{S}
+Appendix:
+. called: "field of fractions of $R?$"
+. written: "\operatorname{Frac}(R?)"
+. description: "Localizing an integral domain $R$ at $S = R \setminus \{0\}$
+                constructs its *field of fractions* $\operatorname{Frac}(R)$,
+                generalizing $\mathbb{Q} = \operatorname{Frac}(\mathbb{Z})$."
+. references:
+  . $dummit.foote.2004:section{7.5}
+  . $lang.2002:chapter{II}:section{4}
+Id: "6481f7c0-dd14-4ec5-9519-2f227d2a32b2"
+
+
+[\localization.universal.property]
+Theorem:
+given:
+. R is \(commutative)::ring
+. S is \multiplicatively.closed.subset:of{R}
+then:
+. exists: iota is \ring.homomorphism:from{R}:to{\localization:of{R}:at{S}}
+  suchThat:
+  . allOf:
+    . forAll: r "in" \ring.set{R}
+      then:
+      . exists: rpair "in" (\ring.set{R} \.cartesian.product./ S)
+        suchThat:
+        . allOf:
+          . rpair = (r, \ring.one{R})
+          . iota(r) = \equivalence.class:of{rpair}:mod{\localization.equiv:of{R}:at{S}}
+    . forAll: s "in" S
+      then: iota(s) "in"? \ring.units:of{\localization:of{R}:at{S}}
+    . forAll:
+      . T is \ring
+      . phi is \ring.homomorphism:from{R}:to{T}
+      where:
+      . forAll: s "in" S
+        then: phi(s) "in"? \ring.units:of{T}
+      then:
+      . existsUnique: tilde is \ring.homomorphism:from{\localization:of{R}:at{S}}:to{T}
+        suchThat:
+        . forAll: r "in" \ring.set{R}
+          then: tilde(iota(r)) = phi(r)
+Proof: "The canonical map $\iota(r) := r/1$ sends every $s \in S$ to the unit $s/1$ with inverse $1/s$. Given $\varphi : R \to T$ inverting $S$, $\tilde{\varphi}(r/s) := \varphi(r)\varphi(s)^{-1}$ is well-defined because $u(rs' - r's) = 0$ implies $\varphi(u)(\varphi(r)\varphi(s') - \varphi(r')\varphi(s)) = 0$, and multiplying by $\varphi(u)^{-1}$ gives $\varphi(r)\varphi(s)^{-1} = \varphi(r')\varphi(s')^{-1}$; uniqueness is forced by $\tilde{\varphi}(r/s) = \tilde{\varphi}(\iota(r))\tilde{\varphi}(\iota(s))^{-1}$. When $R$ is an integral domain and $S = R \setminus \{0\}$, $\iota$ is injective and $S^{-1}R = \operatorname{Frac}(R)$ is a field."
+Appendix:
+. called: "Universal Property of Localization and Field of Fractions"
+. description: "Localization $\iota : R \to S^{-1}R$ is the universal ring
+                homomorphism inverting all elements of $S$: any homomorphism
+                $\varphi : R \to T$ sending $S$ into $T^\times$ factors uniquely
+                through $\iota$."
+. references:
+  . $dummit.foote.2004:section{7.5}
+  . $dummit.foote.2004:section{15.4}
+  . $lang.2002:chapter{II}:section{4}
+Id: "4ff9af3a-3b8c-428d-bb36-5cf9e46acd21"

@@ -2,143 +2,426 @@ Title: "Group Actions, the Class Equation, and Sylow Theory"
 Id: "a41c6e2c-8826-4ada-9cab-134fd10ce3d3"
 
 
-Text: "**Definition 8.14 (Group Action, Orbits, and Stabilizers).** *A **(left)
-       group action** of $G$ on a set $X$ is a map $G \times X \to X$,
-       $(g, x) \mapsto g \cdot x$, satisfying $e \cdot x = x$ and
-       $(gh) \cdot x = g \cdot (h \cdot x)$ for all $g, h \in G$ and $x \in X$
-       (equivalently, a group homomorphism $G \to \operatorname{Sym}(X)$). For
-       $x \in X$:*
-
-       - *The **orbit** of $x$ is
-         $\mathcal{O}_x := G \cdot x = \{g \cdot x : g \in G\}$.*
-       - *The **stabilizer** of $x$ is
-         $G_x := \{g \in G : g \cdot x = x\} \le G$.*
-       - *The **fixed-point set** of $g \in G$ is
-         $X^g := \{x \in X : g \cdot x = x\}$.*
-
-       *The action is **transitive** if it has a single orbit, and **faithful**
-       if its kernel $\bigcap_{x \in X} G_x$ is trivial.*
-
-       *References:* [Dummit–Foote 2004, §§1.7, 4.1]; [Lang 2002, Ch. I, §5]."
-Id: "1f8df2dc-3e23-46ae-acab-0b20923b8a73"
-
-
-Text: "**Theorem 8.15 (Orbit–Stabilizer Theorem).** *Let $G$ act on a set $X$.
-       The orbits partition $X$, and for every $x \in X$, the map
-       $gG_x \mapsto g \cdot x$ is a bijection
-       $G/G_x \xrightarrow{\;\sim\;} \mathcal{O}_x$. Consequently,*
-
-       $$
-       |\mathcal{O}_x| = [G : G_x],
-       $$
-
-       *and when $G$ is finite, $|G| = |\mathcal{O}_x| \cdot |G_x|$.*
-
-       *Proof.*
-       $g_1 \cdot x = g_2 \cdot x \iff g_2^{-1}g_1 \cdot x = x \iff g_1 G_x = g_2 G_x$,
-       establishing well-definedness and injectivity; surjectivity onto
-       $\mathcal{O}_x$ is immediate. $\square$
-
-       *References:* [Dummit–Foote 2004, §4.1, Proposition 2]; [Lang 2002, Ch.
-       I, §5]."
-Id: "319b7258-4cd9-412d-8971-76beda2b1849"
+[\group.action:of{G}:on{S}]
+Declares: act(g_, s_) ::= t_
+when:
+. G is? \group
+. S is? \set
+specifies:
+. g_ "in" \group.set{G}
+. s_, t_ "in" S
+satisfies:
+. forAll: s "in" S
+  then: act(\group.id{G}, s) = s
+. forAll:
+  . g, h "in" \group.set{G}
+  . s "in" S
+  then: act(\group.mul{G}{g, h}, s) = act(g, act(h, s))
+Appendix:
+. called: "left group action of $G?$ on $S?$"
+. description: "A *(left) group action* of a group $G$ on a set $S$ is a map
+                $(g, s) \mapsto g \cdot s$ satisfying $e \cdot s = s$ and
+                $(gh) \cdot s = g \cdot (h \cdot s)$—equivalently, a group
+                homomorphism $G \to \operatorname{Sym}(S)$."
+. references:
+  . $dummit.foote.2004:section{1.7}
+  . $dummit.foote.2004:section{4.1}
+  . $lang.2002:chapter{I}:section{5}
+Id: "a2ca9754-19db-4a32-8e4b-f780e66283d3"
 
 
-Text: "**Corollary 8.16 (The Class Equation and Burnside's Lemma).** *Let $G$ be
-       a finite group.*
-
-       1. *(Class Equation)* *Let
-          $Z(G) := \{z \in G : \forall g \in G\,(zg = gz)\}$ be the **center**
-          of $G$, and for $x \in G$ let $C_G(x) := \{g \in G : gx = xg\}$ be its
-          **centralizer**. If $x_1, \dots, x_r$ are representatives of the
-          distinct conjugacy classes of size $> 1$, then*
-
-       $$
-       |G| = |Z(G)| + \sum_{i=1}^{r} [G : C_G(x_i)].
-       $$
-
-       *In particular, if $|G| = p^k$ for a prime $p$ and $k \ge 1$ (a finite
-       **$p$-group**), then $Z(G) \neq \{e\}$.*
-
-       2. *(Burnside's Lemma / Cauchy–Frobenius Formula)* *If a finite group $G$
-          acts on a finite set $X$, the number of distinct orbits $|X/G|$ equals
-          the average number of fixed points:*
-
-       $$
-       |X/G| = \frac{1}{|G|} \sum_{g \in G} |X^g|.
-       $$
-
-       *Proof.* (1) Apply Theorem 8.15 to the conjugation action
-       $g \cdot x := gxg^{-1}$, noting that
-       $|\mathcal{O}_x| = 1 \iff x \in Z(G)$ and $G_x = C_G(x)$. For a
-       $p$-group, every $[G : C_G(x_i)]$ is divisible by $p$, so
-       $p \mid |Z(G)|$, forcing $|Z(G)| \ge p$. (2) Count pairs
-       $\{(g, x) \in G \times X : g \cdot x = x\}$ in two ways:
-       $\sum_{g \in G} |X^g| = \sum_{x \in X} |G_x| = \sum_{x \in X} |G|/|\mathcal{O}_x| = |G|\cdot |X/G|$.
-       $\square$
-
-       *References:* [Dummit–Foote 2004, §§4.1, 4.3]; [Lang 2002, Ch. I, §5]."
-Id: "89459a4c-9a50-422b-92ae-3185c46b41dc"
+[\action.orbit:of{x}:under{act}:by{G}:on{S}]
+Defines: Orb := \set@{y_ : y_ "in" S | \\exists{g "in" \group.set{G}}:suchThat{y_ = act(g, x)}}
+when:
+. G is? \group
+. S is? \set
+. act is? \group.action:of{G}:on{S}
+. x "in"? S
+Appendix:
+. called: "orbit of $x?$ under $G?$"
+. written: "\mathcal{O}_{x?}"
+. description: "The *orbit* $\mathcal{O}_x := \{g \cdot x : g \in G\}$ collects
+                all points of $S$ reachable from $x$ under the action of $G$."
+. references:
+  . $dummit.foote.2004:section{4.1}
+  . $lang.2002:chapter{I}:section{5}
+Id: "424232d8-0ea7-48e6-aa84-0b934e448e14"
 
 
-Text: "**Theorem 8.17 (Cauchy's Theorem).** *If $G$ is a finite group and $p$ is
-       a prime dividing $|G|$, then $G$ contains an element of order $p$.*
-
-       *Proof (McKay).* Consider
-       $X := \{(g_1, \dots, g_p) \in G^p : g_1 g_2 \cdots g_p = e\}$. Since
-       $g_p = (g_1 \cdots g_{p-1})^{-1}$ is uniquely determined by
-       $(g_1, \dots, g_{p-1})$, $|X| = |G|^{p-1} \equiv 0 \pmod{p}$. Let
-       $\mathbb{Z}/p\mathbb{Z}$ act on $X$ by cyclic shifts
-       $(g_1, g_2, \dots, g_p) \mapsto (g_2, \dots, g_p, g_1)$ (valid since
-       $g_1 \cdots g_p = e \implies g_2 \cdots g_p g_1 = g_1^{-1} e g_1 = e$).
-       Every orbit has size $1$ or $p$. The fixed points are tuples
-       $(g, g, \dots, g)$ with $g^p = e$. Since $|X|$ is divisible by $p$ and
-       $(e, \dots, e)$ is one fixed point, the number of fixed points is a
-       positive multiple of $p$, hence $\ge p$; any fixed point other than
-       $(e, \dots, e)$ yields $g \neq e$ with $g^p = e$, so $|g| = p$. $\square$
-
-       *References:* [Dummit–Foote 2004, §3.2, Proposition 9 & §4.3]; [Lang
-       2002, Ch. I, §6]."
-Id: "06165e0f-b9b2-4fad-b0a2-3ce74b747c04"
+[\action.stabilizer:of{x}:under{act}:by{G}:on{S}]
+Defines: Stab is \subgroup:of{G}
+when:
+. G is? \group
+. S is? \set
+. act is? \group.action:of{G}:on{S}
+. x "in"? S
+expresses: Stab = \set@{g_ : g_ "in" \group.set{G} | act(g_, x) = x}
+Appendix:
+. called: "stabilizer of $x?$ in $G?$"
+. written: "G?_{x?}"
+. description: "The *stabilizer* $G_x := \{g \in G : g \cdot x = x\}$ is the
+                subgroup of $G$ consisting of all elements fixing $x$."
+. references:
+  . $dummit.foote.2004:section{4.1}
+  . $lang.2002:chapter{I}:section{5}
+Id: "b4ab8cbd-f81a-43c9-a27c-83180e362a21"
 
 
-Text: "**Theorem 8.18 (Sylow Theorems).** *Let $G$ be a finite group of order
-       $|G| = p^\alpha m$, where $p$ is prime, $\alpha \ge 1$, and $p \nmid m$.
-       A subgroup of $G$ of order $p^\alpha$ is called a **Sylow $p$-subgroup**
-       of $G$, and we denote by $\operatorname{Syl}_p(G)$ the set of all Sylow
-       $p$-subgroups and $n_p := |\operatorname{Syl}_p(G)|$. Then:*
+[\action.fixed.points:of{g}:under{act}:by{G}:on{S}]
+Defines: Fix := \set@{x_ : x_ "in" S | act(g, x_) = x_}
+when:
+. G is? \group
+. S is? \set
+. act is? \group.action:of{G}:on{S}
+. g "in"? \group.set{G}
+Appendix:
+. called: "fixed-point set of $g?$ in $S?$"
+. written: "S?^{g?}"
+. description: "For each $g \in G$, the *fixed-point set*
+                $S^g := \{x \in S : g \cdot x = x\}$ records all elements of $S$
+                left fixed by $g$."
+. references:
+  . $dummit.foote.2004:section{4.1}
+  . $lang.2002:chapter{I}:section{5}
+Id: "9a6f8bee-85da-4e24-8a15-4028e8f728e9"
 
-       1. *(First Sylow Theorem — Existence)*
-          $\operatorname{Syl}_p(G) \neq \emptyset$. *More generally, $G$
-          possesses subgroups of order $p^k$ for every $0 \le k \le \alpha$.*
-       2. *(Second Sylow Theorem — Conjugacy)* *If
-          $P \in \operatorname{Syl}_p(G)$ and $Q \le G$ is any $p$-subgroup,
-          then $Q \le gPg^{-1}$ for some $g \in G$. In particular, any two Sylow
-          $p$-subgroups are conjugate in $G$.*
-       3. *(Third Sylow Theorem — Counting)* $n_p \equiv 1 \pmod{p}$ *and*
-          $n_p = [G : N_G(P)] \mid m$. *In particular,
-          $P \in \operatorname{Syl}_p(G)$ is normal in $G$ if and only if
-          $n_p = 1$.*
 
-       *Proof outline.* (1) *Wielandt's proof:* Let $G$ act by left
-       multiplication on the set $\Omega$ of all subsets of $G$ of cardinality
-       $p^\alpha$. By Lucas's theorem / $p$-adic valuation,
-       $|\Omega| = \binom{p^\alpha m}{p^\alpha} \equiv m \not\equiv 0 \pmod{p}$.
-       Hence some orbit $\mathcal{O}_S$ has size not divisible by $p$, so
-       $p^\alpha \mid |G_S|$. Since $G_S s \subseteq S$ for any $s \in S$,
-       $|G_S| \le |S| = p^\alpha$, forcing $|G_S| = p^\alpha$, i.e.,
-       $G_S \in \operatorname{Syl}_p(G)$. (2) Let $Q$ act by left multiplication
-       on $G/P$. Since $|G/P| = m$ is coprime to $p$ and every $Q$-orbit has
-       size a power of $p$, there must exist a fixed point $gP \in G/P$, giving
-       $QgP = gP \implies g^{-1}Qg \le P \implies Q \le gPg^{-1}$. (3) By (2),
-       conjugation acts transitively on $\operatorname{Syl}_p(G)$, so
-       $n_p = [G : N_G(P)] \mid m$. Restricting the conjugation action to
-       $P \in \operatorname{Syl}_p(G)$, if $Q \in \operatorname{Syl}_p(G)$ is
-       fixed by $P$, then $P, Q \in \operatorname{Syl}_p(N_G(Q))$ with
-       $Q \trianglelefteq N_G(Q)$, so (2) forces $P = Q$. Thus $\{P\}$ is the
-       unique orbit of size $1$, and all other $P$-orbits have size divisible by
-       $p$, yielding $n_p \equiv 1 \pmod{p}$. $\square$
+[\(transitive)::group.action:of{G}:on{S}]
+Refines: act
+when:
+. G is? \group
+. S is? \set
+satisfies:
+. S is? \(nonempty)::set
+. forAll: x, y "in" S
+  then:
+  . exists: g "in" \group.set{G}
+    suchThat: act(g, x) = y
+Appendix:
+. adjective: "transitive"
+. description: "A group action of $G$ on a nonempty set $S$ is *transitive* if
+                it has a single orbit—every point of $S$ can be moved to any
+                other."
+. references:
+  . $dummit.foote.2004:section{4.1}
+Id: "868424fd-e7da-46e7-8ab5-7143460be1a7"
 
-       *References:* [Dummit–Foote 2004, §4.5, Theorem 18]; [Lang 2002, Ch. I,
-       §6, Theorems 6.2–6.4]."
-Id: "0c0049c6-84c5-4a09-923e-177cfe8dcb3c"
+
+[\(faithful)::group.action:of{G}:on{S}]
+Refines: act
+when:
+. G is? \group
+. S is? \set
+satisfies:
+. forAll: g "in" \group.set{G}
+  where:
+  . forAll: x "in" S
+    then: act(g, x) = x
+  then: g = \group.id{G}
+Appendix:
+. adjective: "faithful"
+. description: "A group action is *faithful* if its kernel
+                $\bigcap_{x \in S} G_x$ is trivial—distinct group elements
+                induce distinct permutations of $S$."
+. references:
+  . $dummit.foote.2004:section{4.1}
+Id: "cb67b1e9-5a7d-46f9-8648-5e1ebcc3b4cd"
+
+
+[\orbit.stabilizer.theorem]
+Theorem:
+given:
+. G is \group
+. S is \set
+. act is \group.action:of{G}:on{S}
+then:
+. \set.of.sets@{O_ : O_ "in" \powerset:of{S} | \\exists{x "in" S}:suchThat{O_ = \action.orbit:of{x}:under{act}:by{G}:on{S}}} is? \partition:of{S}
+. forAll: x "in" S
+  then:
+  . exists: f is \function:on{\left.cosets:of{\action.stabilizer:of{x}:under{act}:by{G}:on{S}}:in{G}}:to{\action.orbit:of{x}:under{act}:by{G}:on{S}}
+    suchThat:
+    . allOf:
+      . f is? \(bijective)::function:on{\left.cosets:of{\action.stabilizer:of{x}:under{act}:by{G}:on{S}}:in{G}}:to{\action.orbit:of{x}:under{act}:by{G}:on{S}}
+      . forAll: g "in" \group.set{G}
+        then: f(\left.coset:of{\action.stabilizer:of{x}:under{act}:by{G}:on{S}}:in{G}:by{g}) = act(g, x)
+. if: G is? \(finite)::group
+  then:
+  . forAll: x "in" S
+    then:
+    . exists:
+      . osize, ssize is \(positive)::natural
+      suchThat:
+      . allOf:
+        . \action.orbit:of{x}:under{act}:by{G}:on{S} \.equinumerous./ osize
+        . \action.stabilizer:of{x}:under{act}:by{G}:on{S} \.equinumerous./ ssize
+        . \group.order{G} = (osize \.nat.*./ ssize)
+Proof: "The relation $x \sim y \iff \exists g \in G\,(g \cdot x = y)$ is an equivalence relation whose equivalence classes are the orbits, so the orbits partition $S$. For any $x \in S$, $g_1 \cdot x = g_2 \cdot x \iff g_2^{-1}g_1 \cdot x = x \iff g_1 G_x = g_2 G_x$, showing that $gG_x \mapsto g \cdot x$ is a well-defined bijection $G/G_x \to \mathcal{O}_x$. When $G$ is finite, {:\lagranges.theorem:} gives $|G| = [G : G_x] \cdot |G_x| = |\mathcal{O}_x| \cdot |G_x|$."
+Appendix:
+. called: "Orbit–Stabilizer Theorem"
+. description: "Whenever a group $G$ acts on a set $S$, the orbits partition
+                $S$, each orbit $\mathcal{O}_x$ is in canonical bijection with
+                the coset space $G / G_x$, and for finite $G$ we obtain the
+                counting identity $|G| = |\mathcal{O}_x| \cdot |G_x|$."
+. references:
+  . $dummit.foote.2004:section{4.1}
+  . $lang.2002:chapter{I}:section{5}
+Id: "595e58b5-1bfb-4476-9abb-c1a1456ef8b8"
+
+
+[\group.center:of{G}]
+Defines: Z is \normal.subgroup:of{G}
+when: G is? \group
+expresses:
+. forAll: z "in" \group.set{G}
+  then:
+  . have: z "in"? Z
+    iff:
+    . forAll: g "in" \group.set{G}
+      then: \group.mul{G}{z, g} = \group.mul{G}{g, z}
+Appendix:
+. called: "center of $G?$"
+. written: "Z(G?)"
+. description: "The *center* $Z(G) := \{z \in G : \forall g \in G\,(zg = gz)\}$
+                is the normal subgroup of elements commuting with every element
+                of $G$."
+. references:
+  . $dummit.foote.2004:section{2.2}
+  . $dummit.foote.2004:section{4.3}
+Id: "1a07eeb2-6ab8-41db-93d2-c231ee385ff6"
+
+
+[\group.centralizer:of{x}:in{G}]
+Defines: C is \subgroup:of{G}
+when:
+. G is? \group
+. x is? \\anything
+expresses: C = \set@{g_ : g_ "in" \group.set{G} | \group.mul{G}{g_, x} = \group.mul{G}{x, g_}}
+Appendix:
+. called: "centralizer of $x?$ in $G?$"
+. written: "C_{G?}(x?)"
+. description: "The *centralizer* $C_G(x) := \{g \in G : gx = xg\}$ is the
+                stabilizer of $x$ under conjugation by $G$."
+. references:
+  . $dummit.foote.2004:section{2.2}
+  . $dummit.foote.2004:section{4.3}
+Id: "d29e65ca-9ff2-4c61-a728-b173c323aaad"
+
+
+[\nat.fin.sum:length{k}:of{f}]
+Defines: S is \natural
+when:
+. k is? \natural
+. f is? \function:on{k}:to{\naturals}
+expresses:
+. existsUnique: g is \function:on{\naturals}:to{\naturals}
+  suchThat:
+  . allOf:
+    . g(\nat.zero) = \nat.zero
+    . forAll: j is \natural
+      where: j \.nat.lt./ k
+      then: g(\nat.succ{j}) = (g(j) \.nat.+./ f(j))
+    . S = g(k)
+Appendix:
+. called: "finite natural sum of $f?$ over $k?$"
+. written: "\displaystyle \sum_{j=0}^{k?-1} f?(j)"
+. description: "For any $k \in \mathbb{N}$ and $k$-tuple of natural numbers
+                $f : k \to \mathbb{N}$, the finite sum $\sum_{j=0}^{k-1} f(j)$
+                is defined recursively via the
+                {:\recursion.theorem.on.naturals:}."
+. references:
+  . $enderton.1977:chapter{4}
+Id: "6ffcd9ad-6623-44f0-9662-5e8dd13543c6"
+
+
+[\class.equation.and.burnsides.lemma]
+Theorem:
+given: G is \(finite)::group
+then:
+. exists:
+  . r is \natural
+  . reps is \function:on{r}:to{\group.set{G}}
+  . sizes is \function:on{r}:to{\naturals}
+  . zcard is \(positive)::natural
+  suchThat:
+  . allOf:
+    . \group.center:of{G} \.equinumerous./ zcard
+    . forAll: i "in" r
+      then:
+      . allOf:
+        . not: reps(i) "in"? \group.center:of{G}
+        . exists: C \:subset:/ \group.set{G}
+          suchThat:
+          . allOf:
+            . forAll: y "in" \group.set{G}
+              then:
+              . have: y "in"? C
+                iff:
+                . exists: g "in" \group.set{G}
+                  suchThat: y = \group.mul{G}{\group.mul{G}{g, reps(i)}, \group.inv{G}{g}}
+            . C \.equinumerous./ sizes(i)
+        . \nat.one \.nat.lt./ sizes(i)
+    . forAll: i, j "in" r
+      where: i != j
+      then:
+      . not:
+        . exists: g "in" \group.set{G}
+          suchThat: reps(j) = \group.mul{G}{\group.mul{G}{g, reps(i)}, \group.inv{G}{g}}
+    . forAll: x "in" \group.set{G}
+      where:
+      . not: x "in"? \group.center:of{G}
+      then:
+      . exists:
+        . i "in" r
+        . g "in" \group.set{G}
+        suchThat: x = \group.mul{G}{\group.mul{G}{g, reps(i)}, \group.inv{G}{g}}
+    . \group.order{G} = (zcard \.nat.+./ \nat.fin.sum:length{r}:of{sizes})
+. forAll:
+  . p is \(prime)::integer
+  . k is \(positive)::natural
+  . pn is \(positive)::natural
+  where:
+  . \nat.to.int{pn} = p
+  . \group.order{G} = (pn \.nat.pow./ k)
+  then: \group.center:of{G} != \set.singleton:of{\group.id{G}}
+. forAll:
+  . S is \(finite)::set
+  . act is \group.action:of{G}:on{S}
+  then:
+  . exists:
+    . numOrbits is \natural
+    . enumG is \function:on{\group.order{G}}:to{\group.set{G}}
+    . fixCounts is \function:on{\group.order{G}}:to{\naturals}
+    suchThat:
+    . allOf:
+      . enumG is? \(bijective)::function:on{\group.order{G}}:to{\group.set{G}}
+      . \set.of.sets@{O_ : O_ "in" \powerset:of{S} | \\exists{x "in" S}:suchThat{O_ = \action.orbit:of{x}:under{act}:by{G}:on{S}}} \.equinumerous./ numOrbits
+      . forAll: j "in" \group.order{G}
+        then: \action.fixed.points:of{enumG(j)}:under{act}:by{G}:on{S} \.equinumerous./ fixCounts(j)
+      . (\group.order{G} \.nat.*./ numOrbits) = \nat.fin.sum:length{\group.order{G}}:of{fixCounts}
+Proof: "(1) Apply {:\orbit.stabilizer.theorem:} to the conjugation action $g \cdot x := gxg^{-1}$, noting that $|\mathcal{O}_x| = 1 \iff x \in Z(G)$ and $G_x = C_G(x)$, so $|\mathcal{O}_x| = [G : C_G(x)]$. For a finite $p$-group of order $p^k$ ($k \ge 1$), every nontrivial orbit size $[G : C_G(x_i)]$ is divisible by $p$, so $p \mid |Z(G)|$, forcing $|Z(G)| \ge p > 1$. (2) Count pairs $\{(g, x) \in G \times S : g \cdot x = x\}$ in two ways: $\sum_{g \in G} |S^g| = \sum_{x \in S} |G_x| = \sum_{x \in S} |G|/|\mathcal{O}_x| = |G|\cdot |S/G|$."
+Appendix:
+. called: "The Class Equation and Burnside's Lemma"
+. description: "Two classic counting corollaries of the
+                {:\orbit.stabilizer.theorem:}: the *Class Equation* decomposes
+                $|G|$ into $|Z(G)|$ plus the sizes of the nontrivial conjugacy
+                classes (forcing every finite $p$-group to have a nontrivial
+                center), while *Burnside's Lemma* expresses the number of orbits
+                of a finite action as the average number of fixed points."
+. references:
+  . $dummit.foote.2004:section{4.1}
+  . $dummit.foote.2004:section{4.3}
+  . $lang.2002:chapter{I}:section{5}
+Id: "6e1b2555-452c-4e19-9bca-033da1b78c2d"
+
+
+[\cauchys.theorem]
+Theorem:
+given:
+. G is \(finite)::group
+. p is \(prime)::integer
+. pn is \(positive)::natural
+where:
+. \nat.to.int{pn} = p
+. p \.divides./ \nat.to.int{\group.order{G}}
+then:
+. exists: g "in" \group.set{G}
+  suchThat:
+  . allOf:
+    . \group.elem.has.finite.order{G}{g}
+    . \group.elem.order{G}{g} = pn
+Proof: "Consider $W := \{(g_1, \dots, g_p) \in G^p : g_1 g_2 \cdots g_p = e\}$.
+        Since $g_p = (g_1 \cdots g_{p-1})^{-1}$ is uniquely determined by
+        $(g_1, \dots, g_{p-1})$, $|W| = |G|^{p-1} \equiv 0 \pmod{p}$. Let
+        $\mathbb{Z}/p\mathbb{Z}$ act on $W$ by cyclic shifts
+        $(g_1, g_2, \dots, g_p) \mapsto (g_2, \dots, g_p, g_1)$. Every orbit has
+        size $1$ or $p$. The fixed points are tuples $(g, g, \dots, g)$ with
+        $g^p = e$. Since $p \mid |W|$ and $(e, \dots, e)$ is one fixed point,
+        the number of fixed points is a positive multiple of $p$, hence $\ge p$;
+        any fixed point other than $(e, \dots, e)$ yields $g \neq e$ with
+        $g^p = e$, so $\operatorname{ord}(g) = p$."
+Appendix:
+. called: "Cauchy's Theorem"
+. description: "While {:\lagranges.theorem:} says that subgroup orders divide
+                $|G|$, its full converse fails in general; Cauchy's Theorem
+                guarantees the prime converse—every prime $p$ dividing $|G|$ is
+                realized as the order of an element of $G$."
+. references:
+  . $dummit.foote.2004:section{3.2}
+  . $dummit.foote.2004:section{4.3}
+  . $lang.2002:chapter{I}:section{6}
+Id: "fc3c1e83-a863-4254-a881-d6187ec30ebb"
+
+
+[\sylow.p.subgroups:of{G}:order{pa}]
+Defines: Syl := \set.of.sets@{P_ : P_ "in" \powerset:of{\group.set{G}} | (P_ is? \subgroup:of{G}) \.and./ (P_ \.equinumerous./ pa)}
+when:
+. G is? \(finite)::group
+. pa is? \natural
+Appendix:
+. called: "set of subgroups of $G?$ of order $pa?$"
+. written: "\operatorname{Syl}_{pa?}(G?)"
+. description: "When $|G| = p^\alpha m$ with $p \nmid m$, the subgroups of $G$
+                of maximal prime-power order $p^\alpha$ form the set
+                $\operatorname{Syl}_p(G)$ of *Sylow $p$-subgroups* of $G$."
+. references:
+  . $dummit.foote.2004:section{4.5}
+  . $lang.2002:chapter{I}:section{6}
+Id: "09800892-b18e-4d4a-aaec-875d0d374070"
+
+
+[\sylow.theorems]
+Theorem:
+given:
+. G is \(finite)::group
+. p is \(prime)::integer
+. pn, alpha, m is \(positive)::natural
+where:
+. \nat.to.int{pn} = p
+. \group.order{G} = ((pn \.nat.pow./ alpha) \.nat.*./ m)
+. not: p \.divides./ \nat.to.int{m}
+then:
+. forAll: k is \natural
+  where: k \.nat.le./ alpha
+  then:
+  . exists: H is \subgroup:of{G}
+    suchThat: H \.equinumerous./ (pn \.nat.pow./ k)
+. \sylow.p.subgroups:of{G}:order{pn \.nat.pow./ alpha} is? \(nonempty)::set
+. forAll:
+  . P is \subgroup:of{G}
+  . Q is \subgroup:of{G}
+  . beta is \natural
+  where:
+  . P \.equinumerous./ (pn \.nat.pow./ alpha)
+  . Q \.equinumerous./ (pn \.nat.pow./ beta)
+  then:
+  . exists: g "in" \group.set{G}
+    suchThat:
+    . forAll: q "in" Q
+      then: \group.mul{G}{\group.mul{G}{g, q}, \group.inv{G}{g}} "in"? P
+. exists: np is \(positive)::natural
+  suchThat:
+  . allOf:
+    . \sylow.p.subgroups:of{G}:order{pn \.nat.pow./ alpha} \.equinumerous./ np
+    . p \.divides./ (\nat.to.int{np} \.int.-./ \int.one)
+    . \nat.to.int{np} \.divides./ \nat.to.int{m}
+    . forAll: P is \subgroup:of{G}
+      where: P \.equinumerous./ (pn \.nat.pow./ alpha)
+      then:
+      . allOf:
+        . \left.cosets:of{\normalizer:of{P}:in{G}}:in{G} \.equinumerous./ np
+        . have: P is? \normal.subgroup:of{G}
+          iff: np = \nat.one
+Proof: "(1) Wielandt's proof: Let $G$ act by left multiplication on the set $\Omega$ of all subsets of $G$ of cardinality $p^\alpha$. Since $|\Omega| = \binom{p^\alpha m}{p^\alpha} \equiv m \not\equiv 0 \pmod{p}$, some orbit $\mathcal{O}_S$ has size not divisible by $p$, so $p^\alpha \mid |G_S|$. Since $G_S s \subseteq S$ for any $s \in S$, $|G_S| \le |S| = p^\alpha$, forcing $|G_S| = p^\alpha$, i.e., $G_S \in \operatorname{Syl}_p(G)$. Existence of subgroups of order $p^k$ for all $0 \le k \le \alpha$ then follows from the nontrivial center of $p$-groups ({:\class.equation.and.burnsides.lemma:}) by induction. (2) Let $Q$ act by left multiplication on $G/P$. Since $|G/P| = m$ is coprime to $p$ and every $Q$-orbit has size a power of $p$, there must exist a fixed point $gP \in G/P$, giving $g^{-1}Qg \le P$. (3) By (2), conjugation acts transitively on $\operatorname{Syl}_p(G)$, so $n_p = [G : N_G(P)] \mid m$. Restricting conjugation to $P \in \operatorname{Syl}_p(G)$, $\{P\}$ is the unique fixed point, and all other $P$-orbits have size divisible by $p$, yielding $n_p \equiv 1 \pmod{p}$, and $P \trianglelefteq G \iff n_p = 1$."
+Appendix:
+. called: "Sylow Theorems"
+. description: "For any finite group $G$ of order $|G| = p^\alpha m$
+                ($p \nmid m$), Sylow's three theorems guarantee the existence of
+                subgroups of every prime-power order $p^k$
+                ($0 \le k \le \alpha$), prove that every $p$-subgroup conjugates
+                into any Sylow $p$-subgroup, and constrain the number $n_p$ of
+                Sylow $p$-subgroups by $n_p \equiv 1 \pmod{p}$ and
+                $n_p = [G : N_G(P)] \mid m$."
+. references:
+  . $dummit.foote.2004:section{4.5}
+  . $lang.2002:chapter{I}:section{6}
+Id: "2f76a7c4-d28f-4b9e-9948-009566005b07"

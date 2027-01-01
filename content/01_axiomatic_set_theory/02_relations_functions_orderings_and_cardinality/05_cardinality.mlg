@@ -2,76 +2,235 @@ Title: "Cardinality"
 Id: "d3f2f72e-4d28-40e8-b78b-cd85e1f68be7"
 
 
-Text: "**Definition 2.16 (Equinumerosity and Cardinal Domination).** *Let $A$
-       and $B$ be sets.*
-
-       1. *$A$ and $B$ are **equinumerous** (have the same cardinality), written
-          $|A| = |B|$ (or $A \approx B$), if there exists a bijection
-          $f : A \to B$.*
-       2. *$|A| \le |B|$ if there exists an injection $f : A \to B$, and
-          $|A| < |B|$ if $|A| \le |B|$ and $|A| \neq |B|$.*
-
-       *References:* [Enderton 1977, Ch. 6]; [Halmos 1960, §22]; [Jech 2003, Ch.
-       3]."
-Id: "9de0be2b-f9c5-40d7-b9d8-2665abfb6e8d"
-
-
-Text: "**Theorem 2.17 (Cantor–Schröder–Bernstein Theorem).** *If $|A| \le |B|$
-       and $|B| \le |A|$, then $|A| = |B|$.*
-
-       *Proof.* Let $f : A \to B$ and $g : B \to A$ be injections. Define
-       $T : \mathcal{P}(A) \to \mathcal{P}(A)$ by
-       $T(X) := A \setminus g[B \setminus f[X]]$. Note that $T$ is monotone:
-       $X \subseteq Y \implies T(X) \subseteq T(Y)$. By the Knaster–Tarski
-       fixed-point argument, let
-       $\mathcal{C} := \{X \subseteq A : X \subseteq T(X)\}$ and
-       $X_0 := \bigcup \mathcal{C}$. Since
-       $X \subseteq X_0 \implies X \subseteq T(X) \subseteq T(X_0)$ for all
-       $X \in \mathcal{C}$, we have $X_0 \subseteq T(X_0)$, whence
-       $T(X_0) \subseteq T(T(X_0))$, so $T(X_0) \in \mathcal{C}$ and
-       $T(X_0) \subseteq X_0$. Thus $X_0 = T(X_0)$, i.e.,
-       $A \setminus X_0 = g[B \setminus f[X_0]]$. Defining $h : A \to B$ by
-       $h(a) = f(a)$ for $a \in X_0$ and $h(a) = g^{-1}(a)$ for
-       $a \in A \setminus X_0$ yields a bijection $A \to B$. $\square$
-
-       *References:* [Enderton 1977, Ch. 6]; [Halmos 1960, §22]; [Jech 2003,
-       Theorem 3.2]."
-Id: "5d4f3b82-9cf7-491e-92f2-06ed38737190"
+[A \.equinumerous./ B]
+States:
+when: A, B is? \set
+that:
+. exists: f is \(bijective)::function:on{A}:to{B}
+  suchThat: f = f
+Appendix:
+. called: "$A?$ and $B?$ are equinumerous"
+. written: "|A?| = |B?|"
+. description: "How do we compare the sizes of two sets—especially when they may
+                be infinite? Rather than counting elements one by one, Georg
+                Cantor defined size comparison via bijections: two sets $A$ and
+                $B$ are *equinumerous* (have the same cardinality), written
+                $|A| = |B|$ (or $A \approx B$), if there exists a bijection
+                $f : A \to B$."
+. references:
+  . $enderton.1977:chapter{6}
+  . $halmos.1960:section{22}
+  . $jech.2003:chapter{3}
+Id: "355a8650-d73e-4b99-a51d-3adf64005ea3"
 
 
-Text: "**Theorem 2.18 (Cantor's Theorem).** *For every set $A$,
-       $|A| < |\mathcal{P}(A)|$.*
-
-       *Proof.* The map $a \mapsto \{a\}$ is an injection
-       $A \hookrightarrow \mathcal{P}(A)$, so $|A| \le |\mathcal{P}(A)|$.
-       Suppose $f : A \to \mathcal{P}(A)$ is any function, and let
-       $D := \{a \in A : a \notin f(a)\} \in \mathcal{P}(A)$. If $D = f(a_0)$
-       for some $a_0 \in A$, then $a_0 \in D \iff a_0 \notin f(a_0) = D$, a
-       contradiction. Thus no surjection $A \to \mathcal{P}(A)$ exists.
-       $\square$
-
-       *References:* [Enderton 1977, Ch. 6]; [Halmos 1960, §23]; [Jech 2003,
-       Theorem 3.1]."
-Id: "1e3e400d-22bb-45d5-b12d-628f8e63d8e5"
-
-
-Text: "**Definition 2.19 (Finite, Countable, and Uncountable Sets).** *Using the
-       set $\mathbb{N}$ of natural numbers constructed in Chapter 3, a set $A$
-       is **finite** if $|A| = |n|$ for some $n \in \mathbb{N}$ (where
-       $n = \{0, 1, \dots, n-1\}$), **infinite** otherwise, **countably
-       infinite** if $|A| = |\mathbb{N}|$, **countable** if it is finite or
-       countably infinite (equivalently $|A| \le |\mathbb{N}|$), and
-       **uncountable** otherwise.*
-
-       *References:* [Enderton 1977, Ch. 6]; [Rudin 1976, Ch. 2, Definition
-       2.4]."
-Id: "48c3d45e-d838-4c30-bff2-033c70308e30"
+[A \.card.le./ B]
+States:
+when: A, B is? \set
+that:
+. exists: f is \(injective)::function:on{A}:to{B}
+  suchThat: f = f
+Appendix:
+. called: "cardinality of $A?$ is at most cardinality of $B?$"
+. written: "|A?| \le |B?|"
+. description: "Similarly, we say that $A$ has cardinality at most that of $B$,
+                written $|A| \le |B|$, when $A$ embeds into $B$ via an injection
+                $f : A \to B$."
+. references:
+  . $enderton.1977:chapter{6}
+  . $halmos.1960:section{22}
+  . $jech.2003:chapter{3}
+Id: "9913b43d-de62-4e42-bf4e-6a58c05803ab"
 
 
-Text: "**Proposition 2.20 (Countable Unions).** *(Assuming $\mathsf{AC}$ /
-       Countable Choice) A countable union of countable sets is countable.
-       Moreover, $\mathbb{N} \times \mathbb{N}$ is countably infinite.*
+[A \.card.lt./ B]
+States:
+when: A, B is? \set
+that: (A \.card.le./ B) \.and./ \not{A \.equinumerous./ B}
+Appendix:
+. called: "cardinality of $A?$ is strictly less than cardinality of $B?$"
+. written: "|A?| < |B?|"
+. description: "When $A$ injects into $B$ yet no bijection between $A$ and $B$
+                exists, we write $|A| < |B|$ to mean that $A$ has strictly
+                smaller cardinality than $B$."
+. references:
+  . $enderton.1977:chapter{6}
+  . $halmos.1960:section{22}
+  . $jech.2003:chapter{3}
+Id: "240e9c2c-ccb8-48b4-90f2-d8e2dc674928"
 
-       *References:* [Enderton 1977, Ch. 6]; [Rudin 1976, Theorem 2.12]; [Jech
-       2003, Ch. 3]."
-Id: "f42c4098-08fd-46cb-b02e-61a7fd111662"
+
+[\cantor.schroder.bernstein]
+Theorem:
+given: A, B is \set
+where:
+. A \.card.le./ B
+. B \.card.le./ A
+then: A \.equinumerous./ B
+Proof: "Let $f : A \to B$ and $g : B \to A$ be injections. Define
+        $T : \mathcal{P}(A) \to \mathcal{P}(A)$ by
+        $T(X) := A \setminus g[B \setminus f[X]]$. Note that $T$ is monotone:
+        $X \subseteq Y \implies T(X) \subseteq T(Y)$. By the Knaster–Tarski
+        fixed-point argument, let
+        $\mathcal{C} := \{X \subseteq A : X \subseteq T(X)\}$ and
+        $X_0 := \bigcup \mathcal{C}$. Since
+        $X \subseteq X_0 \implies X \subseteq T(X) \subseteq T(X_0)$ for all
+        $X \in \mathcal{C}$, we have $X_0 \subseteq T(X_0)$, whence
+        $T(X_0) \subseteq T(T(X_0))$, so $T(X_0) \in \mathcal{C}$ and
+        $T(X_0) \subseteq X_0$. Thus $X_0 = T(X_0)$, i.e.,
+        $A \setminus X_0 = g[B \setminus f[X_0]]$. Defining $h : A \to B$ by
+        $h(a) = f(a)$ for $a \in X_0$ and $h(a) = g^{-1}(a)$ for
+        $a \in A \setminus X_0$ yields a bijection $A \to B$."
+Appendix:
+. called: "Cantor–Schröder–Bernstein Theorem"
+. description: "Just as antisymmetry of $\subseteq$ lets us prove two sets are
+                equal by showing mutual inclusion, the Cantor–Schröder–Bernstein
+                Theorem lets us prove two sets have the same cardinality simply
+                by exhibiting injections in both directions—without ever needing
+                to construct a bijection directly or invoke the
+                {:\axiom.of.choice:}."
+. references:
+  . $enderton.1977:chapter{6}
+  . $halmos.1960:section{22}
+  . $jech.2003:chapter{3}
+Id: "f4012104-5cdb-42da-beec-9668366a2fec"
+
+
+[\cantors.theorem]
+Theorem:
+given: A is \set
+then: A \.card.lt./ \powerset:of{A}
+Proof: "The map $a \mapsto \{a\}$ is an injection
+        $A \hookrightarrow \mathcal{P}(A)$, so $|A| \le |\mathcal{P}(A)|$.
+        Suppose $f : A \to \mathcal{P}(A)$ is any function, and let
+        $D := \{a \in A : a \notin f(a)\} \in \mathcal{P}(A)$. If $D = f(a_0)$
+        for some $a_0 \in A$, then $a_0 \in D \iff a_0 \notin f(a_0) = D$, a
+        contradiction. Thus no surjection $A \to \mathcal{P}(A)$ exists."
+Appendix:
+. called: "Cantor's Theorem"
+. description: "Are all infinite sets the same size? Cantor's Theorem answers
+                with a resounding no: for every set $A$, its power set
+                $\mathcal{P}(A)$ has strictly larger cardinality than $A$
+                itself, generating an unending hierarchy of ever-larger
+                infinities."
+. references:
+  . $enderton.1977:chapter{6}
+  . $halmos.1960:section{23}
+  . $jech.2003:chapter{3}
+Id: "ef42addd-d4ab-4abb-8805-c58d66aee81c"
+
+
+[\(finite)::set]
+Refines: A
+satisfies:
+. exists: n is \natural
+  suchThat: A \.equinumerous./ n
+Appendix:
+. adjective: "finite"
+. description: "Using the von Neumann natural numbers $\mathbb{N}$ constructed
+                in Chapter 3—where each $n \in \mathbb{N}$ is literally the
+                $n$-element set $\{0, 1, \dots, n - 1\}$—we can define
+                finiteness with complete precision: a set $A$ is *finite* if it
+                is equinumerous with some natural number $n \in \mathbb{N}$."
+. references:
+  . $enderton.1977:chapter{6}
+  . $rudin.1976:chapter{2}
+Id: "b3fb836a-4d2b-4407-96d3-1fb75a519ae2"
+
+
+[\(infinite)::set]
+Refines: A
+satisfies:
+. not: A is? \(finite)::set
+Appendix:
+. adjective: "infinite"
+. description: "A set that is not finite—that cannot be placed in bijection with
+                any natural number $n \in \mathbb{N}$—is called *infinite*."
+. references:
+  . $enderton.1977:chapter{6}
+  . $rudin.1976:chapter{2}
+Id: "c78c08e7-5ee2-4d21-b628-8ea43493fca8"
+
+
+[\(countably.infinite)::set]
+Refines: A
+satisfies: A \.equinumerous./ \naturals
+Appendix:
+. adjective: "countably infinite"
+. description: "The smallest infinite size is that of the natural numbers
+                themselves: a set $A$ is *countably infinite* when
+                $|A| = |\mathbb{N}|$, meaning its elements can be listed in an
+                infinite sequence $a_0, a_1, a_2, \dots$ without repetition."
+. references:
+  . $enderton.1977:chapter{6}
+  . $rudin.1976:chapter{2}
+Id: "e577d122-13c0-4b3f-84b8-e0dfeb463b38"
+
+
+[\(countable)::set]
+Refines: A
+satisfies:
+. anyOf:
+  . A is? \(finite)::set
+  . A is? \(countably.infinite)::set
+Appendix:
+. adjective: "countable"
+. description: "A set $A$ is *countable* if it is either finite or countably
+                infinite—equivalently, if $|A| \le |\mathbb{N}|$."
+. references:
+  . $enderton.1977:chapter{6}
+  . $rudin.1976:chapter{2}
+Id: "efd4a571-7f66-4ef0-934c-94721fb5d540"
+
+
+[\(uncountable)::set]
+Refines: A
+satisfies:
+. not: A is? \(countable)::set
+Appendix:
+. adjective: "uncountable"
+. description: "Any set that is not countable—for example
+                $\mathcal{P}(\mathbb{N})$ by {:\cantors.theorem:}—is called
+                *uncountable*."
+. references:
+  . $enderton.1977:chapter{6}
+  . $rudin.1976:chapter{2}
+Id: "4355f7c6-d36c-4390-bb1d-e2208592326f"
+
+
+[\countable.unions]
+Theorem:
+given:
+. I is \(countable)::set
+. F is \set.family:indexed.by{I}
+where:
+. forAll: i "in" I
+  then: \family.term:of{F}:at{i} is? \(countable)::set
+then:
+. allOf:
+  . \indexed.union:over{I}:of{F} is? \(countable)::set
+  . (\naturals \.cartesian.product./ \naturals) is? \(countably.infinite)::set
+Proof: "The map $(m, n) \mapsto 2^m (2n + 1) - 1$ (or Cantor's pairing bijection
+        $(m, n) \mapsto \frac{1}{2}(m + n)(m + n + 1) + n$) is a bijection from
+        $\mathbb{N} \times \mathbb{N}$ onto $\mathbb{N}$, proving that
+        $\mathbb{N} \times \mathbb{N}$ is countably infinite. For a countable
+        family $\{F(i)\}_{i \in I}$ of countable sets, choose an injection
+        $\alpha : I \hookrightarrow \mathbb{N}$ and, using the
+        {:\axiom.of.choice:} (specifically Countable Choice), for each $i \in I$
+        choose an injection $\beta_i : F(i) \hookrightarrow \mathbb{N}$. Sending
+        each $x \in \bigcup_{i \in I} F(i)$ to
+        $(\alpha(i_x), \beta_{i_x}(x)) \in \mathbb{N} \times \mathbb{N}$, where
+        $\alpha(i_x)$ is least among all $i \in I$ with $x \in F(i)$, defines an
+        injection into $\mathbb{N} \times \mathbb{N}$, showing
+        $\bigcup_{i \in I} F(i)$ is countable."
+Appendix:
+. called: "Countable Unions"
+. description: "Countability is remarkably resilient:
+                $\mathbb{N} \times \mathbb{N}$ is still countably infinite, and
+                (assuming the {:\axiom.of.choice:}, or Countable Choice) any
+                countable union of countable sets remains countable."
+. references:
+  . $enderton.1977:chapter{6}
+  . $rudin.1976:chapter{2}
+  . $jech.2003:chapter{3}
+Id: "d195ab4b-fa9b-4465-b464-923b52b0c47b"

@@ -2,103 +2,332 @@ Title: "Mean Value Theorems, Darboux's Theorem, and L'Hôpital's Rule"
 Id: "f39f016a-df8d-4978-a94d-ec515d33fe19"
 
 
-Text: "**Theorem 14.5 (Fermat's Interior Extremum Theorem).** *If
-       $f : [a, b] \to \mathbb{R}$ attains a local maximum or minimum at an
-       interior point $c \in (a, b)$ and $f'(c)$ exists, then $f'(c) = 0$.*
-
-       *Proof.* If $c$ is a local maximum, then $\frac{f(c+h) - f(c)}{h} \le 0$
-       for small $h > 0$ and $\ge 0$ for small $h < 0$; letting $h \to 0^\pm$
-       forces $0 \le f'(c) \le 0$. $\square$
-
-       *References:* [Rudin 1976, Ch. 5, Theorem 5.8]; [Apostol 1974, Ch. 5,
-       Theorem 5.9]."
-Id: "314f53dc-6b36-4c48-8f14-20d9d638f2f8"
-
-
-Text: "**Theorem 14.6 (Rolle's Theorem).** *If $f : [a, b] \to \mathbb{R}$ is
-       continuous on $[a, b]$, differentiable on $(a, b)$, and satisfies
-       $f(a) = f(b)$, then there exists $c \in (a, b)$ such that $f'(c) = 0$.*
-
-       *Proof.* By the Extreme Value Theorem (Theorem 13.10), $f$ attains both a
-       maximum $M$ and minimum $m$ on $[a, b]$. If $M = m$, $f$ is constant and
-       $f' \equiv 0$. Otherwise at least one of $M, m$ differs from
-       $f(a) = f(b)$, hence is attained at an interior point $c \in (a, b)$,
-       where $f'(c) = 0$ by Theorem 14.5. $\square$
-
-       *References:* [Apostol 1974, Ch. 5, Theorem 5.10]; [Rudin 1976, Ch. 5]."
-Id: "ad21df21-366a-43d6-a15a-e6d78a1ae369"
-
-
-Text: "**Theorem 14.7 (Cauchy's and Lagrange's Mean Value Theorems).** *Let
-       $f, g : [a, b] \to \mathbb{R}$ be continuous on $[a, b]$ and
-       differentiable on $(a, b)$.*
-
-       1. *(Cauchy's Generalized Mean Value Theorem)* *There exists
-          $c \in (a, b)$ such that*
-
-       $$
-       \bigl(f(b) - f(a)\bigr) g'(c) = \bigl(g(b) - g(a)\bigr) f'(c).
-       $$
-
-       2. *(Lagrange's Mean Value Theorem)* *Taking $g(x) = x$, there exists
-          $c \in (a, b)$ such that*
-
-       $$
-       f(b) - f(a) = f'(c)(b - a).
-       $$
-
-       *In particular, if $f' \equiv 0$ on $(a, b)$ then $f$ is constant, and if
-       $f' \ge 0$ (resp. $f' > 0$) on $(a, b)$ then $f$ is nondecreasing (resp.
-       strictly increasing).*
-
-       *Proof.* Apply Rolle's Theorem (Theorem 14.6) to
-       $h(x) := (f(b) - f(a))g(x) - (g(b) - g(a))f(x)$, which satisfies
-       $h(a) = f(b)g(a) - g(b)f(a) = h(b)$. $\square$
-
-       *References:* [Rudin 1976, Ch. 5, Theorems 5.9–5.11]; [Apostol 1974, Ch.
-       5, Theorems 5.11–5.12]."
-Id: "51774f7a-b0af-45fa-bc09-50cb89efd678"
+[\fermats.interior.extremum.theorem]
+Theorem:
+given:
+. a, b is \real
+. f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. c is \real
+where:
+. a \.real.lt./ b
+. c "in"? \real.open.interval:from{a}:to{b}
+. \real.differentiable.at:on{\real.closed.interval:from{a}:to{b}}:at{c}{f}
+. exists: delta is \(positive)::real
+  suchThat:
+  . anyOf:
+    . forAll: x is \real
+      where:
+      . x "in"? \real.closed.interval:from{a}:to{b}
+      . \real.abs{x \.real.-./ c} \.real.lt./ delta
+      then: f(x) \.real.le./ f(c)
+    . forAll: x is \real
+      where:
+      . x "in"? \real.closed.interval:from{a}:to{b}
+      . \real.abs{x \.real.-./ c} \.real.lt./ delta
+      then: f(c) \.real.le./ f(x)
+then: \real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{c}{f} = \real.zero
+Proof: "If $c$ is a local maximum, then $\frac{f(c+h) - f(c)}{h} \le 0$ for
+        small $h > 0$ and $\ge 0$ for small $h < 0$; letting $h \to 0^\pm$
+        forces $0 \le f'(c) \le 0$. The local minimum case follows identically
+        by reversing the inequalities."
+Appendix:
+. called: "Fermat's Interior Extremum Theorem"
+. description: "If $f : [a, b] \to \mathbb{R}$ attains a local maximum or
+                minimum at an interior point $c \in (a, b)$ where $f'(c)$
+                exists, then $f'(c) = 0$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "74c15bf9-785d-4d73-b64c-7a11c304f0d7"
 
 
-Text: "**Theorem 14.8 (Darboux's Theorem).** *If $f : [a, b] \to \mathbb{R}$ is
-       differentiable on $[a, b]$ and $\lambda$ lies strictly between $f'(a)$
-       and $f'(b)$, then there exists $c \in (a, b)$ such that
-       $f'(c) = \lambda$. (Thus derivatives satisfy the intermediate value
-       property even when not continuous.)*
+[\rolles.theorem]
+Theorem:
+given:
+. a, b is \real
+. f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+where:
+. a \.real.lt./ b
+. \real.continuous.on{\real.closed.interval:from{a}:to{b}}{f}
+. forAll: c is \real
+  where: c "in"? \real.open.interval:from{a}:to{b}
+  then: \real.differentiable.at:on{\real.closed.interval:from{a}:to{b}}:at{c}{f}
+. f(a) = f(b)
+then:
+. exists: c is \real
+  suchThat:
+  . allOf:
+    . c "in"? \real.open.interval:from{a}:to{b}
+    . \real.has.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{c}:val{\real.zero}{f}
+Proof: "By the {:\extreme.value.theorem:}, $f$ attains both a global maximum $M$
+        and minimum $m$ on $[a, b]$. If $M = m$, $f$ is constant and
+        $f' \equiv 0$. Otherwise at least one of $M, m$ differs from
+        $f(a) = f(b)$, hence is attained at an interior point $c \in (a, b)$,
+        where $f'(c) = 0$ by {:\fermats.interior.extremum.theorem:}."
+Appendix:
+. called: "Rolle's Theorem"
+. description: "If $f : [a, b] \to \mathbb{R}$ is continuous on $[a, b]$,
+                differentiable on $(a, b)$, and satisfies $f(a) = f(b)$, then
+                $f'(c) = 0$ for some $c \in (a, b)$."
+. references:
+  . $apostol.1974:chapter{5}
+  . $rudin.1976:chapter{5}
+Id: "0aab8c3f-f23e-44ce-92f6-7e6fb23bef9d"
 
-       *Proof.* Assuming without loss of generality $f'(a) < \lambda < f'(b)$,
-       set $g(x) := f(x) - \lambda x$. Then $g'(a) < 0$ and $g'(b) > 0$, so $g$
-       decreases immediately to the right of $a$ and increases immediately to
-       the left of $b$. Hence the global minimum of the continuous function $g$
-       on $[a, b]$ occurs at an interior point $c \in (a, b)$, where
-       $0 = g'(c) = f'(c) - \lambda$ by Theorem 14.5. $\square$
 
-       *References:* [Rudin 1976, Ch. 5, Theorem 5.12]; [Apostol 1974, Ch. 5,
-       Theorem 5.16]."
-Id: "4f2549c6-7f32-4929-9373-adacacd46d96"
+[\cauchy.and.lagrange.mvt]
+Theorem:
+given:
+. a, b is \real
+. f, g is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+where:
+. a \.real.lt./ b
+. \real.continuous.on{\real.closed.interval:from{a}:to{b}}{f}
+. \real.continuous.on{\real.closed.interval:from{a}:to{b}}{g}
+. forAll: x is \real
+  where: x "in"? \real.open.interval:from{a}:to{b}
+  then:
+  . allOf:
+    . \real.differentiable.at:on{\real.closed.interval:from{a}:to{b}}:at{x}{f}
+    . \real.differentiable.at:on{\real.closed.interval:from{a}:to{b}}:at{x}{g}
+then:
+. exists: c is \real
+  suchThat:
+  . allOf:
+    . c "in"? \real.open.interval:from{a}:to{b}
+    . ((f(b) \.real.-./ f(a)) \.real.*./ \real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{c}{g}) = ((g(b) \.real.-./ g(a)) \.real.*./ \real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{c}{f})
+. exists: c is \real
+  suchThat:
+  . allOf:
+    . c "in"? \real.open.interval:from{a}:to{b}
+    . (f(b) \.real.-./ f(a)) = (\real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{c}{f} \.real.*./ (b \.real.-./ a))
+. if:
+  . forAll: x is \real
+    where: x "in"? \real.open.interval:from{a}:to{b}
+    then: \real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{x}{f} = \real.zero
+  then:
+  . forAll: x, y is \real
+    where: x, y "in"? \real.closed.interval:from{a}:to{b}
+    then: f(x) = f(y)
+. if:
+  . forAll: x is \real
+    where: x "in"? \real.open.interval:from{a}:to{b}
+    then: \real.zero \.real.le./ \real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{x}{f}
+  then:
+  . forAll: x, y is \real
+    where:
+    . x, y "in"? \real.closed.interval:from{a}:to{b}
+    . x \.real.le./ y
+    then: f(x) \.real.le./ f(y)
+. if:
+  . forAll: x is \real
+    where: x "in"? \real.open.interval:from{a}:to{b}
+    then: \real.zero \.real.lt./ \real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{x}{f}
+  then:
+  . forAll: x, y is \real
+    where:
+    . x, y "in"? \real.closed.interval:from{a}:to{b}
+    . x \.real.lt./ y
+    then: f(x) \.real.lt./ f(y)
+Proof: "Apply {:\rolles.theorem:} to
+        $h(x) := (f(b) - f(a))g(x) - (g(b) - g(a))f(x)$, which satisfies
+        $h(a) = f(b)g(a) - g(b)f(a) = h(b)$, yielding Cauchy's Generalized Mean
+        Value Theorem. Setting $g(x) = x$ yields Lagrange's Mean Value Theorem
+        $f(b) - f(a) = f'(c)(b - a)$, which applied to arbitrary subintervals
+        $[x, y] \subseteq [a, b]$ directly deduces constancy ($f' \equiv 0$) and
+        monotonicity ($f' \ge 0$ or $f' > 0$)."
+Appendix:
+. called: "Cauchy's and Lagrange's Mean Value Theorems"
+. description: "If $f, g$ are continuous on $[a, b]$ and differentiable on
+                $(a, b)$, then $(f(b)-f(a))g'(c) = (g(b)-g(a))f'(c)$ for some
+                $c \in (a, b)$; in particular $f(b) - f(a) = f'(c)(b - a)$,
+                linking the sign of $f'$ directly to constancy and monotonicity
+                of $f$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "4fd0b527-36b2-452d-bc10-089054ab1fa2"
 
 
-Text: "**Theorem 14.9 (L'Hôpital's Rule).** *Let $f, g$ be differentiable on
-       $(a, b)$ ($-\infty \le a < b \le +\infty$) with $g'(x) \neq 0$ for all
-       $x \in (a, b)$, and suppose
-       $\lim_{x \to a^+} \frac{f'(x)}{g'(x)} = L \in \overline{\mathbb{R}}$. If
-       either:*
+[\darbouxs.theorem]
+Theorem:
+given:
+. a, b is \real
+. f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. lam is \real
+where:
+. a \.real.lt./ b
+. \real.differentiable.on{\real.closed.interval:from{a}:to{b}}{f}
+. anyOf:
+  . (\real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{a}{f} \.real.lt./ lam) \.and./ (lam \.real.lt./ \real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{b}{f})
+  . (\real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{b}{f} \.real.lt./ lam) \.and./ (lam \.real.lt./ \real.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{a}{f})
+then:
+. exists: c is \real
+  suchThat:
+  . allOf:
+    . c "in"? \real.open.interval:from{a}:to{b}
+    . \real.has.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{c}:val{lam}{f}
+Proof: "Assuming without loss of generality $f'(a) < \lambda < f'(b)$, set
+        $g(x) := f(x) - \lambda x$. Then $g'(a) < 0$ and $g'(b) > 0$, so $g$
+        decreases immediately to the right of $a$ and increases immediately to
+        the left of $b$. Hence the global minimum of the continuous function $g$
+        on $[a, b]$ ({:\extreme.value.theorem:}) occurs at an interior point
+        $c \in (a, b)$, where $0 = g'(c) = f'(c) - \lambda$ by
+        {:\fermats.interior.extremum.theorem:}."
+Appendix:
+. called: "Darboux's Theorem"
+. description: "If $f$ is differentiable on $[a, b]$, then $f'$ takes every
+                value strictly between $f'(a)$ and $f'(b)$ at some interior
+                point $c \in (a, b)$—derivatives satisfy the intermediate value
+                property even when discontinuous."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "9d26455e-ea33-41b2-a8b0-ca927a0d5a15"
 
-       - *(Case $0/0$)* $\lim_{x \to a^+} f(x) = 0$ *and*
-         $\lim_{x \to a^+} g(x) = 0$, *or*
-       - *(Case $\cdot / \infty$)* $\lim_{x \to a^+} |g(x)| = \infty$,
 
-       *then $\lim_{x \to a^+} \frac{f(x)}{g(x)} = L$. (Analogous statements
-       hold for $x \to b^-$ and $x \to \pm\infty$.)*
+[\ext.open.interval:from{a}:to{b}]
+Defines: I \:subset:/ \reals
+when:
+. a, b is? \\anything
+. a \.ext.lt./ b
+expresses:
+. forAll: x is \set
+  then:
+  . have: x "in"? I
+    iff:
+    . exists: xr is \real
+      suchThat:
+      . allOf:
+        . xr = x
+        . a \.ext.lt./ xr
+        . xr \.ext.lt./ b
+Enables:
+. capability: x_ "in" I :-> x_ is \real
+Appendix:
+. called: "extended open interval $(a?, b?)$"
+. written: "(a?, b?)"
+. description: "The open interval $(a, b) := \{x \in \mathbb{R} : a < x < b\}$
+                for extended real endpoints $-\infty \le a < b \le +\infty$."
+. references:
+  . $rudin.1976:chapter{5}
+Id: "2e63ab65-cee1-43b6-b3f1-f273fa771378"
 
-       *Proof outline.* For any $q > L$, choose $c \in (a, b)$ so
-       $f'(t)/g'(t) < q$ on $(a, c)$. For $a < x < y < c$, Cauchy's Mean Value
-       Theorem (Theorem 14.7(1)) yields $t \in (x, y)$ with
-       $\frac{f(x) - f(y)}{g(x) - g(y)} = \frac{f'(t)}{g'(t)} < q$. In Case
-       $0/0$, let $x \to a^+$ (or $y \to a^+$) directly; in Case $\cdot/\infty$,
-       divide numerator and denominator by $g(x)$ and let $x \to a^+$ with $y$
-       fixed to obtain $\limsup_{x \to a^+} f(x)/g(x) \le q$. Applying the
-       symmetric bound for $p < L$ gives $\lim f/g = L$. $\square$
 
-       *References:* [Rudin 1976, Ch. 5, Theorem 5.13]; [Apostol 1974, Ch. 5]."
-Id: "aec9c46f-5a68-45e5-8363-af5a63220f43"
+[\real.right.limit.ext:of{f}:on{a, b}:to{L}]
+States:
+when:
+. a, b is? \\anything
+. a \.ext.lt./ b
+. f is? \function:on{\ext.open.interval:from{a}:to{b}}:to{\reals}
+. L is? \\anything
+that:
+. forAll: Lr is \real
+  where: Lr = L
+  then:
+  . forAll: eps is \(positive)::real
+    then:
+    . exists: c "in" \ext.open.interval:from{a}:to{b}
+      suchThat:
+      . forAll: x "in" \ext.open.interval:from{a}:to{b}
+        where: x \.real.lt./ c
+        then: \real.abs{f(x) \.real.-./ Lr} \.real.lt./ eps
+. if: L = \ext.pos.inf
+  then:
+  . forAll: M is \real
+    then:
+    . exists: c "in" \ext.open.interval:from{a}:to{b}
+      suchThat:
+      . forAll: x "in" \ext.open.interval:from{a}:to{b}
+        where: x \.real.lt./ c
+        then: M \.real.lt./ f(x)
+. if: L = \ext.neg.inf
+  then:
+  . forAll: M is \real
+    then:
+    . exists: c "in" \ext.open.interval:from{a}:to{b}
+      suchThat:
+      . forAll: x "in" \ext.open.interval:from{a}:to{b}
+        where: x \.real.lt./ c
+        then: f(x) \.real.lt./ M
+Appendix:
+. called: "right-hand limit $\lim_{x \to a?^+} f?(x) = L?$"
+. written: "\lim_{x \to {a?}^+} f?(x) = L?"
+. description: "Right-hand limit (finite or $\pm\infty$) of a function
+                $f : (a, b) \to \mathbb{R}$ as $x \to a^+$, allowing
+                $a = -\infty$ and $b = +\infty$."
+. references:
+  . $rudin.1976:chapter{5}
+Id: "3e8f470d-9004-40fc-a276-154195688d68"
+
+
+[\lhopitals.rule]
+Theorem:
+given:
+. a, b "in" \extended.reals
+. f, g is \function:on{\ext.open.interval:from{a}:to{b}}:to{\reals}
+. L "in" \extended.reals
+. qderiv is \function:on{\ext.open.interval:from{a}:to{b}}:to{\reals}
+where:
+. a \.ext.lt./ b
+. exists: I \:subset:/ \reals
+  suchThat:
+  . allOf:
+    . I = \ext.open.interval:from{a}:to{b}
+    . \real.interval{I}
+    . \real.differentiable.on{I}{f}
+    . \real.differentiable.on{I}{g}
+    . forAll: x "in" \ext.open.interval:from{a}:to{b}
+      then:
+      . exists: dgx is \(nonzero)::real
+        suchThat:
+        . allOf:
+          . dgx = \real.deriv.at:on{I}:at{x}{g}
+          . qderiv(x) = (\real.deriv.at:on{I}:at{x}{f} \.real.div./ dgx)
+. \real.right.limit.ext:of{qderiv}:on{a, b}:to{L}
+. anyOf:
+  . allOf:
+    . \real.right.limit.ext:of{f}:on{a, b}:to{\real.zero}
+    . \real.right.limit.ext:of{g}:on{a, b}:to{\real.zero}
+  . exists: absg is \function:on{\ext.open.interval:from{a}:to{b}}:to{\reals}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \ext.open.interval:from{a}:to{b}
+        then: absg(x) = \real.abs{g(x)}
+      . \real.right.limit.ext:of{absg}:on{a, b}:to{\ext.pos.inf}
+then:
+. exists:
+  . c "in" \ext.open.interval:from{a}:to{b}
+  . quot is \function:on{\ext.open.interval:from{a}:to{c}}:to{\reals}
+  suchThat:
+  . allOf:
+    . forAll: x "in" \ext.open.interval:from{a}:to{c}
+      then:
+      . exists: gx is \(nonzero)::real
+        suchThat:
+        . allOf:
+          . gx = g(x)
+          . quot(x) = (f(x) \.real.div./ gx)
+    . \real.right.limit.ext:of{quot}:on{a, c}:to{L}
+Proof: "For any $q > L$, choose $c \in (a, b)$ so $f'(t)/g'(t) < q$ on $(a, c)$.
+        For $a < x < y < c$, Cauchy's Mean Value Theorem
+        ({:\cauchy.and.lagrange.mvt:}) yields $t \in (x, y)$ with
+        $\frac{f(x) - f(y)}{g(x) - g(y)} = \frac{f'(t)}{g'(t)} < q$ (with
+        $g(x) \neq g(y)$ since $g' \neq 0$). In Case $0/0$, let $x \to a^+$
+        directly to get $f(y)/g(y) \le q$; in Case $\cdot/\infty$, divide
+        numerator and denominator by $g(x)$ and let $x \to a^+$ with $y$ fixed
+        to obtain $\limsup_{x \to a^+} f(x)/g(x) \le q$. Applying the symmetric
+        bound for $p < L$ gives $\lim_{x \to a^+} f(x)/g(x) = L$. Analogous
+        statements hold for $x \to b^-$ and $x \to \pm\infty$ by reflection
+        $x \mapsto -x$."
+Appendix:
+. called: "L'Hôpital's Rule"
+. description: "If $f, g$ are differentiable on $(a, b)$
+                ($-\infty \le a < b \le +\infty$) with $g' \neq 0$ and
+                $\lim_{x \to a^+} f'(x)/g'(x) = L \in \overline{\mathbb{R}}$,
+                and either $f, g \to 0$ or $|g| \to +\infty$ as $x \to a^+$,
+                then $\lim_{x \to a^+} f(x)/g(x) = L$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "09bbbdcb-3f65-4038-ad27-8b192517eb2b"

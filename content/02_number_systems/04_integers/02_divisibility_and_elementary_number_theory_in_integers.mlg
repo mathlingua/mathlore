@@ -2,93 +2,257 @@ Title: "Divisibility and Elementary Number Theory in $\mathbb{Z}$"
 Id: "95f54404-73b5-4861-9ab7-f05fbd416c9a"
 
 
-Text: "**Theorem 4.5 (Division Algorithm).** *For all $a, b \in \mathbb{Z}$ with
-       $b > 0$, there exist unique integers $q, r \in \mathbb{Z}$ such that*
-
-       $$
-       a = bq + r \qquad \text{and} \qquad 0 \le r < b.
-       $$
-
-       *Proof.* Consider $S := \{a - bq : q \in \mathbb{Z}\} \cap \mathbb{N}$.
-       Choosing $q = -|a|$ gives $a - bq = a + b|a| \ge a + |a| \ge 0$, so
-       $S \neq \emptyset$. By the Well-Ordering Principle (Theorem 3.10), $S$
-       has a least element $r = a - bq \ge 0$. If $r \ge b$, then
-       $r - b = a - b(q + 1) \in S$ contradicts minimality of $r$; hence
-       $0 \le r < b$. For uniqueness, if $bq + r = bq' + r'$ with
-       $0 \le r, r' < b$, then $b|q - q'| = |r' - r| < b$, forcing
-       $|q - q'| = 0$ and thus $q = q'$ and $r = r'$. $\square$
-
-       *References:* [Dummit–Foote 2004, §0.2]; [Hardy–Wright 2008, Ch. 1];
-       [Lang 2002, Ch. II, §1]."
-Id: "7756648b-afc3-42fc-94ce-cf1b060b091f"
-
-
-Text: "**Definition 4.6 (Divisibility, Greatest Common Divisor, and Primes).**
-       *Let $a, b \in \mathbb{Z}$.*
-
-       1. *$a$ **divides** $b$, written $a \mid b$, if
-          $\exists k \in \mathbb{Z}\,(b = ak)$.*
-       2. *If $a, b$ are not both $0$, their **greatest common divisor**
-          $\gcd(a, b) \in \mathbb{N}_{>0}$ is the unique positive integer $d$
-          such that $d \mid a$, $d \mid b$, and
-          $\forall c \in \mathbb{Z}\,((c \mid a \land c \mid b) \implies c \mid d)$.
-          We say $a$ and $b$ are **coprime** (or **relatively prime**) if
-          $\gcd(a, b) = 1$.*
-       3. *An integer $p > 1$ is **prime** if its only positive divisors are $1$
-          and $p$.*
-
-       *References:* [Dummit–Foote 2004, §0.2]; [Hardy–Wright 2008, Ch. 1–2]."
-Id: "0b8e9ea6-3002-48c9-b8f1-2cdabc9d151c"
+[\division.algorithm]
+Theorem:
+given:
+. a is \integer
+. b is \(positive)::integer
+then:
+. existsUnique: q is \integer
+  suchThat:
+  . existsUnique: r is \integer
+    suchThat:
+    . allOf:
+      . a = ((b \.int.*./ q) \.int.+./ r)
+      . \int.zero \.int.le./ r
+      . r \.int.lt./ b
+Proof: "Consider $S := \{a - bq : q \in \mathbb{Z}\} \cap \mathbb{N}$. Choosing
+        $q = -|a|$ gives $a - bq = a + b|a| \ge a + |a| \ge 0$, so
+        $S \neq \emptyset$. By the {:\well.ordering.of.naturals:}, $S$ has a
+        least element $r = a - bq \ge 0$. If $r \ge b$, then
+        $r - b = a - b(q + 1) \in S$ contradicts minimality of $r$; hence
+        $0 \le r < b$. For uniqueness, if $bq + r = bq' + r'$ with
+        $0 \le r, r' < b$, then $b|q - q'| = |r' - r| < b$, forcing
+        $|q - q'| = 0$ and thus $q = q'$ and $r = r'$."
+Appendix:
+. called: "Division Algorithm"
+. description: "Although integers cannot generally be divided evenly, every
+                integer $a$ can be divided by any positive integer $b$ with a
+                unique quotient $q$ and remainder $r$ satisfying $0 \le r < b$.
+                This Division Algorithm is the engine behind all of elementary
+                number theory."
+. references:
+  . $dummit.foote.2004:section{0.2}
+  . $hardy.wright.2008:chapter{1}
+  . $lang.2002:chapter{II}:section{1}
+Id: "30d6625a-c521-4a98-975c-e6e55d9b0d48"
 
 
-Text: "**Theorem 4.7 (Bézout's Identity).** *For any $a, b \in \mathbb{Z}$ not
-       both zero, $d := \gcd(a, b)$ exists and equals the least positive integer
-       of the form $ax + by$ ($x, y \in \mathbb{Z}$). In particular, there exist
-       $x, y \in \mathbb{Z}$ such that*
-
-       $$
-       ax + by = \gcd(a, b).
-       $$
-
-       *Proof.* The set
-       $I^+ := \{ax + by : x, y \in \mathbb{Z}\} \cap \mathbb{N}_{>0}$ is
-       nonempty (it contains $|a|$ or $|b|$), so it has a least element
-       $d = ax_0 + by_0 > 0$. By the Division Algorithm, write $a = dq + r$ with
-       $0 \le r < d$. Then $r = a(1 - qx_0) + b(-qy_0)$; minimality of $d$
-       forces $r = 0$, so $d \mid a$, and symmetrically $d \mid b$. If
-       $c \mid a$ and $c \mid b$, then $c \mid (ax_0 + by_0) = d$. Thus
-       $d = \gcd(a, b)$. $\square$
-
-       *References:* [Dummit–Foote 2004, §0.2]; [Hardy–Wright 2008, Ch. 2]."
-Id: "bc355805-94f4-421c-a510-3a937489e887"
+[a \.divides./ b]
+States:
+when: a, b is? \integer
+that:
+. exists: k is \integer
+  suchThat: b = (a \.int.*./ k)
+Appendix:
+. called: "$a?$ divides $b?$"
+. written: "a? \mid b?"
+. description: "We say that an integer $a$ *divides* an integer $b$, written
+                $a \mid b$, when the division leaves remainder zero—that is,
+                when $b = ak$ for some $k \in \mathbb{Z}$."
+. references:
+  . $dummit.foote.2004:section{0.2}
+  . $hardy.wright.2008:chapter{1}
+Id: "60e6a121-34fe-4d7c-a02a-f00e2b337450"
 
 
-Text: "**Lemma 4.8 (Euclid's Lemma).** *If $p \in \mathbb{Z}$ is prime and
-       $p \mid ab$, then $p \mid a$ or $p \mid b$.*
+[\gcd{a, b}]
+Defines: d is \(positive)::integer
+when:
+. a, b is? \integer
+. (a != \int.zero) \.or./ (b != \int.zero)
+expresses:
+. allOf:
+  . d \.divides./ a
+  . d \.divides./ b
+  . forAll: c is \integer
+    where:
+    . c \.divides./ a
+    . c \.divides./ b
+    then: c \.divides./ d
+Appendix:
+. called: "greatest common divisor of $a?$ and $b?$"
+. written: "\gcd(a?, b?)"
+. description: "Whenever two integers $a, b \in \mathbb{Z}$ are not both zero,
+                their *greatest common divisor* $\gcd(a, b)$ is the unique
+                positive integer $d$ dividing both $a$ and $b$ that is divisible
+                by every other common divisor $c$ of $a$ and $b$."
+. references:
+  . $dummit.foote.2004:section{0.2}
+  . $hardy.wright.2008:chapter{1}
+  . $hardy.wright.2008:chapter{2}
+Id: "df0f882c-b600-4a1e-ab15-b47cbd79dd73"
 
-       *Proof.* If $p \nmid a$, then $\gcd(p, a) = 1$, so by Bézout's Identity
-       $px + ay = 1$ for some $x, y \in \mathbb{Z}$. Multiplying by $b$ gives
-       $p(bx) + (ab)y = b$; since $p$ divides both summands on the left,
-       $p \mid b$. $\square$
 
-       *References:* [Dummit–Foote 2004, §0.2]; [Hardy–Wright 2008, Ch. 1]."
-Id: "591a8a6b-54a5-4023-a8f3-42eea3bad175"
+[a \.coprime.to./ b]
+States:
+when:
+. a, b is? \integer
+. (a != \int.zero) \.or./ (b != \int.zero)
+that: \gcd{a, b} = \int.one
+Appendix:
+. called: "$a?$ and $b?$ are coprime"
+. written: "\gcd(a?, b?) = 1"
+. description: "Two integers $a$ and $b$ (not both zero) are called *coprime*
+                (or *relatively prime*) when they share no positive common
+                divisor larger than $1$, i.e., $\gcd(a, b) = 1$."
+. references:
+  . $dummit.foote.2004:section{0.2}
+  . $hardy.wright.2008:chapter{1}
+Id: "2d280ae0-02a9-4399-93f7-43814973304f"
 
 
-Text: "**Theorem 4.9 (Fundamental Theorem of Arithmetic).** *Every integer
-       $n \ge 2$ can be expressed as a finite product of primes
-       $n = p_1 p_2 \cdots p_k$, and this factorization is unique up to
-       permutation of the factors.*
+[\(prime)::integer]
+Refines: p
+satisfies:
+. \int.one \.int.lt./ p
+. forAll: d is \(positive)::integer
+  where: d \.divides./ p
+  then: (d = \int.one) \.or./ (d = p)
+Appendix:
+. adjective: "prime"
+. description: "The multiplicative building blocks of the integers are the
+                *primes*: an integer $p > 1$ is prime if its only positive
+                divisors are $1$ and $p$ itself."
+. references:
+  . $dummit.foote.2004:section{0.2}
+  . $hardy.wright.2008:chapter{1}
+  . $hardy.wright.2008:chapter{2}
+Id: "d73e81e0-635e-44df-9736-1da074d153ef"
 
-       *Proof.* Existence follows by Strong Induction (Theorem 3.10): if $n$ is
-       prime we are done; otherwise $n = ab$ with $2 \le a, b < n$, and both
-       $a, b$ factor into primes by hypothesis. Uniqueness also follows by
-       Strong Induction: if $p_1 \cdots p_k = q_1 \cdots q_\ell$, then
-       $p_1 \mid q_1 \cdots q_\ell$, so by repeated application of Euclid's
-       Lemma (Lemma 4.8), $p_1 \mid q_j$ for some $j$, forcing $p_1 = q_j$ since
-       $q_j$ is prime. Cancelling $p_1$ reduces the problem to $n / p_1 < n$.
-       $\square$
 
-       *References:* [Dummit–Foote 2004, §0.2]; [Hardy–Wright 2008, Ch. 1,
-       Theorem 2]."
-Id: "c0d5dba4-7de9-4691-9b82-f0b834b0f417"
+[\bezouts.identity]
+Theorem:
+given: a, b is \integer
+where: (a != \int.zero) \.or./ (b != \int.zero)
+then:
+. allOf:
+  . exists: x, y is \integer
+    suchThat: ((a \.int.*./ x) \.int.+./ (b \.int.*./ y)) = \gcd{a, b}
+  . forAll: x, y is \integer
+    where: \int.zero \.int.lt./ ((a \.int.*./ x) \.int.+./ (b \.int.*./ y))
+    then: \gcd{a, b} \.int.le./ ((a \.int.*./ x) \.int.+./ (b \.int.*./ y))
+Proof: "The set $I^+ := \{ax + by : x, y \in \mathbb{Z}\} \cap \mathbb{N}_{>0}$
+        is nonempty (it contains $|a|$ or $|b|$), so by the
+        {:\well.ordering.of.naturals:} it has a least element
+        $d = ax_0 + by_0 > 0$. By the {:\division.algorithm:}, write
+        $a = dq + r$ with $0 \le r < d$. Then $r = a(1 - qx_0) + b(-qy_0)$;
+        minimality of $d$ forces $r = 0$, so $d \mid a$, and symmetrically
+        $d \mid b$. If $c \mid a$ and $c \mid b$, then
+        $c \mid (ax_0 + by_0) = d$. Thus $d = \gcd(a, b)$, proving both
+        existence of $\gcd(a, b)$ and its characterization as the least positive
+        integer linear combination of $a$ and $b$."
+Appendix:
+. called: "Bézout's Identity"
+. description: "Combining the {:\division.algorithm:} with the
+                {:\well.ordering.of.naturals:} proves not only that $\gcd(a, b)$
+                always exists for $a, b$ not both zero, but also that it equals
+                the least positive integer of the form $ax + by$
+                ($x, y \in \mathbb{Z}$)."
+. references:
+  . $dummit.foote.2004:section{0.2}
+  . $hardy.wright.2008:chapter{2}
+Id: "a230dfc4-3a98-41ce-9580-2e6d0696c190"
+
+
+[\euclids.lemma]
+Theorem:
+given:
+. p is \(prime)::integer
+. a, b is \integer
+where: p \.divides./ (a \.int.*./ b)
+then: (p \.divides./ a) \.or./ (p \.divides./ b)
+Proof: "If $p \nmid a$, then since the only positive divisors of $p$ are $1$ and
+        $p$, we have $\gcd(p, a) = 1$. By {:\bezouts.identity:}, there exist
+        $x, y \in \mathbb{Z}$ with $px + ay = 1$. Multiplying both sides by $b$
+        gives $p(bx) + (ab)y = b$; since $p$ divides both terms on the left-hand
+        side, $p \mid b$."
+Appendix:
+. called: "Euclid's Lemma"
+. description: "A key consequence of {:\bezouts.identity:} is Euclid's Lemma:
+                whenever a prime $p$ divides a product $ab$ of two integers, $p$
+                must divide at least one of the factors $a$ or $b$."
+. references:
+  . $dummit.foote.2004:section{0.2}
+  . $hardy.wright.2008:chapter{1}
+Id: "dad9ae0e-6ceb-434e-babf-25a2bc65efe2"
+
+
+[\int.fin.product:length{k}:of{f}]
+Defines: P is \integer
+when:
+. k is? \natural
+. f is? \function:on{k}:to{\integers}
+expresses:
+. existsUnique: g is \function:on{\naturals}:to{\integers}
+  suchThat:
+  . allOf:
+    . g(\nat.zero) = \int.one
+    . forAll: j is \natural
+      where: j \.nat.lt./ k
+      then: g(\nat.succ{j}) = (g(j) \.int.*./ f(j))
+    . P = g(k)
+Appendix:
+. called: "product of $f?$ over $k?$"
+. written: "\displaystyle \prod_{j=0}^{k?-1} f?(j)"
+. description: "To state the Fundamental Theorem of Arithmetic formally for
+                arbitrary finite factorizations, we define the finite product
+                $\prod_{j=0}^{k-1} f(j)$ of a $k$-tuple of integers
+                $f : k \to \mathbb{Z}$ recursively using the
+                {:\recursion.theorem.on.naturals:}."
+. references:
+  . $dummit.foote.2004:section{0.2}
+  . $hardy.wright.2008:chapter{1}
+Id: "6aa33e16-954c-4986-99be-e43334f72677"
+
+
+[\fundamental.theorem.of.arithmetic]
+Theorem:
+given: n is \integer
+where: \nat.to.int{\nat.two} \.int.le./ n
+then:
+. allOf:
+  . exists: k is \(positive)::natural
+    suchThat:
+    . exists: p is \function:on{k}:to{\integers}
+      suchThat:
+      . allOf:
+        . forAll: j "in" k
+          then: p(j) is? \(prime)::integer
+        . n = \int.fin.product:length{k}:of{p}
+  . forAll:
+    . k, l is \(positive)::natural
+    . p is \function:on{k}:to{\integers}
+    . q is \function:on{l}:to{\integers}
+    where:
+    . forAll: j "in" k
+      then: p(j) is? \(prime)::integer
+    . forAll: j "in" l
+      then: q(j) is? \(prime)::integer
+    . \int.fin.product:length{k}:of{p} = \int.fin.product:length{l}:of{q}
+    then:
+    . allOf:
+      . k = l
+      . exists: pi is \(bijective)::function:on{k}:to{l}
+        suchThat:
+        . forAll: j "in" k
+          then: p(j) = q(pi(j))
+Proof: "Existence follows by Strong Induction ({:\well.ordering.of.naturals:}):
+        if $n$ is prime we are done; otherwise $n = ab$ with $2 \le a, b < n$,
+        and both $a$ and $b$ factor into primes by hypothesis. Uniqueness also
+        follows by Strong Induction: if
+        $p_0 \cdots p_{k-1} = q_0 \cdots q_{\ell-1}$, then
+        $p_0 \mid q_0 \cdots q_{\ell-1}$, so by repeated application of
+        {:\euclids.lemma:}, $p_0 \mid q_j$ for some $j$, forcing $p_0 = q_j$
+        since $q_j$ is prime. Cancelling $p_0$ reduces the problem to
+        $n / p_0 < n$."
+Appendix:
+. called: "Fundamental Theorem of Arithmetic"
+. description: "Combining Strong Induction with {:\euclids.lemma:} yields the
+                centerpiece of elementary number theory: every integer $n \ge 2$
+                factors into a finite product of primes, and this factorization
+                is unique up to reordering the factors."
+. references:
+  . $dummit.foote.2004:section{0.2}
+  . $hardy.wright.2008:chapter{1}
+Id: "a4ccb3f7-acb4-4588-ac6a-6690b138d5b4"

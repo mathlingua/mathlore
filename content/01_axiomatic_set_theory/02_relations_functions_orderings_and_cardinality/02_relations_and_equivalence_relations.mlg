@@ -2,60 +2,269 @@ Title: "Relations and Equivalence Relations"
 Id: "35560320-994d-4e99-8483-9f1bcd6248e1"
 
 
-Text: "**Definition 2.4 (Binary Relation).** *A **binary relation** from $A$ to
-       $B$ is a subset $R \subseteq A \times B$. When $A = B$, $R$ is a binary
-       relation on $A$. We write $a \mathrel{R} b$ for $(a, b) \in R$. The
-       **domain** of $R$ is
-       $\operatorname{dom}(R) := \{a \in A : \exists b \in B\,(a \mathrel{R} b)\}$,
-       the **range** is
-       $\operatorname{ran}(R) := \{b \in B : \exists a \in A\,(a \mathrel{R} b)\}$,
-       and the **inverse relation** is
-       $R^{-1} := \{(b, a) \in B \times A : (a, b) \in R\}$.*
-
-       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §7]."
-Id: "b8b43da3-6d25-4ece-b385-01c486425901"
-
-
-Text: "**Definition 2.5 (Equivalence Relation, Equivalence Class, and Quotient
-       Set).** *A binary relation $\sim$ on a set $A$ is an **equivalence
-       relation** if for all $a, b, c \in A$:*
-
-       1. *(Reflexivity)* $a \sim a$;
-       2. *(Symmetry)* $a \sim b \implies b \sim a$;
-       3. *(Transitivity)* $(a \sim b \land b \sim c) \implies a \sim c$.
-
-       *For $a \in A$, the **equivalence class** of $a$ is
-       $[a]_\sim := \{x \in A : x \sim a\} \in \mathcal{P}(A)$. The **quotient
-       set** is
-       $A / {\sim} := \{[a]_\sim : a \in A\} \subseteq \mathcal{P}(A)$.*
-
-       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §7]; [Dummit–Foote
-       2004, §0.1]."
-Id: "562fb667-d2b1-4fc2-aac2-a7e0ada4669e"
+[\binary.relation:from{A}:to{B}]
+Declares: R
+when: A, B is? \set
+extends: R \:subset:/ (A \.cartesian.product./ B)
+Appendix:
+. called: "binary relation from $A?$ to $B?$"
+. description: "Now that we have the Cartesian product $A \times B$ of any two
+                sets, we can formalize relationships between elements of $A$ and
+                elements of $B$ purely as sets. A *binary relation* from $A$ to
+                $B$ is simply a subset $R \subseteq A \times B$, capturing the
+                collection of all ordered pairs $(a, b)$ for which the
+                relationship holds."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+Id: "2aad83d3-cde2-4233-8664-3485051860d5"
 
 
-Text: "**Definition 2.6 (Partition).** *A **partition** of a set $A$ is a set
-       $\Pi \subseteq \mathcal{P}(A)$ of nonempty, pairwise disjoint subsets of
-       $A$ such that $\bigcup \Pi = A$.*
+[\binary.relation:on{A}]
+Declares: R is \binary.relation:from{A}:to{A}
+when: A is? \set
+Appendix:
+. called: "binary relation on $A?$"
+. description: "When the source and target sets coincide ($A = B$), we call a
+                subset $R \subseteq A \times A$ a *binary relation on $A$*."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+Id: "982fbbf5-3d18-449e-a92d-ee1743da2515"
 
-       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §7]."
-Id: "c6e1a364-acf2-4489-acf2-241dbf10fbd8"
+
+[a \.related.by{R}./ b]
+States:
+using: A, B is \set
+when:
+. R is? \binary.relation:from{A}:to{B}
+. a, b is? \\anything
+that: (a, b) "in"? R
+Appendix:
+. called: "$a?$ is related to $b?$ by $R?$"
+. written: "a? \mathrel{R?} b?"
+. description: "Rather than writing $(a, b) \in R$ every time two elements stand
+                in a binary relation $R$, it is customary to place the relation
+                symbol between the elements and write $a \mathrel{R} b$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+Id: "fb05cc71-72e3-403c-ba99-ac07b5fc12fc"
 
 
-Text: "**Theorem 2.7 (Fundamental Theorem of Equivalence Relations).** *Let $A$
-       be a set. The assignment $\sim \;\mapsto\; A/{\sim}$ establishes a
-       bijection between the set of all equivalence relations on $A$ and the set
-       of all partitions of $A$. Its inverse sends a partition $\Pi$ to the
-       relation $a \sim_\Pi b \iff \exists P \in \Pi\,(a \in P \land b \in P)$.*
+[\relation.domain:of{R}]
+Defines: D := \set@{a_ : a_ "in" A | \\exists{b "in" B}:suchThat{a_ \.related.by{R}./ b}}
+using: A, B is \set
+when: R is? \binary.relation:from{A}:to{B}
+Appendix:
+. called: "domain of $R?$"
+. written: "\operatorname{dom}(R?)"
+. description: "Associated with any binary relation $R$ from $A$ to $B$ are two
+                natural subsets of $A$ and $B$ and a reversed relation. First,
+                the *domain* of $R$, written $\operatorname{dom}(R)$, collects
+                all elements $a \in A$ that are related by $R$ to at least one
+                element of $B$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+Id: "86af7c17-e4a4-4b6c-b449-3cd4f00476f7"
 
-       *Proof.* Reflexivity ensures $a \in [a]_\sim$, so classes are nonempty
-       and cover $A$. If $z \in [a]_\sim \cap [b]_\sim$, symmetry and
-       transitivity yield $a \sim b$ and hence $[a]_\sim = [b]_\sim$; thus
-       $A/{\sim}$ is a partition. Conversely, for any partition $\Pi$,
-       $\sim_\Pi$ is readily seen to be an equivalence relation whose classes
-       are precisely the blocks of $\Pi$, and the two assignments are mutual
-       inverses. $\square$
 
-       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §7]; [Dummit–Foote
-       2004, §0.1, Proposition 2]."
-Id: "09f33e63-1ac4-40b8-9e3d-2a77e6027fa1"
+[\relation.range:of{R}]
+Defines: Rg := \set@{b_ : b_ "in" B | \\exists{a "in" A}:suchThat{a \.related.by{R}./ b_}}
+using: A, B is \set
+when: R is? \binary.relation:from{A}:to{B}
+Appendix:
+. called: "range of $R?$"
+. written: "\operatorname{ran}(R?)"
+. description: "Symmetrically, the *range* of $R$, written
+                $\operatorname{ran}(R)$, collects all elements $b \in B$ to
+                which at least one element of $A$ is related by $R$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+Id: "e6e6695a-8b80-4a02-9886-40fcd06a795c"
+
+
+[\relation.inverse:of{R}]
+Defines: Inv is \binary.relation:from{B}:to{A}
+using: A, B is \set
+when: R is? \binary.relation:from{A}:to{B}
+expresses:
+. forAll:
+  . b "in" B
+  . a "in" A
+  then:
+  . have: b \.related.by{Inv}./ a
+    iff: a \.related.by{R}./ b
+Appendix:
+. called: "inverse relation of $R?$"
+. written: "R?^{-1}"
+. description: "Finally, reversing every ordered pair in $R$ yields the *inverse
+                relation* $R^{-1} \subseteq B \times A$, in which $b$ is related
+                to $a$ precisely when $a$ was related to $b$ in $R$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+Id: "b200d11f-1ae2-486b-8127-9627a83863a7"
+
+
+[\equivalence.relation:on{A}]
+Declares: R is \binary.relation:on{A}
+when: A is? \set
+satisfies:
+. [refl]
+  forAll: a "in" A
+  then: a \.related.by{R}./ a
+. [sym]
+  forAll: a, b "in" A
+  where: a \.related.by{R}./ b
+  then: b \.related.by{R}./ a
+. [trans]
+  forAll: a, b, c "in" A
+  where:
+  . a \.related.by{R}./ b
+  . b \.related.by{R}./ c
+  then: a \.related.by{R}./ c
+Appendix:
+. called: "equivalence relation on $A?$"
+. description: "Among all binary relations on a set $A$, one of the most
+                important classes generalizes the behavior of equality itself. A
+                binary relation $\sim$ on $A$ is an *equivalence relation* when
+                it is reflexive ($a \sim a$), symmetric
+                ($a \sim b \implies b \sim a$), and transitive
+                ($a \sim b \land b \sim c \implies a \sim c$) for all
+                $a, b, c \in A$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+  . $dummit.foote.2004:section{0.1}
+Id: "e6753f03-33ec-4519-ba79-c9eae3ce751d"
+
+
+[\equivalence.class:of{a}:mod{R}]
+Defines: C := \set@{x_ : x_ "in" A | x_ \.related.by{R}./ a}
+using: A is \set
+when:
+. R is? \equivalence.relation:on{A}
+. a "in"? A
+Appendix:
+. called: "equivalence class of $a?$ modulo $R?$"
+. written: "[a?]_{R?}"
+. description: "An equivalence relation on $A$ naturally groups together all
+                elements that are equivalent to one another. For each $a \in A$,
+                the *equivalence class* $[a]_R \in \mathcal{P}(A)$ gathers all
+                elements $x \in A$ satisfying $x \mathrel{R} a$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+  . $dummit.foote.2004:section{0.1}
+Id: "a0a895c2-d197-4ef2-bc9d-087e6764bb24"
+
+
+[\quotient.set:of{A}:by{R}]
+Defines: Q := \set.of.sets@{C_ : C_ "in" \powerset:of{A} | \\exists{a "in" A}:suchThat{C_ = \equivalence.class:of{a}:mod{R}}}
+when:
+. A is? \set
+. R is? \equivalence.relation:on{A}
+Appendix:
+. called: "quotient set of $A?$ by $R?$"
+. written: "A? / R?"
+. description: "Collecting all distinct equivalence classes of $R$ into a single
+                subset of $\mathcal{P}(A)$ produces the *quotient set* $A / R$.
+                Quotienting allows us to identify equivalent objects into single
+                new entities—the very mechanism we will soon use to construct
+                the integers and rational numbers."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+  . $dummit.foote.2004:section{0.1}
+Id: "71fb8d2b-e43f-4efa-8d46-42a9ac9ab2eb"
+
+
+[\partition:of{A}]
+Declares: Pi is \set.of.sets
+when: A is? \set
+satisfies:
+. Pi \:subset?:/ \powerset:of{A}
+. forAll: P "in" Pi
+  then: P is? \(nonempty)::set
+. forAll: P, Q "in" Pi
+  where: P != Q
+  then: P \.disjoint.from./ Q
+. forAll: a "in" A
+  then:
+  . exists: P "in" Pi
+    suchThat: a "in"? P
+Appendix:
+. called: "partition of $A?$"
+. description: "Viewed geometrically, an equivalence relation slices $A$ into
+                non-overlapping pieces that cover all of $A$. Formalizing this
+                decomposition directly, a *partition* of $A$ is a family
+                $\Pi \subseteq \mathcal{P}(A)$ of nonempty, pairwise disjoint
+                subsets of $A$ whose union is $A$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+Id: "e3452532-d70d-483c-ad84-ae20823a651c"
+
+
+[\partition.relation:of{Pi}:on{A}]
+Defines: R is \equivalence.relation:on{A}
+when:
+. A is? \set
+. Pi is? \partition:of{A}
+expresses:
+. forAll: a, b "in" A
+  then:
+  . have: a \.related.by{R}./ b
+    iff:
+    . exists: P "in" Pi
+      suchThat: (a "in"? P) \.and./ (b "in"? P)
+Appendix:
+. called: "equivalence relation induced by partition $Pi?$ on $A?$"
+. written: "\sim_{Pi?}"
+. description: "Conversely, any partition $\Pi$ of $A$ determines an equivalence
+                relation $\sim_\Pi$ on $A$ by declaring two elements equivalent
+                precisely when they lie in the same block $P \in \Pi$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+  . $dummit.foote.2004:section{0.1}
+Id: "68b3f25d-0fcc-4794-b7c0-67c994fb81d5"
+
+
+[\fundamental.theorem.of.equivalence.relations]
+Theorem:
+given: A is \set
+then:
+. allOf:
+  . forAll: R is \equivalence.relation:on{A}
+    then:
+    . allOf:
+      . \quotient.set:of{A}:by{R} is? \partition:of{A}
+      . \partition.relation:of{\quotient.set:of{A}:by{R}}:on{A} = R
+  . forAll: Pi is \partition:of{A}
+    then: \quotient.set:of{A}:by{\partition.relation:of{Pi}:on{A}} = Pi
+Proof: "Reflexivity ensures $a \in [a]_R$, so equivalence classes are nonempty
+        and cover $A$. If $z \in [a]_R \cap [b]_R$, symmetry and transitivity
+        yield $a \mathrel{R} b$ and hence $[a]_R = [b]_R$; thus $A/R$ is a
+        partition whose induced relation recovers $R$. Conversely, for any
+        partition $\Pi$, $\sim_\Pi$ is readily seen to be an equivalence
+        relation whose equivalence classes are precisely the blocks of $\Pi$, so
+        the two assignments $R \mapsto A/R$ and $\Pi \mapsto {\sim_\Pi}$ are
+        mutual inverses and hence establish a bijection between equivalence
+        relations on $A$ and partitions of $A$."
+Appendix:
+. called: "Fundamental Theorem of Equivalence Relations"
+. description: "The two constructions just introduced—passing from an
+                equivalence relation $R$ to its quotient set $A/R$, and passing
+                from a partition $\Pi$ to its induced relation $\sim_\Pi$—are
+                exact mutual inverses. Equivalence relations on $A$ and
+                partitions of $A$ are therefore two sides of the same
+                mathematical coin."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{7}
+  . $dummit.foote.2004:section{0.1}
+Id: "e32ec17e-b19c-4af6-b900-3e37b29aba82"

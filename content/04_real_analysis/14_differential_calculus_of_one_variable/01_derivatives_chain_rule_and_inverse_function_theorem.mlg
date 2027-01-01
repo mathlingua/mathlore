@@ -2,71 +2,423 @@ Title: "Derivatives, Chain Rule, and Inverse Function Theorem"
 Id: "25427f51-7945-452c-891c-a24e68217bd5"
 
 
-Text: "**Definition 14.1 (Derivative).** *Let $I \subseteq \mathbb{R}$ be an
-       interval, $f : I \to \mathbb{R}$, and $x_0 \in I$. The function $f$ is
-       **differentiable at $x_0$** with **derivative** $f'(x_0) \in \mathbb{R}$
-       if the limit*
-
-       $$
-       f'(x_0) := \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}
-       $$
-
-       *exists finitely. Higher derivatives $f^{(n)}$ are defined inductively by
-       $f^{(n)} := (f^{(n-1)})'$. We write $C^k(I)$ for the space of $k$-times
-       continuously differentiable functions on $I$, and
-       $C^\infty(I) := \bigcap_{k \ge 0} C^k(I)$.*
-
-       *References:* [Rudin 1976, Ch. 5, Definition 5.1]; [Apostol 1974, Ch. 5]."
-Id: "22adbfee-466b-4040-afe4-e9c0359a263b"
-
-
-Text: "**Proposition 14.2 (Continuity and Algebraic Rules of Differentiation).**
-       *If $f, g : I \to \mathbb{R}$ are differentiable at $x_0 \in I$, then $f$
-       is continuous at $x_0$, and for $\alpha, \beta \in \mathbb{R}$:*
-
-       1. $(\alpha f + \beta g)'(x_0) = \alpha f'(x_0) + \beta g'(x_0)$;
-       2. *(Leibniz / Product Rule)*
-          $(fg)'(x_0) = f'(x_0)g(x_0) + f(x_0)g'(x_0)$;
-       3. *(Quotient Rule)* *If $g(x_0) \neq 0$,
-          $(f/g)'(x_0) = \frac{f'(x_0)g(x_0) - f(x_0)g'(x_0)}{g(x_0)^2}$.*
-
-       *References:* [Rudin 1976, Ch. 5, Theorems 5.2–5.3]; [Apostol 1974, Ch.
-       5]."
-Id: "df2a1b7c-b172-41a4-9864-2053c0433484"
+[\real.continuous.on{I}{f}]
+States:
+when:
+. I \:subset?:/ \reals
+. f is? \function:on{I}:to{\reals}
+that:
+. forAll: x0 is \real
+  where: x0 "in"? I
+  then:
+  . forAll: eps is \(positive)::real
+    then:
+    . exists: delta is \(positive)::real
+      suchThat:
+      . forAll: x is \real
+        where:
+        . x "in"? I
+        . \real.abs{x \.real.-./ x0} \.real.lt./ delta
+        then: \real.abs{f(x) \.real.-./ f(x0)} \.real.lt./ eps
+Appendix:
+. called: "$f?$ is continuous on $I?$"
+. written: "f? \in C(I?)"
+. description: "A real-valued function $f : I \to \mathbb{R}$ on a subset
+                $I \subseteq \mathbb{R}$ is *continuous on $I$* if it is
+                continuous at every point $x_0 \in I$ with respect to the
+                standard metric on $\mathbb{R}$."
+. references:
+  . $rudin.1976:chapter{4}
+  . $apostol.1974:chapter{4}
+Id: "c51ae71e-aad6-4cac-b280-dba2f73df02f"
 
 
-Text: "**Theorem 14.3 (Chain Rule).** *Suppose $f : I \to J$ is differentiable
-       at $x_0 \in I$ and $g : J \to \mathbb{R}$ is differentiable at
-       $y_0 := f(x_0) \in J$. Then $g \circ f$ is differentiable at $x_0$ and*
+[\real.has.deriv.at:on{I}:at{x0}:val{d}{f}]
+States:
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. f is? \function:on{I}:to{\reals}
+. x0 is? \real
+. d is? \real
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: delta is \(positive)::real
+    suchThat:
+    . forAll: x is \real
+      where:
+      . x "in"? I
+      . x != x0
+      . \real.abs{x \.real.-./ x0} \.real.lt./ delta
+      then:
+      . exists: dx is \(nonzero)::real
+        suchThat:
+        . allOf:
+          . dx = (x \.real.-./ x0)
+          . \real.abs{((f(x) \.real.-./ f(x0)) \.real.div./ dx) \.real.-./ d} \.real.lt./ eps
+Appendix:
+. called: "$f?$ has derivative $d?$ at $x0?$"
+. written: "{f?}'(x0?) = d?"
+. description: "A function $f : I \to \mathbb{R}$ on an interval $I$ has
+                *derivative* $d \in \mathbb{R}$ at $x_0 \in I$ if
+                $\lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = d$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "8e55374e-cd06-4c4a-b47e-966aef660fcf"
 
-       $$
-       (g \circ f)'(x_0) = g'(f(x_0)) \cdot f'(x_0).
-       $$
 
-       *Proof.* Define $\psi : J \to \mathbb{R}$ by
-       $\psi(y) := \frac{g(y) - g(y_0)}{y - y_0}$ for $y \neq y_0$ and
-       $\psi(y_0) := g'(y_0)$. Then $\psi$ is continuous at $y_0$ and
-       $g(y) - g(y_0) = \psi(y)(y - y_0)$ for all $y \in J$ (avoiding division
-       by zero when $f(x) = y_0$). Thus for $x \neq x_0$,
+[\real.differentiable.at:on{I}:at{x0}{f}]
+States:
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. f is? \function:on{I}:to{\reals}
+. x0 is? \real
+that:
+. exists: d is \real
+  suchThat: \real.has.deriv.at:on{I}:at{x0}:val{d}{f}
+Appendix:
+. called: "$f?$ is differentiable at $x0?$"
+. description: "A function $f : I \to \mathbb{R}$ is *differentiable at
+                $x_0 \in I$* if its difference quotient converges to a finite
+                real limit at $x_0$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "37d245b5-dcbb-417b-bc44-fc24b63b3bb1"
 
-       $$
-       \frac{g(f(x)) - g(f(x_0))}{x - x_0} = \psi(f(x)) \cdot \frac{f(x) - f(x_0)}{x - x_0} \xrightarrow{x \to x_0} g'(f(x_0)) f'(x_0). \quad \square
-       $$
 
-       *References:* [Rudin 1976, Ch. 5, Theorem 5.5]; [Apostol 1974, Ch. 5,
-       Theorem 5.5]."
-Id: "d5c04430-6f90-4a6d-b034-8a4e41fd7adc"
+[\real.deriv.at:on{I}:at{x0}{f}]
+Defines: d is \real
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. f is? \function:on{I}:to{\reals}
+. x0 is? \real
+. \real.differentiable.at:on{I}:at{x0}{f}
+expresses: \real.has.deriv.at:on{I}:at{x0}:val{d}{f}
+Appendix:
+. called: "derivative of $f?$ at $x0?$"
+. written: "{f?}'(x0?)"
+. description: "The unique finite limit
+                $f'(x_0) := \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}$ when
+                $f$ is differentiable at $x_0$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "f9660735-6fa5-4613-923f-6bc93cc540f4"
 
 
-Text: "**Theorem 14.4 (One-Dimensional Inverse Function Theorem).** *Let
-       $f : I \to \mathbb{R}$ be continuous and strictly monotone on an interval
-       $I$, so $J := f(I)$ is an interval and $f^{-1} : J \to I$ is continuous.
-       If $f$ is differentiable at $x_0 \in I$ with $f'(x_0) \neq 0$, then
-       $f^{-1}$ is differentiable at $y_0 := f(x_0)$ with*
+[\real.differentiable.on{I}{f}]
+States:
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. f is? \function:on{I}:to{\reals}
+that:
+. forAll: x0 is \real
+  where: x0 "in"? I
+  then: \real.differentiable.at:on{I}:at{x0}{f}
+Appendix:
+. called: "$f?$ is differentiable on $I?$"
+. description: "A function $f : I \to \mathbb{R}$ is *differentiable on $I$* if
+                it is differentiable at every point $x_0 \in I$."
+. references:
+  . $rudin.1976:chapter{5}
+Id: "b21239f9-880c-4978-94ef-47bd15b440d8"
 
-       $$
-       (f^{-1})'(y_0) = \frac{1}{f'(x_0)} = \frac{1}{f'(f^{-1}(y_0))}.
-       $$
 
-       *References:* [Apostol 1974, Ch. 5, Theorem 5.14]; [Rudin 1976, Ch. 5]."
-Id: "b14e238f-ffe5-430f-a8f0-93f720fa814c"
+[\real.deriv:on{I}{f}]
+Defines: df is \function:on{I}:to{\reals}
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. f is? \function:on{I}:to{\reals}
+. \real.differentiable.on{I}{f}
+expresses:
+. forAll: x is \real
+  where: x "in"? I
+  then: \real.has.deriv.at:on{I}:at{x}:val{df(x)}{f}
+Appendix:
+. called: "derivative function $f?'$ on $I?$"
+. written: "{f?}'"
+. description: "The *derivative function* $f' : I \to \mathbb{R}$ assigning to
+                each $x \in I$ the derivative $f'(x)$."
+. references:
+  . $rudin.1976:chapter{5}
+Id: "da1375dc-81b5-43b3-ba25-afafd2900655"
+
+
+[\real.nth.differentiable.on{I}:order{n}{f}]
+States:
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. n is? \natural
+. f is? \function:on{I}:to{\reals}
+that:
+. exists: F is \function:on{\nat.succ{n}}:to{\function.space:from{I}:to{\reals}}
+  suchThat:
+  . allOf:
+    . F(\nat.zero) = f
+    . forAll: k is \natural
+      where: k \.nat.lt./ n
+      then:
+      . exists: Fk, Fnext is \function:on{I}:to{\reals}
+        suchThat:
+        . allOf:
+          . Fk = F(k)
+          . Fnext = F(\nat.succ{k})
+          . \real.differentiable.on{I}{Fk}
+          . Fnext = \real.deriv:on{I}{Fk}
+Appendix:
+. called: "$f?$ is $n?$-times differentiable on $I?$"
+. description: "A function $f : I \to \mathbb{R}$ is *$n$-times differentiable
+                on $I$* if the inductively defined derivatives $f^{(0)} := f$
+                and $f^{(k+1)} := (f^{(k)})'$ exist on $I$ for all $k < n$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "638e13fb-9ba4-42e3-9290-45bae2f3bec6"
+
+
+[\real.nth.deriv:on{I}:order{n}{f}]
+Defines: fn is \function:on{I}:to{\reals}
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. n is? \natural
+. f is? \function:on{I}:to{\reals}
+. \real.nth.differentiable.on{I}:order{n}{f}
+expresses:
+. exists: F is \function:on{\nat.succ{n}}:to{\function.space:from{I}:to{\reals}}
+  suchThat:
+  . allOf:
+    . F(\nat.zero) = f
+    . forAll: k is \natural
+      where: k \.nat.lt./ n
+      then:
+      . exists: Fk, Fnext is \function:on{I}:to{\reals}
+        suchThat:
+        . allOf:
+          . Fk = F(k)
+          . Fnext = F(\nat.succ{k})
+          . \real.differentiable.on{I}{Fk}
+          . Fnext = \real.deriv:on{I}{Fk}
+    . fn = F(n)
+Appendix:
+. called: "$n?$-th derivative $f?^{(n?)}$ on $I?$"
+. written: "{f?}^{(n?)}"
+. description: "The $n$-th derivative function $f^{(n)} : I \to \mathbb{R}$
+                obtained by differentiating $f$ successively $n$ times."
+. references:
+  . $rudin.1976:chapter{5}
+Id: "c8825c1b-411b-41d3-bea3-70074ccab821"
+
+
+[\real.ck.on{I}:order{k}{f}]
+States:
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. k is? \natural
+. f is? \function:on{I}:to{\reals}
+that:
+. \real.nth.differentiable.on{I}:order{k}{f}
+. \real.continuous.on{I}{\real.nth.deriv:on{I}:order{k}{f}}
+Appendix:
+. called: "$f?$ belongs to $C^{k?}(I?)$"
+. written: "f? \in C^{k?}(I?)"
+. description: "A function $f : I \to \mathbb{R}$ belongs to $C^k(I)$ if it is
+                $k$-times differentiable on $I$ and its $k$-th derivative
+                $f^{(k)}$ is continuous on $I$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "ef371b30-93fc-4d75-a877-b27261c960e0"
+
+
+[\real.smooth.on{I}{f}]
+States:
+when:
+. I \:subset?:/ \reals
+. \real.interval{I}
+. f is? \function:on{I}:to{\reals}
+that:
+. forAll: k is \natural
+  then: \real.ck.on{I}:order{k}{f}
+Appendix:
+. called: "$f?$ is smooth ($C^\infty$) on $I?$"
+. written: "f? \in C^{\infty}(I?)"
+. description: "A function $f : I \to \mathbb{R}$ belongs to
+                $C^\infty(I) := \bigcap_{k \ge 0} C^k(I)$ if it has continuous
+                derivatives of every order on $I$."
+. references:
+  . $rudin.1976:chapter{5}
+Id: "95ecc0dd-315d-46d8-a822-718ab90fa94c"
+
+
+[\differentiation.algebraic.rules]
+Theorem:
+given:
+. I \:subset:/ \reals
+. f, g is \function:on{I}:to{\reals}
+. x0 is \real
+. alpha, beta is \real
+where:
+. \real.interval{I}
+. x0 "in"? I
+. \real.differentiable.at:on{I}:at{x0}{f}
+. \real.differentiable.at:on{I}:at{x0}{g}
+then:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: delta is \(positive)::real
+    suchThat:
+    . forAll: x is \real
+      where:
+      . x "in"? I
+      . \real.abs{x \.real.-./ x0} \.real.lt./ delta
+      then: \real.abs{f(x) \.real.-./ f(x0)} \.real.lt./ eps
+. forAll: lin is \function:on{I}:to{\reals}
+  where:
+  . forAll: x is \real
+    where: x "in"? I
+    then: lin(x) = ((alpha \.real.*./ f(x)) \.real.+./ (beta \.real.*./ g(x)))
+  then: \real.has.deriv.at:on{I}:at{x0}:val{(alpha \.real.*./ \real.deriv.at:on{I}:at{x0}{f}) \.real.+./ (beta \.real.*./ \real.deriv.at:on{I}:at{x0}{g})}{lin}
+. forAll: prod is \function:on{I}:to{\reals}
+  where:
+  . forAll: x is \real
+    where: x "in"? I
+    then: prod(x) = (f(x) \.real.*./ g(x))
+  then: \real.has.deriv.at:on{I}:at{x0}:val{(\real.deriv.at:on{I}:at{x0}{f} \.real.*./ g(x0)) \.real.+./ (f(x0) \.real.*./ \real.deriv.at:on{I}:at{x0}{g})}{prod}
+. if: g(x0) != \real.zero
+  then:
+  . forAll: quot is \function:on{I}:to{\reals}
+    where:
+    . forAll: x is \real
+      where:
+      . x "in"? I
+      . g(x) != \real.zero
+      then:
+      . exists: gx is \(nonzero)::real
+        suchThat:
+        . allOf:
+          . gx = g(x)
+          . quot(x) = (f(x) \.real.div./ gx)
+    then:
+    . exists: denom is \(nonzero)::real
+      suchThat:
+      . allOf:
+        . denom = (g(x0) \.real.*./ g(x0))
+        . \real.has.deriv.at:on{I}:at{x0}:val{((\real.deriv.at:on{I}:at{x0}{f} \.real.*./ g(x0)) \.real.-./ (f(x0) \.real.*./ \real.deriv.at:on{I}:at{x0}{g})) \.real.div./ denom}{quot}
+Proof: "Differentiability at $x_0$ gives $f(x) - f(x_0) = \frac{f(x) - f(x_0)}{x - x_0}(x - x_0) \to f'(x_0) \cdot 0 = 0$, establishing continuity. Linearity follows directly from limit laws. For the product rule, write $\frac{f(x)g(x) - f(x_0)g(x_0)}{x - x_0} = \frac{f(x) - f(x_0)}{x - x_0} g(x) + f(x_0) \frac{g(x) - g(x_0)}{x - x_0}$ and take $x \to x_0$ using continuity of $g$. For the quotient rule, $g(x_0) \neq 0$ and continuity keep $g(x) \neq 0$ near $x_0$, and $\frac{f(x)/g(x) - f(x_0)/g(x_0)}{x - x_0} = \frac{1}{g(x)g(x_0)}\bigl(\frac{f(x)-f(x_0)}{x-x_0}g(x_0) - f(x_0)\frac{g(x)-g(x_0)}{x-x_0}\bigr)$."
+Appendix:
+. called: "Continuity and Algebraic Rules of Differentiation"
+. description: "Differentiability at $x_0$ implies continuity at $x_0$, and
+                differentiation satisfies linearity, the Leibniz product rule
+                $(fg)' = f'g + fg'$, and the quotient rule
+                $(f/g)' = (f'g - fg')/g^2$ wherever $g(x_0) \neq 0$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "6ff6ebb4-5183-4b37-b54b-16aab66e2b7a"
+
+
+[\chain.rule.1d]
+Theorem:
+given:
+. I, J \:subset:/ \reals
+. f is \function:on{I}:to{J}
+. g is \function:on{J}:to{\reals}
+. x0 is \real
+where:
+. \real.interval{I}
+. \real.interval{J}
+. x0 "in"? I
+. exists:
+  . fr is \function:on{I}:to{\reals}
+  . y0 is \real
+  suchThat:
+  . allOf:
+    . fr = f
+    . y0 = f(x0)
+    . \real.differentiable.at:on{I}:at{x0}{fr}
+    . \real.differentiable.at:on{J}:at{y0}{g}
+then:
+. exists:
+  . fr is \function:on{I}:to{\reals}
+  . y0 is \real
+  suchThat:
+  . allOf:
+    . fr = f
+    . y0 = f(x0)
+    . \real.has.deriv.at:on{I}:at{x0}:val{\real.deriv.at:on{J}:at{y0}{g} \.real.*./ \real.deriv.at:on{I}:at{x0}{fr}}{g \.compose./ f}
+Proof: "Define $\psi : J \to \mathbb{R}$ by $\psi(y) := \frac{g(y) - g(y_0)}{y - y_0}$ for $y \neq y_0$ and $\psi(y_0) := g'(y_0)$. Then $\psi$ is continuous at $y_0$ and $g(y) - g(y_0) = \psi(y)(y - y_0)$ for all $y \in J$ (avoiding division by zero when $f(x) = y_0$). Thus for $x \neq x_0$, $\frac{g(f(x)) - g(f(x_0))}{x - x_0} = \psi(f(x)) \cdot \frac{f(x) - f(x_0)}{x - x_0} \to g'(f(x_0)) f'(x_0)$ as $x \to x_0$."
+Appendix:
+. called: "Chain Rule"
+. description: "If $f : I \to J$ is differentiable at $x_0 \in I$ and
+                $g : J \to \mathbb{R}$ is differentiable at $f(x_0) \in J$, then
+                $g \circ f$ is differentiable at $x_0$ with
+                $(g \circ f)'(x_0) = g'(f(x_0)) \cdot f'(x_0)$."
+. references:
+  . $rudin.1976:chapter{5}
+  . $apostol.1974:chapter{5}
+Id: "8f7a7d8c-2ab9-46ed-81ed-f86c032166bc"
+
+
+[\inverse.function.theorem.1d]
+Theorem:
+given:
+. I \:subset:/ \reals
+. f is \function:on{I}:to{\reals}
+. x0 is \real
+where:
+. \real.interval{I}
+. x0 "in"? I
+. \real.continuous.on{I}{f}
+. anyOf:
+  . forAll: x, y is \real
+    where:
+    . x, y "in"? I
+    . x \.real.lt./ y
+    then: f(x) \.real.lt./ f(y)
+  . forAll: x, y is \real
+    where:
+    . x, y "in"? I
+    . x \.real.lt./ y
+    then: f(y) \.real.lt./ f(x)
+. \real.differentiable.at:on{I}:at{x0}{f}
+. \real.deriv.at:on{I}:at{x0}{f} != \real.zero
+then:
+. exists:
+  . J \:subset:/ \reals
+  . fb is \function:on{I}:to{J}
+  . finv is \function:on{J}:to{\reals}
+  . y0 is \real
+  . df0 is \(nonzero)::real
+  suchThat:
+  . allOf:
+    . J = \function.image:of{f}
+    . \real.interval{J}
+    . fb = f
+    . fb is? \(bijective)::function:on{I}:to{J}
+    . finv = \inverse.function:of{fb}
+    . \real.continuous.on{J}{finv}
+    . y0 = f(x0)
+    . df0 = \real.deriv.at:on{I}:at{x0}{f}
+    . \real.has.deriv.at:on{J}:at{y0}:val{\real.one \.real.div./ df0}{finv}
+Proof: "By the {:\intermediate.value.theorem:}, $J := f(I)$ is an interval, strict monotonicity makes $f : I \to J$ bijective, and $f^{-1} : J \to I$ is continuous because preimages of open intervals are open intervals. For $y \to y_0$ ($y \neq y_0$), set $x := f^{-1}(y) \neq x_0$; continuity of $f^{-1}$ sends $x \to x_0$, so $\frac{f^{-1}(y) - f^{-1}(y_0)}{y - y_0} = \bigl(\frac{f(x) - f(x_0)}{x - x_0}\bigr)^{-1} \to \frac{1}{f'(x_0)}$."
+Appendix:
+. called: "One-Dimensional Inverse Function Theorem"
+. description: "A continuous strictly monotone function $f : I \to \mathbb{R}$
+                maps $I$ bijectively onto an interval $J = f(I)$ with continuous
+                inverse $f^{-1} : J \to I$; wherever $f'(x_0) \neq 0$, $f^{-1}$
+                is differentiable at $y_0 = f(x_0)$ with
+                $(f^{-1})'(y_0) = 1 / f'(x_0)$."
+. references:
+  . $apostol.1974:chapter{5}
+  . $rudin.1976:chapter{5}
+Id: "0e972742-c6e5-410f-a080-41b409b949e9"

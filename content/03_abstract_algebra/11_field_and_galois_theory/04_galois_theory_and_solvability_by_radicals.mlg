@@ -2,147 +2,469 @@ Title: "Galois Theory and Solvability by Radicals"
 Id: "9de36297-0092-4a6f-94a8-253be578ab33"
 
 
-Text: "**Definition 11.14 (Automorphism Group, Fixed Field, Galois Extension).**
-       *For a field extension $E/F$, $\operatorname{Aut}(E/F)$ is the group of
-       field automorphisms of $E$ fixing $F$ pointwise. For
-       $H \le \operatorname{Aut}(E)$, the **fixed field** is
-       $E^H := \{x \in E : \forall \sigma \in H\,(\sigma(x) = x)\}$. A finite
-       extension $E/F$ is **Galois** if
-       $|\operatorname{Aut}(E/F)| = [E : F]$—equivalently, $E/F$ is both normal
-       and separable, or $E^{\operatorname{Aut}(E/F)} = F$. In this case we
-       write $\operatorname{Gal}(E/F) := \operatorname{Aut}(E/F)$, the **Galois
-       group** of $E/F$.*
-
-       *References:* [Dummit–Foote 2004, §14.1]; [Lang 2002, Ch. VI, §1]."
-Id: "7d204ffb-9057-4b75-bcb0-89c14744ad08"
-
-
-Text: "**Lemma 11.15 (Dedekind's Lemma and Artin's Lemma).**
-
-       1. *(Dedekind's Lemma)* *Distinct field homomorphisms
-          $\sigma_1, \dots, \sigma_n : K \to L$ (more generally, group
-          homomorphisms $G \to L^\times$) are linearly independent over $L$.*
-       2. *(Artin's Lemma)* *If $H \le \operatorname{Aut}(E)$ is a finite group
-          of automorphisms of a field $E$, then $E / E^H$ is a finite Galois
-          extension with $[E : E^H] = |H|$ and
-          $\operatorname{Gal}(E / E^H) = H$.*
-
-       *Proof outline.* (1) Suppose a minimal nontrivial dependence
-       $\sum_{i=1}^r c_i \sigma_i = 0$ exists ($r \ge 2$); choose $x \in K$ with
-       $\sigma_1(x) \neq \sigma_2(x)$, substitute $xy$ and subtract
-       $\sigma_1(x)\sum c_i \sigma_i(y)$ to obtain a shorter nontrivial
-       dependence, a contradiction. (2) Suppose $|H| = n$ and pick $n + 1$
-       elements $u_1, \dots, u_{n+1} \in E$; a minimal nontrivial solution
-       $(c_1, \dots, c_{n+1}) \in E^{n+1}$ to the homogeneous system
-       $\sum_j \sigma_i(u_j) c_j = 0$ ($\sigma_i \in H$) is forced to lie in
-       $E^H$ by applying any $\tau \in H$ and subtracting, proving
-       $[E : E^H] \le |H|$. Conversely,
-       $|H| \le |\operatorname{Aut}(E/E^H)| \le [E : E^H]$ (using extension
-       counts of embeddings), forcing equality throughout. $\square$
-
-       *References:* [Dummit–Foote 2004, §14.2]; [Lang 2002, Ch. VI, §§1, 4]."
-Id: "0620a399-a906-4f0d-9b83-bcbab2f56cbb"
+[\field.aut.group:of{E}]
+Defines: G is \group
+when: E is? \field
+expresses:
+. forAll: sigma is \function:on{\ring.set{E}}:to{\ring.set{E}}
+  then:
+  . have: sigma "in"? \group.set{G}
+    iff: sigma is? \ring.isomorphism:from{E}:to{E}
+. \group.id{G} = \identity.map:on{\ring.set{E}}
+. forAll: sigma, tau is \ring.isomorphism:from{E}:to{E}
+  then: \group.mul{G}{sigma, tau} = (sigma \.compose./ tau)
+Appendix:
+. called: "automorphism group of field $E?$"
+. written: "\operatorname{Aut}(E?)"
+. description: "The group $\operatorname{Aut}(E)$ of all field automorphisms of
+                a field $E$ under composition."
+. references:
+  . $dummit.foote.2004:section{14.1}
+  . $lang.2002:chapter{VI}:section{1}
+Id: "f3ad32c3-c1eb-45a9-98fc-e99f93ec9afb"
 
 
-Text: "**Theorem 11.16 (Fundamental Theorem of Galois Theory).** *Let $E/F$ be a
-       finite Galois extension with Galois group $G := \operatorname{Gal}(E/F)$.
-       There is an inclusion-reversing bijection between the lattice of
-       intermediate fields $F \subseteq K \subseteq E$ and the lattice of
-       subgroups $H \le G$, given by*
-
-       $$
-       K \longmapsto \operatorname{Gal}(E/K) \qquad \text{and} \qquad H \longmapsto E^H.
-       $$
-
-       *Moreover, under this Galois correspondence:*
-
-       1. *$[E : K] = |\operatorname{Gal}(E/K)|$ and
-          $[K : F] = [G : \operatorname{Gal}(E/K)]$.*
-       2. *$K/F$ is a normal (hence Galois) extension if and only if
-          $H := \operatorname{Gal}(E/K) \trianglelefteq G$, in which case
-          restriction $\sigma \mapsto \sigma|_K$ induces a canonical
-          isomorphism*
-
-       $$
-       \operatorname{Gal}(K/F) \cong G / H = \operatorname{Gal}(E/F) / \operatorname{Gal}(E/K).
-       $$
-
-       3. *For conjugate subgroups $gHg^{-1}$ ($g \in G$),
-          $E^{gHg^{-1}} = g(E^H)$.*
-
-       *Proof outline.* If $E/F$ is Galois, then $E/K$ is also Galois for any
-       intermediate field $K$, so $E^{\operatorname{Gal}(E/K)} = K$. Conversely,
-       for any $H \le G$, Artin's Lemma (Lemma 11.15(2)) gives
-       $\operatorname{Gal}(E / E^H) = H$ and $[E : E^H] = |H|$, establishing the
-       bijection and (1). For (2), $K/F$ is normal iff $\sigma(K) = K$ for all
-       $\sigma \in G$, iff
-       $\sigma H \sigma^{-1} = \operatorname{Gal}(E/\sigma(K)) = H$ for all
-       $\sigma \in G$, i.e., $H \trianglelefteq G$; the restriction homomorphism
-       $G \to \operatorname{Gal}(K/F)$ then has kernel $H$ and is surjective by
-       cardinality ($|G/H| = [K:F] = |\operatorname{Gal}(K/F)|$), applying
-       Theorem 8.11. $\square$
-
-       *References:* [Dummit–Foote 2004, §14.2, Theorem 14]; [Lang 2002, Ch. VI,
-       §1, Theorem 1.1]."
-Id: "d63b42b9-e458-4057-81ea-4c809cbccc6a"
+[\field.automorphism.group:of{E}:over{F}]
+Defines: G is \group
+when:
+. F, E is? \field
+. \field.extension:of{F}:by{E}
+expresses:
+. forAll: sigma is \function:on{\ring.set{E}}:to{\ring.set{E}}
+  then:
+  . have: sigma "in"? \group.set{G}
+    iff:
+    . allOf:
+      . sigma is? \ring.isomorphism:from{E}:to{E}
+      . forAll: a "in" \ring.set{F}
+        then: sigma(a) = a
+. \group.id{G} = \identity.map:on{\ring.set{E}}
+. forAll: sigma, tau is \ring.isomorphism:from{E}:to{E}
+  where:
+  . sigma "in"? \group.set{G}
+  . tau "in"? \group.set{G}
+  then: \group.mul{G}{sigma, tau} = (sigma \.compose./ tau)
+Appendix:
+. called: "automorphism group of $E?$ over $F?$"
+. written: "\operatorname{Aut}(E?/F?)"
+. description: "For a field extension $E/F$, $\operatorname{Aut}(E/F)$ is the
+                group of field automorphisms of $E$ fixing every element of $F$
+                pointwise. When $E/F$ is Galois, it is called the *Galois group*
+                $\operatorname{Gal}(E/F)$."
+. references:
+  . $dummit.foote.2004:section{14.1}
+  . $lang.2002:chapter{VI}:section{1}
+Id: "88931f6e-df2d-438d-909b-1056e8b2e7a7"
 
 
-Text: "**Definition 11.17 (Radical Extension and Solvability by Radicals).** *A
-       finite extension $L/F$ is a **radical extension** if there exists a tower
-       $F = K_0 \subseteq K_1 \subseteq \dots \subseteq K_m = L$ such that each
-       $K_{i+1} = K_i(\alpha_i)$ where $\alpha_i^{n_i} \in K_i$ for some integer
-       $n_i \ge 1$. A polynomial $f \in F[x]$ is **solvable by radicals** over
-       $F$ if its splitting field is contained in some radical extension of
-       $F$.*
-
-       *References:* [Dummit–Foote 2004, §14.7]; [Lang 2002, Ch. VI, §7]."
-Id: "e430bcc7-9b66-4995-a342-ad69b24a5375"
-
-
-Text: "**Theorem 11.18 (Galois's Criterion for Solvability by Radicals).** *Let
-       $F$ be a field of characteristic $0$ and $f \in F[x]$ a non-constant
-       polynomial with splitting field $E/F$. Then $f$ is solvable by radicals
-       over $F$ if and only if its Galois group $\operatorname{Gal}(E/F)$ is a
-       solvable group.*
-
-       *Proof outline.* ($\Rightarrow$) Enlarge the radical tower to a Galois
-       radical tower $F = L_0 \subseteq L_1 \subseteq \dots \subseteq L_r$ over
-       $F$ containing a primitive $N$-th root of unity $\zeta_N$ (where $N$ is
-       the product of all radical exponents). Cyclotomic extensions
-       $F(\zeta_N)/F$ have abelian Galois groups (subgroups of
-       $(\mathbb{Z}/N\mathbb{Z})^\times$), and Kummer extensions
-       $L_i(\sqrt[n_i]{a})/L_i$ (with $\zeta_{n_i} \in L_i$) are cyclic (hence
-       abelian). By Theorem 11.16(2), $\operatorname{Gal}(L_r/F)$ is solvable,
-       so its quotient $\operatorname{Gal}(E/F)$ is solvable. ($\Leftarrow$)
-       Adjoin a primitive $n$-th root of unity $\zeta_n$ ($n = [E:F]$) to $F$;
-       then $G' = \operatorname{Gal}(E(\zeta_n)/F(\zeta_n))$ embeds into the
-       solvable group $\operatorname{Gal}(E/F)$, hence is solvable with a
-       composition series of cyclic prime-order quotients. By **Kummer Theory**
-       (Hilbert's Theorem 90), every cyclic extension of degree $p$ over a field
-       containing $\zeta_p$ is of the form $K(\sqrt[p]{a})$, yielding a radical
-       tower containing $E$. $\square$
-
-       *References:* [Dummit–Foote 2004, §14.7, Theorem 39]; [Lang 2002, Ch. VI,
-       §7, Theorem 7.2]."
-Id: "bc200a94-d138-44a9-99aa-01324fbc1650"
+[\fixed.field:of{E}:by{H}]
+Defines: K is \field
+when:
+. E is? \field
+. H is? \set
+expresses:
+. \field.extension:of{K}:by{E}
+. forAll: x "in" \ring.set{E}
+  then:
+  . have: x "in"? \ring.set{K}
+    iff:
+    . forAll: sigma is \ring.isomorphism:from{E}:to{E}
+      where: sigma "in"? H
+      then: sigma(x) = x
+Appendix:
+. called: "fixed field $E?^{H?}$"
+. written: "E?^{H?}"
+. description: "For any subgroup (or subset) $H$ of field automorphisms of $E$,
+                the *fixed field*
+                $E^H := \{x \in E : \forall \sigma \in H\,(\sigma(x) = x)\}$ is
+                a subfield of $E$."
+. references:
+  . $dummit.foote.2004:section{14.1}
+  . $lang.2002:chapter{VI}:section{1}
+Id: "2d53822e-f5e5-4a3d-80eb-cb56d7b79bd3"
 
 
-Text: "**Corollary 11.19 (Abel–Ruffini Theorem).** *For every integer $n \ge 5$,
-       the general polynomial of degree $n$ is not solvable by radicals, and
-       there exist explicit polynomials in $\mathbb{Q}[x]$ of degree $n$ (for
-       example, $f(x) = x^5 - 6x + 3$, or $x^5 - 4x + 2$) whose roots cannot be
-       expressed in terms of rational numbers using field operations and nested
-       radicals.*
+[\galois.field.extension:of{F}:by{E}]
+States:
+when: F, E is? \field
+that:
+. \finite.field.extension:of{F}:by{E}
+. \normal.field.extension:of{F}:by{E}
+. \separable.field.extension:of{F}:by{E}
+. \field.automorphism.group:of{E}:over{F} is? \(finite)::group
+. \group.set{\field.automorphism.group:of{E}:over{F}} \.equinumerous./ \extension.degree:of{E}:over{F}
+. \fixed.field:of{E}:by{\group.set{\field.automorphism.group:of{E}:over{F}}} = F
+Appendix:
+. called: "$E?/F?$ is a finite Galois extension"
+. description: "A finite field extension $E/F$ is *Galois* if
+                $|\operatorname{Aut}(E/F)| = [E : F]$—equivalently, $E/F$ is
+                both normal and separable, or $E^{\operatorname{Aut}(E/F)} = F$.
+                In this case
+                $\operatorname{Gal}(E/F) := \operatorname{Aut}(E/F)$ is the
+                *Galois group* of $E/F$."
+. references:
+  . $dummit.foote.2004:section{14.1}
+  . $lang.2002:chapter{VI}:section{1}
+Id: "23444667-24f2-4bdc-aaf9-f71195256bc6"
 
-       *Proof.* By Eisenstein's Criterion at $p = 2$,
-       $f(x) = x^5 - 4x + 2 \in \mathbb{Q}[x]$ is irreducible over $\mathbb{Q}$.
-       Elementary calculus (Chapter 14) shows $f$ has exactly $3$ real roots and
-       $1$ pair of complex conjugate roots. Thus
-       $\operatorname{Gal}(f/\mathbb{Q}) \le S_5$ contains a $5$-cycle (since
-       $5 \mid |\operatorname{Gal}|$) and a transposition (complex conjugation).
-       A transposition and a $5$-cycle generate all of $S_5$. Because $A_5$ is
-       non-abelian and simple (Theorem 8.22), $S_5$ is not solvable; by Theorem
-       11.18, $f$ is not solvable by radicals. $\square$
 
-       *References:* [Dummit–Foote 2004, §14.7]; [Lang 2002, Ch. VI, §7]."
-Id: "4de3b281-c09e-4b47-ae7a-2538e129892c"
+[\dedekind.and.artin.lemmas]
+Theorem:
+given:
+. G is \group
+. L is \field
+. E is \field
+then:
+. forAll:
+  . n is \(positive)::natural
+  . sigmas is \function:on{n}:to{\function.space:from{\group.set{G}}:to{\ring.units:of{L}}}
+  . cs is \function:on{n}:to{\ring.set{L}}
+  where:
+  . forAll: i "in" n
+    then: sigmas(i) is? \group.homomorphism:from{G}:to{\ring.unit.group:of{L}}
+  . sigmas is? \(injective)::function:on{n}:to{\function.space:from{\group.set{G}}:to{\ring.units:of{L}}}
+  . forAll: x "in" \group.set{G}
+    then:
+    . exists: terms is \function:on{n}:to{\ring.set{L}}
+      suchThat:
+      . allOf:
+        . forAll: i "in" n
+          then:
+          . exists: sig is \group.homomorphism:from{G}:to{\ring.unit.group:of{L}}
+            suchThat:
+            . allOf:
+              . sig = sigmas(i)
+              . terms(i) = \ring.mul{L}{cs(i), sig(x)}
+        . \ring.fin.sum:in{L}:length{n}:of{terms} = \ring.zero{L}
+  then:
+  . forAll: i "in" n
+    then: cs(i) = \ring.zero{L}
+. forAll: H is \subgroup:of{\field.aut.group:of{E}}
+  where: H is? \(finite)::set
+  then:
+  . exists: EH is \field
+    suchThat:
+    . allOf:
+      . EH = \fixed.field:of{E}:by{H}
+      . \galois.field.extension:of{EH}:by{E}
+      . \finite.field.extension:of{EH}:by{E}
+      . H \.equinumerous./ \extension.degree:of{E}:over{EH}
+      . \group.set{\field.automorphism.group:of{E}:over{EH}} = H
+Proof: "(1) Suppose a minimal nontrivial dependence
+        $\sum_{i=1}^r c_i \sigma_i = 0$ exists ($r \ge 2$); choose $x \in G$
+        with $\sigma_1(x) \neq \sigma_2(x)$, substitute $xy$ and subtract
+        $\sigma_1(x)\sum c_i \sigma_i(y)$ to obtain a shorter nontrivial
+        dependence, a contradiction. The statement for distinct field
+        homomorphisms $K \to L$ follows immediately by restricting to
+        $K^\times \to L^\times$. (2) Suppose $|H| = n$ and pick $n + 1$ elements
+        $u_1, \dots, u_{n+1} \in E$; a minimal nontrivial solution
+        $(c_1, \dots, c_{n+1}) \in E^{n+1}$ to the homogeneous system
+        $\sum_j \sigma_i(u_j) c_j = 0$ ($\sigma_i \in H$) is forced to lie in
+        $E^H$ by applying any $\tau \in H$ and subtracting, proving
+        $[E : E^H] \le |H|$. Conversely,
+        $|H| \le |\operatorname{Aut}(E/E^H)| \le [E : E^H]$ (using extension
+        counts of embeddings), forcing equality throughout."
+Appendix:
+. called: "Dedekind's Lemma and Artin's Lemma"
+. description: "Dedekind's Lemma proves that distinct characters
+                $G \to L^\times$ (and in particular distinct field homomorphisms
+                $K \to L$) are linearly independent over $L$; Artin's Lemma
+                shows that for any finite subgroup
+                $H \le \operatorname{Aut}(E)$, the extension $E/E^H$ is Galois
+                with $[E : E^H] = |H|$ and $\operatorname{Gal}(E/E^H) = H$."
+. references:
+  . $dummit.foote.2004:section{14.2}
+  . $lang.2002:chapter{VI}:section{1}
+  . $lang.2002:chapter{VI}:section{4}
+Id: "ce0e18cd-1694-41b5-884f-d01c91032f85"
+
+
+[\fundamental.theorem.of.galois.theory]
+Theorem:
+given: F, E is \field
+where: \galois.field.extension:of{F}:by{E}
+then:
+. exists:
+  . G is \group
+  . InterFields, SubGroups is \set.of.sets
+  . Phi is \function:on{InterFields}:to{SubGroups}
+  . Psi is \function:on{SubGroups}:to{InterFields}
+  suchThat:
+  . allOf:
+    . G = \field.automorphism.group:of{E}:over{F}
+    . InterFields = \set.of.sets@{K_ : K_ "in" \powerset:of{\ring.set{E}} | (K_ is? \subfield:of{E}) \.and./ (\ring.set{F} \:subset?:/ K_)}
+    . SubGroups = \set.of.sets@{H_ : H_ "in" \powerset:of{\group.set{G}} | H_ is? \subgroup:of{G}}
+    . Phi is? \(bijective)::function:on{InterFields}:to{SubGroups}
+    . Psi is? \(bijective)::function:on{SubGroups}:to{InterFields}
+    . (Psi \.compose./ Phi) = \identity.map:on{InterFields}
+    . (Phi \.compose./ Psi) = \identity.map:on{SubGroups}
+    . forAll: K is \field
+      where:
+      . \field.extension:of{F}:by{K}
+      . \field.extension:of{K}:by{E}
+      then:
+      . allOf:
+        . \galois.field.extension:of{K}:by{E}
+        . \finite.field.extension:of{K}:by{E}
+        . \finite.field.extension:of{F}:by{K}
+        . Phi(\ring.set{K}) = \group.set{\field.automorphism.group:of{E}:over{K}}
+        . \group.set{\field.automorphism.group:of{E}:over{K}} \.equinumerous./ \extension.degree:of{E}:over{K}
+        . exists: H is \subgroup:of{G}
+          suchThat:
+          . allOf:
+            . H = \group.set{\field.automorphism.group:of{E}:over{K}}
+            . \left.cosets:of{H}:in{G} \.equinumerous./ \extension.degree:of{K}:over{F}
+    . forAll: H is \subgroup:of{G}
+      then: Psi(H) = \ring.set{\fixed.field:of{E}:by{H}}
+    . forAll: K1, K2 "in" InterFields
+      then:
+      . exists: H1, H2 is \set
+        suchThat:
+        . allOf:
+          . H1 = Phi(K1)
+          . H2 = Phi(K2)
+          . have: K1 \:subset?:/ K2
+            iff: H2 \:subset?:/ H1
+    . forAll: K is \field
+      where:
+      . \field.extension:of{F}:by{K}
+      . \field.extension:of{K}:by{E}
+      then:
+      . exists: H is \subgroup:of{G}
+        suchThat:
+        . allOf:
+          . H = \group.set{\field.automorphism.group:of{E}:over{K}}
+          . have: \normal.field.extension:of{F}:by{K}
+            iff: H is? \normal.subgroup:of{G}
+          . if: \normal.field.extension:of{F}:by{K}
+            then:
+            . allOf:
+              . \galois.field.extension:of{F}:by{K}
+              . exists: N is \normal.subgroup:of{G}
+                suchThat:
+                . allOf:
+                  . N = H
+                  . \quotient.group:of{G}:by{N} \.group.isomorphic./ \field.automorphism.group:of{K}:over{F}
+    . forAll:
+      . H is \subgroup:of{G}
+      . g is \ring.isomorphism:from{E}:to{E}
+      where: g "in"? \group.set{G}
+      then:
+      . exists:
+        . ConjH is \subgroup:of{G}
+        . FixH \:subset:/ \ring.set{E}
+        suchThat:
+        . allOf:
+          . FixH = \ring.set{\fixed.field:of{E}:by{H}}
+          . forAll: x "in" \group.set{G}
+            then:
+            . have: x "in"? ConjH
+              iff:
+              . exists: h "in" H
+                suchThat: x = \group.mul{G}{\group.mul{G}{g, h}, \group.inv{G}{g}}
+          . \ring.set{\fixed.field:of{E}:by{ConjH}} = \direct.image:of{FixH}:under{g}
+Proof: "If $E/F$ is Galois, then $E/K$ is also Galois for any intermediate field
+        $K$, so $E^{\operatorname{Gal}(E/K)} = K$. Conversely, for any
+        $H \le G$, Artin's Lemma ({:\dedekind.and.artin.lemmas:}) gives
+        $\operatorname{Gal}(E / E^H) = H$ and $[E : E^H] = |H|$, establishing
+        the inclusion-reversing bijection and the degree-index formulas. For
+        normality, $K/F$ is normal iff $\sigma(K) = K$ for all $\sigma \in G$,
+        iff $\sigma H \sigma^{-1} = \operatorname{Gal}(E/\sigma(K)) = H$ for all
+        $\sigma \in G$, i.e., $H \trianglelefteq G$; the restriction
+        homomorphism $G \to \operatorname{Gal}(K/F)$ then has kernel $H$ and is
+        surjective by cardinality ($|G/H| = [K:F] = |\operatorname{Gal}(K/F)|$),
+        applying {:\first.isomorphism.theorem.groups:}. Finally,
+        $x \in E^{gHg^{-1}} \iff g^{-1}(x) \in E^H \iff x \in g(E^H)$."
+Appendix:
+. called: "Fundamental Theorem of Galois Theory"
+. description: "For any finite Galois extension $E/F$ with Galois group
+                $G := \operatorname{Gal}(E/F)$, the maps
+                $K \mapsto \operatorname{Gal}(E/K)$ and $H \mapsto E^H$
+                establish an inclusion-reversing bijection between intermediate
+                fields $F \subseteq K \subseteq E$ and subgroups $H \le G$,
+                converting degrees into subgroup indices, normal extensions into
+                normal subgroups with $\operatorname{Gal}(K/F) \cong G/H$, and
+                conjugation into field automorphisms $E^{gHg^{-1}} = g(E^H)$."
+. references:
+  . $dummit.foote.2004:section{14.2}
+  . $lang.2002:chapter{VI}:section{1}
+Id: "17a6bb0c-857d-4328-9197-d3603876e2f2"
+
+
+[\radical.field.extension:of{F}:by{L}]
+States:
+when: F, L is? \field
+that:
+. \finite.field.extension:of{F}:by{L}
+. exists:
+  . m is \natural
+  . Ks is \function:on{\nat.succ{m}}:to{\powerset:of{\ring.set{L}}}
+  suchThat:
+  . allOf:
+    . Ks(\nat.zero) = \ring.set{F}
+    . Ks(m) = \ring.set{L}
+    . forAll: i is \natural
+      where: i \.nat.le./ m
+      then: Ks(i) is? \subfield:of{L}
+    . forAll: i is \natural
+      where: i \.nat.lt./ m
+      then:
+      . exists:
+        . Ki, Ki1 is \subfield:of{L}
+        . alpha "in" \ring.set{L}
+        . ni is \(positive)::natural
+        suchThat:
+        . allOf:
+          . Ki = Ks(i)
+          . Ki1 = Ks(\nat.succ{i})
+          . \field.extension:of{\subfield.as.field:of{L}{Ki}}:by{\subfield.as.field:of{L}{Ki1}}
+          . \subfield.as.field:of{L}{Ki1} = \simple.extension.field:in{L}:over{\subfield.as.field:of{L}{Ki}}:by{alpha}
+          . \ring.nat.pow{L}{alpha, ni} "in"? Ki
+Appendix:
+. called: "$L?/F?$ is a radical extension"
+. description: "A finite field extension $L/F$ is a *radical extension* if there
+                exists a tower
+                $F = K_0 \subseteq K_1 \subseteq \dots \subseteq K_m = L$ where
+                each step $K_{i+1} = K_i(\alpha_i)$ adjoins a root $\alpha_i$
+                with $\alpha_i^{n_i} \in K_i$ for some $n_i \ge 1$."
+. references:
+  . $dummit.foote.2004:section{14.7}
+  . $lang.2002:chapter{VI}:section{7}
+Id: "7f03a414-7b1e-4c0a-91c6-7ffbb7a84fa5"
+
+
+[\solvable.by.radicals:over{F}{f}]
+States:
+when:
+. F is? \field
+. f is? \polynomial:over{F}
+. not: \poly.vanishes:over{F}{f}
+that:
+. exists: E, L is \field
+  suchThat:
+  . allOf:
+    . \splitting.field:of{f}:over{F}{E}
+    . \radical.field.extension:of{F}:by{L}
+    . \field.extension:of{E}:by{L}
+Appendix:
+. called: "$f?$ is solvable by radicals over $F?$"
+. description: "A non-constant polynomial $f \in F[x]$ is *solvable by radicals*
+                over $F$ if its splitting field over $F$ is contained in some
+                radical extension of $F$."
+. references:
+  . $dummit.foote.2004:section{14.7}
+  . $lang.2002:chapter{VI}:section{7}
+Id: "1fddef2d-b3cb-4212-84f0-7ab9a19edb8d"
+
+
+[\galoiss.criterion]
+Theorem:
+given:
+. F, E is \field
+. f is \polynomial:over{F}
+where:
+. \ring.characteristic{F} = \nat.zero
+. not: \poly.vanishes:over{F}{f}
+. \nat.one \.nat.le./ \poly.degree:over{F}{f}
+. \splitting.field:of{f}:over{F}{E}
+then:
+. have: \solvable.by.radicals:over{F}{f}
+  iff: \field.automorphism.group:of{E}:over{F} is? \(solvable)::group
+Proof: "($\Rightarrow$) Enlarge the radical tower to a Galois radical tower
+        $F = L_0 \subseteq L_1 \subseteq \dots \subseteq L_r$ over $F$
+        containing a primitive $N$-th root of unity $\zeta_N$ (where $N$ is the
+        product of all radical exponents). Cyclotomic extensions $F(\zeta_N)/F$
+        have abelian Galois groups (subgroups of
+        $(\mathbb{Z}/N\mathbb{Z})^\times$), and Kummer extensions
+        $L_i(\sqrt[n_i]{a})/L_i$ (with $\zeta_{n_i} \in L_i$) are cyclic (hence
+        abelian). By {:\fundamental.theorem.of.galois.theory:},
+        $\operatorname{Gal}(L_r/F)$ is solvable, so its quotient
+        $\operatorname{Gal}(E/F)$ is solvable. ($\Leftarrow$) Adjoin a primitive
+        $n$-th root of unity $\zeta_n$ ($n = [E:F]$) to $F$; then
+        $G' = \operatorname{Gal}(E(\zeta_n)/F(\zeta_n))$ embeds into the
+        solvable group $\operatorname{Gal}(E/F)$, hence is solvable with a
+        composition series of cyclic prime-order quotients. By Kummer Theory
+        (Hilbert's Theorem 90), every cyclic extension of degree $p$ over a
+        field containing $\zeta_p$ is of the form $K(\sqrt[p]{a})$, yielding a
+        radical tower containing $E$."
+Appendix:
+. called: "Galois's Criterion for Solvability by Radicals"
+. description: "In characteristic $0$, a non-constant polynomial $f \in F[x]$
+                with splitting field $E/F$ is solvable by radicals over $F$ if
+                and only if its Galois group $\operatorname{Gal}(E/F)$ is a
+                solvable group."
+. references:
+  . $dummit.foote.2004:section{14.7}
+  . $lang.2002:chapter{VI}:section{7}
+Id: "977e0b4b-bebd-41f7-a912-813a4e77002c"
+
+
+[\rationals.field]
+Defines: Qf is \field
+expresses:
+. \ring.set{Qf} = \rationals
+. \ring.zero{Qf} = \rat.zero
+. \ring.one{Qf} = \rat.one
+. forAll: x, y is \rational
+  then:
+  . allOf:
+    . \ring.add{Qf}{x, y} = (x \.rat.+./ y)
+    . \ring.mul{Qf}{x, y} = (x \.rat.*./ y)
+Appendix:
+. called: "field of rational numbers"
+. written: "(\mathbb{Q}, +, \cdot)"
+. description: "Packages the rational numbers ({:\rationals.ordered.field:}) as
+                an instance of an abstract field."
+. references:
+  . $dummit.foote.2004:section{7.1}
+Id: "6b6e4f83-de63-4fdd-b0e0-92754f5f1cc1"
+
+
+[\abel.ruffini.theorem]
+Theorem:
+given: n is \(positive)::natural
+where: (\nat.two \.nat.+./ (\nat.two \.nat.+./ \nat.one)) \.nat.le./ n
+then:
+. exists: f is \polynomial:over{\rationals.field}
+  suchThat:
+  . allOf:
+    . not: \poly.vanishes:over{\rationals.field}{f}
+    . \poly.degree:over{\rationals.field}{f} = n
+    . not: \solvable.by.radicals:over{\rationals.field}{f}
+. exists: f5 is \polynomial:over{\rationals.field}
+  suchThat:
+  . allOf:
+    . not: \poly.vanishes:over{\rationals.field}{f5}
+    . f5(\nat.two \.nat.+./ (\nat.two \.nat.+./ \nat.one)) = \rat.one
+    . f5(\nat.one) = \rat.neg{\int.to.rat{\nat.to.int{\nat.two \.nat.+./ \nat.two}}}
+    . f5(\nat.zero) = \int.to.rat{\nat.to.int{\nat.two}}
+    . forAll: k is \natural
+      where:
+      . k != (\nat.two \.nat.+./ (\nat.two \.nat.+./ \nat.one))
+      . k != \nat.one
+      . k != \nat.zero
+      then: f5(k) = \rat.zero
+    . not: \solvable.by.radicals:over{\rationals.field}{f5}
+Proof: "By {:\eisensteins.criterion:} at $p = 2$,
+        $f(x) = x^5 - 4x + 2 \in \mathbb{Q}[x]$ is irreducible over
+        $\mathbb{Q}$. Elementary calculus (Chapter 14) shows $f$ has exactly $3$
+        real roots and $1$ pair of complex conjugate roots. Thus
+        $\operatorname{Gal}(f/\mathbb{Q}) \le S_5$ contains a $5$-cycle (since
+        $5 \mid |\operatorname{Gal}|$) and a transposition (complex
+        conjugation), which together generate all of $S_5$. Because $A_5$ is
+        non-abelian and simple ({:\simplicity.of.alternating.groups:}), $S_5$ is
+        not solvable; by {:\galoiss.criterion:}, $f$ is not solvable by
+        radicals. The same holds for $x^5 - 6x + 3$, and for every $n \ge 5$
+        there exist irreducible polynomials in $\mathbb{Q}[x]$ of degree $n$
+        with Galois group $S_n$ (non-solvable since $A_n$ is simple and
+        non-abelian)."
+Appendix:
+. called: "Abel–Ruffini Theorem"
+. description: "For every integer $n \ge 5$, there exist polynomials of degree
+                $n$ in $\mathbb{Q}[x]$ (explicitly $x^5 - 4x + 2$ in degree $5$)
+                that are not solvable by radicals, and the general polynomial
+                equation of degree $n$ has no solution in nested radicals."
+. references:
+  . $dummit.foote.2004:section{14.7}
+  . $lang.2002:chapter{VI}:section{7}
+Id: "856f3a43-d292-4c1d-b17b-785f8f9f45b7"

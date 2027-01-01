@@ -50,17 +50,14 @@ Appendix:
 Id: "e0951ac1-949f-4743-9da5-050f1b679a9e"
 
 
-Text: "**Definition 2.3 (Cartesian Product).** *For sets $A$ and $B$, the
-       **Cartesian product** $A \times B$ is the set*
-
-       $$
-       A \times B := \bigl\{p \in \mathcal{P}(\mathcal{P}(A \cup B)) : \exists a \in A\,\exists b \in B\,(p = (a, b))\bigr\},
-       $$
-
-       *which exists by Pairing, Union, Power Set, and Separation. Inductively,
-       for $n \ge 2$,
-       $A_1 \times \dots \times A_n := (A_1 \times \dots \times A_{n-1}) \times A_n$,
-       and $A^n := A \times \dots \times A$ ($n$ factors).*
-
-       *References:* [Enderton 1977, Ch. 3]; [Halmos 1960, §6]."
-Id: "88e7924d-afc6-4ea2-9faf-96935cc094bb"
+[A \.cartesian.product./ B]
+Defines: P := \set@{p_ : p_ "in" \powerset:of{\powerset:of{A \.set.union./ B}} | \\exists{a is \set}:suchThat{(a "in"? A) \.and./ \\exists{b is \set}:suchThat{(b "in"? B) \.and./ (p_ = \set.ordered.pair:of{a, b})}}}
+when: A, B is? \set
+Appendix:
+. called: "Cartesian product of $A?$ and $B?$"
+. written: "A? \times B?"
+. description: "With ordered pairs in hand, we can collect all pairs $(a, b)$ whose first entry lies in a set $A$ and whose second entry lies in a set $B$. Because every $a \in A$ and $b \in B$ belong to $A \cup B$, both $\{a\}$ and $\{a, b\}$ are subsets of $A \cup B$, so $(a, b) = \{\{a\}, \{a, b\}\} \in \mathcal{P}(\mathcal{P}(A \cup B))$. Applying the {:\axiom.of.separability:} inside $\mathcal{P}(\mathcal{P}(A \cup B))$—guaranteed to exist by Pairing, the {:\axiom.of.union:}, and the {:\axiom.of.power.set:}—therefore defines the *Cartesian product* $A \times B$. Inductively, for $n \ge 2$ one writes $A_1 \times \dots \times A_n := (A_1 \times \dots \times A_{n-1}) \times A_n$ and $A^n := A \times \dots \times A$ ($n$ factors)."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{6}
+Id: "8d8dffee-7398-4d0d-9412-fc4948802245"

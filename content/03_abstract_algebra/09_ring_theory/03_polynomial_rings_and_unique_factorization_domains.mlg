@@ -2,126 +2,584 @@ Title: "Polynomial Rings and Unique Factorization Domains"
 Id: "4f8bd76c-a7a4-4277-938e-ce256ea8c01d"
 
 
-Text: "**Definition 9.9 (Polynomial Ring $R[x]$).** *For a commutative unital
-       ring $R$, the **polynomial ring** $R[x]$ consists of all formal sequences
-       $(a_0, a_1, a_2, \dots) \in R^{\mathbb{N}}$ with $a_n = 0$ for all but
-       finitely many $n$, written $\sum_{k=0}^d a_k x^k$, with termwise addition
-       and Cauchy convolution product
-       $(\sum a_i x^i)(\sum b_j x^j) := \sum_k (\sum_{i+j=k} a_i b_j)x^k$. The
-       **degree** of a nonzero $f = \sum_{k=0}^d a_k x^k$ ($a_d \neq 0$) is
-       $\deg(f) := d$ (and $\deg(0) := -\infty$). For any ring homomorphism
-       $\varphi : R \to S$ and element $\alpha \in S$, there is a unique ring
-       homomorphism $\operatorname{ev}_\alpha : R[x] \to S$ extending $\varphi$
-       with $\operatorname{ev}_\alpha(x) = \alpha$.*
-
-       *References:* [Dummit–Foote 2004, §9.1]; [Lang 2002, Ch. IV, §1]."
-Id: "9872a91f-e6c0-4fb6-bd79-113cbeead5a0"
-
-
-Text: "**Theorem 9.10 (Division Algorithm in $R[x]$).** *Let $R$ be a
-       commutative unital ring and $f, g \in R[x]$ with $g$ **monic** (or having
-       a unit leading coefficient, e.g., any nonzero $g$ when $R$ is a field).
-       Then there exist unique $q, r \in R[x]$ such that $f = gq + r$ and
-       $\deg(r) < \deg(g)$. In particular, if $R$ is a field, $\alpha \in R$ is
-       a root of $f$ iff $(x - \alpha) \mid f$, and a nonzero polynomial of
-       degree $d$ over an integral domain has at most $d$ roots.*
-
-       *References:* [Dummit–Foote 2004, §9.2]; [Lang 2002, Ch. IV, §1, Theorem
-       1.1]."
-Id: "cdee0388-0761-4155-8468-1f81649a1678"
+[\polynomial:over{R}]
+Declares: f is \function:on{\naturals}:to{\ring.set{R}}
+when: R is? \ring
+satisfies:
+. exists: N is \natural
+  suchThat:
+  . forAll: n is \natural
+    where: N \.nat.le./ n
+    then: f(n) = \ring.zero{R}
+Appendix:
+. called: "polynomial over $R?$"
+. description: "A formal *polynomial* over a commutative unital ring $R$ is a
+                sequence $(a_0, a_1, a_2, \dots) \in R^{\mathbb{N}}$ with
+                $a_n = 0$ for all sufficiently large $n$."
+. references:
+  . $dummit.foote.2004:section{9.1}
+  . $lang.2002:chapter{IV}:section{1}
+Id: "c6dcca68-dac2-4103-b040-1aeda291d124"
 
 
-Text: "**Definition 9.11 (Irreducibles, Primes, ED, PID, UFD).** *Let $R$ be an
-       integral domain, and let $a \in R \setminus (R^\times \cup \{0\})$.*
-
-       - *$a$ is **irreducible** if
-         $a = bc \implies (b \in R^\times \lor c \in R^\times)$.*
-       - *$a$ is **prime** if $(a)$ is a prime ideal, i.e.,
-         $a \mid bc \implies (a \mid b \lor a \mid c)$. Every prime element is
-         irreducible.*
-       - *$R$ is a **Euclidean Domain (ED)** if there exists a norm
-         $N : R \setminus \{0\} \to \mathbb{N}$ such that
-         $\forall a \in R\,\forall b \in R \setminus \{0\}\,\exists q, r \in R\,(a = bq + r \land (r = 0 \lor N(r) < N(b)))$.*
-       - *$R$ is a **Principal Ideal Domain (PID)** if every ideal of $R$ is
-         principal.*
-       - *$R$ is a **Unique Factorization Domain (UFD)** if every nonzero
-         non-unit $a \in R$ factors into finitely many irreducibles
-         $a = p_1 \cdots p_k$, uniquely up to ordering and multiplication by
-         units (associates).*
-
-       *References:* [Dummit–Foote 2004, §§8.1–8.3]; [Lang 2002, Ch. II, §5]."
-Id: "050f2be2-a299-4300-83a7-25aa482d9daf"
-
-
-Text: "**Theorem 9.12 (Hierarchy of Factorization Domains).** *For integral
-       domains, the strict inclusions of classes hold:*
-
-       $$
-       \text{Field} \implies \text{Euclidean Domain} \implies \text{PID} \implies \text{UFD}.
-       $$
-
-       *Moreover, in a UFD an element is irreducible if and only if it is prime;
-       in a PID, every nonzero prime ideal is maximal, and $F[x]$ is a Euclidean
-       domain (hence PID and UFD) for every field $F$.*
-
-       *Proof outline.* (ED $\implies$ PID): Given a nonzero ideal
-       $I \trianglelefteq R$, choose $d \in I \setminus \{0\}$ minimizing
-       $N(d)$; Euclidean division forces $I = (d)$. (PID $\implies$ UFD): First,
-       every ascending chain of ideals $(a_1) \subseteq (a_2) \subseteq \dots$
-       stabilizes because $\bigcup_n (a_n) = (a)$ for some $a \in (a_N)$; this
-       yields existence of irreducible factorizations (if $a$ had no
-       factorization, one builds a strictly ascending chain of principal
-       ideals). Second, if $p$ is irreducible in a PID, then $(p)$ is maximal
-       (hence prime), so every irreducible is prime, which yields uniqueness
-       identically to Theorem 4.9. Strictness is witnessed by $\mathbb{Z}$ (ED,
-       not field), $\mathbb{Z}[\frac{1+\sqrt{-19}}{2}]$ (PID, not ED),
-       $\mathbb{Z}[x]$ (UFD, not PID), and $\mathbb{Z}[\sqrt{-5}]$ (domain, not
-       UFD: $6 = 2\cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})$). $\square$
-
-       *References:* [Dummit–Foote 2004, §§8.1–8.3]; [Lang 2002, Ch. II, §5]."
-Id: "56a1f910-7445-468b-95a1-cc76fb80d847"
+[\polynomial.ring:over{R}]
+Defines: Rx is \(commutative)::ring
+when: R is? \ring
+expresses:
+. forAll: f is \function:on{\naturals}:to{\ring.set{R}}
+  then:
+  . have: f "in"? \ring.set{Rx}
+    iff: f is? \polynomial:over{R}
+. forAll: f is \polynomial:over{R}
+  where: f = \ring.zero{Rx}
+  then:
+  . forAll: n is \natural
+    then: f(n) = \ring.zero{R}
+. forAll: f is \polynomial:over{R}
+  where: f = \ring.one{Rx}
+  then:
+  . allOf:
+    . f(\nat.zero) = \ring.one{R}
+    . forAll: n is \(positive)::natural
+      then: f(n) = \ring.zero{R}
+. forAll: f, g is \polynomial:over{R}
+  then:
+  . exists: s, p is \polynomial:over{R}
+    suchThat:
+    . allOf:
+      . s = \ring.add{Rx}{f, g}
+      . p = \ring.mul{Rx}{f, g}
+      . forAll: k is \natural
+        then: s(k) = \ring.add{R}{f(k), g(k)}
+      . forAll: k is \natural
+        then:
+        . exists: terms is \function:on{\nat.succ{k}}:to{\ring.set{R}}
+          suchThat:
+          . allOf:
+            . forAll: i, j is \natural
+              where: (i \.nat.+./ j) = k
+              then: terms(i) = \ring.mul{R}{f(i), g(j)}
+            . p(k) = \ring.fin.sum:in{R}:length{\nat.succ{k}}:of{terms}
+Appendix:
+. called: "polynomial ring $R?[x]$"
+. written: "R?[x]"
+. description: "Equipping the set of polynomials over a commutative unital ring $R$ with termwise addition and the Cauchy convolution product $(\sum a_i x^i)(\sum b_j x^j) := \sum_k (\sum_{i+j=k} a_i b_j) x^k$ produces the *polynomial ring* $R[x]$."
+. references:
+  . $dummit.foote.2004:section{9.1}
+  . $lang.2002:chapter{IV}:section{1}
+Id: "0de18c23-4530-439f-9d9a-1bedeccfeb56"
 
 
-Text: "**Theorem 9.13 (Gauss's Lemma and Persistence of UFD to $R[x]$).** *Let
-       $R$ be a UFD with field of fractions $F = \operatorname{Frac}(R)$.*
-
-       1. *(Gauss's Lemma)* *If $f \in R[x]$ is reducible in $F[x]$, then $f$
-          factors in $R[x]$ into two polynomials of the same degrees.
-          Equivalently, a **primitive** polynomial (one whose coefficients have
-          $\gcd = 1$) in $R[x]$ is irreducible in $R[x]$ iff it is irreducible
-          in $F[x]$.*
-       2. *(Gauss's Theorem)* *If $R$ is a UFD, then $R[x]$ is a UFD (and
-          inductively $R[x_1, \dots, x_n]$ is a UFD).*
-
-       *Proof outline.* Define the *content* $c(f) \in R$ (up to units) as the
-       $\gcd$ of the coefficients of $f \in R[x]$. If $g, h \in R[x]$ are
-       primitive, then $gh$ is primitive: otherwise some prime $p \in R$ divides
-       all coefficients of $gh$, so $\bar{g}\bar{h} = 0$ in $(R/(p))[x]$,
-       contradicting that $R/(p)$ is an integral domain. Hence
-       $c(gh) = c(g)c(h)$ up to units, which yields (1) and lifts unique
-       factorization from $F[x]$ and $R$ to $R[x]$. $\square$
-
-       *References:* [Dummit–Foote 2004, §9.3, Proposition 5 & Theorem 7]; [Lang
-       2002, Ch. IV, §2, Theorems 2.1–2.3]."
-Id: "b15751f2-4ae7-40bb-802d-f148ac3de85b"
+[\poly.indeterminate:over{R}]
+Defines: x is \polynomial:over{R}
+when: R is? \ring
+expresses:
+. x(\nat.one) = \ring.one{R}
+. forAll: n is \natural
+  where: n != \nat.one
+  then: x(n) = \ring.zero{R}
+Appendix:
+. called: "indeterminate $x$ over $R?$"
+. written: "x"
+. description: "The *indeterminate* $x \in R[x]$ is the polynomial
+                $(0, 1, 0, 0, \dots)$ with coefficient $1_R$ in degree $1$ and
+                $0_R$ elsewhere."
+. references:
+  . $dummit.foote.2004:section{9.1}
+Id: "eccbca1a-98b3-4a17-b758-f50a58092be5"
 
 
-Text: "**Theorem 9.14 (Eisenstein's Irreducibility Criterion).** *Let $R$ be an
-       integral domain, $P \trianglelefteq R$ a prime ideal, and
-       $f(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_0 \in R[x]$ ($n \ge 1$) such
-       that $a_n \notin P$, $a_i \in P$ for all $0 \le i < n$, and
-       $a_0 \notin P^2$. Then $f(x)$ cannot factor as $f(x) = g(x)h(x)$ in
-       $R[x]$ with $\deg g, \deg h \ge 1$. In particular, if $R$ is a UFD and
-       $f$ is primitive (e.g., monic), then $f$ is irreducible in both $R[x]$
-       and $\operatorname{Frac}(R)[x]$.*
+[\poly.const:over{R}{c}]
+Defines: p is \polynomial:over{R}
+when:
+. R is? \ring
+. c is? \\anything
+expresses:
+. p(\nat.zero) = c
+. forAll: n is \(positive)::natural
+  then: p(n) = \ring.zero{R}
+Appendix:
+. called: "constant polynomial $c?$ over $R?$"
+. written: "c?"
+. description: "Embeds each scalar $c \in R$ as the constant polynomial
+                $(c, 0, 0, \dots) \in R[x]$."
+. references:
+  . $dummit.foote.2004:section{9.1}
+Id: "d2f4d82e-e888-4d1c-8406-7eb816cbc68b"
 
-       *Proof.* Suppose $f = gh$ with $\deg g = r \ge 1, \deg h = s \ge 1$.
-       Reducing modulo $P$ in the integral domain $(R/P)[x]$ yields
-       $\bar{a}_n x^n = \bar{g}(x)\bar{h}(x)$ with $\bar{a}_n \neq 0$. Since
-       $R/P$ is a domain, $\bar{g}(x) = \bar{b}_r x^r$ and
-       $\bar{h}(x) = \bar{c}_s x^s$, so the constant terms $b_0, c_0$ of $g, h$
-       both lie in $P$. Thus $a_0 = b_0 c_0 \in P^2$, a contradiction. $\square$
 
-       *References:* [Dummit–Foote 2004, §9.4, Proposition 13]; [Lang 2002, Ch.
-       IV, §3, Theorem 3.1]."
-Id: "b81b8e05-77d0-40be-b7a0-33f43ade0640"
+[\poly.vanishes:over{R}{f}]
+States:
+when:
+. R is? \ring
+. f is? \polynomial:over{R}
+that:
+. forAll: n is \natural
+  then: f(n) = \ring.zero{R}
+Appendix:
+. called: "$f?$ is the zero polynomial"
+. description: "A polynomial $f \in R[x]$ is the *zero polynomial* if all of its
+                coefficients vanish."
+. references:
+  . $dummit.foote.2004:section{9.1}
+Id: "cc45e27a-821b-4557-9403-5383c6440e45"
+
+
+[\poly.degree:over{R}{f}]
+Defines: d is \natural
+when:
+. R is? \ring
+. f is? \polynomial:over{R}
+. not: \poly.vanishes:over{R}{f}
+expresses:
+. f(d) != \ring.zero{R}
+. forAll: n is \natural
+  where: d \.nat.lt./ n
+  then: f(n) = \ring.zero{R}
+Appendix:
+. called: "degree of polynomial $f?$"
+. written: "\deg(f?)"
+. description: "The *degree* $\deg(f) \in \mathbb{N}$ of a nonzero polynomial
+                $f \in R[x]$ is the largest index $d$ with $f(d) \neq 0_R$."
+. references:
+  . $dummit.foote.2004:section{9.1}
+  . $lang.2002:chapter{IV}:section{1}
+Id: "f23da7f8-c552-40d9-829b-f92d64d69e9c"
+
+
+[\poly.eval:over{R}:in{S}:along{phi}:at{alpha}{f}]
+Defines: val "in" \ring.set{S}
+when:
+. R, S is? \ring
+. phi is? \ring.homomorphism:from{R}:to{S}
+. alpha is? \\anything
+. f is? \polynomial:over{R}
+expresses:
+. forAll: N is \natural
+  where:
+  . forAll: n is \natural
+    where: N \.nat.lt./ n
+    then: f(n) = \ring.zero{R}
+  then:
+  . exists: terms is \function:on{\nat.succ{N}}:to{\ring.set{S}}
+    suchThat:
+    . allOf:
+      . forAll: k is \natural
+        where: k \.nat.le./ N
+        then: terms(k) = \ring.mul{S}{phi(f(k)), \ring.nat.pow{S}{alpha, k}}
+      . val = \ring.fin.sum:in{S}:length{\nat.succ{N}}:of{terms}
+Appendix:
+. called: "evaluation of $f?$ at $alpha?$"
+. written: "\operatorname{ev}_{alpha?}(f?)"
+. description: "For any ring homomorphism $\varphi : R \to S$ and element
+                $\alpha \in S$, *evaluation at $\alpha$* sends
+                $f = \sum a_k x^k \in R[x]$ to
+                $\sum \varphi(a_k) \alpha^k \in S$, yielding the unique ring
+                homomorphism $R[x] \to S$ extending $\varphi$ and mapping
+                $x \mapsto \alpha$."
+. references:
+  . $dummit.foote.2004:section{9.1}
+  . $lang.2002:chapter{IV}:section{1}
+Id: "31e7a2ee-97a5-4b80-80f5-e802918aec45"
+
+
+[\polynomial.division.algorithm]
+Theorem:
+given: R is \(commutative)::ring
+then:
+. forAll: f, g is \polynomial:over{R}
+  where:
+  . not: \poly.vanishes:over{R}{g}
+  . g(\poly.degree:over{R}{g}) "in"? \ring.units:of{R}
+  then:
+  . existsUnique: q is \polynomial:over{R}
+    suchThat:
+    . existsUnique: r is \polynomial:over{R}
+      suchThat:
+      . allOf:
+        . f = \ring.add{\polynomial.ring:over{R}}{\ring.mul{\polynomial.ring:over{R}}{g, q}, r}
+        . anyOf:
+          . \poly.vanishes:over{R}{r}
+          . \poly.degree:over{R}{r} \.nat.lt./ \poly.degree:over{R}{g}
+. if: R is? \integral.domain
+  then:
+  . forAll: f is \polynomial:over{R}
+    where:
+    . not: \poly.vanishes:over{R}{f}
+    then:
+    . exists:
+      . idR is \ring.homomorphism:from{R}:to{R}
+      . rCount is \natural
+      suchThat:
+      . allOf:
+        . idR = \identity.map:on{\ring.set{R}}
+        . \set@{a_ : a_ "in" \ring.set{R} | \poly.eval:over{R}:in{R}:along{idR}:at{a_}{f} = \ring.zero{R}} \.equinumerous./ rCount
+        . rCount \.nat.le./ \poly.degree:over{R}{f}
+Proof: "Induct on $\deg(f)$: if $\deg(f) \ge \deg(g)$ with
+        $u := g(\deg g) \in R^\times$, subtract
+        $f(\deg f) u^{-1} x^{\deg f - \deg g} g$ from $f$ to strictly lower the
+        degree. Uniqueness follows because if $g(q - q') = r' - r$ with
+        $q \neq q'$, the unit leading coefficient of $g$ forces
+        $\deg(g(q - q')) \ge \deg(g) > \deg(r' - r)$. Dividing $f$ by the monic
+        polynomial $x - \alpha$ yields remainder $f(\alpha)$, so
+        $(x - \alpha) \mid f \iff f(\alpha) = 0$; over an integral domain,
+        induction on $\deg(f)$ then bounds the number of roots by $\deg(f)$."
+Appendix:
+. called: "Division Algorithm in $R[x]$"
+. description: "In $R[x]$, Euclidean division $f = gq + r$ ($\deg r < \deg g$)
+                succeeds uniquely whenever the leading coefficient of $g$ is a
+                unit in $R$; consequently, over any integral domain, a nonzero
+                polynomial of degree $d$ has at most $d$ roots."
+. references:
+  . $dummit.foote.2004:section{9.2}
+  . $lang.2002:chapter{IV}:section{1}
+Id: "fea30223-51ad-42a4-83b8-e446a2fe465b"
+
+
+[a \.ring.divides{R}./ b]
+States:
+when:
+. R is? \ring
+. a, b is? \\anything
+that:
+. exists: c "in" \ring.set{R}
+  suchThat: b = \ring.mul{R}{a, c}
+Appendix:
+. called: "$a?$ divides $b?$ in $R?$"
+. written: "a? \mid b?"
+. description: "In a commutative ring $R$, $a$ *divides* $b$ if $b = ac$ for
+                some $c \in R$."
+. references:
+  . $dummit.foote.2004:section{8.1}
+Id: "196860c5-9a2b-46ef-8eb6-289bf253b2c1"
+
+
+[a \.ring.associate{R}./ b]
+States:
+when:
+. R is? \ring
+. a, b is? \\anything
+that:
+. exists: u "in" \ring.units:of{R}
+  suchThat: a = \ring.mul{R}{u, b}
+Appendix:
+. called: "$a?$ and $b?$ are associates in $R?$"
+. written: "a? \sim b?"
+. description: "Two elements $a, b$ of a commutative ring $R$ are *associates*
+                if they differ by multiplication by a unit $u \in R^\times$."
+. references:
+  . $dummit.foote.2004:section{8.3}
+Id: "7744672d-38a6-4633-9d76-3a37beec68c7"
+
+
+[\ring.irreducible:in{R}{a}]
+States:
+when:
+. R is? \ring
+. a is? \\anything
+that:
+. a "in"? \ring.set{R}
+. a != \ring.zero{R}
+. not: a "in"? \ring.units:of{R}
+. forAll: b, c "in" \ring.set{R}
+  where: a = \ring.mul{R}{b, c}
+  then: (b "in"? \ring.units:of{R}) \.or./ (c "in"? \ring.units:of{R})
+Appendix:
+. called: "$a?$ is irreducible in $R?$"
+. description: "A nonzero non-unit $a$ in an integral domain $R$ is
+                *irreducible* if every factorization $a = bc$ forces either $b$
+                or $c$ to be a unit."
+. references:
+  . $dummit.foote.2004:section{8.3}
+  . $lang.2002:chapter{II}:section{5}
+Id: "4739977c-4482-4c31-8e3a-d72348aade74"
+
+
+[\ring.prime.elem:in{R}{p}]
+States:
+when:
+. R is? \ring
+. p is? \\anything
+that:
+. p "in"? \ring.set{R}
+. p != \ring.zero{R}
+. not: p "in"? \ring.units:of{R}
+. forAll: b, c "in" \ring.set{R}
+  where: p \.ring.divides{R}./ \ring.mul{R}{b, c}
+  then: (p \.ring.divides{R}./ b) \.or./ (p \.ring.divides{R}./ c)
+Appendix:
+. called: "$p?$ is a prime element of $R?$"
+. description: "A nonzero non-unit $p$ in an integral domain $R$ is *prime* if
+                $p \mid bc \implies (p \mid b \lor p \mid c)$—equivalently,
+                $(p)$ is a nonzero prime ideal."
+. references:
+  . $dummit.foote.2004:section{8.3}
+  . $lang.2002:chapter{II}:section{5}
+Id: "32185867-66ee-4542-8a5c-fd03feef9cd8"
+
+
+[\euclidean.domain]
+Declares: R ::= (X, add, mul, zero, one)
+extends: R is \integral.domain via (X, add, mul, zero, one)
+satisfies:
+. exists: N is \function:on{X \.set.minus./ \set.singleton:of{zero}}:to{\naturals}
+  suchThat:
+  . forAll: a, b "in" X
+    where: b != zero
+    then:
+    . exists: q, r "in" X
+      suchThat:
+      . allOf:
+        . a = add(mul(b, q), r)
+        . anyOf:
+          . r = zero
+          . N(r) \.nat.lt./ N(b)
+Appendix:
+. called: "Euclidean domain"
+. description: "An integral domain $R$ is a *Euclidean domain (ED)* if it admits
+                a norm $N : R \setminus \{0\} \to \mathbb{N}$ supporting
+                division with remainder: $a = bq + r$ with $r = 0$ or
+                $N(r) < N(b)$."
+. references:
+  . $dummit.foote.2004:section{8.1}
+  . $lang.2002:chapter{II}:section{5}
+Id: "82912f84-3846-4576-be86-8e969c0d8c53"
+
+
+[\principal.ideal.domain]
+Declares: R ::= (X, add, mul, zero, one)
+extends: R is \integral.domain via (X, add, mul, zero, one)
+satisfies:
+. forAll: I is \ideal:of{R}
+  then:
+  . exists: a "in" \ring.set{R}
+    suchThat: I = \principal.ideal:in{R}:by{a}
+Appendix:
+. called: "principal ideal domain"
+. description: "An integral domain $R$ is a *principal ideal domain (PID)* if
+                every ideal of $R$ is principal."
+. references:
+  . $dummit.foote.2004:section{8.2}
+  . $lang.2002:chapter{II}:section{5}
+Id: "7c4d2da0-5a1f-4972-804c-ed26f2cb1d96"
+
+
+[\unique.factorization.domain]
+Declares: R ::= (X, add, mul, zero, one)
+extends: R is \integral.domain via (X, add, mul, zero, one)
+satisfies:
+. forAll: a "in" \ring.set{R}
+  where:
+  . a != zero
+  . not: a "in"? \ring.units:of{R}
+  then:
+  . allOf:
+    . exists:
+      . k is \(positive)::natural
+      . ps is \function:on{k}:to{\ring.set{R}}
+      suchThat:
+      . allOf:
+        . forAll: i "in" k
+          then: \ring.irreducible:in{R}{ps(i)}
+        . a = \ring.fin.product:in{R}:length{k}:of{ps}
+    . forAll:
+      . k, l is \(positive)::natural
+      . ps is \function:on{k}:to{\ring.set{R}}
+      . qs is \function:on{l}:to{\ring.set{R}}
+      where:
+      . forAll: i "in" k
+        then: \ring.irreducible:in{R}{ps(i)}
+      . forAll: j "in" l
+        then: \ring.irreducible:in{R}{qs(j)}
+      . \ring.fin.product:in{R}:length{k}:of{ps} = \ring.fin.product:in{R}:length{l}:of{qs}
+      then:
+      . allOf:
+        . k = l
+        . exists: pi is \function:on{k}:to{l}
+          suchThat:
+          . allOf:
+            . pi is? \(bijective)::function:on{k}:to{l}
+            . forAll: i "in" k
+              then: ps(i) \.ring.associate{R}./ qs(pi(i))
+Appendix:
+. called: "unique factorization domain"
+. description: "An integral domain $R$ is a *unique factorization domain (UFD)*
+                if every nonzero non-unit factors into finitely many
+                irreducibles, uniquely up to reordering and multiplication by
+                units."
+. references:
+  . $dummit.foote.2004:section{8.3}
+  . $lang.2002:chapter{II}:section{5}
+Id: "d61efadb-4526-450d-a2df-73f01043937f"
+
+
+[\hierarchy.of.factorization.domains]
+Theorem:
+then:
+. forAll: F is \field
+  then: F is? \euclidean.domain
+. forAll: R is \euclidean.domain
+  then: R is? \principal.ideal.domain
+. forAll: R is \principal.ideal.domain
+  then: R is? \unique.factorization.domain
+. forAll:
+  . R is \unique.factorization.domain
+  . a "in" \ring.set{R}
+  then:
+  . have: \ring.irreducible:in{R}{a}
+    iff: \ring.prime.elem:in{R}{a}
+. forAll:
+  . R is \principal.ideal.domain
+  . P is \ideal:of{R}
+  where:
+  . P != \set.singleton:of{\ring.zero{R}}
+  . P != \ring.set{R}
+  . forAll: a, b "in" \ring.set{R}
+    where: \ring.mul{R}{a, b} "in"? P
+    then: (a "in"? P) \.or./ (b "in"? P)
+  then: P is? \maximal.ideal:of{R}
+. forAll: F is \field
+  then: \polynomial.ring:over{F} is? \euclidean.domain
+Proof: "(ED $\implies$ PID): Given a nonzero ideal $I \trianglelefteq R$, choose
+        $d \in I \setminus \{0\}$ minimizing $N(d)$; Euclidean division forces
+        $I = (d)$. (PID $\implies$ UFD): First, every ascending chain of ideals
+        $(a_1) \subseteq (a_2) \subseteq \dots$ stabilizes because
+        $\bigcup_n (a_n) = (a)$ for some $a \in (a_N)$, yielding existence of
+        irreducible factorizations. Second, if $p$ is irreducible in a PID, then
+        $(p)$ is maximal (hence prime), so every irreducible is prime, giving
+        uniqueness identically to {:\fundamental.theorem.of.arithmetic:}.
+        Similarly, in any PID every nonzero prime ideal $(p)$ has $p$ prime
+        hence irreducible, so $(p)$ is maximal. Finally, $F[x]$ is a Euclidean
+        domain under $N(f) := \deg(f)$ by {:\polynomial.division.algorithm:}.
+        Strictness of the chain Field $\subsetneq$ ED $\subsetneq$ PID
+        $\subsetneq$ UFD $\subsetneq$ Domain is witnessed by $\mathbb{Z}$,
+        $\mathbb{Z}[(1+\sqrt{-19})/2]$, $\mathbb{Z}[x]$, and
+        $\mathbb{Z}[\sqrt{-5}]$."
+Appendix:
+. called: "Hierarchy of Factorization Domains"
+. description: "Integral domains satisfy the strict hierarchy Field $\implies$
+                Euclidean Domain $\implies$ PID $\implies$ UFD. In every UFD
+                irreducible and prime elements coincide, in every PID every
+                nonzero prime ideal is maximal, and $F[x]$ is a Euclidean domain
+                for every field $F$."
+. references:
+  . $dummit.foote.2004:section{8.1}
+  . $dummit.foote.2004:section{8.2}
+  . $dummit.foote.2004:section{8.3}
+  . $lang.2002:chapter{II}:section{5}
+Id: "dce61211-821a-426d-82e2-49ddb989f226"
+
+
+[\poly.primitive:over{R}{f}]
+States:
+when:
+. R is? \unique.factorization.domain
+. f is? \polynomial:over{R}
+that:
+. not: \poly.vanishes:over{R}{f}
+. forAll: d "in" \ring.set{R}
+  where:
+  . forAll: k is \natural
+    then: d \.ring.divides{R}./ f(k)
+  then: d "in"? \ring.units:of{R}
+Appendix:
+. called: "$f?$ is primitive over $R?$"
+. description: "A nonzero polynomial $f \in R[x]$ over a UFD $R$ is *primitive*
+                if the only common divisors of all its coefficients in $R$ are
+                units."
+. references:
+  . $dummit.foote.2004:section{9.3}
+  . $lang.2002:chapter{IV}:section{2}
+Id: "67ad3e14-7f54-47c4-8672-2c9ba9dd585a"
+
+
+[\gausss.lemma.and.theorem]
+Theorem:
+given: R is \unique.factorization.domain
+then:
+. \polynomial.ring:over{R} is? \unique.factorization.domain
+. forAll: f is \polynomial:over{R}
+  where:
+  . \poly.primitive:over{R}{f}
+  . \nat.one \.nat.le./ \poly.degree:over{R}{f}
+  then:
+  . exists:
+    . iota is \ring.homomorphism:from{R}:to{\field.of.fractions:of{R}}
+    . fF is \polynomial:over{\field.of.fractions:of{R}}
+    suchThat:
+    . allOf:
+      . iota is? \(injective)::function:on{\ring.set{R}}:to{\ring.set{\field.of.fractions:of{R}}}
+      . forAll: k is \natural
+        then: fF(k) = iota(f(k))
+      . have: \ring.irreducible:in{\polynomial.ring:over{R}}{f}
+        iff: \ring.irreducible:in{\polynomial.ring:over{\field.of.fractions:of{R}}}{fF}
+Proof: "Define the content $c(f) \in R$ (up to units) as a $\gcd$ of the
+        coefficients of $f \in R[x]$. If $g, h \in R[x]$ are primitive, then
+        $gh$ is primitive: otherwise some prime $p \in R$ divides all
+        coefficients of $gh$, so $\bar{g}\bar{h} = 0$ in $(R/(p))[x]$,
+        contradicting that $R/(p)$ is an integral domain
+        ({:\prime.and.maximal.ideal.quotients:}). Hence $c(gh) \sim c(g)c(h)$,
+        which implies that a primitive polynomial is irreducible in $R[x]$ iff
+        it is irreducible in $\operatorname{Frac}(R)[x]$ and lifts unique
+        factorization from $R$ and $\operatorname{Frac}(R)[x]$ to $R[x]$ (and
+        inductively to $R[x_1, \dots, x_n]$)."
+Appendix:
+. called: "Gauss's Lemma and Persistence of UFD to $R[x]$"
+. description: "Gauss's Lemma bridges factorization over a UFD $R$ and over its
+                field of fractions $F = \operatorname{Frac}(R)$: a primitive
+                nonconstant polynomial is irreducible in $R[x]$ if and only if
+                it is irreducible in $F[x]$, and $R[x]$ is itself a UFD whenever
+                $R$ is."
+. references:
+  . $dummit.foote.2004:section{9.3}
+  . $lang.2002:chapter{IV}:section{2}
+Id: "1e859907-4f0c-411f-862d-14b55adc3438"
+
+
+[\eisensteins.criterion]
+Theorem:
+given:
+. R is \integral.domain
+. P is \ideal:of{R}
+. f is \polynomial:over{R}
+where:
+. P != \ring.set{R}
+. forAll: a, b "in" \ring.set{R}
+  where: \ring.mul{R}{a, b} "in"? P
+  then: (a "in"? P) \.or./ (b "in"? P)
+. not: \poly.vanishes:over{R}{f}
+. \nat.one \.nat.le./ \poly.degree:over{R}{f}
+. not: f(\poly.degree:over{R}{f}) "in"? P
+. forAll: i is \natural
+  where: i \.nat.lt./ \poly.degree:over{R}{f}
+  then: f(i) "in"? P
+. not: f(\nat.zero) "in"? \ideal.product:in{R}:of{P, P}
+then:
+. not:
+  . exists: g, h is \polynomial:over{R}
+    suchThat:
+    . allOf:
+      . not: \poly.vanishes:over{R}{g}
+      . not: \poly.vanishes:over{R}{h}
+      . \nat.one \.nat.le./ \poly.degree:over{R}{g}
+      . \nat.one \.nat.le./ \poly.degree:over{R}{h}
+      . f = \ring.mul{\polynomial.ring:over{R}}{g, h}
+Proof: "Suppose $f = gh$ with $\deg g = r \ge 1, \deg h = s \ge 1$. Reducing
+        modulo $P$ in the integral domain $(R/P)[x]$ yields
+        $\bar{a}_n x^n = \bar{g}(x)\bar{h}(x)$ with $\bar{a}_n \neq 0$. Since
+        $R/P$ is a domain, $\bar{g}(x) = \bar{b}_r x^r$ and
+        $\bar{h}(x) = \bar{c}_s x^s$, so the constant terms $b_0, c_0$ of $g, h$
+        both lie in $P$. Thus $a_0 = b_0 c_0 \in P^2$, a contradiction. In
+        particular, if $R$ is a UFD and $f$ is primitive (e.g., monic), then by
+        {:\gausss.lemma.and.theorem:} $f$ is irreducible in both $R[x]$ and
+        $\operatorname{Frac}(R)[x]$."
+Appendix:
+. called: "Eisenstein's Irreducibility Criterion"
+. description: "If $P \trianglelefteq R$ is a prime ideal of an integral domain
+                such that $a_n \notin P$, $a_i \in P$ for $i < n$, and
+                $a_0 \notin P^2$, then $f(x) = \sum_{i=0}^n a_i x^i$ admits no
+                factorization into nonconstant polynomials in $R[x]$."
+. references:
+  . $dummit.foote.2004:section{9.4}
+  . $lang.2002:chapter{IV}:section{3}
+Id: "6424817f-6210-4266-9731-e1a271328dd4"

@@ -2,47 +2,269 @@ Title: "Equivalent Construction via Cauchy Sequences"
 Id: "f673fa40-0ad2-4145-be42-102c43c6d67d"
 
 
-Text: "**Definition 6.8 (Cauchy and Null Sequences in $\mathbb{Q}$).** *A
-       sequence $(q_n)_{n \in \mathbb{N}} \in \mathbb{Q}^{\mathbb{N}}$ is a
-       **Cauchy sequence** if*
+[\rat.cauchy.sequence]
+Declares: q is \function:on{\naturals}:to{\rationals}
+satisfies:
+. forAll: eps is \(positive)::rational
+  then:
+  . exists: N is \natural
+    suchThat:
+    . forAll: m, n is \natural
+      where:
+      . N \.nat.le./ m
+      . N \.nat.le./ n
+      then: \rat.abs{q(m) \.rat.-./ q(n)} \.rat.lt./ eps
+Appendix:
+. called: "Cauchy sequence in $\mathbb{Q}$"
+. description: "Alongside Dedekind's order-theoretic construction, Georg Cantor
+                constructed $\mathbb{R}$ analytically by completing $\mathbb{Q}$
+                with respect to distance. A sequence
+                $(q_n)_{n \in \mathbb{N}} \in \mathbb{Q}^{\mathbb{N}}$ is a
+                *Cauchy sequence* if its terms become arbitrarily close to one
+                another: for every $\varepsilon \in \mathbb{Q}_{>0}$ there
+                exists $N \in \mathbb{N}$ such that $|q_m - q_n| < \varepsilon$
+                whenever $m, n \ge N$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $hewitt.stromberg.1965:chapter{I}
+  . $lang.2002:chapter{XII}
+Id: "4a0faac9-81df-4ca4-9e91-0140441091e7"
 
-       $$
-       \forall \varepsilon \in \mathbb{Q}_{>0}\,\exists N \in \mathbb{N}\,\forall m, n \ge N,\quad |q_m - q_n| < \varepsilon.
-       $$
 
-       *Let $\mathcal{C}(\mathbb{Q})$ denote the set of all Cauchy sequences in
-       $\mathbb{Q}$, equipped with termwise addition and multiplication. A
-       sequence $(q_n) \in \mathcal{C}(\mathbb{Q})$ is **null** if
-       $\forall \varepsilon \in \mathbb{Q}_{>0}\,\exists N \in \mathbb{N}\,\forall n \ge N\,(|q_n| < \varepsilon)$;
-       let $\mathcal{N} \subseteq \mathcal{C}(\mathbb{Q})$ denote the set of
-       null sequences.*
+[\rat.cauchy.sequences]
+Defines: C is \set
+expresses:
+. forAll: q is \function:on{\naturals}:to{\rationals}
+  then:
+  . have: q "in"? C
+    iff: q is? \rat.cauchy.sequence
+Enables:
+. capability: q_ "in" C :<->: q_ is \rat.cauchy.sequence
+Appendix:
+. called: "set of Cauchy sequences in $\mathbb{Q}$"
+. written: "\mathcal{C}(\mathbb{Q})"
+. description: "We denote by $\mathcal{C}(\mathbb{Q})$ the set of all rational
+                Cauchy sequences, equipped with termwise addition and
+                multiplication."
+. references:
+  . $enderton.1977:chapter{5}
+  . $hewitt.stromberg.1965:chapter{I}
+  . $lang.2002:chapter{XII}
+Id: "8c181472-a30f-4455-8307-376c282ee69e"
 
-       *References:* [Enderton 1977, Ch. 5]; [Hewitt–Stromberg 1965, Ch. I];
-       [Lang 2002, Ch. XII]."
-Id: "cbe72a5d-6be2-4852-875a-b1c507cde475"
+
+[\rat.null.sequence]
+Declares: q is \rat.cauchy.sequence
+satisfies:
+. forAll: eps is \(positive)::rational
+  then:
+  . exists: N is \natural
+    suchThat:
+    . forAll: n is \natural
+      where: N \.nat.le./ n
+      then: \rat.abs{q(n)} \.rat.lt./ eps
+Appendix:
+. called: "null sequence in $\mathbb{Q}$"
+. description: "A Cauchy sequence $(q_n) \in \mathcal{C}(\mathbb{Q})$ is *null*
+                if it converges to $0$: for every
+                $\varepsilon \in \mathbb{Q}_{>0}$, $|q_n| < \varepsilon$ for all
+                sufficiently large $n$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $hewitt.stromberg.1965:chapter{I}
+  . $lang.2002:chapter{XII}
+Id: "408f380c-ff96-4a24-98b6-e03b8f3bc4cf"
 
 
-Text: "**Theorem 6.9 (Cantor's Construction of $\mathbb{R}$).** *The ring
-       $\mathcal{C}(\mathbb{Q})$ is a commutative ring with unity, $\mathcal{N}$
-       is a maximal ideal of $\mathcal{C}(\mathbb{Q})$, and the quotient field
-       $\mathbb{R}_C := \mathcal{C}(\mathbb{Q}) / \mathcal{N}$—ordered by
-       declaring
-       $[(q_n)] > 0 \iff \exists \delta \in \mathbb{Q}_{>0}\,\exists N \in \mathbb{N}\,\forall n \ge N\,(q_n \ge \delta)$—is
-       a complete ordered field. By Theorem 6.12 below, $\mathbb{R}_C$ is
-       canonically isomorphic to the Dedekind reals $\mathbb{R}$.*
+[\rat.null.sequences]
+Defines: Nset is \set
+expresses:
+. forAll: q is \rat.cauchy.sequence
+  then:
+  . have: q "in"? Nset
+    iff: q is? \rat.null.sequence
+Appendix:
+. called: "set of null sequences in $\mathbb{Q}$"
+. written: "\mathcal{N}"
+. description: "The collection $\mathcal{N} \subseteq \mathcal{C}(\mathbb{Q})$
+                of all rational null sequences measures when two Cauchy
+                sequences approach the same limit."
+. references:
+  . $enderton.1977:chapter{5}
+  . $hewitt.stromberg.1965:chapter{I}
+Id: "fc0f31a4-7759-4cac-9fd2-1d10d455bfb4"
 
-       *Proof outline.* Every Cauchy sequence in $\mathbb{Q}$ is bounded, so
-       $\mathcal{C}(\mathbb{Q})$ is closed under termwise products and
-       $\mathcal{N}$ is an ideal. If
-       $(q_n) \in \mathcal{C}(\mathbb{Q}) \setminus \mathcal{N}$, then $|q_n|$
-       is eventually bounded below by some $\delta \in \mathbb{Q}_{>0}$, so
-       modifying finitely many terms produces a Cauchy sequence $(r_n)$ with
-       $(q_n)(r_n) - (1) \in \mathcal{N}$; thus $\mathcal{N}$ is maximal and
-       $\mathcal{C}(\mathbb{Q})/\mathcal{N}$ is a field. Order compatibility and
-       Archimedean completeness (every Cauchy sequence of equivalence classes
-       converges, and bounded monotone sequences converge) follow by diagonal
-       extraction of rational approximations. $\square$
 
-       *References:* [Enderton 1977, Ch. 5]; [Apostol 1974, Ch. 1]; [Rudin 1976,
-       Ch. 3]."
-Id: "31e845fa-0594-49fe-a2bc-b3fd3acf2f6b"
+[p \.cauchy.+./ q]
+Defines: s is \rat.cauchy.sequence
+when: p, q is? \rat.cauchy.sequence
+expresses:
+. forAll: n is \natural
+  then: s(n) = (p(n) \.rat.+./ q(n))
+Appendix:
+. called: "termwise sum of Cauchy sequences $p?$ and $q?$"
+. written: "p? + q?"
+. description: "Cauchy sequences in $\mathbb{Q}$ are closed under termwise
+                addition $(p + q)_n := p_n + q_n$."
+. references:
+  . $enderton.1977:chapter{5}
+Id: "f05fe3aa-718c-4b15-b5a1-d74f118b98d3"
+
+
+[p \.cauchy.-./ q]
+Defines: d is \rat.cauchy.sequence
+when: p, q is? \rat.cauchy.sequence
+expresses:
+. forAll: n is \natural
+  then: d(n) = (p(n) \.rat.-./ q(n))
+Appendix:
+. called: "termwise difference of Cauchy sequences $p?$ and $q?$"
+. written: "p? - q?"
+. description: "Cauchy sequences in $\mathbb{Q}$ are closed under termwise
+                subtraction $(p - q)_n := p_n - q_n$."
+. references:
+  . $enderton.1977:chapter{5}
+Id: "40ed2ce5-f4b3-43dd-8f56-7a6121ba56e0"
+
+
+[p \.cauchy.*./ q]
+Defines: m is \rat.cauchy.sequence
+when: p, q is? \rat.cauchy.sequence
+expresses:
+. forAll: n is \natural
+  then: m(n) = (p(n) \.rat.*./ q(n))
+Appendix:
+. called: "termwise product of Cauchy sequences $p?$ and $q?$"
+. written: "p? \cdot q?"
+. description: "Because every Cauchy sequence in $\mathbb{Q}$ is bounded,
+                $\mathcal{C}(\mathbb{Q})$ is closed under termwise
+                multiplication $(p \cdot q)_n := p_n q_n$."
+. references:
+  . $enderton.1977:chapter{5}
+Id: "f2b89734-144d-4fed-a8a9-bbb248137dc0"
+
+
+[\rat.cauchy.const{c}]
+Defines: seq is \rat.cauchy.sequence
+when: c is? \rational
+expresses:
+. forAll: n is \natural
+  then: seq(n) = c
+Appendix:
+. called: "constant sequence $c?$"
+. written: "(c?)"
+. description: "Every rational $c \in \mathbb{Q}$ yields a constant Cauchy
+                sequence $(c)_{n \in \mathbb{N}} \in \mathcal{C}(\mathbb{Q})$."
+. references:
+  . $enderton.1977:chapter{5}
+Id: "2573911c-1bce-4af1-804b-759cde4ca4e3"
+
+
+[\rat.cauchy.equiv]
+Defines: R is \equivalence.relation:on{\rat.cauchy.sequences}
+expresses:
+. forAll: p, q is \rat.cauchy.sequence
+  then:
+  . have: p \.related.by{R}./ q
+    iff: (p \.cauchy.-./ q) is? \rat.null.sequence
+Appendix:
+. called: "Cauchy equivalence relation"
+. written: "\sim_{\mathcal{N}}"
+. description: "Two rational Cauchy sequences are equivalent modulo
+                $\mathcal{N}$ when their difference is a null sequence."
+. references:
+  . $enderton.1977:chapter{5}
+  . $apostol.1974:chapter{1}
+Id: "db816e08-5d2b-4522-b70a-91e6ee9229b4"
+
+
+[\cantor.reals]
+Defines: RC := \quotient.set:of{\rat.cauchy.sequences}:by{\rat.cauchy.equiv}
+Enables:
+. capability: x_ "in" RC :<->: x_ is \cantor.real
+Appendix:
+. called: "Cantor real numbers"
+. written: "\mathbb{R}_C"
+. description: "The quotient
+                $\mathbb{R}_C := \mathcal{C}(\mathbb{Q}) / \mathcal{N}$ is
+                Cantor's construction of the real numbers."
+. references:
+  . $enderton.1977:chapter{5}
+  . $apostol.1974:chapter{1}
+  . $rudin.1976:chapter{3}
+Id: "57616aee-9e9c-4e11-ab4b-42b2f9d912a9"
+
+
+[\cantor.real]
+Declares: x is \set
+satisfies: x "in"? \cantor.reals
+Appendix:
+. called: "Cantor real number"
+. description: "A *Cantor real number* is an equivalence class
+                $[(q_n)] \in \mathbb{R}_C$ of rational Cauchy sequences modulo
+                $\mathcal{N}$."
+. references:
+  . $enderton.1977:chapter{5}
+Id: "2ddbb382-82c4-4438-be02-fd13b6a7c77b"
+
+
+[\cantor.real.class{q}]
+Defines: x is \cantor.real
+when: q is? \rat.cauchy.sequence
+expresses: x = \equivalence.class:of{q}:mod{\rat.cauchy.equiv}
+Appendix:
+. called: "Cantor equivalence class of $q?$"
+. written: "[q?]"
+. description: "Denotes the equivalence class $[q] \in \mathbb{R}_C$ of a
+                rational Cauchy sequence $q \in \mathcal{C}(\mathbb{Q})$ modulo
+                null sequences."
+. references:
+  . $enderton.1977:chapter{5}
+Id: "8f460748-7e9d-4f02-95f0-f77980befd35"
+
+
+[\cantor.construction.of.reals]
+Theorem:
+then:
+. forAll: p, q is \rat.cauchy.sequence
+  where: q is? \rat.null.sequence
+  then: (p \.cauchy.*./ q) is? \rat.null.sequence
+. forAll: q is \rat.cauchy.sequence
+  where:
+  . not: q is? \rat.null.sequence
+  then:
+  . exists: r is \rat.cauchy.sequence
+    suchThat: ((q \.cauchy.*./ r) \.cauchy.-./ \rat.cauchy.const{\rat.one}) is? \rat.null.sequence
+. exists: Phi is \function:on{\cantor.reals}:to{\reals}
+  suchThat:
+  . allOf:
+    . Phi is? \(bijective)::function:on{\cantor.reals}:to{\reals}
+    . forAll: p, q is \rat.cauchy.sequence
+      then:
+      . allOf:
+        . Phi(\cantor.real.class{p \.cauchy.+./ q}) = (Phi(\cantor.real.class{p}) \.real.+./ Phi(\cantor.real.class{q}))
+        . Phi(\cantor.real.class{p \.cauchy.*./ q}) = (Phi(\cantor.real.class{p}) \.real.*./ Phi(\cantor.real.class{q}))
+        . have: \real.zero \.real.lt./ Phi(\cantor.real.class{p})
+          iff:
+          . exists:
+            . delta is \(positive)::rational
+            . N is \natural
+            suchThat:
+            . forAll: n is \natural
+              where: N \.nat.le./ n
+              then: delta \.rat.le./ p(n)
+Proof: "Every Cauchy sequence in $\mathbb{Q}$ is bounded, so $\mathcal{C}(\mathbb{Q})$ is a commutative ring with unity closed under termwise products and $\mathcal{N}$ is an ideal. If $(q_n) \in \mathcal{C}(\mathbb{Q}) \setminus \mathcal{N}$, then $|q_n|$ is eventually bounded below by some $\delta \in \mathbb{Q}_{>0}$, so modifying finitely many terms produces a Cauchy sequence $(r_n)$ with $(q_n)(r_n) - (1) \in \mathcal{N}$; thus $\mathcal{N}$ is a maximal ideal and $\mathcal{C}(\mathbb{Q})/\mathcal{N}$ is a field. Defining $[(q_n)] > 0 \iff \exists \delta \in \mathbb{Q}_{>0}\,\exists N \in \mathbb{N}\,\forall n \ge N\,(q_n \ge \delta)$ yields a complete ordered field, which by {:\categoricity.of.complete.ordered.fields:} is canonically isomorphic to the Dedekind reals $\mathbb{R}$."
+Appendix:
+. called: "Cantor's Construction of $\mathbb{R}$"
+. description: "In Cantor's construction, $\mathcal{C}(\mathbb{Q})$ is a
+                commutative unital ring, $\mathcal{N}$ is a maximal ideal, and
+                the quotient field
+                $\mathbb{R}_C := \mathcal{C}(\mathbb{Q}) / \mathcal{N}$—ordered
+                by declaring $[(q_n)] > 0$ when $q_n$ is eventually bounded
+                below by a positive rational—is a complete ordered field
+                canonically isomorphic to the Dedekind reals $\mathbb{R}$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $apostol.1974:chapter{1}
+  . $rudin.1976:chapter{3}
+Id: "49433ef6-4633-4fa9-bc0a-da1a84545cbf"

@@ -2,101 +2,287 @@ Title: "Compactness"
 Id: "7075815f-a33e-425a-a97d-51922498314d"
 
 
-Text: "**Definition 12.8 (Compactness, Sequential Compactness, Total
-       Boundedness).** *Let $(X, d)$ be a metric space and $K \subseteq X$.*
-
-       1. *$K$ is **compact** if every open cover $\{U_\alpha\}_{\alpha \in I}$
-          of $K$ (meaning $K \subseteq \bigcup_{\alpha \in I} U_\alpha$ with
-          each $U_\alpha$ open) admits a finite subcover
-          $K \subseteq U_{\alpha_1} \cup \dots \cup U_{\alpha_m}$.*
-       2. *$K$ is **sequentially compact** if every sequence in $K$ has a
-          subsequence converging to a point in $K$.*
-       3. *$K$ is **totally bounded** if for every $\varepsilon > 0$, $K$ can be
-          covered by finitely many open balls of radius $\varepsilon$.*
-
-       *References:* [Rudin 1976, Ch. 2, Definition 2.32]; [Folland 1999, Ch. 0,
-       §0.6]; [Apostol 1974, Ch. 3]."
-Id: "0e535d68-bbe2-48d1-8052-cca3d00418cc"
-
-
-Text: "**Theorem 12.9 (Equivalence of Compactness Criteria in Metric Spaces).**
-       *For a metric space $(K, d)$, the following are equivalent:*
-
-       1. *$K$ is compact;*
-       2. *$K$ is sequentially compact (equivalently, every infinite subset of
-          $K$ has a limit point in $K$);*
-       3. *$K$ is complete and totally bounded.*
-
-       *Proof outline.* $(1) \implies (2)$: If $(x_n)$ had no convergent
-       subsequence, every $x \in K$ would have a ball $B_{r_x}(x)$ containing
-       $x_n$ for only finitely many $n$; compactness gives a finite subcover,
-       forcing the sequence to have finitely many terms, a contradiction.
-       $(2) \implies (3)$: A Cauchy sequence with a convergent subsequence
-       converges to that same limit (completeness); if $K$ failed to be totally
-       bounded for some $\varepsilon > 0$, inductively choosing
-       $x_{n+1} \notin \bigcup_{i=1}^n B_\varepsilon(x_i)$ yields a sequence
-       with $d(x_i, x_j) \ge \varepsilon$ having no convergent subsequence.
-       $(3) \implies (2)$: Given $(x_n)$, extract nested subsequences lying in
-       balls of radii $1, 1/2, 1/3, \dots$ using total boundedness; the diagonal
-       subsequence is Cauchy and hence converges by completeness.
-       $(2) \implies (1)$: Total boundedness yields a countable dense subset
-       (hence a countable base of open balls), reducing any open cover to a
-       countable subcover $\{U_k\}_{k=1}^\infty$; if no finite subcover existed,
-       picking $x_n \in K \setminus \bigcup_{k=1}^n U_k$ would yield a
-       convergent subsequence with limit $x \in U_{k_0}$, contradicting
-       $x_n \notin U_{k_0}$ for $n \ge k_0$. $\square$
-
-       *References:* [Folland 1999, Ch. 0, Theorem 0.25]; [Rudin 1976, Ch. 2,
-       Theorem 2.37 & Ch. 3, Theorem 3.6]; [Apostol 1974, Ch. 4]."
-Id: "27df84b4-9f1b-4054-8df4-f9b2983d08f9"
+[\metric.open.cover:in{M}:of{K}{Fc}]
+States:
+when:
+. M is? \metric.space
+. K \:subset?:/ \metric.set{M}
+. Fc is? \set.of.sets
+that:
+. forAll: U "in" Fc
+  then:
+  . exists: Us \:subset:/ \metric.set{M}
+    suchThat:
+    . allOf:
+      . Us = U
+      . \metric.open:in{M}{Us}
+. forAll: x "in" K
+  then:
+  . exists:
+    . U "in" Fc
+    . Us is \set
+    suchThat: (Us = U) \.and./ (x "in"? Us)
+Appendix:
+. called: "$Fc?$ is an open cover of $K?$ in $M?$"
+. description: "A family $\mathcal{F}$ of open subsets of $M$ is an *open cover*
+                of $K \subseteq M$ if $K \subseteq \bigcup \mathcal{F}$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "3c257ecc-51b4-42f5-b2a1-48adfa3c0954"
 
 
-Text: "**Lemma 12.10 (Lebesgue Number Lemma).** *If $(K, d)$ is a compact metric
-       space and $\{U_\alpha\}_{\alpha \in I}$ is an open cover of $K$, then
-       there exists $\delta > 0$ (a **Lebesgue number**) such that every subset
-       $S \subseteq K$ with $\operatorname{diam}(S) < \delta$ is contained in
-       $U_\alpha$ for some $\alpha \in I$.*
-
-       *Proof.* If not, for each $n \ge 1$ choose $x_n \in K$ such that
-       $B_{1/n}(x_n)$ is contained in no $U_\alpha$. By Theorem 12.9, a
-       subsequence $x_{n_k}$ converges to some $x \in K$. Pick $\alpha$ and
-       $r > 0$ with $B_r(x) \subseteq U_\alpha$. For $k$ large enough that
-       $d(x_{n_k}, x) < r/2$ and $1/n_k < r/2$, we have
-       $B_{1/n_k}(x_{n_k}) \subseteq B_r(x) \subseteq U_\alpha$, a
-       contradiction. $\square$
-
-       *References:* [Folland 1999, Ch. 0]; [Apostol 1974, Ch. 4]."
-Id: "9d38b917-a0f2-45d4-ab33-df79c934edce"
-
-
-Text: "**Theorem 12.11 (Heine–Borel Theorem).** *A subset
-       $K \subseteq \mathbb{R}^n$ is compact if and only if $K$ is closed and
-       bounded.*
-
-       *Proof.* ($\Rightarrow$) Compact sets in any metric space are closed (if
-       $x \notin K$, disjoint balls separate $x$ from each $y \in K$; finitely
-       many cover $K$, yielding a ball around $x$ disjoint from $K$) and bounded
-       (cover by $\{B_1(y)\}_{y \in K}$ and take a finite subcover).
-       ($\Leftarrow$) If $K$ is bounded, $K \subseteq [-M, M]^n$ for some
-       $M > 0$. Subdividing $[-M, M]^n$ into $2^n$ closed subcubes shows
-       $[-M, M]^n$ is totally bounded (and complete as a closed subset of the
-       complete space $\mathbb{R}^n$); since $K$ is closed in $[-M, M]^n$, $K$
-       is complete and totally bounded, hence compact by Theorem 12.9. $\square$
-
-       *References:* [Rudin 1976, Ch. 2, Theorem 2.41]; [Apostol 1974, Ch. 3,
-       Theorem 3.31]; [Folland 1999, Ch. 0]."
-Id: "770cfbe4-3e94-426f-8e33-f20e05abcd1c"
+[\metric.compact:in{M}{K}]
+States:
+when:
+. M is? \metric.space
+. K \:subset?:/ \metric.set{M}
+that:
+. forAll: Fc is \set.of.sets
+  where: \metric.open.cover:in{M}:of{K}{Fc}
+  then:
+  . exists: Sub \:subset:/ Fc
+    suchThat:
+    . allOf:
+      . Sub is? \(finite)::set
+      . forAll: x "in" K
+        then:
+        . exists:
+          . U "in" Sub
+          . Us is \set
+          suchThat: (Us = U) \.and./ (x "in"? Us)
+Appendix:
+. called: "$K?$ is compact in $M?$"
+. description: "A subset $K \subseteq X$ of a metric space is *compact* if every
+                open cover of $K$ admits a finite subcover."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+  . $apostol.1974:chapter{3}
+Id: "e3f7d477-5227-4d6b-9d67-f3dc0d006597"
 
 
-Text: "**Corollary 12.12 (Bolzano–Weierstrass Theorem).** *Every bounded
-       sequence in $\mathbb{R}^n$ possesses a convergent subsequence;
-       equivalently, every bounded infinite subset of $\mathbb{R}^n$ has at
-       least one limit point in $\mathbb{R}^n$.*
+[\metric.sequentially.compact:in{M}{K}]
+States:
+when:
+. M is? \metric.space
+. K \:subset?:/ \metric.set{M}
+that:
+. forAll: xs is \function:on{\naturals}:to{K}
+  then:
+  . exists:
+    . nk is \function:on{\naturals}:to{\naturals}
+    . sub is \function:on{\naturals}:to{\metric.set{M}}
+    . x "in" K
+    suchThat:
+    . allOf:
+      . forAll: k is \natural
+        then:
+        . allOf:
+          . nk(k) \.nat.lt./ nk(\nat.succ{k})
+          . sub(k) = xs(nk(k))
+      . \metric.seq.converges:in{M}:of{sub}:to{x}
+Appendix:
+. called: "$K?$ is sequentially compact in $M?$"
+. description: "A subset $K \subseteq X$ of a metric space is *sequentially
+                compact* if every sequence in $K$ has a subsequence converging
+                to a point in $K$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "b397e9ce-2447-4b3d-ad22-092b7cb09caa"
 
-       *Proof.* A bounded sequence lies in a closed box $[-M, M]^n$, which is
-       compact by Theorem 12.11 and hence sequentially compact by Theorem 12.9.
-       $\square$
 
-       *References:* [Rudin 1976, Ch. 2, Theorem 2.42 & Ch. 3, Theorem 3.6];
-       [Apostol 1974, Ch. 3]."
-Id: "abdb44ab-ff81-43d1-aabd-0790e8b6b7fc"
+[\metric.totally.bounded:in{M}{K}]
+States:
+when:
+. M is? \metric.space
+. K \:subset?:/ \metric.set{M}
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists:
+    . m is \natural
+    . centers is \function:on{m}:to{\metric.set{M}}
+    suchThat:
+    . forAll: x "in" K
+      then:
+      . exists: i "in" m
+        suchThat: x "in"? \open.ball:in{M}:at{centers(i)}:radius{eps}
+Appendix:
+. called: "$K?$ is totally bounded in $M?$"
+. description: "A subset $K \subseteq X$ of a metric space is *totally bounded*
+                if for every $\varepsilon > 0$, $K$ can be covered by finitely
+                many open balls of radius $\varepsilon$."
+. references:
+  . $folland.1999:chapter{0}:section{0.6}
+  . $apostol.1974:chapter{3}
+Id: "071ee5d3-3e36-41e0-aaa6-e878508dc208"
+
+
+[\equivalence.of.compactness.criteria]
+Theorem:
+given: M is \metric.space
+then:
+. have: \metric.compact:in{M}{\metric.set{M}}
+  iff: \metric.sequentially.compact:in{M}{\metric.set{M}}
+. have: \metric.sequentially.compact:in{M}{\metric.set{M}}
+  iff:
+  . forAll: S \:subset:/ \metric.set{M}
+    where: S is? \(infinite)::set
+    then:
+    . exists: x "in" \metric.set{M}
+      suchThat: \metric.limit.point:in{M}:of{S}{x}
+. have: \metric.compact:in{M}{\metric.set{M}}
+  iff:
+  . allOf:
+    . M is? \(complete)::metric.space
+    . \metric.totally.bounded:in{M}{\metric.set{M}}
+Proof: "$(1) \implies (2)$: If $(x_n)$ had no convergent subsequence, every
+        $x \in K$ would have a ball $B_{r_x}(x)$ containing $x_n$ for only
+        finitely many $n$; compactness gives a finite subcover, forcing the
+        sequence to have finitely many terms, a contradiction.
+        $(2) \implies (3)$: A Cauchy sequence with a convergent subsequence
+        converges to that same limit (completeness); if $K$ failed to be totally
+        bounded for some $\varepsilon > 0$, inductively choosing
+        $x_{n+1} \notin \bigcup_{i=1}^n B_\varepsilon(x_i)$ yields a sequence
+        with $d(x_i, x_j) \ge \varepsilon$ having no convergent subsequence.
+        $(3) \implies (2)$: Given $(x_n)$, extract nested subsequences lying in
+        balls of radii $1, 1/2, 1/3, \dots$ using total boundedness; the
+        diagonal subsequence is Cauchy and hence converges by completeness.
+        $(2) \implies (1)$: Total boundedness yields a countable dense subset
+        (hence a countable base of open balls), reducing any open cover to a
+        countable subcover $\{U_k\}_{k=1}^\infty$; if no finite subcover
+        existed, picking $x_n \in K \setminus \bigcup_{k=1}^n U_k$ would yield a
+        convergent subsequence with limit $x \in U_{k_0}$, contradicting
+        $x_n \notin U_{k_0}$ for $n \ge k_0$. Equivalence with the limit-point
+        property (Bolzano–Weierstrass property) follows directly from extracting
+        sequences of distinct elements from infinite subsets."
+Appendix:
+. called: "Equivalence of Compactness Criteria in Metric Spaces"
+. description: "In any metric space, open-cover compactness, sequential
+                compactness, the Bolzano–Weierstrass limit-point property, and
+                the combination of completeness with total boundedness are all
+                equivalent."
+. references:
+  . $folland.1999:chapter{0}:section{0.6}
+  . $rudin.1976:chapter{2}
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{4}
+Id: "77933835-f447-4fb1-a975-5be13119c505"
+
+
+[\lebesgue.number.lemma]
+Theorem:
+given:
+. M is \metric.space
+. Fc is \set.of.sets
+where:
+. \metric.compact:in{M}{\metric.set{M}}
+. \metric.open.cover:in{M}:of{\metric.set{M}}{Fc}
+then:
+. exists: delta is \(positive)::real
+  suchThat:
+  . forAll: S \:(nonempty)::subset:/ \metric.set{M}
+    where:
+    . \metric.bounded:in{M}{S}
+    . \metric.diam:in{M}:of{S} \.real.lt./ delta
+    then:
+    . exists:
+      . U "in" Fc
+      . Us is \set
+      suchThat: (Us = U) \.and./ (S \:subset?:/ Us)
+Proof: "If not, for each $n \ge 1$ choose $x_n \in K$ such that $B_{1/n}(x_n)$
+        is contained in no $U_\alpha$. By
+        {:\equivalence.of.compactness.criteria:}, a subsequence $x_{n_k}$
+        converges to some $x \in K$. Pick $U_\alpha \in \mathcal{F}$ and $r > 0$
+        with $B_r(x) \subseteq U_\alpha$. For $k$ large enough that
+        $d(x_{n_k}, x) < r/2$ and $1/n_k < r/2$, we have
+        $B_{1/n_k}(x_{n_k}) \subseteq B_r(x) \subseteq U_\alpha$, a
+        contradiction."
+Appendix:
+. called: "Lebesgue Number Lemma"
+. description: "Every open cover of a compact metric space admits a positive
+                *Lebesgue number* $\delta > 0$ such that every subset of
+                diameter less than $\delta$ lies completely inside a single
+                member of the cover."
+. references:
+  . $folland.1999:chapter{0}
+  . $apostol.1974:chapter{4}
+Id: "254e9816-c75b-428e-8b4e-d2435cef7893"
+
+
+[\heine.borel.theorem]
+Theorem:
+given:
+. n is \(positive)::natural
+. K \:subset:/ \metric.set{\euclidean.space{n}}
+then:
+. have: \metric.compact:in{\euclidean.space{n}}{K}
+  iff: \metric.closed:in{\euclidean.space{n}}{K} \.and./ \metric.bounded:in{\euclidean.space{n}}{K}
+Proof: "($\Rightarrow$) Compact sets in any metric space are closed (if
+        $x \notin K$, disjoint balls separate $x$ from each $y \in K$; finitely
+        many cover $K$, yielding a ball around $x$ disjoint from $K$) and
+        bounded (cover by $\{B_1(y)\}_{y \in K}$ and take a finite subcover).
+        ($\Leftarrow$) If $K$ is bounded, $K \subseteq [-M, M]^n$ for some
+        $M > 0$. Subdividing $[-M, M]^n$ into $2^n$ closed subcubes shows
+        $[-M, M]^n$ is totally bounded (and complete as a closed subset of the
+        complete space $\mathbb{R}^n$); since $K$ is closed in $[-M, M]^n$, $K$
+        is complete and totally bounded, hence compact by
+        {:\equivalence.of.compactness.criteria:}."
+Appendix:
+. called: "Heine–Borel Theorem"
+. description: "A subset $K \subseteq \mathbb{R}^n$ is compact if and only if
+                $K$ is both closed and bounded."
+. references:
+  . $rudin.1976:chapter{2}
+  . $apostol.1974:chapter{3}
+  . $folland.1999:chapter{0}
+Id: "ceca67e3-48a3-42dc-a6e7-549f318d7ec0"
+
+
+[\bolzano.weierstrass.theorem]
+Theorem:
+given: n is \(positive)::natural
+then:
+. forAll: xs is \function:on{\naturals}:to{\metric.set{\euclidean.space{n}}}
+  where:
+  . exists: Img \:subset:/ \metric.set{\euclidean.space{n}}
+    suchThat:
+    . allOf:
+      . Img = \function.image:of{xs}
+      . \metric.bounded:in{\euclidean.space{n}}{Img}
+  then:
+  . exists:
+    . nk is \function:on{\naturals}:to{\naturals}
+    . sub is \function:on{\naturals}:to{\metric.set{\euclidean.space{n}}}
+    . x "in" \metric.set{\euclidean.space{n}}
+    suchThat:
+    . allOf:
+      . forAll: k is \natural
+        then:
+        . allOf:
+          . nk(k) \.nat.lt./ nk(\nat.succ{k})
+          . sub(k) = xs(nk(k))
+      . \metric.seq.converges:in{\euclidean.space{n}}:of{sub}:to{x}
+. forAll: S \:subset:/ \metric.set{\euclidean.space{n}}
+  where:
+  . S is? \(infinite)::set
+  . \metric.bounded:in{\euclidean.space{n}}{S}
+  then:
+  . exists: x "in" \metric.set{\euclidean.space{n}}
+    suchThat: \metric.limit.point:in{\euclidean.space{n}}:of{S}{x}
+Proof: "A bounded sequence or bounded infinite subset lies inside a closed box
+        $[-M, M]^n$, which is compact by the {:\heine.borel.theorem:} and hence
+        sequentially compact with the limit-point property by
+        {:\equivalence.of.compactness.criteria:}."
+Appendix:
+. called: "Bolzano–Weierstrass Theorem"
+. description: "Every bounded sequence in $\mathbb{R}^n$ possesses a convergent
+                subsequence; equivalently, every bounded infinite subset of
+                $\mathbb{R}^n$ has at least one limit point in $\mathbb{R}^n$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{3}
+Id: "db976211-ca25-4130-bc88-199ebc225827"

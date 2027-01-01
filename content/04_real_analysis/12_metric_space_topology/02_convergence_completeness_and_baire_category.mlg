@@ -2,94 +2,381 @@ Title: "Convergence, Completeness, and Baire Category"
 Id: "9caf061c-50c6-4d1b-a122-87c2aded8184"
 
 
-Text: "**Definition 12.4 (Convergent Sequences, Cauchy Sequences,
-       Completeness).** *Let $(x_n)_{n=1}^{\infty}$ be a sequence in a metric
-       space $(X, d)$.*
-
-       1. *$(x_n)$ **converges** to $x \in X$ (written $x_n \to x$ or
-          $\lim_{n \to \infty} x_n = x$) if
-          $\forall \varepsilon > 0\,\exists N \in \mathbb{N}\,\forall n \ge N\,(d(x_n, x) < \varepsilon)$.*
-       2. *$(x_n)$ is a **Cauchy sequence** if
-          $\forall \varepsilon > 0\,\exists N \in \mathbb{N}\,\forall m, n \ge N\,(d(x_m, x_n) < \varepsilon)$.*
-       3. *$(X, d)$ is **complete** if every Cauchy sequence in $X$ converges to
-          a point in $X$.*
-
-       *References:* [Rudin 1976, Ch. 3, Definitions 3.1, 3.8, 3.12]; [Folland
-       1999, Ch. 0, §0.6]."
-Id: "d7269476-572a-4966-aa87-f54c274f9bc8"
-
-
-Text: "Every convergent sequence in a metric space has a unique limit and is
-       Cauchy; a subset $F \subseteq X$ is closed iff every sequence in $F$
-       converging in $X$ has its limit in $F$."
-Id: "79b6500f-13b8-4435-9db6-082b593d2ab4"
-
-
-Text: "**Theorem 12.5 (Cantor's Intersection Theorem).** *A metric space
-       $(X, d)$ is complete if and only if every nested sequence
-       $F_1 \supseteq F_2 \supseteq \dots$ of nonempty closed subsets of $X$
-       whose diameters
-       $\operatorname{diam}(F_n) := \sup\{d(x, y) : x, y \in F_n\}$ satisfy
-       $\lim_{n \to \infty} \operatorname{diam}(F_n) = 0$ has a unique point in
-       $\bigcap_{n=1}^{\infty} F_n$.*
-
-       *Proof.* ($\Rightarrow$) Choose $x_n \in F_n$ for each $n$. For
-       $m, n \ge N$, $x_m, x_n \in F_N$, so
-       $d(x_m, x_n) \le \operatorname{diam}(F_N) \to 0$; thus $(x_n)$ is Cauchy
-       and converges to $x \in X$. Since $x_k \in F_n$ for all $k \ge n$ and
-       $F_n$ is closed, $x \in F_n$ for every $n$. Uniqueness holds because
-       $x, y \in \bigcap F_n \implies d(x, y) \le \operatorname{diam}(F_n) \to 0$.
-       ($\Leftarrow$) Given a Cauchy sequence $(x_n)$, set
-       $F_n := \overline{\{x_k : k \ge n\}}$; then
-       $\operatorname{diam}(F_n) \to 0$, so the unique point in $\bigcap F_n$ is
-       $\lim x_n$. $\square$
-
-       *References:* [Rudin 1976, Ch. 3, Theorem 3.10]; [Folland 1999, Ch. 0,
-       §0.6]; [Apostol 1974, Ch. 4]."
-Id: "6449af37-096c-4ab7-954e-57870f16d339"
+[\metric.seq.converges:in{M}:of{xs}:to{x}]
+States:
+when:
+. M is? \metric.space
+. xs is? \function:on{\naturals}:to{\metric.set{M}}
+. x is? \\anything
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: N is \natural
+    suchThat:
+    . forAll: n is \natural
+      where: N \.nat.le./ n
+      then: \metric.dist{M}{xs(n), x} \.real.lt./ eps
+Appendix:
+. called: "sequence $xs?$ converges to $x?$ in $M?$"
+. written: "xs?(n) \to x?"
+. description: "A sequence $(x_n)$ in a metric space $(X, d)$ *converges* to
+                $x \in X$ if for every $\varepsilon > 0$ there exists
+                $N \in \mathbb{N}$ such that $d(x_n, x) < \varepsilon$ for all
+                $n \ge N$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "1124d3d2-ac49-491b-ac7b-5e4d9eaf804a"
 
 
-Text: "**Theorem 12.6 (Completion of a Metric Space).** *Every metric space
-       $(X, d)$ embeds isometrically as a dense subset of a complete metric
-       space $(\widehat{X}, \widehat{d})$, unique up to unique isometry fixing
-       $X$.*
-
-       *Proof outline.* Define $\widehat{X}$ as the quotient of the set of all
-       Cauchy sequences in $X$ by the equivalence relation
-       $(x_n) \sim (y_n) \iff \lim_{n \to \infty} d(x_n, y_n) = 0$, with metric
-       $\widehat{d}([(x_n)], [(y_n)]) := \lim_{n \to \infty} d(x_n, y_n)$ (which
-       exists because
-       $|d(x_n, y_n) - d(x_m, y_m)| \le d(x_n, x_m) + d(y_n, y_m)$ makes
-       $(d(x_n, y_n))$ Cauchy in $\mathbb{R}$). Constant sequences embed $X$
-       densely and isometrically into $\widehat{X}$, and completeness follows by
-       diagonal extraction. $\square$
-
-       *References:* [Rudin 1976, Ch. 3, Exercise 24]; [Folland 1999, Ch. 0,
-       §0.6]; [Apostol 1974, Ch. 4]."
-Id: "d3745114-3a8c-44ef-b804-24b92b0a167d"
+[\metric.seq.convergent:in{M}{xs}]
+States:
+when:
+. M is? \metric.space
+. xs is? \function:on{\naturals}:to{\metric.set{M}}
+that:
+. exists: x "in" \metric.set{M}
+  suchThat: \metric.seq.converges:in{M}:of{xs}:to{x}
+Appendix:
+. called: "sequence $xs?$ converges in $M?$"
+. description: "A sequence $(x_n)$ in a metric space $M$ is *convergent* if it
+                converges to some limit point $x \in M$."
+. references:
+  . $rudin.1976:chapter{3}
+Id: "36b51dd9-350c-4a59-ac89-6b0e37b689e3"
 
 
-Text: "**Theorem 12.7 (Baire Category Theorem).** *Let $(X, d)$ be a complete
-       metric space.*
+[\metric.seq.limit:in{M}{xs}]
+Defines: x "in" \metric.set{M}
+when:
+. M is? \metric.space
+. xs is? \function:on{\naturals}:to{\metric.set{M}}
+. \metric.seq.convergent:in{M}{xs}
+expresses: \metric.seq.converges:in{M}:of{xs}:to{x}
+Appendix:
+. called: "limit of sequence $xs?$ in $M?$"
+. written: "\lim_{n \to \infty} xs?(n)"
+. description: "Because limits in a metric space are unique
+                ({:\metric.convergence.basic.properties:}), every convergent
+                sequence $(x_n)$ determines a unique limit
+                $\lim_{n \to \infty} x_n \in X$."
+. references:
+  . $rudin.1976:chapter{3}
+Id: "cf857e7e-5d98-417b-ad11-926537a27d9c"
 
-       1. *If $\{U_n\}_{n=1}^{\infty}$ is a countable family of dense open
-          subsets of $X$, then $\bigcap_{n=1}^{\infty} U_n$ is dense in $X$.*
-       2. *Equivalently, if $X = \bigcup_{n=1}^{\infty} F_n$ with each $F_n$
-          closed, then at least one $F_n$ has nonempty interior (i.e., $X$ is
-          not a countable union of nowhere dense sets).*
 
-       *Proof.* Let $W \subseteq X$ be any nonempty open set. Since $U_1$ is
-       open and dense, $W \cap U_1 \neq \emptyset$, so there exist $x_1 \in X$
-       and $0 < r_1 < 1$ with $\overline{B}_{r_1}(x_1) \subseteq W \cap U_1$.
-       Inductively, given $x_n$ and $r_n$, since
-       $B_{r_n}(x_n) \cap U_{n+1} \neq \emptyset$, choose $x_{n+1}$ and
-       $0 < r_{n+1} < 2^{-n}$ such that
-       $\overline{B}_{r_{n+1}}(x_{n+1}) \subseteq B_{r_n}(x_n) \cap U_{n+1}$. By
-       Cantor's Intersection Theorem (Theorem 12.5), there exists
-       $x \in \bigcap_{n=1}^{\infty} \overline{B}_{r_n}(x_n) \subseteq W \cap \bigcap_{n=1}^{\infty} U_n$,
-       showing $\bigcap U_n$ meets every nonempty open $W$. Statement (2)
-       follows by taking complements $U_n := X \setminus F_n$. $\square$
+[\metric.cauchy.sequence:in{M}{xs}]
+States:
+when:
+. M is? \metric.space
+. xs is? \function:on{\naturals}:to{\metric.set{M}}
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: N is \natural
+    suchThat:
+    . forAll: m, n is \natural
+      where:
+      . N \.nat.le./ m
+      . N \.nat.le./ n
+      then: \metric.dist{M}{xs(m), xs(n)} \.real.lt./ eps
+Appendix:
+. called: "$xs?$ is a Cauchy sequence in $M?$"
+. description: "A sequence $(x_n)$ in a metric space $(X, d)$ is *Cauchy* if for
+                every $\varepsilon > 0$ there exists $N \in \mathbb{N}$ such
+                that $d(x_m, x_n) < \varepsilon$ for all $m, n \ge N$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "0c27cb59-1a41-4b17-8379-62030f870006"
 
-       *References:* [Folland 1999, Ch. 5, Theorem 5.9]; [Rudin 1987, Ch. 5,
-       Theorem 5.6]; [Rudin 1976, Ch. 2, Exercise 30]."
-Id: "7adf8654-c348-4863-b92d-b1b9ab0de743"
+
+[\(complete)::metric.space]
+Refines: M
+satisfies:
+. forAll: xs is \function:on{\naturals}:to{\metric.set{M}}
+  where: \metric.cauchy.sequence:in{M}{xs}
+  then: \metric.seq.convergent:in{M}{xs}
+Appendix:
+. adjective: "complete"
+. description: "A metric space $(X, d)$ is *complete* if every Cauchy sequence
+                in $X$ converges to a point in $X$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "71f69d76-c325-4625-bcd6-56c8fbbb93c3"
+
+
+[\metric.convergence.basic.properties]
+Theorem:
+given: M is \metric.space
+then:
+. forAll:
+  . xs is \function:on{\naturals}:to{\metric.set{M}}
+  . x, y "in" \metric.set{M}
+  where:
+  . \metric.seq.converges:in{M}:of{xs}:to{x}
+  . \metric.seq.converges:in{M}:of{xs}:to{y}
+  then: x = y
+. forAll: xs is \function:on{\naturals}:to{\metric.set{M}}
+  where: \metric.seq.convergent:in{M}{xs}
+  then: \metric.cauchy.sequence:in{M}{xs}
+. forAll: F \:subset:/ \metric.set{M}
+  then:
+  . have: \metric.closed:in{M}{F}
+    iff:
+    . forAll:
+      . xs is \function:on{\naturals}:to{\metric.set{M}}
+      . x "in" \metric.set{M}
+      where:
+      . forAll: n is \natural
+        then: xs(n) "in"? F
+      . \metric.seq.converges:in{M}:of{xs}:to{x}
+      then: x "in"? F
+Proof: "If $x_n \to x$ and $x_n \to y$, the triangle inequality gives
+        $d(x, y) \le d(x, x_n) + d(x_n, y) < \varepsilon$ for all
+        $\varepsilon > 0$, forcing $x = y$. Similarly
+        $d(x_m, x_n) \le d(x_m, x) + d(x, x_n) < \varepsilon$ shows every
+        convergent sequence is Cauchy. Finally, $x \in \overline{F}$ iff every
+        ball $B_{1/(n+1)}(x)$ meets $F$, i.e., iff there is a sequence in $F$
+        converging to $x$; hence $F = \overline{F}$ iff $F$ contains all limits
+        of convergent sequences from $F$."
+Appendix:
+. called: "Basic Properties of Metric Convergence"
+. description: "Every convergent sequence in a metric space has a unique limit
+                and is Cauchy; a subset $F \subseteq X$ is closed if and only if
+                every sequence in $F$ converging in $X$ has its limit in $F$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "2da04a93-18d4-451a-bae6-b49ed26d0235"
+
+
+[\metric.bounded:in{M}{E}]
+States:
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+that:
+. exists: R is \(nonnegative)::real
+  suchThat:
+  . forAll: x, y "in" E
+    then: \metric.dist{M}{x, y} \.real.le./ R
+Appendix:
+. called: "$E?$ is bounded in $M?$"
+. description: "A subset $E \subseteq X$ of a metric space is *bounded* if the
+                pairwise distances $\{d(x, y) : x, y \in E\}$ are bounded above
+                in $\mathbb{R}$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $rudin.1976:chapter{3}
+Id: "08a19144-1c96-4de4-9b34-7a83b916d3b2"
+
+
+[\metric.diam:in{M}:of{E}]
+Defines: d is \(nonnegative)::real
+when:
+. M is? \metric.space
+. E \:(nonempty)::subset?:/ \metric.set{M}
+. \metric.bounded:in{M}{E}
+expresses:
+. forAll: x, y "in" E
+  then: \metric.dist{M}{x, y} \.real.le./ d
+. forAll: u is \real
+  where:
+  . forAll: x, y "in" E
+    then: \metric.dist{M}{x, y} \.real.le./ u
+  then: d \.real.le./ u
+Appendix:
+. called: "diameter of $E?$ in $M?$"
+. written: "\operatorname{diam}(E?)"
+. description: "For a nonempty bounded subset $E \subseteq X$, its *diameter* is
+                $\operatorname{diam}(E) := \sup\{d(x, y) : x, y \in E\}$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "2ad6f629-c4a0-4075-9893-78bfb42997da"
+
+
+[\cantors.intersection.theorem]
+Theorem:
+given: M is \metric.space
+then:
+. have: M is? \(complete)::metric.space
+  iff:
+  . forAll:
+    . Fs is \function:on{\naturals}:to{\powerset:of{\metric.set{M}}}
+    . diams is \function:on{\naturals}:to{\metric.set{\reals.metric.space}}
+    where:
+    . forAll: n is \natural
+      then:
+      . exists: Fn \:(nonempty)::subset:/ \metric.set{M}
+        suchThat:
+        . allOf:
+          . Fn = Fs(n)
+          . \metric.closed:in{M}{Fn}
+          . \metric.bounded:in{M}{Fn}
+          . diams(n) = \metric.diam:in{M}:of{Fn}
+    . forAll: n is \natural
+      then:
+      . exists: Fn, Fnext is \set
+        suchThat:
+        . allOf:
+          . Fn = Fs(n)
+          . Fnext = Fs(\nat.succ{n})
+          . Fnext \:subset?:/ Fn
+    . \metric.seq.converges:in{\reals.metric.space}:of{diams}:to{\real.zero}
+    then:
+    . existsUnique: x "in" \metric.set{M}
+      suchThat:
+      . forAll: n is \natural
+        then:
+        . exists: Fn is \set
+          suchThat: (Fn = Fs(n)) \.and./ (x "in"? Fn)
+Proof: "($\Rightarrow$) Choose $x_n \in F_n$ for each $n$. For $m, n \ge N$, $x_m, x_n \in F_N$, so $d(x_m, x_n) \le \operatorname{diam}(F_N) \to 0$; thus $(x_n)$ is Cauchy and converges to $x \in X$. Since $x_k \in F_n$ for all $k \ge n$ and $F_n$ is closed, $x \in F_n$ for every $n$. Uniqueness holds because $x, y \in \bigcap F_n \implies d(x, y) \le \operatorname{diam}(F_n) \to 0$. ($\Leftarrow$) Given a Cauchy sequence $(x_n)$, set $F_n := \overline{\{x_k : k \ge n\}}$; then $\operatorname{diam}(F_n) \to 0$, so the unique point in $\bigcap F_n$ is $\lim x_n$."
+Appendix:
+. called: "Cantor's Intersection Theorem"
+. description: "A metric space $(X, d)$ is complete if and only if every nested
+                sequence $F_0 \supseteq F_1 \supseteq \dots$ of nonempty closed
+                subsets with $\operatorname{diam}(F_n) \to 0$ has a unique point
+                in its intersection $\bigcap_{n=0}^\infty F_n$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.6}
+  . $apostol.1974:chapter{4}
+Id: "83fee777-3257-4c2a-9a10-72c81d6daf89"
+
+
+[\metric.isometry:from{M1}:to{M2}]
+Declares: phi is \function:on{\metric.set{M1}}:to{\metric.set{M2}}
+when: M1, M2 is? \metric.space
+satisfies:
+. forAll: x, y "in" \metric.set{M1}
+  then: \metric.dist{M2}{phi(x), phi(y)} = \metric.dist{M1}{x, y}
+Appendix:
+. called: "isometry from $M1?$ to $M2?$"
+. description: "An *isometry* between metric spaces is a distance-preserving map
+                $\varphi : X \to Y$ satisfying
+                $d_Y(\varphi(x), \varphi(y)) = d_X(x, y)$ for all $x, y \in X$."
+. references:
+  . $folland.1999:chapter{0}:section{0.6}
+  . $apostol.1974:chapter{4}
+Id: "f25dbdcd-9c81-445d-8bb1-9c02cdcf3e8f"
+
+
+[\metric.space.completion]
+Theorem:
+given: M is \metric.space
+then:
+. exists:
+  . Mhat is \(complete)::metric.space
+  . iota is \metric.isometry:from{M}:to{Mhat}
+  suchThat:
+  . allOf:
+    . exists: Img \:subset:/ \metric.set{Mhat}
+      suchThat:
+      . allOf:
+        . Img = \function.image:of{iota}
+        . \metric.dense:in{Mhat}{Img}
+    . forAll:
+      . M2 is \(complete)::metric.space
+      . iota2 is \metric.isometry:from{M}:to{M2}
+      where:
+      . exists: Img2 \:subset:/ \metric.set{M2}
+        suchThat:
+        . allOf:
+          . Img2 = \function.image:of{iota2}
+          . \metric.dense:in{M2}{Img2}
+      then:
+      . existsUnique: psi is \metric.isometry:from{Mhat}:to{M2}
+        suchThat:
+        . allOf:
+          . psi is? \(bijective)::function:on{\metric.set{Mhat}}:to{\metric.set{M2}}
+          . (psi \.compose./ iota) = iota2
+Proof: "Define $\widehat{X}$ as the quotient of the set of all Cauchy sequences
+        in $X$ by the equivalence relation
+        $(x_n) \sim (y_n) \iff \lim_{n \to \infty} d(x_n, y_n) = 0$, with metric
+        $\widehat{d}([(x_n)], [(y_n)]) := \lim_{n \to \infty} d(x_n, y_n)$
+        (which exists because
+        $|d(x_n, y_n) - d(x_m, y_m)| \le d(x_n, x_m) + d(y_n, y_m)$ makes
+        $(d(x_n, y_n))$ Cauchy in $\mathbb{R}$). Constant sequences embed $X$
+        densely and isometrically into $\widehat{X}$, completeness follows by
+        diagonal extraction, and uniqueness up to unique isometry fixing $X$
+        follows by extending $\iota_2 \circ \iota^{-1}$ from the dense image
+        $\iota(X)$."
+Appendix:
+. called: "Completion of a Metric Space"
+. description: "Every metric space $(X, d)$ embeds isometrically as a dense
+                subset of a complete metric space $(\widehat{X}, \widehat{d})$,
+                unique up to unique surjective isometry compatible with the
+                embeddings."
+. references:
+  . $rudin.1976:chapter{3}
+  . $folland.1999:chapter{0}:section{0.6}
+  . $apostol.1974:chapter{4}
+Id: "d61043b3-f887-4c65-9cd1-cabd4906e310"
+
+
+[\baire.category.theorem]
+Theorem:
+given: M is \(complete)::metric.space
+then:
+. forAll: Us is \function:on{\naturals}:to{\powerset:of{\metric.set{M}}}
+  where:
+  . forAll: n is \natural
+    then:
+    . exists: Un \:subset:/ \metric.set{M}
+      suchThat:
+      . allOf:
+        . Un = Us(n)
+        . \metric.open:in{M}{Un}
+        . \metric.dense:in{M}{Un}
+  then:
+  . exists: Inter \:subset:/ \metric.set{M}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \metric.set{M}
+        then:
+        . have: x "in"? Inter
+          iff:
+          . forAll: n is \natural
+            then:
+            . exists: Un is \set
+              suchThat: (Un = Us(n)) \.and./ (x "in"? Un)
+      . \metric.dense:in{M}{Inter}
+. forAll: Fs is \function:on{\naturals}:to{\powerset:of{\metric.set{M}}}
+  where:
+  . \metric.set{M} is? \(nonempty)::set
+  . forAll: n is \natural
+    then:
+    . exists: Fn \:subset:/ \metric.set{M}
+      suchThat:
+      . allOf:
+        . Fn = Fs(n)
+        . \metric.closed:in{M}{Fn}
+  . forAll: x "in" \metric.set{M}
+    then:
+    . exists:
+      . n is \natural
+      . Fn is \set
+      suchThat: (Fn = Fs(n)) \.and./ (x "in"? Fn)
+  then:
+  . exists:
+    . n is \natural
+    . Fn \:subset:/ \metric.set{M}
+    suchThat:
+    . allOf:
+      . Fn = Fs(n)
+      . \metric.interior:in{M}:of{Fn} is? \(nonempty)::set
+Proof: "Let $W \subseteq X$ be any nonempty open set. Since $U_0$ is open and dense, $W \cap U_0 \neq \emptyset$, so there exist $x_0 \in X$ and $0 < r_0 < 1$ with $\overline{B}_{r_0}(x_0) \subseteq W \cap U_0$. Inductively, given $x_n$ and $r_n$, since $B_{r_n}(x_n) \cap U_{n+1} \neq \emptyset$, choose $x_{n+1}$ and $0 < r_{n+1} < 2^{-(n+1)}$ such that $\overline{B}_{r_{n+1}}(x_{n+1}) \subseteq B_{r_n}(x_n) \cap U_{n+1}$. By {:\cantors.intersection.theorem:}, there exists $x \in \bigcap_{n=0}^{\infty} \overline{B}_{r_n}(x_n) \subseteq W \cap \bigcap_{n=0}^{\infty} U_n$, showing $\bigcap U_n$ meets every nonempty open $W$. Statement (2) follows by taking complements $U_n := X \setminus F_n$."
+Appendix:
+. called: "Baire Category Theorem"
+. description: "In any complete metric space $X$, the intersection of countably
+                many dense open subsets is still dense; equivalently, a nonempty
+                complete metric space cannot be written as a countable union of
+                closed subsets with empty interior."
+. references:
+  . $folland.1999:chapter{5}
+  . $rudin.1987:chapter{5}
+  . $rudin.1976:chapter{2}
+Id: "e27df11d-9fb9-46a6-9eda-0e9c96dc5efe"

@@ -2,59 +2,136 @@ Title: "Order and Well-Ordering on $\mathbb{N}$"
 Id: "7753bcd8-3480-4e9f-8adf-80b20323c27c"
 
 
-Text: "**Definition 3.8 (Order on $\mathbb{N}$).** *For $m, n \in \mathbb{N}$,
-       define the strict order $m < n \iff m \in n$, and the non-strict order
-       $m \le n \iff (m \in n \lor m = n)$.*
-
-       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §13]."
-Id: "ed95ddfb-b7d1-40f8-ba12-f37957221375"
-
-
-Text: "**Theorem 3.9 (Order Properties of $\mathbb{N}$).** *For all
-       $k, m, n \in \mathbb{N}$:*
-
-       1. *$\le$ is a total order on $\mathbb{N}$ (equivalently, trichotomy
-          holds: exactly one of $m < n$, $m = n$, or $n < m$ holds).*
-       2. *(Additive Characterization)*
-          $m < n \iff \exists p \in \mathbb{N} \setminus \{0\}\,(m + p = n)$,
-          *and* $m \le n \iff \exists p \in \mathbb{N}\,(m + p = n)$.
-       3. *(Order Compatibility)* $m < n \iff m + k < n + k$; *and for
-          $k \neq 0$,* $m < n \iff m \cdot k < n \cdot k$.
-       4. *(Discreteness)* *There is no $p \in \mathbb{N}$ with $n < p < S(n)$;
-          equivalently, $m < n \iff S(m) \le n$.*
-
-       *Proof outline.* Transitivity of $<$ follows directly from Lemma 3.3.
-       Irreflexivity ($n \notin n$) follows by Foundation or induction.
-       Trichotomy is proved by double induction on $m$ and $n$ using
-       $n^+ = n \cup \{n\}$. The additive characterization follows by induction
-       on $n$ (using $m + S(p) = S(m + p)$), from which compatibility with $+$
-       and $\cdot$ follows via Theorem 3.7. $\square$
-
-       *References:* [Enderton 1977, Ch. 4]; [Landau 1960, Ch. 1, §4]."
-Id: "b320cfaf-37bf-4336-987d-a3bd4573f42c"
+[m \.nat.lt./ n]
+States:
+when: m, n is? \natural
+that: m "in"? n
+Appendix:
+. called: "$m?$ is less than $n?$"
+. written: "m? < n?"
+. description: "One of the most elegant payoffs of von Neumann's construction is
+                that ordering on $\mathbb{N}$ needs no separate definition at
+                all: because each natural number $n = \{0, 1, \dots, n - 1\}$
+                literally contains all smaller natural numbers as its elements,
+                we simply define the strict order $m < n$ to mean $m \in n$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{13}
+Id: "1996de1e-d6bd-46f6-8c75-a3d917a026ac"
 
 
-Text: "**Theorem 3.10 (Well-Ordering Principle and Strong Induction).** *The
-       relation $\le$ well-orders $\mathbb{N}$: every nonempty subset
-       $A \subseteq \mathbb{N}$ possesses a unique least element $\min A \in A$.
-       Equivalently, **Strong (Complete) Induction** holds: if
-       $S \subseteq \mathbb{N}$ satisfies*
+[m \.nat.le./ n]
+States:
+when: m, n is? \natural
+that: (m \.nat.lt./ n) \.or./ (m = n)
+Appendix:
+. called: "$m?$ is less than or equal to $n?$"
+. written: "m? \le n?"
+. description: "Adjoining equality to the strict order $m < n$ defines the
+                non-strict order $m \le n$ on $\mathbb{N}$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{13}
+Id: "a6026e9c-e356-427e-9282-47d583e1a765"
 
-       $$
-       \forall n \in \mathbb{N}\;\bigl((\forall k \in \mathbb{N}\,(k < n \implies k \in S)) \implies n \in S\bigr),
-       $$
 
-       *then $S = \mathbb{N}$.*
+[\order.properties.of.naturals]
+Theorem:
+given: k, m, n is \natural
+then:
+. oneOf:
+  . m \.nat.lt./ n
+  . m = n
+  . n \.nat.lt./ m
+. if:
+  . allOf:
+    . k \.nat.lt./ m
+    . m \.nat.lt./ n
+  then: k \.nat.lt./ n
+. have: m \.nat.lt./ n
+  iff:
+  . exists: p is \(positive)::natural
+    suchThat: (m \.nat.+./ p) = n
+. have: m \.nat.le./ n
+  iff:
+  . exists: p is \natural
+    suchThat: (m \.nat.+./ p) = n
+. have: m \.nat.lt./ n
+  iff: (m \.nat.+./ k) \.nat.lt./ (n \.nat.+./ k)
+. if: k != \nat.zero
+  then:
+  . have: m \.nat.lt./ n
+    iff: (m \.nat.*./ k) \.nat.lt./ (n \.nat.*./ k)
+. not:
+  . exists: p is \natural
+    suchThat: (n \.nat.lt./ p) \.and./ (p \.nat.lt./ \nat.succ{n})
+. have: m \.nat.lt./ n
+  iff: \nat.succ{m} \.nat.le./ n
+Proof: "Transitivity of $<$ follows directly from
+        {:\transitivity.of.natural.numbers:}. Irreflexivity ($n \notin n$)
+        follows by {:\no.self.membership:} (or directly by induction).
+        Trichotomy is proved by double induction on $m$ and $n$ using
+        $n^+ = n \cup \{n\}$. The additive characterization follows by induction
+        on $n$ (using $m + S(p) = S(m + p)$), from which order compatibility
+        with $+$ and $\cdot$ follows via the {:\algebraic.laws.of.naturals:}.
+        Discreteness holds because $p \in n^+ = n \cup \{n\}$ forces $p \in n$
+        or $p = n$, so no natural number lies strictly between $n$ and $S(n)$."
+Appendix:
+. called: "Order Properties of $\mathbb{N}$"
+. description: "Set membership on $\mathbb{N}$ satisfies every familiar property
+                of numerical ordering: trichotomy (making $\le$ a total order),
+                an additive characterization via positive increments,
+                compatibility with addition and positive multiplication, and
+                discreteness (there is no natural number strictly between $n$
+                and $S(n)$)."
+. references:
+  . $enderton.1977:chapter{4}
+  . $landau.1960:chapter{1}:section{4}
+Id: "e30967ce-1f2c-4fe5-9b51-139fef948ed3"
 
-       *Proof.* To prove well-ordering, suppose $A \subseteq \mathbb{N}$ has no
-       least element, and set
-       $B := \{n \in \mathbb{N} : \forall k \le n\,(k \notin A)\}$. Clearly
-       $0 \in B$ (else $0 = \min A$). If $n \in B$, then every $k < S(n)$
-       satisfies $k \le n$, hence $k \notin A$; thus $S(n) \notin A$ (else
-       $S(n) = \min A$), giving $S(n) \in B$. By (P5), $B = \mathbb{N}$, so
-       $A = \emptyset$. Strong Induction is then the special case of Transfinite
-       Induction (Theorem 2.13) on $(\mathbb{N}, \le)$. $\square$
 
-       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §13]; [Landau 1960,
-       Ch. 1, §4]."
-Id: "1717ae62-9750-400b-9954-9c9194d9457b"
+[\well.ordering.of.naturals]
+Theorem:
+then:
+. forAll: A \:(nonempty)::subset:/ \naturals
+  then:
+  . existsUnique: m is \natural
+    suchThat:
+    . allOf:
+      . m "in"? A
+      . forAll: x is \natural
+        where: x "in"? A
+        then: m \.nat.le./ x
+. forAll: S \:subset:/ \naturals
+  where:
+  . forAll: n is \natural
+    then:
+    . if:
+      . forAll: k is \natural
+        where: k \.nat.lt./ n
+        then: k "in"? S
+      then: n "in"? S
+  then: S = \naturals
+Proof: "To prove well-ordering, suppose $A \subseteq \mathbb{N}$ has no least
+        element, and set
+        $B := \{n \in \mathbb{N} : \forall k \le n\,(k \notin A)\}$. Clearly
+        $0 \in B$ (else $0$ would be the least element of $A$). If $n \in B$,
+        then every $k < S(n)$ satisfies $k \le n$ by the
+        {:\order.properties.of.naturals:}, hence $k \notin A$; thus
+        $S(n) \notin A$ (else $S(n)$ would be the least element of $A$), giving
+        $S(n) \in B$. By (P5) of the {:\peano.axioms:}, $B = \mathbb{N}$, so
+        $A = \emptyset$. Uniqueness of the least element follows from
+        trichotomy. Strong Induction is then the special case of the
+        {:\transfinite.induction:} applied to $(\mathbb{N}, \le)$."
+Appendix:
+. called: "Well-Ordering Principle and Strong Induction"
+. description: "Finally, $\le$ actually *well-orders* $\mathbb{N}$: every
+                nonempty subset of $\mathbb{N}$ possesses a unique least
+                element. Equivalently, *Strong (Complete) Induction* holds on
+                $\mathbb{N}$, allowing us to assume a property for all $k < n$
+                when proving it for $n$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{13}
+  . $landau.1960:chapter{1}:section{4}
+Id: "80175d88-91f5-43a7-87b0-ef4712561826"

@@ -2,97 +2,430 @@ Title: "Vector Spaces, Dimension, and Linear Transformations"
 Id: "206d9172-a7cf-4840-a8bb-ea3714229884"
 
 
-Text: "**Definition 10.7 (Vector Space, Linear Independence, Basis,
-       Dimension).** *Let $V$ be a vector space over a field $F$. A subset
-       $S \subseteq V$ is **linearly independent** if every finite linear
-       combination $\sum_{i=1}^k c_i v_i = 0$ ($c_i \in F$, distinct
-       $v_i \in S$) forces $c_1 = \dots = c_k = 0$. The **span**
-       $\operatorname{span}_F(S)$ is the set of all finite $F$-linear
-       combinations of elements of $S$. A **(Hamel) basis** of $V$ is a linearly
-       independent spanning set.*
-
-       *References:* [Hoffman–Kunze 1971, Ch. 2]; [Axler 2015, Ch. 2];
-       [Dummit–Foote 2004, §11.1]."
-Id: "5464c186-53ea-4593-bea1-3e0f871208c6"
-
-
-Text: "**Theorem 10.8 (Existence of Bases and Invariance of Dimension).** *Every
-       vector space $V$ over a field $F$ admits a basis (assuming $\mathsf{AC}$
-       / Zorn's Lemma). More precisely, every linearly independent subset
-       $I \subseteq V$ can be extended to a basis contained in any spanning set
-       $S \supseteq I$. Moreover, any two bases of $V$ have the same
-       cardinality, called the **dimension** $\dim_F(V)$.*
-
-       *Proof outline.* Apply Zorn's Lemma (Theorem 2.15) to the poset of
-       linearly independent subsets $B$ with $I \subseteq B \subseteq S$ ordered
-       by $\subseteq$: a maximal such set necessarily spans $S$ and hence $V$.
-       For finite-dimensional spaces, the **Steinitz Exchange Lemma** shows that
-       if $S$ spans $V$ with $|S| = n$ and $I$ is linearly independent, then
-       $|I| \le n$, yielding invariance of dimension. For infinite bases
-       $B_1, B_2$, each $b \in B_1$ uses a finite subset $S_b \subseteq B_2$,
-       and $\bigcup_{b \in B_1} S_b = B_2$, giving
-       $|B_2| \le |B_1| \cdot \aleph_0 = |B_1|$ and symmetrically
-       $|B_1| \le |B_2|$. $\square$
-
-       *References:* [Lang 2002, Ch. III, §5]; [Hoffman–Kunze 1971, Ch. 2,
-       §2.3]; [Dummit–Foote 2004, §11.1]."
-Id: "48c6a039-2c6c-4f53-9d5e-95ce7f411d44"
+[\vector.space:over{F}]
+Declares: V is \module:over{F}
+when: F is? \field
+Appendix:
+. called: "vector space over $F?$"
+. description: "A *vector space* over a field $F$ is simply an $F$-module—its
+                elements are called *vectors*, its submodules are *subspaces*,
+                and its $F$-module homomorphisms are *linear transformations*."
+. references:
+  . $hoffman.kunze.1971:chapter{2}
+  . $axler.2015:chapter{2}
+  . $dummit.foote.2004:section{11.1}
+Id: "8044262b-6ef1-49d2-89d2-e50543441662"
 
 
-Text: "**Theorem 10.9 (Rank–Nullity Theorem).** *Let $T : V \to W$ be a linear
-       transformation between $F$-vector spaces with $\dim_F(V) < \infty$. Then*
-
-       $$
-       \dim_F(V) = \dim_F(\ker T) + \dim_F(\operatorname{im} T).
-       $$
-
-       *Proof.* Let $\{u_1, \dots, u_k\}$ be a basis of $\ker T$, and extend it
-       to a basis $\{u_1, \dots, u_k, v_1, \dots, v_r\}$ of $V$. One immediately
-       verifies that $\{T(v_1), \dots, T(v_r)\}$ is a basis of
-       $\operatorname{im} T$, whence
-       $\dim V = k + r = \dim(\ker T) + \dim(\operatorname{im} T)$. (More
-       generally, by the First Isomorphism Theorem,
-       $V/\ker T \cong \operatorname{im} T$.) $\square$
-
-       *References:* [Hoffman–Kunze 1971, Ch. 3, Theorem 2]; [Axler 2015, Ch. 3,
-       Theorem 3.22]; [Dummit–Foote 2004, §11.1]."
-Id: "56b4815d-fe34-4a34-b0d1-dd1e8c8826e0"
-
-
-Text: "**Definition 10.10 (Dual Space and Inner Product Space).** *For an
-       $F$-vector space $V$, its **dual space** is
-       $V^* := \operatorname{Hom}_F(V, F)$; when $\dim V < \infty$,
-       $\dim V^* = \dim V$ and the evaluation map $V \to V^{**}$,
-       $v \mapsto (\varphi \mapsto \varphi(v))$, is a canonical isomorphism.
-       Over $F \in \{\mathbb{R}, \mathbb{C}\}$, an **inner product** on $V$ is a
-       map $\langle \cdot, \cdot \rangle : V \times V \to F$ that is linear in
-       the first argument, conjugate-symmetric
-       ($\langle y, x \rangle = \overline{\langle x, y \rangle}$), and
-       positive-definite ($\langle x, x \rangle > 0$ for $x \neq 0$), inducing
-       the norm $\|x\| := \sqrt{\langle x, x \rangle}$.*
-
-       *References:* [Hoffman–Kunze 1971, Ch. 3, §3.5 & Ch. 8]; [Axler 2015, Ch.
-       3 & Ch. 6]."
-Id: "578f331a-5bb4-47d7-a9b6-c1dc4103c2c5"
+[\linearly.independent:over{F}:in{V}{S}]
+States:
+when:
+. F is? \field
+. V is? \vector.space:over{F}
+. S \:subset?:/ \module.set{F}{V}
+that:
+. forAll:
+  . k is \natural
+  . cs is \function:on{k}:to{\ring.set{F}}
+  . vs is \function:on{k}:to{S}
+  . terms is \function:on{k}:to{\module.set{F}{V}}
+  where:
+  . vs is? \(injective)::function:on{k}:to{S}
+  . forAll: i "in" k
+    then: terms(i) = \module.smul{F}{V}{cs(i), vs(i)}
+  . \module.fin.sum:over{F}:in{V}:length{k}:of{terms} = \module.zero{F}{V}
+  then:
+  . forAll: i "in" k
+    then: cs(i) = \ring.zero{F}
+Appendix:
+. called: "$S?$ is linearly independent in $V?$ over $F?$"
+. description: "A subset $S \subseteq V$ is *linearly independent* over $F$ if
+                the only finite $F$-linear combination of distinct vectors in
+                $S$ equal to $0_V$ is the trivial combination with all
+                coefficients zero."
+. references:
+  . $hoffman.kunze.1971:chapter{2}
+  . $axler.2015:chapter{2}
+  . $dummit.foote.2004:section{11.1}
+Id: "4456577d-8872-4392-a484-3e9d551e4670"
 
 
-Text: "**Theorem 10.11 (Gram–Schmidt Orthonormalization and Finite-Dimensional
-       Riesz Representation).** *Let $V$ be a finite-dimensional inner product
-       space over $\mathbb{R}$ or $\mathbb{C}$.*
+[\linear.span:over{F}:in{V}:of{S}]
+Defines: Span is \submodule:of{V}:over{F}
+when:
+. F is? \field
+. V is? \vector.space:over{F}
+. S \:subset?:/ \module.set{F}{V}
+expresses:
+. S \:subset?:/ Span
+. forAll: W is \submodule:of{V}:over{F}
+  where: S \:subset?:/ W
+  then: Span \:subset?:/ W
+Appendix:
+. called: "linear span of $S?$ in $V?$"
+. written: "\operatorname{span}_{F?}(S?)"
+. description: "The *span* $\operatorname{span}_F(S)$ is the smallest subspace
+                of $V$ containing $S$—equivalently, the set of all finite
+                $F$-linear combinations of vectors in $S$."
+. references:
+  . $hoffman.kunze.1971:chapter{2}
+  . $axler.2015:chapter{2}
+Id: "f2606790-084f-415d-b6b1-57a9e7412c9a"
 
-       1. *(Gram–Schmidt)* *Every linearly independent tuple $(v_1, \dots, v_k)$
-          in $V$ can be transformed inductively into an orthonormal tuple
-          $(e_1, \dots, e_k)$ with
-          $\operatorname{span}(e_1, \dots, e_j) = \operatorname{span}(v_1, \dots, v_j)$
-          for all $1 \le j \le k$. In particular, $V$ admits an orthonormal
-          basis.*
-       2. *(Riesz Representation)* *For every linear functional
-          $\varphi \in V^*$, there exists a unique $w \in V$ such that
-          $\varphi(v) = \langle v, w \rangle$ for all $v \in V$. Consequently,
-          every linear operator $T : V \to V$ has a unique **adjoint**
-          $T^* : V \to V$ satisfying
-          $\langle Tv, w \rangle = \langle v, T^*w \rangle$.*
 
-       *References:* [Hoffman–Kunze 1971, Ch. 8, §§8.2–8.3]; [Axler 2015, Ch. 6,
-       Theorems 6.31 & 6.42]."
-Id: "64afd629-18ea-44a4-b88e-d34323e14764"
+[\basis:of{V}:over{F}]
+Declares: B \:subset:/ \module.set{F}{V}
+when:
+. F is? \field
+. V is? \vector.space:over{F}
+satisfies:
+. \linearly.independent:over{F}:in{V}{B}
+. \linear.span:over{F}:in{V}:of{B} = \module.set{F}{V}
+Appendix:
+. called: "basis of $V?$ over $F?$"
+. description: "A *(Hamel) basis* of a vector space $V$ over $F$ is a linearly
+                independent subset $B \subseteq V$ that spans $V$."
+. references:
+  . $hoffman.kunze.1971:chapter{2}
+  . $axler.2015:chapter{2}
+  . $dummit.foote.2004:section{11.1}
+Id: "3a1731a7-68e4-434b-b820-ebde9b050283"
+
+
+[\(finite.dimensional)::vector.space:over{F}]
+Refines: V
+when: F is? \field
+satisfies:
+. exists: B is \basis:of{V}:over{F}
+  suchThat: B is? \(finite)::set
+Appendix:
+. adjective: "finite-dimensional"
+. description: "A vector space $V$ over $F$ is *finite-dimensional* if it
+                possesses a finite basis."
+. references:
+  . $hoffman.kunze.1971:chapter{2}
+  . $axler.2015:chapter{2}
+Id: "143c19ea-ee2e-4503-9ba5-81d7e2fe715e"
+
+
+[\vector.space.dim:over{F}{V}]
+Defines: n is \natural
+when:
+. F is? \field
+. V is? \(finite.dimensional)::vector.space:over{F}
+expresses:
+. exists: B is \basis:of{V}:over{F}
+  suchThat: B \.equinumerous./ n
+Appendix:
+. called: "dimension of $V?$ over $F?$"
+. written: "\dim_{F?}(V?)"
+. description: "Because every basis of a vector space has the same cardinality
+                ({:\existence.of.bases.and.invariance.of.dimension:}), the
+                common size of any finite basis defines the *dimension*
+                $\dim_F(V) \in \mathbb{N}$."
+. references:
+  . $hoffman.kunze.1971:chapter{2}
+  . $axler.2015:chapter{2}
+Id: "90f47186-de9b-432b-a051-9b42dfdcc3f3"
+
+
+[\existence.of.bases.and.invariance.of.dimension]
+Theorem:
+given:
+. F is \field
+. V is \vector.space:over{F}
+then:
+. forAll: I, S \:subset:/ \module.set{F}{V}
+  where:
+  . I \:subset?:/ S
+  . \linearly.independent:over{F}:in{V}{I}
+  . \linear.span:over{F}:in{V}:of{S} = \module.set{F}{V}
+  then:
+  . exists: B is \basis:of{V}:over{F}
+    suchThat: (I \:subset?:/ B) \.and./ (B \:subset?:/ S)
+. exists: B is \basis:of{V}:over{F}
+. forAll: B1, B2 is \basis:of{V}:over{F}
+  then: B1 \.equinumerous./ B2
+Proof: "Apply Zorn's Lemma ({:\equivalences.of.axiom.of.choice:}) to the poset
+        of linearly independent subsets $B$ with $I \subseteq B \subseteq S$
+        ordered by $\subseteq$: a maximal such set necessarily spans $S$ and
+        hence $V$. For finite-dimensional spaces, the Steinitz Exchange Lemma
+        shows that if $S$ spans $V$ with $|S| = n$ and $I$ is linearly
+        independent, then $|I| \le n$, yielding invariance of dimension. For
+        infinite bases $B_1, B_2$, each $b \in B_1$ uses a finite subset
+        $S_b \subseteq B_2$, and $\bigcup_{b \in B_1} S_b = B_2$, giving
+        $|B_2| \le |B_1| \cdot \aleph_0 = |B_1|$ and symmetrically
+        $|B_1| \le |B_2|$."
+Appendix:
+. called: "Existence of Bases and Invariance of Dimension"
+. description: "Assuming Zorn's Lemma, every linearly independent subset inside
+                a spanning set extends to a basis of $V$, every vector space
+                possesses a basis, and any two bases of $V$ have the exact same
+                cardinality."
+. references:
+  . $lang.2002:chapter{III}:section{5}
+  . $hoffman.kunze.1971:chapter{2}:section{2.3}
+  . $dummit.foote.2004:section{11.1}
+Id: "31d6d2e1-6f4e-44d9-b2e6-538359e83a71"
+
+
+[\rank.nullity.theorem]
+Theorem:
+given:
+. F is \field
+. V is \(finite.dimensional)::vector.space:over{F}
+. W is \vector.space:over{F}
+. T is \module.homomorphism:over{F}:from{V}:to{W}
+then:
+. exists:
+  . KerV is \(finite.dimensional)::vector.space:over{F}
+  . ImV is \(finite.dimensional)::vector.space:over{F}
+  . ImSub is \submodule:of{W}:over{F}
+  suchThat:
+  . allOf:
+    . KerV = \submodule.as.module:of{V}:over{F}{\module.kernel:over{F}:of{T}:from{V}:to{W}}
+    . ImSub = \function.image:of{T}
+    . ImV = \submodule.as.module:of{W}:over{F}{ImSub}
+    . \vector.space.dim:over{F}{V} = (\vector.space.dim:over{F}{KerV} \.nat.+./ \vector.space.dim:over{F}{ImV})
+Proof: "Let $\{u_1, \dots, u_k\}$ be a basis of $\ker T$, and extend it by
+        {:\existence.of.bases.and.invariance.of.dimension:} to a basis
+        $\{u_1, \dots, u_k, v_1, \dots, v_r\}$ of $V$. One immediately verifies
+        that $\{T(v_1), \dots, T(v_r)\}$ is a basis of $\operatorname{im} T$,
+        whence $\dim V = k + r = \dim(\ker T) + \dim(\operatorname{im} T)$."
+Appendix:
+. called: "Rank–Nullity Theorem"
+. description: "For any linear transformation $T : V \to W$ from a
+                finite-dimensional vector space $V$, the dimensions of its
+                kernel (nullity) and image (rank) sum to $\dim_F(V)$."
+. references:
+  . $hoffman.kunze.1971:chapter{3}
+  . $axler.2015:chapter{3}
+  . $dummit.foote.2004:section{11.1}
+Id: "956d4608-75e5-4b1d-9992-19a2553b497d"
+
+
+[\dual.space:over{F}:of{V}]
+Defines: Vstar is \vector.space:over{F}
+when:
+. F is? \field
+. V is? \vector.space:over{F}
+expresses:
+. forAll: phi is \function:on{\module.set{F}{V}}:to{\ring.set{F}}
+  then:
+  . have: phi "in"? \module.set{F}{Vstar}
+    iff: phi is? \module.homomorphism:over{F}:from{V}:to{\ring.as.module{F}}
+. forAll: f, g is \module.homomorphism:over{F}:from{V}:to{\ring.as.module{F}}
+  then:
+  . exists: s is \module.homomorphism:over{F}:from{V}:to{\ring.as.module{F}}
+    suchThat:
+    . allOf:
+      . s = \module.add{F}{Vstar}{f, g}
+      . forAll: v "in" \module.set{F}{V}
+        then: s(v) = \ring.add{F}{f(v), g(v)}
+. forAll:
+  . c "in" \ring.set{F}
+  . f is \module.homomorphism:over{F}:from{V}:to{\ring.as.module{F}}
+  then:
+  . exists: p is \module.homomorphism:over{F}:from{V}:to{\ring.as.module{F}}
+    suchThat:
+    . allOf:
+      . p = \module.smul{F}{Vstar}{c, f}
+      . forAll: v "in" \module.set{F}{V}
+        then: p(v) = \ring.mul{F}{c, f(v)}
+Appendix:
+. called: "dual space $V?^*$"
+. written: "V?^*"
+. description: "The *dual space* $V^* := \operatorname{Hom}_F(V, F)$ consists of
+                all $F$-linear functionals on $V$ under pointwise addition and
+                scalar multiplication."
+. references:
+  . $hoffman.kunze.1971:chapter{3}:section{3.5}
+  . $axler.2015:chapter{3}
+Id: "14566a4c-4e7b-401b-ba72-edb4368eb010"
+
+
+[\reals.field]
+Defines: Rf is \field
+expresses:
+. \ring.set{Rf} = \reals
+. \ring.zero{Rf} = \real.zero
+. \ring.one{Rf} = \real.one
+. forAll: x, y is \real
+  then:
+  . allOf:
+    . \ring.add{Rf}{x, y} = (x \.real.+./ y)
+    . \ring.mul{Rf}{x, y} = (x \.real.*./ y)
+Appendix:
+. called: "field of real numbers"
+. written: "(\mathbb{R}, +, \cdot)"
+. description: "Packages the real numbers ({:\reals.complete.ordered.field:}) as
+                an instance of an abstract field."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "29e60418-fbe3-4ac9-8cfe-6c7a961e93ba"
+
+
+[\complexes.field]
+Defines: Cf is \field
+expresses:
+. \ring.set{Cf} = \complexes
+. \ring.zero{Cf} = \complex.zero
+. \ring.one{Cf} = \complex.one
+. forAll: z, w is \complex
+  then:
+  . allOf:
+    . \ring.add{Cf}{z, w} = (z \.complex.+./ w)
+    . \ring.mul{Cf}{z, w} = (z \.complex.*./ w)
+Appendix:
+. called: "field of complex numbers"
+. written: "(\mathbb{C}, +, \cdot)"
+. description: "Packages the complex numbers ({:\complexes.field.structure:}) as
+                an instance of an abstract field."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "091b682e-bff5-48b6-b801-5b286a5f44d3"
+
+
+[\complex.inner.product:on{V}]
+Declares: ip(u_, v_) ::= z_
+when: V is? \vector.space:over{\complexes.field}
+specifies:
+. u_, v_ "in" \module.set{\complexes.field}{V}
+. z_ is \complex
+satisfies:
+. forAll:
+  . a, b is \complex
+  . u1, u2, v "in" \module.set{\complexes.field}{V}
+  then: ip(\module.add{\complexes.field}{V}{\module.smul{\complexes.field}{V}{a, u1}, \module.smul{\complexes.field}{V}{b, u2}}, v) = ((a \.complex.*./ ip(u1, v)) \.complex.+./ (b \.complex.*./ ip(u2, v)))
+. forAll: u, v "in" \module.set{\complexes.field}{V}
+  then: ip(v, u) = \complex.conj{ip(u, v)}
+. forAll: u "in" \module.set{\complexes.field}{V}
+  then:
+  . allOf:
+    . \complex.im{ip(u, u)} = \real.zero
+    . \real.zero \.real.le./ \complex.re{ip(u, u)}
+    . have: ip(u, u) = \complex.zero
+      iff: u = \module.zero{\complexes.field}{V}
+Appendix:
+. called: "complex inner product on $V?$"
+. description: "A *complex inner product* on a complex vector space $V$ is a
+                sesquilinear, conjugate-symmetric, positive-definite form
+                $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{C}$,
+                inducing the norm $\|u\| := \sqrt{\langle u, u \rangle}$."
+. references:
+  . $hoffman.kunze.1971:chapter{8}
+  . $axler.2015:chapter{6}
+Id: "fd285cf4-bde7-4296-bf3c-8defa6e4105c"
+
+
+[\real.inner.product:on{V}]
+Declares: ip(u_, v_) ::= r_
+when: V is? \vector.space:over{\reals.field}
+specifies:
+. u_, v_ "in" \module.set{\reals.field}{V}
+. r_ is \real
+satisfies:
+. forAll:
+  . a, b is \real
+  . u1, u2, v "in" \module.set{\reals.field}{V}
+  then: ip(\module.add{\reals.field}{V}{\module.smul{\reals.field}{V}{a, u1}, \module.smul{\reals.field}{V}{b, u2}}, v) = ((a \.real.*./ ip(u1, v)) \.real.+./ (b \.real.*./ ip(u2, v)))
+. forAll: u, v "in" \module.set{\reals.field}{V}
+  then: ip(v, u) = ip(u, v)
+. forAll: u "in" \module.set{\reals.field}{V}
+  then:
+  . allOf:
+    . \real.zero \.real.le./ ip(u, u)
+    . have: ip(u, u) = \real.zero
+      iff: u = \module.zero{\reals.field}{V}
+Appendix:
+. called: "real inner product on $V?$"
+. description: "A *real inner product* on a real vector space $V$ is a
+                symmetric, bilinear, positive-definite form
+                $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{R}$,
+                inducing the norm $\|u\| := \sqrt{\langle u, u \rangle}$."
+. references:
+  . $hoffman.kunze.1971:chapter{8}
+  . $axler.2015:chapter{6}
+Id: "cd70c89d-2f69-4cf6-a610-99ef21f67ab0"
+
+
+[\gram.schmidt.and.riesz.representation]
+Theorem:
+given:
+. V is \(finite.dimensional)::vector.space:over{\complexes.field}
+. ip is \complex.inner.product:on{V}
+then:
+. forAll:
+  . k is \(positive)::natural
+  . vs is \function:on{k}:to{\module.set{\complexes.field}{V}}
+  where:
+  . vs is? \(injective)::function:on{k}:to{\module.set{\complexes.field}{V}}
+  . exists: VSet \:subset:/ \module.set{\complexes.field}{V}
+    suchThat: (VSet = \function.image:of{vs}) \.and./ \linearly.independent:over{\complexes.field}:in{V}{VSet}
+  then:
+  . exists: es is \function:on{k}:to{\module.set{\complexes.field}{V}}
+    suchThat:
+    . allOf:
+      . forAll: i, j "in" k
+        then:
+        . piecewise:
+          if: i = j
+          then: ip(es(i), es(j)) = \complex.one
+          else: ip(es(i), es(j)) = \complex.zero
+      . forAll: j is \natural
+        where: j \.nat.lt./ k
+        then:
+        . exists: Se, Sv \:subset:/ \module.set{\complexes.field}{V}
+          suchThat:
+          . allOf:
+            . forAll: w "in" \module.set{\complexes.field}{V}
+              then:
+              . have: w "in"? Se
+                iff:
+                . exists: i "in" \nat.succ{j}
+                  suchThat: w = es(i)
+            . forAll: w "in" \module.set{\complexes.field}{V}
+              then:
+              . have: w "in"? Sv
+                iff:
+                . exists: i "in" \nat.succ{j}
+                  suchThat: w = vs(i)
+            . \linear.span:over{\complexes.field}:in{V}:of{Se} = \linear.span:over{\complexes.field}:in{V}:of{Sv}
+. forAll: phi is \module.homomorphism:over{\complexes.field}:from{V}:to{\ring.as.module{\complexes.field}}
+  then:
+  . existsUnique: w "in" \module.set{\complexes.field}{V}
+    suchThat:
+    . forAll: v "in" \module.set{\complexes.field}{V}
+      then: phi(v) = ip(v, w)
+. forAll: T is \module.homomorphism:over{\complexes.field}:from{V}:to{V}
+  then:
+  . existsUnique: Tstar is \module.homomorphism:over{\complexes.field}:from{V}:to{V}
+    suchThat:
+    . forAll: u, v "in" \module.set{\complexes.field}{V}
+      then: ip(T(u), v) = ip(u, Tstar(v))
+Proof: "(1) Inductively subtract the orthogonal projections onto previously
+        constructed orthonormal vectors $e_0, \dots, e_{j-1}$: set
+        $u_j := v_j - \sum_{i < j} \langle v_j, e_i \rangle e_i$ (nonzero by
+        linear independence) and normalize $e_j := u_j / \|u_j\|$. (2) Picking
+        an orthonormal basis $e_0, \dots, e_{n-1}$ from (1),
+        $w := \sum_i \overline{\varphi(e_i)} e_i$ satisfies
+        $\varphi(v) = \langle v, w \rangle$ and is unique by
+        positive-definiteness. (3) For each $v \in V$, applying (2) to the
+        functional $u \mapsto \langle Tu, v \rangle$ yields a unique vector
+        $T^* v \in V$, and linearity of $T^*$ follows from uniqueness. The exact
+        same arguments hold verbatim for finite-dimensional real inner product
+        spaces."
+Appendix:
+. called: "Gram–Schmidt Orthonormalization and Finite-Dimensional Riesz
+           Representation"
+. description: "In any finite-dimensional inner product space (over $\mathbb{C}$
+                or $\mathbb{R}$), Gram–Schmidt inductively transforms any
+                linearly independent tuple into an orthonormal tuple with
+                matching partial spans, every linear functional is uniquely
+                represented as $v \mapsto \langle v, w \rangle$, and every
+                linear operator $T$ admits a unique adjoint $T^*$."
+. references:
+  . $hoffman.kunze.1971:chapter{8}:section{8.2}
+  . $hoffman.kunze.1971:chapter{8}:section{8.3}
+  . $axler.2015:chapter{6}
+Id: "07226b4d-6134-4f08-959a-fee5fd296be7"

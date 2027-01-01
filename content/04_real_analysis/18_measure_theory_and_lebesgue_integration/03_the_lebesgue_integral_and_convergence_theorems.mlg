@@ -2,142 +2,615 @@ Title: "The Lebesgue Integral and Convergence Theorems"
 Id: "cfe683b6-8b38-465d-8276-ba51816b46a4"
 
 
-Text: "**Definition 18.12 (The Lebesgue Integral).** *Let
-       $(X, \mathcal{M}, \mu)$ be a measure space.*
-
-       1. *For a nonnegative simple function
-          $\varphi = \sum_{k=1}^m c_k \mathbf{1}_{E_k}$ ($c_k \ge 0$), define
-          $\int_X \varphi \, d\mu := \sum_{k=1}^m c_k \mu(E_k) \in [0, \infty]$
-          (with convention $0 \cdot \infty := 0$).*
-       2. *For any measurable $f : X \to [0, \infty]$, define*
-
-       $$
-       \int_X f \, d\mu := \sup\left\{\int_X \varphi \, d\mu : 0 \le \varphi \le f,\; \varphi \text{ simple}\right\} \in [0, \infty].
-       $$
-
-       3. *A measurable function $f : X \to \mathbb{R}$ is **integrable**
-          ($f \in L^1(\mu)$) if $\int_X |f| \, d\mu < \infty$, in which case
-          $\int_X f \, d\mu := \int_X f^+ \, d\mu - \int_X f^- \, d\mu$ where
-          $f^\pm := \max(\pm f, 0)$; for $f : X \to \mathbb{C}$,
-          $f \in L^1(\mu)$ iff $\int_X |f| \, d\mu < \infty$, with
-          $\int_X f \, d\mu := \int_X \operatorname{Re}(f)\,d\mu + i \int_X \operatorname{Im}(f)\,d\mu$.*
-
-       *References:* [Folland 1999, Ch. 2, §§2.2–2.3]; [Rudin 1987, Ch. 1,
-       §§1.23–1.31]; [Stein–Shakarchi 2005, Ch. 2]."
-Id: "0c7ef277-4d84-4fed-96c7-6f18d3e3f017"
-
-
-Text: "**Theorem 18.13 (Monotone Convergence Theorem, Beppo Levi).** *Let
-       $(f_n)$ be a sequence of measurable functions $X \to [0, \infty]$ such
-       that $0 \le f_1 \le f_2 \le \dots$ pointwise (or $\mu$-a.e.) and
-       $f(x) := \lim_{n \to \infty} f_n(x)$. Then*
-
-       $$
-       \lim_{n \to \infty} \int_X f_n \, d\mu = \int_X f \, d\mu.
-       $$
-
-       *Consequently, for any sequence $(g_n)$ of nonnegative measurable
-       functions,
-       $\int_X \sum_{n=1}^\infty g_n \, d\mu = \sum_{n=1}^\infty \int_X g_n \, d\mu$.*
-
-       *Proof.* Monotonicity gives $\lim \int f_n \le \int f$. For the reverse
-       inequality, fix any simple function $0 \le \varphi \le f$ and any
-       $c \in (0, 1)$, and set $E_n := \{x \in X : f_n(x) \ge c\varphi(x)\}$.
-       Then $E_1 \subseteq E_2 \subseteq \dots$ and
-       $\bigcup_{n=1}^\infty E_n = X$. Continuity of the measure
-       $E \mapsto \int_E \varphi \, d\mu$ from below yields
-
-       $$
-       \lim_{n \to \infty} \int_X f_n \, d\mu \ge \lim_{n \to \infty} \int_{E_n} c\varphi \, d\mu = c \int_X \varphi \, d\mu.
-       $$
-
-       Letting $c \to 1^-$ and taking the supremum over all simple
-       $0 \le \varphi \le f$ gives $\lim \int f_n \ge \int f$. $\square$
-
-       *References:* [Folland 1999, Ch. 2, Theorem 2.14]; [Rudin 1987, Ch. 1,
-       Theorem 1.26]; [Stein–Shakarchi 2005, Ch. 2, §1]."
-Id: "df3f63e4-f12c-4f59-bae8-e7d624d24fe8"
+[\simple.lebesgue.integral:on{Mu}{phi}]
+Defines: val "in" \ext.nonneg.reals
+when:
+. Mu is? \measure.space
+. phi is? \function:on{\measure.set{Mu}}:to{\reals}
+. \simple.nonneg.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{phi}
+expresses:
+. exists:
+  . m is \natural
+  . cs is \function:on{m}:to{\reals}
+  . Es is \function:on{m}:to{\measure.sigma{Mu}}
+  . terms is \function:on{\naturals}:to{\ext.nonneg.reals}
+  suchThat:
+  . allOf:
+    . cs is? \(injective)::function:on{m}:to{\reals}
+    . forAll: k "in" m
+      then:
+      . allOf:
+        . \real.zero \.real.le./ cs(k)
+        . exists: Ek is \set
+          suchThat:
+          . allOf:
+            . Ek = Es(k)
+            . forAll: x "in" \measure.set{Mu}
+              then:
+              . have: x "in"? Ek
+                iff: phi(x) = cs(k)
+    . forAll: x "in" \measure.set{Mu}
+      then:
+      . exists: k "in" m
+        suchThat: phi(x) = cs(k)
+    . forAll: k is \natural
+      then:
+      . piecewise:
+        if: k \.nat.lt./ m
+        then: terms(k) = \ext.nonneg.mul{cs(k), \measure.val{Mu}{Es(k)}}
+        else: terms(k) = \real.zero
+    . val = \ext.nonneg.series.sum{terms}
+Appendix:
+. called: "Lebesgue integral of simple function $phi?$"
+. written: "\int_{X} phi?\,d\mu"
+. description: "For a nonnegative measurable simple function $\varphi = \sum_{k=1}^m c_k \mathbf{1}_{E_k}$ in canonical form, defines $\int_X \varphi\,d\mu := \sum_{k=1}^m c_k \mu(E_k) \in [0, \infty]$ with $0 \cdot \infty := 0$."
+. references:
+  . $folland.1999:chapter{2}:section{2.2}
+  . $rudin.1987:chapter{1}
+Id: "c4568a7e-41eb-4f24-a83c-c60dfaa56560"
 
 
-Text: "**Lemma 18.14 (Fatou's Lemma).** *For any sequence $(f_n)$ of measurable
-       functions $X \to [0, \infty]$,*
-
-       $$
-       \int_X \left(\liminf_{n \to \infty} f_n\right) d\mu \le \liminf_{n \to \infty} \int_X f_n \, d\mu.
-       $$
-
-       *Proof.* Set $g_k := \inf_{n \ge k} f_n \ge 0$. Then
-       $g_k \uparrow \liminf_{n \to \infty} f_n$, and $g_k \le f_n$ for all
-       $n \ge k$, so $\int g_k \, d\mu \le \inf_{n \ge k} \int f_n \, d\mu$.
-       Applying Theorem 18.13 to $(g_k)$ yields
-       $\int (\liminf f_n)\,d\mu = \lim_{k \to \infty} \int g_k \, d\mu \le \liminf_{n \to \infty} \int f_n \, d\mu$.
-       $\square$
-
-       *References:* [Folland 1999, Ch. 2, Lemma 2.18]; [Rudin 1987, Ch. 1,
-       Lemma 1.28]; [Stein–Shakarchi 2005, Ch. 2, §1]."
-Id: "691916ee-4577-4dae-a91f-79fdcb94c6f2"
-
-
-Text: "**Theorem 18.15 (Lebesgue's Dominated Convergence Theorem).** *Let
-       $(f_n)$ be a sequence of measurable complex-valued functions on
-       $(X, \mathcal{M}, \mu)$ such that $f_n \to f$ $\mu$-a.e., and suppose
-       there exists a nonnegative integrable dominating function
-       $g \in L^1(\mu)$ such that $|f_n| \le g$ $\mu$-a.e. for every $n \ge 1$.
-       Then $f \in L^1(\mu)$, $\lim_{n \to \infty} \int_X |f_n - f|\,d\mu = 0$,
-       and*
-
-       $$
-       \lim_{n \to \infty} \int_X f_n \, d\mu = \int_X f \, d\mu.
-       $$
-
-       *Proof.* Clearly $|f| \le g$ $\mu$-a.e., so $f \in L^1(\mu)$ and
-       $2g - |f_n - f| \ge 0$ $\mu$-a.e. Applying Fatou's Lemma (Lemma 18.14) to
-       $2g - |f_n - f|$ yields
-
-       $$
-       \int_X 2g \, d\mu \le \liminf_{n \to \infty} \int_X (2g - |f_n - f|)\,d\mu = \int_X 2g \, d\mu - \limsup_{n \to \infty} \int_X |f_n - f|\,d\mu.
-       $$
-
-       Because $\int 2g \, d\mu < \infty$, subtracting it gives
-       $\limsup \int |f_n - f|\,d\mu \le 0$, hence $\int |f_n - f|\,d\mu \to 0$
-       and $\bigl|\int f_n - \int f\bigr| \le \int |f_n - f| \to 0$. $\square$
-
-       *References:* [Folland 1999, Ch. 2, Theorem 2.24]; [Rudin 1987, Ch. 1,
-       Theorem 1.34]; [Stein–Shakarchi 2005, Ch. 2, §1]."
-Id: "f1fb9401-5403-4b28-ac08-ffcef39a2d7a"
+[\nonneg.lebesgue.integral:on{Mu}{f}]
+Defines: val "in" \ext.nonneg.reals
+when:
+. Mu is? \measure.space
+. f is? \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+expresses:
+. exists: SimpVals \:subset:/ \extended.reals
+  suchThat:
+  . allOf:
+    . forAll: s "in" \extended.reals
+      then:
+      . have: s "in"? SimpVals
+        iff:
+        . exists: phi is \function:on{\measure.set{Mu}}:to{\reals}
+          suchThat:
+          . allOf:
+            . \simple.nonneg.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{phi}
+            . forAll: x "in" \measure.set{Mu}
+              then: phi(x) \.ext.le./ f(x)
+            . s = \simple.lebesgue.integral:on{Mu}{phi}
+    . val = \ext.sup{SimpVals}
+Appendix:
+. called: "Lebesgue integral of nonnegative measurable function $f?$"
+. written: "\int_{X} f?\,d\mu"
+. description: "For any measurable $f : X \to [0, \infty]$, defines $\int_X f\,d\mu := \sup\bigl\{\int_X \varphi\,d\mu : 0 \le \varphi \le f,\; \varphi \text{ simple}\bigr\} \in [0, \infty]$."
+. references:
+  . $folland.1999:chapter{2}:section{2.2}
+  . $rudin.1987:chapter{1}
+  . $stein.shakarchi.2005:chapter{2}
+Id: "7eaf350c-8d33-4f05-bd55-d2a056619eb8"
 
 
-Text: "Furthermore, every Riemann integrable function
-       $f \in \mathcal{R}([a, b])$ belongs to $L^1([a, b], m)$ and its Riemann
-       and Lebesgue integrals coincide (proved by applying Dominated Convergence
-       to the step functions from upper and lower Darboux partitions)."
-Id: "73ca0e82-9414-4675-ac03-d33b9ae16cb9"
+[\lebesgue.integrable:on{Mu}{f}]
+States:
+when:
+. Mu is? \measure.space
+. f is? \function:on{\measure.set{Mu}}:to{\reals}
+that:
+. \real.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{f}
+. exists: absf is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+  suchThat:
+  . allOf:
+    . forAll: x "in" \measure.set{Mu}
+      then: absf(x) = \real.abs{f(x)}
+    . \nonneg.lebesgue.integral:on{Mu}{absf} \.ext.lt./ \ext.pos.inf
+Appendix:
+. called: "$f?$ is Lebesgue integrable on $Mu?$"
+. written: "f? \in L^1(Mu?)"
+. description: "A real-valued measurable function $f : X \to \mathbb{R}$ is
+                *Lebesgue integrable* ($f \in L^1(\mu)$) if
+                $\int_X |f|\,d\mu < \infty$."
+. references:
+  . $folland.1999:chapter{2}:section{2.3}
+  . $rudin.1987:chapter{1}
+Id: "e5bab71e-fc49-4854-b34c-8672cb697722"
 
 
-Text: "**Theorem 18.16 (Fubini–Tonelli Theorem).** *Let $(X, \mathcal{M}, \mu)$
-       and $(Y, \mathcal{N}, \nu)$ be $\sigma$-finite measure spaces, and let
-       $\mu \times \nu$ be the unique product measure on
-       $(X \times Y, \mathcal{M} \otimes \mathcal{N})$ satisfying
-       $(\mu \times \nu)(A \times B) = \mu(A)\nu(B)$.*
+[\lebesgue.integral:on{Mu}{f}]
+Defines: val is \real
+when:
+. Mu is? \measure.space
+. f is? \function:on{\measure.set{Mu}}:to{\reals}
+. \lebesgue.integrable:on{Mu}{f}
+expresses:
+. exists:
+  . fp, fm is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+  . ip, im is \real
+  suchThat:
+  . allOf:
+    . forAll: x "in" \measure.set{Mu}
+      then:
+      . allOf:
+        . fp(x) = \real.max{f(x), \real.zero}
+        . fm(x) = \real.max{\real.neg{f(x)}, \real.zero}
+    . ip = \nonneg.lebesgue.integral:on{Mu}{fp}
+    . im = \nonneg.lebesgue.integral:on{Mu}{fm}
+    . val = (ip \.real.-./ im)
+Appendix:
+. called: "Lebesgue integral of real integrable function $f?$"
+. written: "\int_{X} f?\,d\mu"
+. description: "For real-valued $f \in L^1(\mu)$, defines
+                $\int_X f\,d\mu := \int_X f^+\,d\mu - \int_X f^-\,d\mu$ where
+                $f^\pm := \max(\pm f, 0)$."
+. references:
+  . $folland.1999:chapter{2}:section{2.3}
+  . $rudin.1987:chapter{1}
+Id: "be3ddb71-d045-48f3-9cbe-3df5d82bc4d4"
 
-       1. *(Tonelli's Theorem)* *If $f : X \times Y \to [0, \infty]$ is
-          $\mathcal{M} \otimes \mathcal{N}$-measurable, then
-          $x \mapsto \int_Y f(x, y)\,d\nu(y)$ is $\mathcal{M}$-measurable,
-          $y \mapsto \int_X f(x, y)\,d\mu(x)$ is $\mathcal{N}$-measurable, and*
 
-       $$
-       \int_{X \times Y} f \, d(\mu \times \nu) = \int_X \left(\int_Y f(x, y)\,d\nu(y)\right) d\mu(x) = \int_Y \left(\int_X f(x, y)\,d\mu(x)\right) d\nu(y).
-       $$
+[\complex.lebesgue.integrable:on{Mu}{f}]
+States:
+when:
+. Mu is? \measure.space
+. f is? \function:on{\measure.set{Mu}}:to{\complexes}
+that:
+. \complex.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{f}
+. exists: absf is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+  suchThat:
+  . allOf:
+    . forAll: x "in" \measure.set{Mu}
+      then: absf(x) = \complex.abs{f(x)}
+    . \nonneg.lebesgue.integral:on{Mu}{absf} \.ext.lt./ \ext.pos.inf
+Appendix:
+. called: "$f?$ is complex Lebesgue integrable on $Mu?$"
+. written: "f? \in L^1(Mu?, \mathbb{C})"
+. description: "A complex-valued measurable function $f : X \to \mathbb{C}$
+                belongs to $L^1(\mu)$ if $\int_X |f|\,d\mu < \infty$."
+. references:
+  . $folland.1999:chapter{2}:section{2.3}
+  . $rudin.1987:chapter{1}
+Id: "102ca9d9-9af7-41ad-a9b7-c8370d60d83d"
 
-       2. *(Fubini's Theorem)* *If $f \in L^1(\mu \times \nu)$ is
-          complex-valued, then $f(x, \cdot) \in L^1(\nu)$ for $\mu$-a.e. $x$,
-          $f(\cdot, y) \in L^1(\mu)$ for $\nu$-a.e. $y$, the iterated integrals
-          define functions in $L^1(\mu)$ and $L^1(\nu)$ respectively, and the
-          same double equality of integrals holds.*
-       *(Analogous statements hold for the completed product measure, in
-       particular for Lebesgue measure on
-       $\mathbb{R}^{n+m} = \mathbb{R}^n \times \mathbb{R}^m$.)*
 
-       *References:* [Folland 1999, Ch. 2, Theorem 2.37]; [Rudin 1987, Ch. 8,
-       Theorem 8.8]; [Stein–Shakarchi 2005, Ch. 2, Theorems 3.1–3.2]."
-Id: "eeafd19b-eea8-4ce9-aa44-f5037768a573"
+[\complex.lebesgue.integral:on{Mu}{f}]
+Defines: val is \complex
+when:
+. Mu is? \measure.space
+. f is? \function:on{\measure.set{Mu}}:to{\complexes}
+. \complex.lebesgue.integrable:on{Mu}{f}
+expresses:
+. exists: ref, imf is \function:on{\measure.set{Mu}}:to{\reals}
+  suchThat:
+  . allOf:
+    . forAll: x "in" \measure.set{Mu}
+      then:
+      . allOf:
+        . ref(x) = \complex.re{f(x)}
+        . imf(x) = \complex.im{f(x)}
+    . \lebesgue.integrable:on{Mu}{ref}
+    . \lebesgue.integrable:on{Mu}{imf}
+    . val = \complex.pair{\lebesgue.integral:on{Mu}{ref}, \lebesgue.integral:on{Mu}{imf}}
+Appendix:
+. called: "complex Lebesgue integral of $f?$"
+. written: "\int_{X} f?\,d\mu"
+. description: "For complex-valued $f \in L^1(\mu)$, defines $\int_X f\,d\mu := \int_X \operatorname{Re}(f)\,d\mu + i \int_X \operatorname{Im}(f)\,d\mu$."
+. references:
+  . $folland.1999:chapter{2}:section{2.3}
+  . $rudin.1987:chapter{1}
+Id: "49a5e93e-8ff7-46e1-b1b2-13f9d051e091"
+
+
+[\monotone.convergence.theorem]
+Theorem:
+given:
+. Mu is \measure.space
+. fs is \function:on{\naturals}:to{\function.space:from{\measure.set{Mu}}:to{\ext.nonneg.reals}}
+. f is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+. Bad \:subset:/ \measure.set{Mu}
+where:
+. \measure.null.set:on{Mu}{Bad}
+. forAll: n is \natural
+  then:
+  . exists: fn is \function:on{\measure.set{Mu}}:to{\extended.reals}
+    suchThat: (fn = fs(n)) \.and./ \ext.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{fn}
+. exists: fe is \function:on{\measure.set{Mu}}:to{\extended.reals}
+  suchThat: (fe = f) \.and./ \ext.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{fe}
+. forAll: x "in" \measure.set{Mu}
+  where:
+  . not: x "in"? Bad
+  then:
+  . exists: seqx is \function:on{\naturals}:to{\extended.reals}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then:
+        . exists: fn, fnext is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+          suchThat:
+          . allOf:
+            . fn = fs(n)
+            . fnext = fs(\nat.succ{n})
+            . seqx(n) = fn(x)
+            . fn(x) \.ext.le./ fnext(x)
+      . \ext.seq.converges:of{seqx}:to{f(x)}
+then:
+. exists: ints is \function:on{\naturals}:to{\extended.reals}
+  suchThat:
+  . allOf:
+    . forAll: n is \natural
+      then:
+      . exists: fn is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+        suchThat: (fn = fs(n)) \.and./ (ints(n) = \nonneg.lebesgue.integral:on{Mu}{fn})
+    . \ext.seq.converges:of{ints}:to{\nonneg.lebesgue.integral:on{Mu}{f}}
+. forAll:
+  . gs is \function:on{\naturals}:to{\function.space:from{\measure.set{Mu}}:to{\ext.nonneg.reals}}
+  . gsum is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+  where:
+  . forAll: n is \natural
+    then:
+    . exists: gn is \function:on{\measure.set{Mu}}:to{\extended.reals}
+      suchThat: (gn = gs(n)) \.and./ \ext.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{gn}
+  . forAll: x "in" \measure.set{Mu}
+    then:
+    . exists: gx is \function:on{\naturals}:to{\ext.nonneg.reals}
+      suchThat:
+      . allOf:
+        . forAll: n is \natural
+          then:
+          . exists: gn is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+            suchThat: (gn = gs(n)) \.and./ (gx(n) = gn(x))
+        . gsum(x) = \ext.nonneg.series.sum{gx}
+  then:
+  . exists: gints is \function:on{\naturals}:to{\ext.nonneg.reals}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then:
+        . exists: gn is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+          suchThat: (gn = gs(n)) \.and./ (gints(n) = \nonneg.lebesgue.integral:on{Mu}{gn})
+      . \nonneg.lebesgue.integral:on{Mu}{gsum} = \ext.nonneg.series.sum{gints}
+Proof: "Monotonicity gives $\lim \int f_n \le \int f$. For the reverse inequality, fix any simple function $0 \le \varphi \le f$ and any $c \in (0, 1)$, and set $E_n := \{x \in X : f_n(x) \ge c\varphi(x)\}$. Then $E_0 \subseteq E_1 \subseteq \dots$ and $\bigcup_{n=0}^\infty E_n = X$ (outside the null set). Continuity from below ({:\measure.basic.properties:}) of the measure $E \mapsto \int_E \varphi\,d\mu$ yields $\lim_{n \to \infty} \int_X f_n\,d\mu \ge \lim_{n \to \infty} \int_{E_n} c\varphi\,d\mu = c \int_X \varphi\,d\mu$. Letting $c \to 1^-$ and taking the supremum over simple $0 \le \varphi \le f$ gives $\lim \int f_n = \int f$. Applying this to partial sums $\sum_{k=0}^N g_k$ yields term-by-term integration of nonnegative series."
+Appendix:
+. called: "Monotone Convergence Theorem (Beppo Levi)"
+. description: "If $0 \le f_0 \le f_1 \le \dots$ is an increasing sequence of nonnegative measurable functions converging a.e. to $f$, then $\lim \int_X f_n\,d\mu = \int_X f\,d\mu$; consequently $\int_X \sum_{n=0}^\infty g_n\,d\mu = \sum_{n=0}^\infty \int_X g_n\,d\mu$ for nonnegative measurable functions $g_n$."
+. references:
+  . $folland.1999:chapter{2}
+  . $rudin.1987:chapter{1}
+  . $stein.shakarchi.2005:chapter{2}:section{1}
+Id: "95b9cfbd-331e-4565-aea8-3b6743a78e5c"
+
+
+[\fatous.lemma]
+Theorem:
+given:
+. Mu is \measure.space
+. fs is \function:on{\naturals}:to{\function.space:from{\measure.set{Mu}}:to{\ext.nonneg.reals}}
+. fliminf is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+where:
+. forAll: n is \natural
+  then:
+  . exists: fn is \function:on{\measure.set{Mu}}:to{\extended.reals}
+    suchThat: (fn = fs(n)) \.and./ \ext.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{fn}
+. forAll: x "in" \measure.set{Mu}
+  then:
+  . exists:
+    . tails is \function:on{\naturals}:to{\extended.reals}
+    . TailVals \:subset:/ \extended.reals
+    suchThat:
+    . allOf:
+      . forAll: N is \natural
+        then:
+        . exists: TN \:subset:/ \extended.reals
+          suchThat:
+          . allOf:
+            . forAll: v "in" \extended.reals
+              then:
+              . have: v "in"? TN
+                iff:
+                . exists:
+                  . n is \natural
+                  . fn is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+                  suchThat: (N \.nat.le./ n) \.and./ ((fn = fs(n)) \.and./ (v = fn(x)))
+            . tails(N) = \ext.inf{TN}
+      . TailVals = \function.image:of{tails}
+      . fliminf(x) = \ext.sup{TailVals}
+then:
+. exists:
+  . tails is \function:on{\naturals}:to{\extended.reals}
+  . TailVals \:subset:/ \extended.reals
+  suchThat:
+  . allOf:
+    . forAll: N is \natural
+      then:
+      . exists: IN \:subset:/ \extended.reals
+        suchThat:
+        . allOf:
+          . forAll: v "in" \extended.reals
+            then:
+            . have: v "in"? IN
+              iff:
+              . exists:
+                . n is \natural
+                . fn is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+                suchThat: (N \.nat.le./ n) \.and./ ((fn = fs(n)) \.and./ (v = \nonneg.lebesgue.integral:on{Mu}{fn}))
+          . tails(N) = \ext.inf{IN}
+    . TailVals = \function.image:of{tails}
+    . \nonneg.lebesgue.integral:on{Mu}{fliminf} \.ext.le./ \ext.sup{TailVals}
+Proof: "Set $g_k := \inf_{n \ge k} f_n \ge 0$. Then $g_k \uparrow \liminf_{n \to \infty} f_n$, and $g_k \le f_n$ for all $n \ge k$, so $\int g_k\,d\mu \le \inf_{n \ge k} \int f_n\,d\mu$. Applying the {:\monotone.convergence.theorem:} to $(g_k)$ yields $\int (\liminf f_n)\,d\mu = \lim_{k \to \infty} \int g_k\,d\mu \le \liminf_{n \to \infty} \int f_n\,d\mu$."
+Appendix:
+. called: "Fatou's Lemma"
+. description: "For any sequence $(f_n)$ of nonnegative measurable functions on $(X, \mathcal{M}, \mu)$, $\int_X (\liminf_{n \to \infty} f_n)\,d\mu \le \liminf_{n \to \infty} \int_X f_n\,d\mu$."
+. references:
+  . $folland.1999:chapter{2}
+  . $rudin.1987:chapter{1}
+  . $stein.shakarchi.2005:chapter{2}:section{1}
+Id: "018a12de-3033-424f-9e6c-e57e43b49d26"
+
+
+[\dominated.convergence.theorem]
+Theorem:
+given:
+. Mu is \measure.space
+. fs is \function:on{\naturals}:to{\function.space:from{\measure.set{Mu}}:to{\complexes}}
+. f is \function:on{\measure.set{Mu}}:to{\complexes}
+. g is \function:on{\measure.set{Mu}}:to{\reals}
+. Bad \:subset:/ \measure.set{Mu}
+where:
+. \measure.null.set:on{Mu}{Bad}
+. \lebesgue.integrable:on{Mu}{g}
+. forAll: x "in" \measure.set{Mu}
+  then: \real.zero \.real.le./ g(x)
+. \complex.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{f}
+. forAll: n is \natural
+  then:
+  . exists: fn is \function:on{\measure.set{Mu}}:to{\complexes}
+    suchThat:
+    . allOf:
+      . fn = fs(n)
+      . \complex.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{fn}
+      . forAll: x "in" \measure.set{Mu}
+        where:
+        . not: x "in"? Bad
+        then: \complex.abs{fn(x)} \.real.le./ g(x)
+. forAll: x "in" \measure.set{Mu}
+  where:
+  . not: x "in"? Bad
+  then:
+  . exists: seqx is \function:on{\naturals}:to{\metric.set{\complexes.metric.space}}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then:
+        . exists: fn is \function:on{\measure.set{Mu}}:to{\complexes}
+          suchThat: (fn = fs(n)) \.and./ (seqx(n) = fn(x))
+      . \metric.seq.converges:in{\complexes.metric.space}:of{seqx}:to{f(x)}
+then:
+. \complex.lebesgue.integrable:on{Mu}{f}
+. exists:
+  . l1err is \function:on{\naturals}:to{\metric.set{\reals.metric.space}}
+  . ints is \function:on{\naturals}:to{\metric.set{\complexes.metric.space}}
+  suchThat:
+  . allOf:
+    . forAll: n is \natural
+      then:
+      . exists:
+        . fn is \function:on{\measure.set{Mu}}:to{\complexes}
+        . diffabs is \function:on{\measure.set{Mu}}:to{\reals}
+        suchThat:
+        . allOf:
+          . fn = fs(n)
+          . \complex.lebesgue.integrable:on{Mu}{fn}
+          . forAll: x "in" \measure.set{Mu}
+            then: diffabs(x) = \complex.abs{fn(x) \.complex.-./ f(x)}
+          . \lebesgue.integrable:on{Mu}{diffabs}
+          . l1err(n) = \lebesgue.integral:on{Mu}{diffabs}
+          . ints(n) = \complex.lebesgue.integral:on{Mu}{fn}
+    . \metric.seq.converges:in{\reals.metric.space}:of{l1err}:to{\real.zero}
+    . \metric.seq.converges:in{\complexes.metric.space}:of{ints}:to{\complex.lebesgue.integral:on{Mu}{f}}
+Proof: "Clearly $|f| \le g$ $\mu$-a.e., so $f \in L^1(\mu)$ and $2g - |f_n - f| \ge 0$ $\mu$-a.e. Applying {:\fatous.lemma:} to $2g - |f_n - f|$ yields $\int_X 2g\,d\mu \le \liminf_{n \to \infty} \int_X (2g - |f_n - f|)\,d\mu = \int_X 2g\,d\mu - \limsup_{n \to \infty} \int_X |f_n - f|\,d\mu$. Because $\int 2g\,d\mu < \infty$, subtracting it gives $\limsup \int |f_n - f|\,d\mu \le 0$, hence $\int |f_n - f|\,d\mu \to 0$ and $|\int f_n - \int f| \le \int |f_n - f| \to 0$."
+Appendix:
+. called: "Lebesgue's Dominated Convergence Theorem"
+. description: "If measurable functions $f_n \to f$ $\mu$-a.e. and $|f_n| \le g$
+                $\mu$-a.e. for an integrable function $g \in L^1(\mu)$, then
+                $f \in L^1(\mu)$, $\int_X |f_n - f|\,d\mu \to 0$, and
+                $\lim_{n \to \infty} \int_X f_n\,d\mu = \int_X f\,d\mu$."
+. references:
+  . $folland.1999:chapter{2}
+  . $rudin.1987:chapter{1}
+  . $stein.shakarchi.2005:chapter{2}:section{1}
+Id: "e6e033dc-322b-4078-8dbc-454e885f8778"
+
+
+[\riemann.equals.lebesgue]
+Theorem:
+given:
+. a, b is \real
+. f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. fext is \function:on{\measure.set{\lebesgue.measure.space{\nat.one}}}:to{\reals}
+where:
+. a \.real.lt./ b
+. \riemann.integrable:on{a, b}{f}
+. forAll: x is \function:on{\nat.one}:to{\reals}
+  then:
+  . piecewise:
+    if: x(\nat.zero) "in"? \real.closed.interval:from{a}:to{b}
+    then: fext(x) = f(x(\nat.zero))
+    else: fext(x) = \real.zero
+then:
+. \lebesgue.integrable:on{\lebesgue.measure.space{\nat.one}}{fext}
+. \lebesgue.integral:on{\lebesgue.measure.space{\nat.one}}{fext} = \riemann.integral:on{a, b}{f}
+Proof: "Take partitions $P_k$ with $U(P_k, f) - L(P_k, f) \to 0$
+        ({:\riemann.integrability.criterion:}) and form the corresponding upper
+        and lower step functions $U_k \ge f \ge L_k$; by
+        {:\dominated.convergence.theorem:}, their pointwise limits coincide
+        almost everywhere with $f$, making $f$ Lebesgue integrable with Lebesgue
+        integral equal to $\lim U(P_k, f) = \int_a^b f(x)\,dx$."
+Appendix:
+. called: "Compatibility of Riemann and Lebesgue Integrals"
+. description: "Every Riemann integrable function $f \in \mathcal{R}([a, b])$ is
+                Lebesgue integrable on $[a, b]$ and its Lebesgue integral agrees
+                with its Riemann integral."
+. references:
+  . $folland.1999:chapter{2}
+  . $stein.shakarchi.2005:chapter{2}
+Id: "b997a5ae-5283-472e-8cb6-5ceb4991ebdb"
+
+
+[\product.sigma.algebra:on{X, Y}:of{Mc, Nc}]
+Defines: ProdSig is \sigma.algebra:on{X \.cartesian.product./ Y}
+when:
+. X, Y is? \set
+. Mc is? \sigma.algebra:on{X}
+. Nc is? \sigma.algebra:on{Y}
+expresses:
+. exists: Rects \:subset:/ \powerset:of{X \.cartesian.product./ Y}
+  suchThat:
+  . allOf:
+    . forAll: R \:subset:/ (X \.cartesian.product./ Y)
+      then:
+      . have: R "in"? Rects
+        iff:
+        . exists:
+          . A "in" Mc
+          . B "in" Nc
+          . As, Bs is \set
+          suchThat: (As = A) \.and./ ((Bs = B) \.and./ (R = (As \.cartesian.product./ Bs)))
+    . ProdSig = \generated.sigma.algebra:on{X \.cartesian.product./ Y}:by{Rects}
+Appendix:
+. called: "product $\sigma$-algebra $Mc? \otimes Nc?$"
+. written: "Mc? \otimes Nc?"
+. description: "The *product $\sigma$-algebra* $\mathcal{M} \otimes \mathcal{N}$
+                on $X \times Y$ generated by all measurable rectangles
+                $A \times B$ ($A \in \mathcal{M}, B \in \mathcal{N}$)."
+. references:
+  . $folland.1999:chapter{2}:section{2.5}
+  . $rudin.1987:chapter{8}
+Id: "56363d6b-0d1a-4946-bb29-eaceaab94ca6"
+
+
+[\product.measure.space:of{Mu}:and{Nu}]
+Defines: Prod is \measure.space
+when:
+. Mu, Nu is? \measure.space
+. \sigma.finite.measure.space{Mu}
+. \sigma.finite.measure.space{Nu}
+expresses:
+. \measure.set{Prod} = (\measure.set{Mu} \.cartesian.product./ \measure.set{Nu})
+. \measure.sigma{Prod} = \product.sigma.algebra:on{\measure.set{Mu}, \measure.set{Nu}}:of{\measure.sigma{Mu}, \measure.sigma{Nu}}
+. forAll:
+  . A "in" \measure.sigma{Mu}
+  . B "in" \measure.sigma{Nu}
+  . As, Bs is \set
+  where:
+  . As = A
+  . Bs = B
+  then: \measure.val{Prod}{As \.cartesian.product./ Bs} = \ext.nonneg.mul{\measure.val{Mu}{A}, \measure.val{Nu}{B}}
+Appendix:
+. called: "product measure space $Mu? \times Nu?$"
+. written: "Mu? \times Nu?"
+. description: "The unique *product measure space*
+                $(X \times Y, \mathcal{M} \otimes \mathcal{N}, \mu \times \nu)$
+                of two $\sigma$-finite measure spaces satisfying
+                $(\mu \times \nu)(A \times B) = \mu(A)\nu(B)$."
+. references:
+  . $folland.1999:chapter{2}:section{2.5}
+  . $rudin.1987:chapter{8}
+Id: "dab42c0b-0c69-4a52-84ae-467abae1c40d"
+
+
+[\fubini.tonelli.theorem]
+Theorem:
+given: Mu, Nu is \measure.space
+where:
+. \sigma.finite.measure.space{Mu}
+. \sigma.finite.measure.space{Nu}
+then:
+. exists: Prod is \measure.space
+  suchThat:
+  . allOf:
+    . Prod = \product.measure.space:of{Mu}:and{Nu}
+    . forAll: f is \function:on{\measure.set{Prod}}:to{\ext.nonneg.reals}
+      where:
+      . exists: fe is \function:on{\measure.set{Prod}}:to{\extended.reals}
+        suchThat: (fe = f) \.and./ \ext.measurable.fn:on{\measure.set{Prod}}:sigma{\measure.sigma{Prod}}{fe}
+      then:
+      . exists:
+        . intY is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+        . intX is \function:on{\measure.set{Nu}}:to{\ext.nonneg.reals}
+        . intYe is \function:on{\measure.set{Mu}}:to{\extended.reals}
+        . intXe is \function:on{\measure.set{Nu}}:to{\extended.reals}
+        suchThat:
+        . allOf:
+          . intYe = intY
+          . intXe = intX
+          . \ext.measurable.fn:on{\measure.set{Mu}}:sigma{\measure.sigma{Mu}}{intYe}
+          . \ext.measurable.fn:on{\measure.set{Nu}}:sigma{\measure.sigma{Nu}}{intXe}
+          . forAll: x "in" \measure.set{Mu}
+            then:
+            . exists: fx is \function:on{\measure.set{Nu}}:to{\ext.nonneg.reals}
+              suchThat:
+              . allOf:
+                . forAll: y "in" \measure.set{Nu}
+                  then: fx(y) = f((x, y))
+                . intY(x) = \nonneg.lebesgue.integral:on{Nu}{fx}
+          . forAll: y "in" \measure.set{Nu}
+            then:
+            . exists: fy is \function:on{\measure.set{Mu}}:to{\ext.nonneg.reals}
+              suchThat:
+              . allOf:
+                . forAll: x "in" \measure.set{Mu}
+                  then: fy(x) = f((x, y))
+                . intX(y) = \nonneg.lebesgue.integral:on{Mu}{fy}
+          . \nonneg.lebesgue.integral:on{Prod}{f} = \nonneg.lebesgue.integral:on{Mu}{intY}
+          . \nonneg.lebesgue.integral:on{Prod}{f} = \nonneg.lebesgue.integral:on{Nu}{intX}
+    . forAll: f is \function:on{\measure.set{Prod}}:to{\complexes}
+      where: \complex.lebesgue.integrable:on{Prod}{f}
+      then:
+      . exists:
+        . BadX \:subset:/ \measure.set{Mu}
+        . BadY \:subset:/ \measure.set{Nu}
+        . intY is \function:on{\measure.set{Mu}}:to{\complexes}
+        . intX is \function:on{\measure.set{Nu}}:to{\complexes}
+        suchThat:
+        . allOf:
+          . \measure.null.set:on{Mu}{BadX}
+          . \measure.null.set:on{Nu}{BadY}
+          . forAll: x "in" \measure.set{Mu}
+            where:
+            . not: x "in"? BadX
+            then:
+            . exists: fx is \function:on{\measure.set{Nu}}:to{\complexes}
+              suchThat:
+              . allOf:
+                . forAll: y "in" \measure.set{Nu}
+                  then: fx(y) = f((x, y))
+                . \complex.lebesgue.integrable:on{Nu}{fx}
+                . intY(x) = \complex.lebesgue.integral:on{Nu}{fx}
+          . forAll: y "in" \measure.set{Nu}
+            where:
+            . not: y "in"? BadY
+            then:
+            . exists: fy is \function:on{\measure.set{Mu}}:to{\complexes}
+              suchThat:
+              . allOf:
+                . forAll: x "in" \measure.set{Mu}
+                  then: fy(x) = f((x, y))
+                . \complex.lebesgue.integrable:on{Mu}{fy}
+                . intX(y) = \complex.lebesgue.integral:on{Mu}{fy}
+          . \complex.lebesgue.integrable:on{Mu}{intY}
+          . \complex.lebesgue.integrable:on{Nu}{intX}
+          . \complex.lebesgue.integral:on{Prod}{f} = \complex.lebesgue.integral:on{Mu}{intY}
+          . \complex.lebesgue.integral:on{Prod}{f} = \complex.lebesgue.integral:on{Nu}{intX}
+Proof: "First verify the formula for indicator functions $\mathbf{1}_E$ using
+        the Monotone Class Theorem on the algebra of finite disjoint unions of
+        measurable rectangles (using $\sigma$-finiteness to pass to
+        finite-measure pieces). Linearity extends Tonelli's identity to
+        nonnegative simple functions, and {:\monotone.convergence.theorem:}
+        together with {:\simple.function.approximation:} establishes Tonelli's
+        Theorem for all nonnegative measurable $f : X \times Y \to [0, \infty]$.
+        For $f \in L^1(\mu \times \nu)$, applying Tonelli to $|f|$ shows the
+        slices $f(x, \cdot)$ and $f(\cdot, y)$ are integrable a.e., and
+        decomposing $f$ into real/imaginary positive and negative parts yields
+        Fubini's Theorem. Analogous statements hold for the completed product
+        measure, in particular for Lebesgue measure on $\mathbb{R}^{n+m}$."
+Appendix:
+. called: "Fubini–Tonelli Theorem"
+. description: "On the product of two $\sigma$-finite measure spaces,
+                nonnegative measurable functions (Tonelli) and integrable
+                complex-valued functions (Fubini) can be integrated in either
+                iterated order with the same value as the product integral."
+. references:
+  . $folland.1999:chapter{2}
+  . $rudin.1987:chapter{8}
+  . $stein.shakarchi.2005:chapter{2}
+Id: "7e8e81dd-249f-48fb-a4ae-c3962823cf7e"

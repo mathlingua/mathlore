@@ -2,85 +2,340 @@ Title: "Compactness and Density in Function Spaces"
 Id: "839b1032-4805-4b96-9316-04caa43a3e79"
 
 
-Text: "**Definition 16.5 (Equicontinuity and Uniform Boundedness).** *Let
-       $(X, d)$ be a metric space and $\mathcal{F} \subseteq C(X, \mathbb{C})$ a
-       family of functions.*
-
-       1. *$\mathcal{F}$ is **pointwise bounded** if
-          $\sup_{f \in \mathcal{F}} |f(x)| < \infty$ for each $x \in X$, and
-          **uniformly bounded** if
-          $\sup_{f \in \mathcal{F}} \|f\|_\infty < \infty$.*
-       2. *$\mathcal{F}$ is **equicontinuous** on $X$ if for every $x \in X$ and
-          $\varepsilon > 0$ there exists $\delta > 0$ such that
-          $\forall f \in \mathcal{F}\,\forall y \in X\,(d(x, y) < \delta \implies |f(x) - f(y)| < \varepsilon)$
-          (and **uniformly equicontinuous** if $\delta$ is independent of $x$).*
-
-       *References:* [Rudin 1976, Ch. 7, Definitions 7.19 & 7.22]; [Folland
-       1999, Ch. 4, §4.6]."
-Id: "3d56854f-9dcb-48e8-a55b-345bebe1b819"
-
-
-Text: "**Theorem 16.6 (Arzelà–Ascoli Theorem).** *Let $(K, d)$ be a compact
-       metric space. A subset
-       $\mathcal{F} \subseteq (C(K, \mathbb{C}), \|\cdot\|_\infty)$ has compact
-       closure (equivalently, every sequence in $\mathcal{F}$ has a uniformly
-       convergent subsequence in $C(K)$) if and only if $\mathcal{F}$ is
-       pointwise bounded (equivalently, uniformly bounded) and equicontinuous.*
-
-       *Proof outline.* ($\Rightarrow$) Compactness in
-       $(C(K), \|\cdot\|_\infty)$ gives total boundedness: covering
-       $\mathcal{F}$ by finitely many $\varepsilon/3$-balls around
-       $g_1, \dots, g_m \in C(K)$ and applying uniform continuity (Theorem
-       13.13) to each $g_j$ establishes uniform boundedness and equicontinuity.
-       ($\Leftarrow$) Since $K$ is compact, $K$ has a countable dense subset
-       $D = \{x_1, x_2, \dots\}$. Given a sequence $(f_n)$ in $\mathcal{F}$,
-       pointwise boundedness and a Cantor diagonalization yield a subsequence
-       $(f_{n_k})$ converging at every point of $D$. Equicontinuity and
-       compactness of $K$ (covering $K$ by finitely many $\delta$-balls centered
-       at points of $D$) imply $(f_{n_k})$ is uniformly Cauchy on $K$, hence
-       uniformly convergent in $C(K)$. $\square$
-
-       *References:* [Rudin 1976, Ch. 7, Theorem 7.25]; [Folland 1999, Ch. 4,
-       Theorem 4.43]; [Apostol 1974, Ch. 9]."
-Id: "9965cb37-b5b0-4e55-877d-b30ce6818141"
+[\pointwise.bounded:on{X}{Fc}]
+States:
+when:
+. X is? \set
+. Fc \:subset?:/ \function.space:from{X}:to{\complexes}
+that:
+. forAll: x "in" X
+  then:
+  . exists: Mx is \(nonnegative)::real
+    suchThat:
+    . forAll: f is \function:on{X}:to{\complexes}
+      where: f "in"? Fc
+      then: \complex.abs{f(x)} \.real.le./ Mx
+Appendix:
+. called: "$Fc?$ is pointwise bounded on $X?$"
+. description: "A family $\mathcal{F}$ of complex-valued functions on $X$ is
+                *pointwise bounded* if
+                $\sup_{f \in \mathcal{F}} |f(x)| < \infty$ at every point
+                $x \in X$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{4}:section{4.6}
+Id: "bd6ed403-297a-4cd4-81e2-9d77a056bad6"
 
 
-Text: "**Theorem 16.7 (Stone–Weierstrass Theorem and Weierstrass Approximation
-       Theorem).** *Let $K$ be a compact Hausdorff (in particular, compact
-       metric) space.*
+[\uniformly.bounded:on{X}{Fc}]
+States:
+when:
+. X is? \set
+. Fc \:subset?:/ \function.space:from{X}:to{\complexes}
+that:
+. exists: M is \(nonnegative)::real
+  suchThat:
+  . forAll:
+    . f is \function:on{X}:to{\complexes}
+    . x "in" X
+    where: f "in"? Fc
+    then: \complex.abs{f(x)} \.real.le./ M
+Appendix:
+. called: "$Fc?$ is uniformly bounded on $X?$"
+. description: "A family $\mathcal{F}$ of complex-valued functions on $X$ is
+                *uniformly bounded* if there exists a single constant $M \ge 0$
+                with $|f(x)| \le M$ for all $f \in \mathcal{F}$ and $x \in X$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{4}:section{4.6}
+Id: "80482117-38df-45b7-b405-47f717f3e693"
 
-       1. *(Real Stone–Weierstrass)* *Let
-          $\mathcal{A} \subseteq C(K, \mathbb{R})$ be a subalgebra that
-          **separates points**
-          ($\forall x \neq y \in K\,\exists f \in \mathcal{A}\,(f(x) \neq f(y))$)
-          and **vanishes nowhere**
-          ($\forall x \in K\,\exists f \in \mathcal{A}\,(f(x) \neq 0)$, e.g.,
-          $1 \in \mathcal{A}$). Then $\mathcal{A}$ is dense in
-          $(C(K, \mathbb{R}), \|\cdot\|_\infty)$.*
-       2. *(Complex Stone–Weierstrass)* *If
-          $\mathcal{A} \subseteq C(K, \mathbb{C})$ is a complex subalgebra that
-          separates points, vanishes nowhere, and is **self-adjoint**
-          ($f \in \mathcal{A} \implies \bar{f} \in \mathcal{A}$), then
-          $\mathcal{A}$ is dense in $(C(K, \mathbb{C}), \|\cdot\|_\infty)$.*
-       3. *(Weierstrass Approximation Theorem)* *Taking $K = [a, b]$ and
-          $\mathcal{A} = \mathbb{R}[x]$, every continuous function
-          $f \in C([a, b])$ is a uniform limit of polynomials; similarly, every
-          continuous $2\pi$-periodic function is a uniform limit of
-          trigonometric polynomials.*
 
-       *Proof outline.* First prove Weierstrass approximation for $|t|$ on
-       $[-1, 1]$ (e.g., via binomial expansion or recursion
-       $P_{n+1}(t) = P_n(t) + \frac{1}{2}(t^2 - P_n(t)^2)$). Consequently, the
-       uniform closure $\overline{\mathcal{A}}$ is closed under $|f|$ and hence
-       under $\max(f, g)$ and $\min(f, g)$ (a lattice). Separation of points and
-       non-vanishing imply that for any $f \in C(K, \mathbb{R})$ and any pair
-       $x, y \in K$, there exists $h_{x,y} \in \mathcal{A}$ matching $f$ at both
-       $x$ and $y$. Compactness of $K$ allows taking a finite maximum over $x$
-       of finite minima over $y$ of functions $h_{x,y}$ to approximate $f$
-       within $\varepsilon$ uniformly on $K$. Part (2) follows by applying (1)
-       to the real-valued subalgebra $\mathcal{A} \cap C(K, \mathbb{R})$.
-       $\square$
+[\equicontinuous:on{M}{Fc}]
+States:
+when:
+. M is? \metric.space
+. Fc \:subset?:/ \function.space:from{\metric.set{M}}:to{\complexes}
+that:
+. forAll:
+  . x "in" \metric.set{M}
+  . eps is \(positive)::real
+  then:
+  . exists: delta is \(positive)::real
+    suchThat:
+    . forAll:
+      . f is \function:on{\metric.set{M}}:to{\complexes}
+      . y "in" \metric.set{M}
+      where:
+      . f "in"? Fc
+      . \metric.dist{M}{x, y} \.real.lt./ delta
+      then: \complex.abs{f(x) \.complex.-./ f(y)} \.real.lt./ eps
+Appendix:
+. called: "$Fc?$ is equicontinuous on $M?$"
+. description: "A family $\mathcal{F}$ of functions on a metric space $(X, d)$
+                is *equicontinuous* if at every $x \in X$ and $\varepsilon > 0$,
+                a single $\delta > 0$ works simultaneously for every
+                $f \in \mathcal{F}$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{4}:section{4.6}
+Id: "053a84f2-bfd8-4e42-acca-3dbfdc185b21"
 
-       *References:* [Rudin 1976, Ch. 7, Theorems 7.26, 7.32, 7.33]; [Folland
-       1999, Ch. 4, Theorems 4.45 & 4.51]."
-Id: "f3126bc7-5ec4-4e4b-b024-1e925a01c6f1"
+
+[\uniformly.equicontinuous:on{M}{Fc}]
+States:
+when:
+. M is? \metric.space
+. Fc \:subset?:/ \function.space:from{\metric.set{M}}:to{\complexes}
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists: delta is \(positive)::real
+    suchThat:
+    . forAll:
+      . f is \function:on{\metric.set{M}}:to{\complexes}
+      . x, y "in" \metric.set{M}
+      where:
+      . f "in"? Fc
+      . \metric.dist{M}{x, y} \.real.lt./ delta
+      then: \complex.abs{f(x) \.complex.-./ f(y)} \.real.lt./ eps
+Appendix:
+. called: "$Fc?$ is uniformly equicontinuous on $M?$"
+. description: "A family $\mathcal{F}$ is *uniformly equicontinuous* on $(X, d)$
+                if for every $\varepsilon > 0$ there is a single $\delta > 0$
+                independent of both $f \in \mathcal{F}$ and $x \in X$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{4}:section{4.6}
+Id: "5be2dcf0-df6e-483a-9e1d-70a2fc803ec2"
+
+
+[\arzela.ascoli.theorem]
+Theorem:
+given:
+. K is \metric.space
+. Fc \:subset:/ \metric.set{\continuous.bounded.fn.space:on{K}}
+where: \metric.compact:in{K}{\metric.set{K}}
+then:
+. exists: Fset \:subset:/ \function.space:from{\metric.set{K}}:to{\complexes}
+  suchThat:
+  . allOf:
+    . Fset = Fc
+    . have: \metric.compact:in{\continuous.bounded.fn.space:on{K}}{\metric.closure:in{\continuous.bounded.fn.space:on{K}}:of{Fc}}
+      iff: \pointwise.bounded:on{\metric.set{K}}{Fset} \.and./ \equicontinuous:on{K}{Fset}
+    . have: \metric.compact:in{\continuous.bounded.fn.space:on{K}}{\metric.closure:in{\continuous.bounded.fn.space:on{K}}:of{Fc}}
+      iff: \uniformly.bounded:on{\metric.set{K}}{Fset} \.and./ \equicontinuous:on{K}{Fset}
+Proof: "($\Rightarrow$) Compactness of $\overline{\mathcal{F}}$ in
+        $(C(K, \mathbb{C}), \|\cdot\|_\infty)$ gives total boundedness: covering
+        $\mathcal{F}$ by finitely many $\varepsilon/3$-balls around
+        $g_1, \dots, g_m \in C(K)$ and applying uniform continuity
+        ({:\heine.cantor.theorem:}) to each $g_j$ establishes uniform
+        boundedness and equicontinuity. ($\Leftarrow$) Since $K$ is compact, $K$
+        has a countable dense subset $D = \{x_0, x_1, \dots\}$. Given a sequence
+        $(f_n)$ in $\mathcal{F}$, pointwise boundedness and a Cantor
+        diagonalization yield a subsequence $(f_{n_k})$ converging at every
+        point of $D$. Equicontinuity and compactness of $K$ (covering $K$ by
+        finitely many $\delta$-balls centered at points of $D$) imply
+        $(f_{n_k})$ is uniformly Cauchy on $K$, hence uniformly convergent in
+        $C(K, \mathbb{C})$."
+Appendix:
+. called: "Arzelà–Ascoli Theorem"
+. description: "On a compact metric space $K$, a family
+                $\mathcal{F} \subseteq C(K, \mathbb{C})$ is precompact (has
+                compact closure in the uniform norm) if and only if it is
+                pointwise (equivalently, uniformly) bounded and equicontinuous."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{4}
+  . $apostol.1974:chapter{9}
+Id: "15ff2ebc-1420-4b88-9c84-f8a4e6785ba0"
+
+
+[\real.fn.subalgebra:on{K}{A}]
+States:
+when:
+. K is? \metric.space
+. A \:subset?:/ \function.space:from{\metric.set{K}}:to{\reals}
+that:
+. forAll: f is \function:on{\metric.set{K}}:to{\reals}
+  where: f "in"? A
+  then:
+  . exists: fm is \function:on{\metric.set{K}}:to{\metric.set{\reals.metric.space}}
+    suchThat: (fm = f) \.and./ \continuous.map:from{K}:to{\reals.metric.space}{fm}
+. forAll:
+  . f, g is \function:on{\metric.set{K}}:to{\reals}
+  . c is \real
+  where:
+  . f "in"? A
+  . g "in"? A
+  then:
+  . allOf:
+    . exists: s, p, sc is \function:on{\metric.set{K}}:to{\reals}
+      suchThat:
+      . allOf:
+        . forAll: x "in" \metric.set{K}
+          then:
+          . allOf:
+            . s(x) = (f(x) \.real.+./ g(x))
+            . p(x) = (f(x) \.real.*./ g(x))
+            . sc(x) = (c \.real.*./ f(x))
+        . s "in"? A
+        . p "in"? A
+        . sc "in"? A
+Appendix:
+. called: "$A?$ is a real subalgebra of $C(K?, \mathbb{R})$"
+. description: "A subset $\mathcal{A} \subseteq C(K, \mathbb{R})$ closed under
+                pointwise addition, real scalar multiplication, and pointwise
+                multiplication."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{4}
+Id: "ac7361ae-a9f9-496b-ab30-b67dcb419e50"
+
+
+[\complex.fn.subalgebra:on{K}{A}]
+States:
+when:
+. K is? \metric.space
+. A \:subset?:/ \function.space:from{\metric.set{K}}:to{\complexes}
+that:
+. forAll: f is \function:on{\metric.set{K}}:to{\complexes}
+  where: f "in"? A
+  then:
+  . exists: fm is \function:on{\metric.set{K}}:to{\metric.set{\complexes.metric.space}}
+    suchThat: (fm = f) \.and./ \continuous.map:from{K}:to{\complexes.metric.space}{fm}
+. forAll:
+  . f, g is \function:on{\metric.set{K}}:to{\complexes}
+  . c is \complex
+  where:
+  . f "in"? A
+  . g "in"? A
+  then:
+  . exists: s, p, sc is \function:on{\metric.set{K}}:to{\complexes}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \metric.set{K}
+        then:
+        . allOf:
+          . s(x) = (f(x) \.complex.+./ g(x))
+          . p(x) = (f(x) \.complex.*./ g(x))
+          . sc(x) = (c \.complex.*./ f(x))
+      . s "in"? A
+      . p "in"? A
+      . sc "in"? A
+Appendix:
+. called: "$A?$ is a complex subalgebra of $C(K?, \mathbb{C})$"
+. description: "A subset $\mathcal{A} \subseteq C(K, \mathbb{C})$ closed under
+                pointwise addition, complex scalar multiplication, and pointwise
+                multiplication."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{4}
+Id: "99dfb15c-5e38-4122-b5f5-c8da3e97af7a"
+
+
+[\stone.weierstrass.theorem]
+Theorem:
+given:
+. K is \metric.space
+. a, b is \real
+where:
+. \metric.compact:in{K}{\metric.set{K}}
+. a \.real.lt./ b
+then:
+. forAll: A \:subset:/ \function.space:from{\metric.set{K}}:to{\reals}
+  where:
+  . \real.fn.subalgebra:on{K}{A}
+  . forAll: x, y "in" \metric.set{K}
+    where: x != y
+    then:
+    . exists: f is \function:on{\metric.set{K}}:to{\reals}
+      suchThat: (f "in"? A) \.and./ (f(x) != f(y))
+  . forAll: x "in" \metric.set{K}
+    then:
+    . exists: f is \function:on{\metric.set{K}}:to{\reals}
+      suchThat: (f "in"? A) \.and./ (f(x) != \real.zero)
+  then:
+  . forAll:
+    . g is \function:on{\metric.set{K}}:to{\reals}
+    . eps is \(positive)::real
+    where:
+    . exists: gm is \function:on{\metric.set{K}}:to{\metric.set{\reals.metric.space}}
+      suchThat: (gm = g) \.and./ \continuous.map:from{K}:to{\reals.metric.space}{gm}
+    then:
+    . exists: h is \function:on{\metric.set{K}}:to{\reals}
+      suchThat:
+      . allOf:
+        . h "in"? A
+        . forAll: x "in" \metric.set{K}
+          then: \real.abs{g(x) \.real.-./ h(x)} \.real.lt./ eps
+. forAll: A \:subset:/ \function.space:from{\metric.set{K}}:to{\complexes}
+  where:
+  . \complex.fn.subalgebra:on{K}{A}
+  . forAll: x, y "in" \metric.set{K}
+    where: x != y
+    then:
+    . exists: f is \function:on{\metric.set{K}}:to{\complexes}
+      suchThat: (f "in"? A) \.and./ (f(x) != f(y))
+  . forAll: x "in" \metric.set{K}
+    then:
+    . exists: f is \function:on{\metric.set{K}}:to{\complexes}
+      suchThat: (f "in"? A) \.and./ (f(x) != \complex.zero)
+  . forAll: f is \function:on{\metric.set{K}}:to{\complexes}
+    where: f "in"? A
+    then:
+    . exists: fbar is \function:on{\metric.set{K}}:to{\complexes}
+      suchThat:
+      . allOf:
+        . forAll: x "in" \metric.set{K}
+          then: fbar(x) = \complex.conj{f(x)}
+        . fbar "in"? A
+  then:
+  . exists: Ac \:subset:/ \metric.set{\continuous.bounded.fn.space:on{K}}
+    suchThat:
+    . allOf:
+      . Ac = A
+      . \metric.dense:in{\continuous.bounded.fn.space:on{K}}{Ac}
+. forAll:
+  . f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+  . eps is \(positive)::real
+  where: \real.continuous.on{\real.closed.interval:from{a}:to{b}}{f}
+  then:
+  . exists:
+    . d is \natural
+    . cs is \function:on{\nat.succ{d}}:to{\reals}
+    suchThat:
+    . forAll: x "in" \real.closed.interval:from{a}:to{b}
+      then:
+      . exists: terms is \function:on{\nat.succ{d}}:to{\reals}
+        suchThat:
+        . allOf:
+          . forAll: k is \natural
+            where: k \.nat.le./ d
+            then: terms(k) = (cs(k) \.real.*./ (x \.real.nat.pow./ k))
+          . \real.abs{f(x) \.real.-./ \real.fin.sum:length{\nat.succ{d}}:of{terms}} \.real.lt./ eps
+Proof: "First prove Weierstrass approximation for $|t|$ on $[-1, 1]$ (e.g., via
+        recursion $P_{n+1}(t) = P_n(t) + \frac{1}{2}(t^2 - P_n(t)^2)$).
+        Consequently, the uniform closure $\overline{\mathcal{A}}$ is closed
+        under $|f|$ and hence under $\max(f, g)$ and $\min(f, g)$ (a lattice).
+        Separation of points and non-vanishing imply that for any
+        $g \in C(K, \mathbb{R})$ and any pair $x, y \in K$, there exists
+        $h_{x,y} \in \mathcal{A}$ matching $g$ at both $x$ and $y$. Compactness
+        of $K$ allows taking a finite maximum over $x$ of finite minima over $y$
+        of functions $h_{x,y}$ to approximate $g$ within $\varepsilon$ uniformly
+        on $K$. Part (2) follows by applying (1) to the real-valued subalgebra
+        $\mathcal{A} \cap C(K, \mathbb{R})$. Part (3) is the special case
+        $K = [a, b]$ with $\mathcal{A} = \mathbb{R}[x]$ (and similarly
+        trigonometric polynomials approximate continuous $2\pi$-periodic
+        functions)."
+Appendix:
+. called: "Stone–Weierstrass Theorem and Weierstrass Approximation Theorem"
+. description: "Any point-separating, nowhere-vanishing subalgebra of
+                $C(K, \mathbb{R})$ (or self-adjoint subalgebra of
+                $C(K, \mathbb{C})$) on a compact metric space $K$ is uniformly
+                dense; in particular, polynomials are uniformly dense in
+                $C([a, b])$."
+. references:
+  . $rudin.1976:chapter{7}
+  . $folland.1999:chapter{4}
+Id: "de51075a-44ea-45f1-8e4d-d18c3369841d"

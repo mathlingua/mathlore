@@ -2,133 +2,448 @@ Title: "Set-Theoretic Construction of $\mathbb{Z}$"
 Id: "a53346d7-b55c-4edb-95fc-320af6662045"
 
 
-Text: "**Definition 4.1 (The Set of Integers $\mathbb{Z}$).** *Define a binary
-       relation $\sim_{\mathbb{Z}}$ on $\mathbb{N} \times \mathbb{N}$ by*
-
-       $$
-       (a, b) \sim_{\mathbb{Z}} (c, d) \iff a + d = b + c.
-       $$
-
-       *Then $\sim_{\mathbb{Z}}$ is an equivalence relation on
-       $\mathbb{N} \times \mathbb{N}$. The set of **integers** is the quotient
-       set*
-
-       $$
-       \mathbb{Z} := (\mathbb{N} \times \mathbb{N}) / {\sim_{\mathbb{Z}}}.
-       $$
-
-       *We denote the equivalence class of $(a, b)$ by $[(a, b)]$ (intuitively
-       representing $a - b$), and define distinguished constants
-       $0_{\mathbb{Z}} := [(0, 0)]$ and $1_{\mathbb{Z}} := [(1, 0)]$.*
-
-       *Proof that $\sim_{\mathbb{Z}}$ is an equivalence relation.* Reflexivity
-       and symmetry follow immediately from commutativity of addition in
-       $\mathbb{N}$. For transitivity, if $a + d = b + c$ and $c + f = d + e$,
-       then
-       $(a + f) + (c + d) = (a + d) + (c + f) = (b + c) + (d + e) = (b + e) + (c + d)$;
-       additive cancellation (Theorem 3.7(5)) yields $a + f = b + e$. $\square$
-
-       *References:* [Enderton 1977, Ch. 5]; [Landau 1960, Ch. 2]; [Bourbaki
-       1989, Ch. I, §2.4]."
-Id: "d285964c-bc7c-49d0-be18-9fb853432bc2"
+[\int.equiv]
+Defines: R is \equivalence.relation:on{\naturals \.cartesian.product./ \naturals}
+expresses:
+. forAll: a, b, c, d is \natural
+  then:
+  . have: (a, b) \.related.by{R}./ (c, d)
+    iff: (a \.nat.+./ d) = (b \.nat.+./ c)
+Appendix:
+. called: "integer equivalence relation"
+. written: "\sim_{\mathbb{Z}}"
+. description: "Because the natural numbers lack additive inverses, we construct
+                formal differences $a - b$ as equivalence classes of pairs
+                $(a, b) \in \mathbb{N} \times \mathbb{N}$. Two pairs $(a, b)$
+                and $(c, d)$ represent the same integer when $a + d = b + c$;
+                reflexivity and symmetry follow from commutativity of addition
+                in $\mathbb{N}$, and transitivity follows from additive
+                cancellation ({:\algebraic.laws.of.naturals:})."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+  . $bourbaki.1989:chapter{I}:section{2.4}
+Id: "fec0fc48-a286-418f-bd84-d3e5dfce8f59"
 
 
-Text: "**Proposition 4.2 (Well-Definedness of Operations and Order on
-       $\mathbb{Z}$).** *The operations of addition, negation, and
-       multiplication, and the order relation $\le$, are well-defined on
-       $\mathbb{Z}$ by:*
-
-       1. $[(a, b)] + [(c, d)] := [(a + c, b + d)]$;
-       2. $-[(a, b)] := [(b, a)]$;
-       3. $[(a, b)] \cdot [(c, d)] := [(ac + bd, ad + bc)]$;
-       4. $[(a, b)] \le [(c, d)] \iff a + d \le b + c$.
-
-       *Proof.* Suppose $(a, b) \sim_{\mathbb{Z}} (a', b')$ and
-       $(c, d) \sim_{\mathbb{Z}} (c', d')$, so $a + b' = b + a'$ and
-       $c + d' = d + c'$.
-
-       - *Addition:*
-         $(a + c) + (b' + d') = (a + b') + (c + d') = (b + a') + (d + c') = (b + d) + (a' + c')$,
-         so $(a+c, b+d) \sim_{\mathbb{Z}} (a'+c', b'+d')$.
-       - *Negation:* $b + a' = a + b'$ directly gives
-         $(b, a) \sim_{\mathbb{Z}} (b', a')$.
-       - *Multiplication:* First verify invariance in the first factor:
-         multiplying $a + b' = b + a'$ by $c$ and $b + a' = a + b'$ by $d$ and
-         adding yields
-
-       $$
-       (ac + bd) + (a'd + b'c) = (ad + bc) + (a'c + b'd),
-       $$
-
-       so $(ac + bd, ad + bc) \sim_{\mathbb{Z}} (a'c + b'd, a'd + b'c)$. By
-       symmetry of the formula in $(a, b)$ and $(c, d)$, invariance in the
-       second factor follows identically, and transitivity gives joint
-       invariance.
-
-       - *Order:* Assume $a + d \le b + c$. Using $a + b' = b + a'$ and
-         $c + d' = d + c'$, we obtain
-
-       $$
-       (a' + d') + (b + c) = (a' + b) + (c + d') = (a + b') + (c' + d) = (a + d) + (b' + c') \le (b + c) + (b' + c'),
-       $$
-
-       and cancellation of $b + c$ yields $a' + d' \le b' + c'$. The converse
-       holds by symmetry. $\square$
-
-       *References:* [Enderton 1977, Ch. 5]; [Landau 1960, Ch. 2]."
-Id: "a33e46e1-57bd-4aaa-bb71-a27f8883e25c"
+[\integers]
+Defines: Z := \quotient.set:of{\naturals \.cartesian.product./ \naturals}:by{\int.equiv}
+Enables:
+. capability: x_ "in" Z :<->: x_ is \integer
+Appendix:
+. called: "set of integers"
+. written: "\mathbb{Z}"
+. description: "Taking the quotient of $\mathbb{N} \times \mathbb{N}$ by $\sim_{\mathbb{Z}}$ produces the set of *integers* $\mathbb{Z} := (\mathbb{N} \times \mathbb{N}) / {\sim_{\mathbb{Z}}}$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+  . $bourbaki.1989:chapter{I}:section{2.4}
+Id: "cbde3b17-28d3-43a4-b803-bf03d62ee64d"
 
 
-Text: "**Theorem 4.3 (Ordered Integral Domain Structure and Canonical Embedding
-       of $\mathbb{N}$).** *Under the operations and order of Proposition 4.2:*
-
-       1. *$(\mathbb{Z}, +, 0_{\mathbb{Z}})$ is an abelian group, and
-          $(\mathbb{Z}, +, \cdot, 0_{\mathbb{Z}}, 1_{\mathbb{Z}})$ is a
-          commutative ring with unity $1_{\mathbb{Z}} \neq 0_{\mathbb{Z}}$
-          having no zero divisors
-          ($xy = 0_{\mathbb{Z}} \implies x = 0_{\mathbb{Z}} \lor y = 0_{\mathbb{Z}}$),
-          i.e., an **integral domain**.*
-       2. *$\le$ is a total order compatible with the ring operations: for all
-          $x, y, z \in \mathbb{Z}$, $x \le y \implies x + z \le y + z$, and
-          $(x \le y \land 0_{\mathbb{Z}} \le z) \implies xz \le yz$.*
-       3. *The canonical map $\iota_{\mathbb{N}} : \mathbb{N} \to \mathbb{Z}$
-          defined by $\iota_{\mathbb{N}}(n) := [(n, 0)]$ is an injective,
-          order-preserving homomorphism respecting $0, 1, +, \cdot$. Every
-          $x \in \mathbb{Z}$ can be written as
-          $x = \iota_{\mathbb{N}}(a) - \iota_{\mathbb{N}}(b)$ for some
-          $a, b \in \mathbb{N}$.*
-       4. *(Universal Property)* *For any abelian group $(G, +_G)$ and monoid
-          homomorphism $f : (\mathbb{N}, +) \to (G, +_G)$, there exists a unique
-          group homomorphism $\tilde{f} : (\mathbb{Z}, +) \to (G, +_G)$ such
-          that $\tilde{f} \circ \iota_{\mathbb{N}} = f$.*
-
-       *Proof outline.* The ring and order axioms reduce directly to Theorem 3.7
-       and Theorem 3.9 on representatives; for additive inverses,
-       $[(a, b)] + [(b, a)] = [(a+b, a+b)] = [(0, 0)] = 0_{\mathbb{Z}}$. Absence
-       of zero divisors follows from trichotomy: every nonzero
-       $x \in \mathbb{Z}$ equals either $\iota_{\mathbb{N}}(m)$ or
-       $-\iota_{\mathbb{N}}(m)$ for a unique $m \in \mathbb{N} \setminus \{0\}$,
-       and the product of two positive elements is positive by Theorem 3.7(6).
-       For (4), define $\tilde{f}([(a, b)]) := f(a) -_G f(b)$ and verify
-       well-definedness. $\square$
-
-       *References:* [Enderton 1977, Ch. 5]; [Bourbaki 1989, Ch. I, §2.4]; [Lang
-       2002, Ch. I, §9]."
-Id: "dc9f9968-6578-47f2-9a60-6ac623591203"
+[\integer]
+Declares: x is \set
+satisfies: x "in"? \integers
+Appendix:
+. called: "integer"
+. description: "An *integer* is an equivalence class $x \in \mathbb{Z}$ under
+                $\sim_{\mathbb{Z}}$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "1209b16e-5aae-48f2-ba30-31cdaabbcbba"
 
 
-Text: "Henceforth we identify $n \in \mathbb{N}$ with
-       $\iota_{\mathbb{N}}(n) \in \mathbb{Z}$, write $0, 1$ for
-       $0_{\mathbb{Z}}, 1_{\mathbb{Z}}$, and define subtraction by
-       $x - y := x + (-y)$."
-Id: "844e1f6b-97b1-499d-b489-d706f1d427db"
+[\int.class:of{a, b}]
+Defines: x is \integer
+when: a, b is? \natural
+expresses:
+. forAll: c, d is \natural
+  then:
+  . have: (c, d) "in"? x
+    iff: (c \.nat.+./ b) = (d \.nat.+./ a)
+Appendix:
+. called: "integer represented by $(a?, b?)$"
+. written: "[(a?, b?)]"
+. description: "For any $a, b \in \mathbb{N}$, we denote the equivalence class
+                of $(a, b)$ under $\sim_{\mathbb{Z}}$ by
+                $[(a, b)] \in \mathbb{Z}$, intuitively representing the
+                difference $a - b$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "192475f3-6720-4b97-9877-f118329d6ccd"
 
 
-Text: "**Definition 4.4 (Absolute Value).** *The **absolute value**
-       $|\cdot| : \mathbb{Z} \to \mathbb{N}$ is defined by $|x| := x$ if
-       $x \ge 0$, and $|x| := -x$ if $x < 0$. It satisfies $|x| \ge 0$ (with
-       equality iff $x = 0$), $|xy| = |x||y|$, and the **triangle inequality**
-       $|x + y| \le |x| + |y|$.*
+[\int.zero]
+Defines: z := \int.class:of{\nat.zero, \nat.zero}
+Appendix:
+. called: "integer zero"
+. written: "0_{\mathbb{Z}}"
+. description: "The additive identity of $\mathbb{Z}$ is the equivalence class
+                $0_{\mathbb{Z}} := [(0, 0)]$ (which consists of all diagonal
+                pairs $(a, a)$)."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "c2ebcd82-9c6d-40e2-b8e9-6516ddf83d2f"
 
-       *References:* [Enderton 1977, Ch. 5]; [Landau 1960, Ch. 2]."
-Id: "d63bfcad-02dc-4432-8b06-389ff6d69e47"
+
+[\(nonzero)::integer]
+Refines: x
+satisfies: x != \int.zero
+Appendix:
+. adjective: "nonzero"
+. description: "An integer $x \in \mathbb{Z}$ is *nonzero* when
+                $x \neq 0_{\mathbb{Z}}$."
+. references:
+  . $enderton.1977:chapter{5}
+Id: "938c5246-7d43-402b-89ee-25d562cabf63"
+
+
+[\int.one]
+Defines: o is \(nonzero)::integer
+expresses: o = \int.class:of{\nat.one, \nat.zero}
+Appendix:
+. called: "integer one"
+. written: "1_{\mathbb{Z}}"
+. description: "The multiplicative identity of $\mathbb{Z}$ is the equivalence
+                class $1_{\mathbb{Z}} := [(1, 0)]$, which is nonzero because
+                $1 \neq 0$ in $\mathbb{N}$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "32fcb72a-31cb-4489-a1e2-5274c98d4a3b"
+
+
+[x \.int.+./ y]
+Defines: s is \integer
+when: x, y is? \integer
+expresses:
+. forArbitrary: a, b, c, d is \natural
+  where:
+  . x = \int.class:of{a, b}
+  . y = \int.class:of{c, d}
+  then: s = \int.class:of{a \.nat.+./ c, b \.nat.+./ d}
+Appendix:
+. called: "sum of integers $x?$ and $y?$"
+. written: "x? + y?"
+. description: "We define addition on $\mathbb{Z}$ through representatives by
+                $[(a, b)] + [(c, d)] := [(a + c, b + d)]$; the result is
+                independent of which representatives are chosen."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "109dd0e6-db76-4e1f-aaff-ef942076dfac"
+
+
+[\int.neg{x}]
+Defines: y is \integer
+when: x is? \integer
+expresses:
+. forArbitrary: a, b is \natural
+  where: x = \int.class:of{a, b}
+  then: y = \int.class:of{b, a}
+Appendix:
+. called: "negation of integer $x?$"
+. written: "-x?"
+. description: "Swapping the two coordinates of a representative defines
+                *negation* on $\mathbb{Z}$: $-[(a, b)] := [(b, a)]$, supplying
+                the additive inverse that $\mathbb{N}$ lacked."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "1a51f4ec-4ad5-452e-b6f8-4a7bc9a6545b"
+
+
+[x \.int.-./ y]
+Defines: d := x \.int.+./ \int.neg{y}
+when: x, y is? \integer
+Appendix:
+. called: "difference of integers $x?$ and $y?$"
+. written: "x? - y?"
+. description: "With additive inverses available for every integer,
+                *subtraction* is defined simply by $x - y := x + (-y)$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "8047822c-9172-4a67-ae5f-ee273c4a05ec"
+
+
+[x \.int.*./ y]
+Defines: p is \integer
+when: x, y is? \integer
+expresses:
+. forArbitrary: a, b, c, d is \natural
+  where:
+  . x = \int.class:of{a, b}
+  . y = \int.class:of{c, d}
+  then: p = \int.class:of{(a \.nat.*./ c) \.nat.+./ (b \.nat.*./ d), (a \.nat.*./ d) \.nat.+./ (b \.nat.*./ c)}
+Appendix:
+. called: "product of integers $x?$ and $y?$"
+. written: "x? \cdot y?"
+. description: "Motivated by expanding $(a - b)(c - d) = (ac + bd) - (ad + bc)$,
+                we define *multiplication* on $\mathbb{Z}$ by
+                $[(a, b)] \cdot [(c, d)] := [(ac + bd, ad + bc)]$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "34aa3828-ac52-42d5-9ac7-d8587f180acf"
+
+
+[x \.int.le./ y]
+States:
+when: x, y is? \integer
+that:
+. forArbitrary: a, b, c, d is \natural
+  where:
+  . x = \int.class:of{a, b}
+  . y = \int.class:of{c, d}
+  then: (a \.nat.+./ d) \.nat.le./ (b \.nat.+./ c)
+Appendix:
+. called: "$x?$ is less than or equal to $y?$"
+. written: "x? \le y?"
+. description: "Guided by the equivalence
+                $a - b \le c - d \iff a + d \le b + c$, we define the order
+                relation $\le$ on $\mathbb{Z}$ by
+                $[(a, b)] \le [(c, d)] \iff a + d \le b + c$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "bb7b372c-b9f3-4937-94de-caf505a45aa6"
+
+
+[x \.int.lt./ y]
+States:
+when: x, y is? \integer
+that: (x \.int.le./ y) \.and./ (x != y)
+Appendix:
+. called: "$x?$ is less than $y?$"
+. written: "x? < y?"
+. description: "The strict order $<$ on $\mathbb{Z}$ is obtained from $\le$ by
+                excluding equality: $x < y \iff (x \le y \land x \neq y)$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "d1b6a65b-1718-47d7-9d1a-285e562ce26c"
+
+
+[\(positive)::integer]
+Refines: x
+satisfies: \int.zero \.int.lt./ x
+Appendix:
+. adjective: "positive"
+. description: "An integer $x \in \mathbb{Z}$ is *positive* when
+                $0_{\mathbb{Z}} < x$."
+. references:
+  . $enderton.1977:chapter{5}
+Id: "78d38956-8d56-42fa-8a10-233f39c1a632"
+
+
+[\int.positive.is.nonzero]
+Theorem:
+given: x is \(positive)::integer
+then: x is? \(nonzero)::integer
+Proof: "By definition of strict order, $0_{\mathbb{Z}} < x$ entails
+        $0_{\mathbb{Z}} \neq x$, hence $x \neq 0_{\mathbb{Z}}$."
+Appendix:
+. called: "Positive Integers Are Nonzero"
+. description: "Every positive integer is nonzero."
+. properties:
+  . automatic:
+. references:
+  . $enderton.1977:chapter{5}
+Id: "6c9cbdfb-a2ac-498f-986c-eb1ba5a27de5"
+
+
+[\(nonnegative)::integer]
+Refines: x
+satisfies: \int.zero \.int.le./ x
+Appendix:
+. adjective: "nonnegative"
+. description: "An integer $x \in \mathbb{Z}$ is *nonnegative* when
+                $0_{\mathbb{Z}} \le x$."
+. references:
+  . $enderton.1977:chapter{5}
+Id: "9c6167d2-0598-4ef5-84ce-51cd8ce5ba66"
+
+
+[\int.operations.well.defined]
+Theorem:
+given: a, b, a', b', c, d, c', d' is \natural
+where:
+. \int.class:of{a, b} = \int.class:of{a', b'}
+. \int.class:of{c, d} = \int.class:of{c', d'}
+then:
+. \int.class:of{a \.nat.+./ c, b \.nat.+./ d} = \int.class:of{a' \.nat.+./ c', b' \.nat.+./ d'}
+. \int.class:of{b, a} = \int.class:of{b', a'}
+. \int.class:of{(a \.nat.*./ c) \.nat.+./ (b \.nat.*./ d), (a \.nat.*./ d) \.nat.+./ (b \.nat.*./ c)} = \int.class:of{(a' \.nat.*./ c') \.nat.+./ (b' \.nat.*./ d'), (a' \.nat.*./ d') \.nat.+./ (b' \.nat.*./ c')}
+. have: (a \.nat.+./ d) \.nat.le./ (b \.nat.+./ c)
+  iff: (a' \.nat.+./ d') \.nat.le./ (b' \.nat.+./ c')
+Proof: "By hypothesis, $a + b' = b + a'$ and $c + d' = d + c'$. For addition, $(a + c) + (b' + d') = (a + b') + (c + d') = (b + a') + (d + c') = (b + d) + (a' + c')$. For negation, $b + a' = a + b'$ directly yields $[(b, a)] = [(b', a')]$. For multiplication, multiplying $a + b' = b + a'$ by $c$ and $b + a' = a + b'$ by $d$ and adding gives $(ac + bd) + (a'd + b'c) = (ad + bc) + (a'c + b'd)$, showing invariance in the first factor; symmetry and transitivity give joint invariance. For order, if $a + d \le b + c$, then $(a' + d') + (b + c) = (a' + b) + (c + d') = (a + b') + (c' + d) = (a + d) + (b' + c') \le (b + c) + (b' + c')$, and additive cancellation in $\mathbb{N}$ yields $a' + d' \le b' + c'$; the converse follows by symmetry."
+Appendix:
+. called: "Well-Definedness of Operations and Order on $\mathbb{Z}$"
+. description: "Whenever operations on a quotient set are defined via
+                representatives, we must verify that choosing different
+                representatives produces the exact same result. The following
+                proposition confirms that addition, negation, multiplication,
+                and the order $\le$ on $\mathbb{Z}$ are all well-defined."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "5468d056-adcf-475d-b30c-671439598e64"
+
+
+[\nat.to.int{n}]
+Defines: x := \int.class:of{n, \nat.zero}
+when: n is? \natural
+Appendix:
+. called: "canonical embedding of $n?$ into $\mathbb{Z}$"
+. written: "\iota_{\mathbb{N}}(n?)"
+. description: "Sending each natural number $n \in \mathbb{N}$ to the
+                equivalence class
+                $\iota_{\mathbb{N}}(n) := [(n, 0)] \in \mathbb{Z}$ embeds
+                $\mathbb{N}$ canonically inside $\mathbb{Z}$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $bourbaki.1989:chapter{I}:section{2.4}
+  . $lang.2002:chapter{I}:section{9}
+Id: "abf9e908-6f77-4676-b63e-b005108cfc62"
+
+
+[\natural.as.integer]
+Views:
+from: n is \natural
+to: x is \integer
+through: x := \nat.to.int{n}
+Appendix:
+. called: "natural number as integer"
+. written: "n?"
+. description: "Through the embedding $\iota_{\mathbb{N}}$, we canonically
+                identify every natural number $n \in \mathbb{N}$ with the
+                integer $[(n, 0)] \in \mathbb{Z}$."
+. references:
+  . $enderton.1977:chapter{5}
+Id: "aa521b6f-f81b-4f7a-933e-ea9737836361"
+
+
+[\integers.ordered.domain]
+Theorem:
+given: x, y, z is \integer
+then:
+. ((x \.int.+./ y) \.int.+./ z) = (x \.int.+./ (y \.int.+./ z))
+. (x \.int.+./ y) = (y \.int.+./ x)
+. (x \.int.+./ \int.zero) = x
+. (x \.int.+./ \int.neg{x}) = \int.zero
+. ((x \.int.*./ y) \.int.*./ z) = (x \.int.*./ (y \.int.*./ z))
+. (x \.int.*./ y) = (y \.int.*./ x)
+. (x \.int.*./ \int.one) = x
+. \int.one != \int.zero
+. (x \.int.*./ (y \.int.+./ z)) = ((x \.int.*./ y) \.int.+./ (x \.int.*./ z))
+. if: (x \.int.*./ y) = \int.zero
+  then: (x = \int.zero) \.or./ (y = \int.zero)
+. oneOf:
+  . x \.int.lt./ y
+  . x = y
+  . y \.int.lt./ x
+. if: x \.int.le./ y
+  then: (x \.int.+./ z) \.int.le./ (y \.int.+./ z)
+. if:
+  . allOf:
+    . x \.int.le./ y
+    . \int.zero \.int.le./ z
+  then: (x \.int.*./ z) \.int.le./ (y \.int.*./ z)
+. exists: a, b is \natural
+  suchThat: x = (\nat.to.int{a} \.int.-./ \nat.to.int{b})
+Proof: "The ring and order axioms reduce directly to the
+        {:\algebraic.laws.of.naturals:} and the
+        {:\order.properties.of.naturals:} on representatives; for additive
+        inverses,
+        $[(a, b)] + [(b, a)] = [(a + b, a + b)] = [(0, 0)] = 0_{\mathbb{Z}}$.
+        Absence of zero divisors follows from trichotomy: every nonzero
+        $x \in \mathbb{Z}$ equals either $\iota_{\mathbb{N}}(m)$ or
+        $-\iota_{\mathbb{N}}(m)$ for a unique positive $m \in \mathbb{N}$, and
+        the product of two positive elements is positive. Clearly
+        $[(a, b)] = \iota_{\mathbb{N}}(a) - \iota_{\mathbb{N}}(b)$, and
+        $\iota_{\mathbb{N}}$ is an injective order-preserving homomorphism
+        respecting $0, 1, +, \cdot$. Moreover, $(\mathbb{Z}, +)$ satisfies the
+        universal property of the Grothendieck group of $(\mathbb{N}, +)$: any
+        additive monoid homomorphism $f : (\mathbb{N}, +) \to (G, +_G)$ into an
+        abelian group extends uniquely to a group homomorphism
+        $\tilde{f} : (\mathbb{Z}, +) \to (G, +_G)$ via
+        $\tilde{f}([(a, b)]) := f(a) -_G f(b)$."
+Appendix:
+. called: "Ordered Integral Domain Structure of $\mathbb{Z}$"
+. description: "Equipped with the operations and order just defined,
+                $(\mathbb{Z}, +, \cdot, 0_{\mathbb{Z}}, 1_{\mathbb{Z}}, \le)$
+                forms an *ordered integral domain*—a totally ordered commutative
+                ring with unity $1_{\mathbb{Z}} \neq 0_{\mathbb{Z}}$ and no zero
+                divisors—into which $\mathbb{N}$ embeds canonically as the
+                nonnegative integers, with every integer expressible as a
+                difference $\iota_{\mathbb{N}}(a) - \iota_{\mathbb{N}}(b)$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $bourbaki.1989:chapter{I}:section{2.4}
+  . $lang.2002:chapter{I}:section{9}
+Id: "c525d5db-6c5b-4bd2-89ff-f6f8712b9314"
+
+
+[\int.nonzero.product.nonzero]
+Theorem:
+given: x, y is \(nonzero)::integer
+then: (x \.int.*./ y) is? \(nonzero)::integer
+Proof: "This is the contrapositive of the absence of zero divisors in
+        {:\integers.ordered.domain:}."
+Appendix:
+. called: "Closure of Nonzero Integers Under Multiplication"
+. description: "Because $\mathbb{Z}$ is an integral domain, the product of any
+                two nonzero integers is again nonzero."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "bf085e63-993e-48d9-a1aa-88e502b16d58"
+
+
+[\int.abs{x}]
+Defines: a is \natural
+when: x is? \integer
+expresses:
+. piecewise:
+  if: \int.zero \.int.le./ x
+  then: \nat.to.int{a} = x
+  else: \nat.to.int{a} = \int.neg{x}
+Appendix:
+. called: "absolute value of integer $x?$"
+. written: "|x?|"
+. description: "Identifying $\mathbb{N}$ with the nonnegative integers in
+                $\mathbb{Z}$, the *absolute value* $|x| \in \mathbb{N}$ measures
+                the magnitude of an integer $x$ by setting $|x| := x$ when
+                $x \ge 0$ and $|x| := -x$ when $x < 0$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "d8ba8be7-1bdc-4ea1-b101-3a4b59634e0e"
+
+
+[\int.abs.properties]
+Theorem:
+given: x, y is \integer
+then:
+. have: \int.abs{x} = \nat.zero
+  iff: x = \int.zero
+. \int.abs{x \.int.*./ y} = (\int.abs{x} \.nat.*./ \int.abs{y})
+. \int.abs{x \.int.+./ y} \.nat.le./ (\int.abs{x} \.nat.+./ \int.abs{y})
+Proof: "Nonnegativity and $|x| = 0 \iff x = 0$ are immediate from the piecewise
+        definition. Multiplicativity $|xy| = |x||y|$ follows by checking the
+        four sign cases of $x$ and $y$. For the triangle inequality, note
+        $-|x| \le x \le |x|$ and $-|y| \le y \le |y|$; adding yields
+        $-(|x| + |y|) \le x + y \le |x| + |y|$, which is equivalent to
+        $|x + y| \le |x| + |y|$."
+Appendix:
+. called: "Properties of Integer Absolute Value"
+. description: "Integer absolute value is positive definite, multiplicative, and
+                satisfies the *triangle inequality* $|x + y| \le |x| + |y|$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{2}
+Id: "b73d27f6-8384-4d70-af02-99300e7dc31f"

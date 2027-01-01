@@ -2,20 +2,440 @@ Title: "Modules, Exact Sequences, and Tensor Products"
 Id: "d7d0e1f0-6d51-4833-bc52-ec6fea645cf2"
 
 
-Text: "**Definition 10.1 ($R$-Module, Submodule, Homomorphism).** *Let $R$ be a
-       unital ring. A **(left) $R$-module** is an abelian group $(M, +)$
-       together with a scalar multiplication $R \times M \to M$,
-       $(r, m) \mapsto rm$, such that for all $r, s \in R$ and $m, n \in M$:
-       $r(m+n) = rm+rn$, $(r+s)m = rm+sm$, $(rs)m = r(sm)$, and $1_R m = m$. A
-       **submodule** $N \le M$ is an additive subgroup closed under scalar
-       multiplication; the **quotient module** $M/N$ carries scalar
-       multiplication $r(m+N) := rm + N$. An **$R$-module homomorphism** (or
-       **$R$-linear map**) $\varphi : M \to M'$ satisfies
-       $\varphi(rm + sn) = r\varphi(m) + s\varphi(n)$.*
+[\scalar.action:of{R}:on{X}]
+Declares: smul(r_, x_) ::= y_
+when:
+. R is? \ring
+. X is? \set
+specifies:
+. r_ "in" \ring.set{R}
+. x_, y_ "in" X
+Appendix:
+. called: "left scalar action of $R?$ on $X?$"
+. description: "A *left scalar action* of a ring $R$ on a set $X$ assigns to
+                each scalar $r \in R$ and element $x \in X$ a product
+                $rx \in X$."
+. references:
+  . $dummit.foote.2004:section{10.1}
+  . $lang.2002:chapter{III}:section{1}
+Id: "0340b31d-bd3c-4d21-b78e-2017610fc6a0"
 
-       *References:* [Dummit–Foote 2004, §§10.1–10.2]; [Lang 2002, Ch. III,
-       §§1–2]; [Bourbaki 1989, Ch. II, §1]."
-Id: "4b523b16-e7fd-4c1e-95f0-520210a8e65f"
+
+[\module:over{R}]
+Declares: M ::= (X, add, zero, smul)
+when: R is? \ring
+specifies:
+. X is \set
+. add is \binary.operation:on{X}
+. zero "in" X
+. smul is \scalar.action:of{R}:on{X}
+satisfies:
+. forAll: u, v, w "in" X
+  then:
+  . allOf:
+    . add(add(u, v), w) = add(u, add(v, w))
+    . add(u, v) = add(v, u)
+    . add(u, zero) = u
+    . exists: neg "in" X
+      suchThat: add(u, neg) = zero
+. forAll:
+  . r, s "in" \ring.set{R}
+  . u, v "in" X
+  then:
+  . allOf:
+    . smul(r, add(u, v)) = add(smul(r, u), smul(r, v))
+    . smul(\ring.add{R}{r, s}, u) = add(smul(r, u), smul(s, u))
+    . smul(\ring.mul{R}{r, s}, u) = smul(r, smul(s, u))
+    . smul(\ring.one{R}, u) = u
+Appendix:
+. called: "left $R?$-module"
+. description: "A *(left) $R$-module* over a unital ring $R$ is an abelian group
+                $(M, +, 0)$ equipped with a left scalar multiplication
+                $R \times M \to M$ distributing over addition in both variables
+                and compatible with ring multiplication and $1_R$."
+. references:
+  . $dummit.foote.2004:section{10.1}
+  . $lang.2002:chapter{III}:section{1}
+  . $bourbaki.1989:chapter{II}:section{1}
+Id: "d7f7e2f9-d08b-4fc8-a0cc-d7b8a0229216"
+
+
+[\module.set{R}{M}]
+Defines: S is \set
+when:
+. R is? \ring
+. M is? \module:over{R}
+expresses:
+. exists:
+  . X is \set
+  . add is \binary.operation:on{X}
+  . zero "in" X
+  . smul is \scalar.action:of{R}:on{X}
+  suchThat:
+  . allOf:
+    . M = (X, add, zero, smul)
+    . S = X
+Appendix:
+. called: "underlying set of module $M?$"
+. written: "M?"
+. description: "Extracts the underlying set of an $R$-module $M$."
+. references:
+  . $dummit.foote.2004:section{10.1}
+Id: "92a7d36e-2b95-4f63-92c9-e7c28d81ebb7"
+
+
+[\module.zero{R}{M}]
+Defines: z "in" \module.set{R}{M}
+when:
+. R is? \ring
+. M is? \module:over{R}
+expresses:
+. exists:
+  . X is \set
+  . add is \binary.operation:on{X}
+  . zero "in" X
+  . smul is \scalar.action:of{R}:on{X}
+  suchThat:
+  . allOf:
+    . M = (X, add, zero, smul)
+    . z = zero
+Appendix:
+. called: "zero element of module $M?$"
+. written: "0_{M?}"
+. description: "Extracts the additive identity $0_M$ of an $R$-module $M$."
+. references:
+  . $dummit.foote.2004:section{10.1}
+Id: "4e6d484b-96ef-4470-80fd-76fc4abcbc0f"
+
+
+[\module.add{R}{M}{u, v}]
+Defines: w "in" \module.set{R}{M}
+when:
+. R is? \ring
+. M is? \module:over{R}
+. u, v is? \\anything
+expresses:
+. forAll:
+  . X is \set
+  . add is \binary.operation:on{X}
+  . zero "in" X
+  . smul is \scalar.action:of{R}:on{X}
+  where:
+  . M = (X, add, zero, smul)
+  . u, v "in"? X
+  then: w = add(u, v)
+Appendix:
+. called: "sum of $u?$ and $v?$ in $M?$"
+. written: "u? + v?"
+. description: "Adds two elements $u, v$ in an $R$-module $M$."
+. references:
+  . $dummit.foote.2004:section{10.1}
+Id: "ec46c138-96c1-49f5-8476-9d9aa8b525cc"
+
+
+[\module.neg{R}{M}{u}]
+Defines: w "in" \module.set{R}{M}
+when:
+. R is? \ring
+. M is? \module:over{R}
+. u is? \\anything
+expresses:
+. if: u "in"? \module.set{R}{M}
+  then: \module.add{R}{M}{u, w} = \module.zero{R}{M}
+Appendix:
+. called: "negation of $u?$ in $M?$"
+. written: "-u?"
+. description: "The additive inverse $-u$ of $u$ in an $R$-module $M$."
+. references:
+  . $dummit.foote.2004:section{10.1}
+Id: "3a6c7695-1a83-46f1-9dbd-dbca39bed60f"
+
+
+[\module.sub{R}{M}{u, v}]
+Defines: d := \module.add{R}{M}{u, \module.neg{R}{M}{v}}
+when:
+. R is? \ring
+. M is? \module:over{R}
+. u, v is? \\anything
+Appendix:
+. called: "difference of $u?$ and $v?$ in $M?$"
+. written: "u? - v?"
+. description: "Subtraction $u - v := u + (-v)$ in an $R$-module $M$."
+. references:
+  . $dummit.foote.2004:section{10.1}
+Id: "872e7d8c-f581-4120-9471-295414a55754"
+
+
+[\module.smul{R}{M}{r, u}]
+Defines: w "in" \module.set{R}{M}
+when:
+. R is? \ring
+. M is? \module:over{R}
+. r, u is? \\anything
+expresses:
+. forAll:
+  . X is \set
+  . add is \binary.operation:on{X}
+  . zero "in" X
+  . smul is \scalar.action:of{R}:on{X}
+  where:
+  . M = (X, add, zero, smul)
+  . r "in"? \ring.set{R}
+  . u "in"? X
+  then: w = smul(r, u)
+Appendix:
+. called: "scalar product $r? \cdot u?$ in $M?$"
+. written: "r? u?"
+. description: "Applies scalar multiplication by $r \in R$ to $u \in M$."
+. references:
+  . $dummit.foote.2004:section{10.1}
+Id: "bfbba485-f007-42aa-a2c3-65454552c5b6"
+
+
+[\module.fin.sum:over{R}:in{M}:length{k}:of{f}]
+Defines: s "in" \module.set{R}{M}
+when:
+. R is? \ring
+. M is? \module:over{R}
+. k is? \natural
+. f is? \function:on{k}:to{\module.set{R}{M}}
+expresses:
+. existsUnique: g is \function:on{\naturals}:to{\module.set{R}{M}}
+  suchThat:
+  . allOf:
+    . g(\nat.zero) = \module.zero{R}{M}
+    . forAll: j is \natural
+      where: j \.nat.lt./ k
+      then: g(\nat.succ{j}) = \module.add{R}{M}{g(j), f(j)}
+    . s = g(k)
+Appendix:
+. called: "finite sum of $f?$ in $M?$"
+. written: "\displaystyle \sum_{j=0}^{k?-1} f?(j)"
+. description: "Defines the finite sum $\sum_{j=0}^{k-1} f(j)$ in an $R$-module
+                $M$ recursively."
+. references:
+  . $dummit.foote.2004:section{10.1}
+Id: "bd0623f6-d66d-4fa1-9272-a1debdf5ad29"
+
+
+[\submodule:of{M}:over{R}]
+Declares: N \:subset:/ \module.set{R}{M}
+when:
+. R is? \ring
+. M is? \module:over{R}
+satisfies:
+. \module.zero{R}{M} "in"? N
+. forAll: u, v "in" N
+  then: \module.sub{R}{M}{u, v} "in"? N
+. forAll:
+  . r "in" \ring.set{R}
+  . u "in" N
+  then: \module.smul{R}{M}{r, u} "in"? N
+Appendix:
+. called: "submodule of $M?$ over $R?$"
+. description: "A *submodule* $N \le M$ is an additive subgroup of $M$ closed
+                under scalar multiplication by $R$."
+. references:
+  . $dummit.foote.2004:section{10.1}
+  . $lang.2002:chapter{III}:section{1}
+Id: "f8b0124a-ebc2-4619-91d4-8c3f5c9559b7"
+
+
+[\submodule.as.module:of{M}:over{R}{N}]
+Defines: K is \module:over{R}
+when:
+. R is? \ring
+. M is? \module:over{R}
+. N is? \submodule:of{M}:over{R}
+expresses:
+. \module.set{R}{K} = N
+. \module.zero{R}{K} = \module.zero{R}{M}
+. forAll: u, v "in" N
+  then: \module.add{R}{K}{u, v} = \module.add{R}{M}{u, v}
+. forAll:
+  . r "in" \ring.set{R}
+  . u "in" N
+  then: \module.smul{R}{K}{r, u} = \module.smul{R}{M}{r, u}
+Appendix:
+. called: "submodule $N?$ as an $R?$-module"
+. written: "N?"
+. description: "Every submodule $N \le M$ inherits an $R$-module structure by
+                restricting addition and scalar multiplication."
+. references:
+  . $dummit.foote.2004:section{10.1}
+Id: "09187748-8898-4359-935d-0b5a28637134"
+
+
+[\module.coset:of{N}:in{M}:over{R}:by{m}]
+Defines: C := \set@{x_ : x_ "in" \module.set{R}{M} | \\exists{n "in" N}:suchThat{x_ = \module.add{R}{M}{m, n}}}
+when:
+. R is? \ring
+. M is? \module:over{R}
+. N is? \submodule:of{M}:over{R}
+. m is? \\anything
+Appendix:
+. called: "coset $m? + N?$ in $M?$"
+. written: "m? + N?"
+. description: "The additive coset $m + N := \{m + n : n \in N\}$ of a submodule
+                $N \le M$."
+. references:
+  . $dummit.foote.2004:section{10.2}
+Id: "721aee32-2e94-47d2-b1c7-03b5ad6d4238"
+
+
+[\quotient.module:of{M}:over{R}:by{N}]
+Defines: Q is \module:over{R}
+when:
+. R is? \ring
+. M is? \module:over{R}
+. N is? \submodule:of{M}:over{R}
+expresses:
+. forAll: C \:subset:/ \module.set{R}{M}
+  then:
+  . have: C "in"? \module.set{R}{Q}
+    iff:
+    . exists: m "in" \module.set{R}{M}
+      suchThat: C = \module.coset:of{N}:in{M}:over{R}:by{m}
+. \module.zero{R}{Q} = \module.coset:of{N}:in{M}:over{R}:by{\module.zero{R}{M}}
+. forAll: u, v "in" \module.set{R}{M}
+  then: \module.add{R}{Q}{\module.coset:of{N}:in{M}:over{R}:by{u}, \module.coset:of{N}:in{M}:over{R}:by{v}} = \module.coset:of{N}:in{M}:over{R}:by{\module.add{R}{M}{u, v}}
+. forAll:
+  . r "in" \ring.set{R}
+  . u "in" \module.set{R}{M}
+  then: \module.smul{R}{Q}{r, \module.coset:of{N}:in{M}:over{R}:by{u}} = \module.coset:of{N}:in{M}:over{R}:by{\module.smul{R}{M}{r, u}}
+Appendix:
+. called: "quotient module $M?/N?$"
+. written: "M?/N?"
+. description: "For any submodule $N \le M$, the *quotient module* $M/N$ carries
+                coset addition and scalar multiplication $r(m + N) := rm + N$."
+. references:
+  . $dummit.foote.2004:section{10.2}
+  . $lang.2002:chapter{III}:section{1}
+Id: "93bcb920-3308-40ec-bdc0-25a22642ed99"
+
+
+[\module.homomorphism:over{R}:from{M}:to{N}]
+Declares: phi is \function:on{\module.set{R}{M}}:to{\module.set{R}{N}}
+when:
+. R is? \ring
+. M, N is? \module:over{R}
+satisfies:
+. forAll:
+  . r, s "in" \ring.set{R}
+  . u, v "in" \module.set{R}{M}
+  then: phi(\module.add{R}{M}{\module.smul{R}{M}{r, u}, \module.smul{R}{M}{s, v}}) = \module.add{R}{N}{\module.smul{R}{N}{r, phi(u)}, \module.smul{R}{N}{s, phi(v)}}
+Appendix:
+. called: "$R?$-module homomorphism from $M?$ to $N?$"
+. description: "An *$R$-module homomorphism* (or *$R$-linear map*)
+                $\varphi : M \to N$ preserves linear combinations:
+                $\varphi(ru + sv) = r\varphi(u) + s\varphi(v)$."
+. references:
+  . $dummit.foote.2004:section{10.2}
+  . $lang.2002:chapter{III}:section{2}
+Id: "8ee852a3-5473-4de1-9505-1a7289284ee0"
+
+
+[\module.kernel:over{R}:of{phi}:from{M}:to{N}]
+Defines: K is \submodule:of{M}:over{R}
+when:
+. R is? \ring
+. M, N is? \module:over{R}
+. phi is? \module.homomorphism:over{R}:from{M}:to{N}
+expresses: K = \set@{u_ : u_ "in" \module.set{R}{M} | phi(u_) = \module.zero{R}{N}}
+Appendix:
+. called: "kernel of $R?$-module homomorphism $phi?$"
+. written: "\ker(phi?)"
+. description: "The *kernel* $\ker(\varphi) := \{u \in M : \varphi(u) = 0_N\}$
+                of an $R$-linear map is a submodule of $M$."
+. references:
+  . $dummit.foote.2004:section{10.2}
+Id: "c085b268-7632-411a-9d90-7c2d82ca2fd4"
+
+
+[\module.isomorphism:over{R}:from{M}:to{N}]
+Declares: phi is \module.homomorphism:over{R}:from{M}:to{N}
+when:
+. R is? \ring
+. M, N is? \module:over{R}
+satisfies: phi is? \(bijective)::function:on{\module.set{R}{M}}:to{\module.set{R}{N}}
+Appendix:
+. called: "$R?$-module isomorphism from $M?$ to $N?$"
+. description: "A bijective $R$-linear map $\varphi : M \to N$ is an *$R$-module
+                isomorphism*."
+. references:
+  . $dummit.foote.2004:section{10.2}
+Id: "3ccde7d2-32ee-4246-95c0-d365421d219d"
+
+
+[M \.module.isomorphic{R}./ N]
+States:
+when:
+. R is? \ring
+. M, N is? \module:over{R}
+that:
+. exists: phi is \module.isomorphism:over{R}:from{M}:to{N}
+Appendix:
+. called: "$M?$ is isomorphic to $N?$ as $R?$-modules"
+. written: "M? \cong_{R?} N?"
+. description: "Two $R$-modules $M$ and $N$ are *isomorphic* when there exists
+                an $R$-module isomorphism between them."
+. references:
+  . $dummit.foote.2004:section{10.2}
+Id: "ce19e62d-0dae-4bb5-84a4-b39e09e2cf39"
+
+
+[\submodule.sum:over{R}:in{M}:of{A, B}]
+Defines: S is \submodule:of{M}:over{R}
+when:
+. R is? \ring
+. M is? \module:over{R}
+. A, B is? \submodule:of{M}:over{R}
+expresses:
+. forAll: x "in" \module.set{R}{M}
+  then:
+  . have: x "in"? S
+    iff:
+    . exists:
+      . a "in" A
+      . b "in" B
+      suchThat: x = \module.add{R}{M}{a, b}
+Appendix:
+. called: "sum of submodules $A?$ and $B?$"
+. written: "A? + B?"
+. description: "The *sum* of two submodules $A, B \le M$ is the submodule
+                $A + B := \{a + b : a \in A,\; b \in B\}$."
+. references:
+  . $dummit.foote.2004:section{10.2}
+Id: "a745e7a0-7a45-4114-a1dc-c5b9ebc9b276"
+
+
+[\module.direct.sum:over{R}:of{M}:and{N}]
+Defines: P is \module:over{R}
+when:
+. R is? \ring
+. M, N is? \module:over{R}
+expresses:
+. \module.set{R}{P} = (\module.set{R}{M} \.cartesian.product./ \module.set{R}{N})
+. \module.zero{R}{P} = (\module.zero{R}{M}, \module.zero{R}{N})
+. forAll:
+  . m1, m2 "in" \module.set{R}{M}
+  . n1, n2 "in" \module.set{R}{N}
+  then: \module.add{R}{P}{(m1, n1), (m2, n2)} = (\module.add{R}{M}{m1, m2}, \module.add{R}{N}{n1, n2})
+. forAll:
+  . r "in" \ring.set{R}
+  . m "in" \module.set{R}{M}
+  . n "in" \module.set{R}{N}
+  then: \module.smul{R}{P}{r, (m, n)} = (\module.smul{R}{M}{r, m}, \module.smul{R}{N}{r, n})
+Appendix:
+. called: "direct sum $M? \oplus N?$"
+. written: "M? \oplus N?"
+. description: "The *direct sum* $M \oplus N$ of two $R$-modules equips
+                $M \times N$ with componentwise addition and scalar
+                multiplication."
+. references:
+  . $dummit.foote.2004:section{10.3}
+  . $lang.2002:chapter{III}:section{4}
+Id: "0f07ecd4-ba6f-41ee-8f7c-1fe01ead58ae"
 
 
 Text: "When $R = \mathbb{Z}$, $R$-modules are precisely abelian groups; when
@@ -25,66 +445,286 @@ Text: "When $R = \mathbb{Z}$, $R$-modules are precisely abelian groups; when
 Id: "2dd48e59-9545-411c-8c76-b2b617e59a99"
 
 
-Text: "**Theorem 10.2 (Isomorphism Theorems and Direct Sums for Modules).** *The
-       First, Second, Third, and Fourth Isomorphism Theorems hold verbatim for
-       $R$-modules (replacing subgroups/ideals by submodules). For an indexed
-       family $\{M_i\}_{i \in I}$ of $R$-modules, the **direct product**
-       $\prod_{i \in I} M_i$ and **direct sum**
-       $\bigoplus_{i \in I} M_i := \{(m_i) \in \prod_i M_i : m_i = 0 \text{ for almost all } i\}$
-       are $R$-modules characterized by their respective universal properties
-       (products receive unique maps from compatible families; direct sums emit
-       unique maps to compatible families).*
+[\isomorphism.theorems.modules]
+Theorem:
+given:
+. R is \ring
+. M, N is \module:over{R}
+. phi is \module.homomorphism:over{R}:from{M}:to{N}
+then:
+. \function.image:of{phi} is? \submodule:of{N}:over{R}
+. exists: Im is \submodule:of{N}:over{R}
+  suchThat:
+  . allOf:
+    . Im = \function.image:of{phi}
+    . \quotient.module:of{M}:over{R}:by{\module.kernel:over{R}:of{phi}:from{M}:to{N}} \.module.isomorphic{R}./ \submodule.as.module:of{N}:over{R}{Im}
+. forAll: A, B is \submodule:of{M}:over{R}
+  then:
+  . exists:
+    . BinAB is \submodule:of{\submodule.as.module:of{M}:over{R}{\submodule.sum:over{R}:in{M}:of{A, B}}}:over{R}
+    . AnB is \submodule:of{\submodule.as.module:of{M}:over{R}{A}}:over{R}
+    suchThat:
+    . allOf:
+      . BinAB = B
+      . AnB = (A \.set.intersect./ B)
+      . \quotient.module:of{\submodule.as.module:of{M}:over{R}{\submodule.sum:over{R}:in{M}:of{A, B}}}:over{R}:by{BinAB} \.module.isomorphic{R}./ \quotient.module:of{\submodule.as.module:of{M}:over{R}{A}}:over{R}:by{AnB}
+. forAll: A, B is \submodule:of{M}:over{R}
+  where: A \:subset?:/ B
+  then:
+  . exists: BA is \submodule:of{\quotient.module:of{M}:over{R}:by{A}}:over{R}
+    suchThat:
+    . allOf:
+      . forAll: C "in" \module.set{R}{\quotient.module:of{M}:over{R}:by{A}}
+        then:
+        . have: C "in"? BA
+          iff:
+          . exists: b "in" B
+            suchThat: C = \module.coset:of{A}:in{M}:over{R}:by{b}
+      . \quotient.module:of{\quotient.module:of{M}:over{R}:by{A}}:over{R}:by{BA} \.module.isomorphic{R}./ \quotient.module:of{M}:over{R}:by{B}
+. forAll: A is \submodule:of{M}:over{R}
+  then:
+  . let:
+    . Up := \set.of.sets@{K_ : K_ "in" \powerset:of{\module.set{R}{M}} | (K_ is? \submodule:of{M}:over{R}) \.and./ (A \:subset?:/ K_)}
+    . Down := \set.of.sets@{L_ : L_ "in" \powerset:of{\module.set{R}{\quotient.module:of{M}:over{R}:by{A}}} | L_ is? \submodule:of{\quotient.module:of{M}:over{R}:by{A}}:over{R}}
+    then:
+    . exists: Bij is \function:on{Up}:to{Down}
+      suchThat:
+      . allOf:
+        . Bij is? \(bijective)::function:on{Up}:to{Down}
+        . forAll: K1, K2 "in" Up
+          then:
+          . exists: S1, S2 is \set
+            suchThat:
+            . allOf:
+              . S1 = Bij(K1)
+              . S2 = Bij(K2)
+              . have: K1 \:subset?:/ K2
+                iff: S1 \:subset?:/ S2
+Proof: "The First, Second, Third, and Fourth Isomorphism Theorems follow identically to {:\first.isomorphism.theorem.groups:} and {:\second.third.fourth.isomorphism.theorems.groups:}, verifying $R$-linearity at each step. Likewise, for any indexed family $\{M_i\}_{i \in I}$ of $R$-modules, the direct product $\prod_{i \in I} M_i$ and direct sum $\bigoplus_{i \in I} M_i := \{(m_i) \in \prod_i M_i : m_i = 0 \text{ for all but finitely many } i\}$ satisfy their respective categorical universal properties."
+Appendix:
+. called: "Isomorphism Theorems for Modules"
+. description: "All four Isomorphism Theorems hold verbatim for $R$-modules,
+                replacing normal subgroups and ideals by submodules."
+. references:
+  . $dummit.foote.2004:section{10.2}
+  . $dummit.foote.2004:section{10.3}
+  . $lang.2002:chapter{III}:section{2}
+Id: "f6ff692b-5384-48be-b4f5-463518122514"
 
-       *References:* [Dummit–Foote 2004, §§10.2–10.3]; [Lang 2002, Ch. III, §§2,
-       4]."
-Id: "2b3fc508-76ab-4a23-abea-44f2d8357ef2"
+
+[\module.free.on:over{R}:in{M}{B}]
+States:
+when:
+. R is? \ring
+. M is? \module:over{R}
+. B \:subset?:/ \module.set{R}{M}
+that:
+. forAll:
+  . N is \module:over{R}
+  . f is \function:on{B}:to{\module.set{R}{N}}
+  then:
+  . existsUnique: phi is \module.homomorphism:over{R}:from{M}:to{N}
+    suchThat:
+    . forAll: b "in" B
+      then: phi(b) = f(b)
+Appendix:
+. called: "$M?$ is a free $R?$-module with basis $B?$"
+. description: "An $R$-module $M$ is *free* on a subset $B \subseteq M$ (a
+                *basis*) if every set map $B \to N$ into any $R$-module $N$
+                extends uniquely to an $R$-module homomorphism
+                $M \to N$—equivalently, every $x \in M$ has a unique expression
+                as a finite $R$-linear combination of elements of $B$."
+. references:
+  . $dummit.foote.2004:section{10.3}
+  . $lang.2002:chapter{III}:section{4}
+Id: "86660654-e8eb-4f75-8e14-9ee245ad90ba"
 
 
-Text: "**Definition 10.3 (Free Modules and Exact Sequences).** *An $R$-module
-       $F$ is **free** on a subset $B \subseteq F$ (a **basis**) if every
-       $x \in F$ has a unique expression as a finite $R$-linear combination
-       $x = \sum_{b \in B} r_b b$; equivalently,
-       $F \cong \bigoplus_{b \in B} R$, satisfying the universal property that
-       every set map $B \to M$ extends uniquely to an $R$-module homomorphism
-       $F \to M$. A sequence of $R$-modules and homomorphisms
-       $\cdots \to A \xrightarrow{f} B \xrightarrow{g} C \to \cdots$ is
-       **exact** at $B$ if $\operatorname{im}(f) = \ker(g)$. A **short exact
-       sequence** is an exact sequence
-       $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ (meaning $f$ is
-       injective, $g$ is surjective, and $\operatorname{im}(f) = \ker(g)$).*
+[\free.module:over{R}:rank{r}]
+Defines: Rr is \module:over{R}
+when:
+. R is? \ring
+. r is? \natural
+expresses:
+. \module.set{R}{Rr} = \function.space:from{r}:to{\ring.set{R}}
+. forAll: i "in" r
+  then:
+  . exists: zf is \function:on{r}:to{\ring.set{R}}
+    suchThat:
+    . allOf:
+      . zf = \module.zero{R}{Rr}
+      . zf(i) = \ring.zero{R}
+. forAll: u, v is \function:on{r}:to{\ring.set{R}}
+  then:
+  . exists: s is \function:on{r}:to{\ring.set{R}}
+    suchThat:
+    . allOf:
+      . s = \module.add{R}{Rr}{u, v}
+      . forAll: i "in" r
+        then: s(i) = \ring.add{R}{u(i), v(i)}
+. forAll:
+  . c "in" \ring.set{R}
+  . u is \function:on{r}:to{\ring.set{R}}
+  then:
+  . exists: p is \function:on{r}:to{\ring.set{R}}
+    suchThat:
+    . allOf:
+      . p = \module.smul{R}{Rr}{c, u}
+      . forAll: i "in" r
+        then: p(i) = \ring.mul{R}{c, u(i)}
+Appendix:
+. called: "free $R?$-module $R?^{r?}$"
+. written: "R?^{r?}"
+. description: "The *free $R$-module of finite rank $r$* is $R^r$, the set of
+                $r$-tuples in $R$ under componentwise addition and scalar
+                multiplication."
+. references:
+  . $dummit.foote.2004:section{10.3}
+Id: "82989ad6-13cf-4210-b399-5d5c9046a272"
 
-       *References:* [Dummit–Foote 2004, §§10.3, 10.5]; [Lang 2002, Ch. III,
-       §§1, 4]."
-Id: "b038fc54-728a-40aa-b51f-568d762584dd"
+
+[\short.exact.sequence:over{R}:of{A, B, C}:maps{f, g}]
+States:
+when:
+. R is? \ring
+. A, B, C is? \module:over{R}
+. f is? \module.homomorphism:over{R}:from{A}:to{B}
+. g is? \module.homomorphism:over{R}:from{B}:to{C}
+that:
+. f is? \(injective)::function:on{\module.set{R}{A}}:to{\module.set{R}{B}}
+. g is? \(surjective)::function:on{\module.set{R}{B}}:to{\module.set{R}{C}}
+. \function.image:of{f} = \module.kernel:over{R}:of{g}:from{B}:to{C}
+Appendix:
+. called: "$0 \to A? \xrightarrow{f?} B? \xrightarrow{g?} C? \to 0$ is a short
+           exact sequence"
+. description: "A sequence $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$
+                of $R$-modules and $R$-linear maps is *short exact* when $f$ is
+                injective, $g$ is surjective, and
+                $\operatorname{im}(f) = \ker(g)$."
+. references:
+  . $dummit.foote.2004:section{10.5}
+  . $lang.2002:chapter{III}:section{1}
+Id: "7c7286d9-bf5a-4882-803b-c95759a218ab"
 
 
-Text: "**Proposition 10.4 (Splitting Lemma).** *For a short exact sequence
-       $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ of $R$-modules, the
-       following are equivalent:*
+[\splitting.lemma]
+Theorem:
+given:
+. R is \ring
+. A, B, C is \module:over{R}
+. f is \module.homomorphism:over{R}:from{A}:to{B}
+. g is \module.homomorphism:over{R}:from{B}:to{C}
+where: \short.exact.sequence:over{R}:of{A, B, C}:maps{f, g}
+then:
+. have:
+  . exists: r is \module.homomorphism:over{R}:from{B}:to{A}
+    suchThat: (r \.compose./ f) = \identity.map:on{\module.set{R}{A}}
+  iff:
+  . exists: s is \module.homomorphism:over{R}:from{C}:to{B}
+    suchThat: (g \.compose./ s) = \identity.map:on{\module.set{R}{C}}
+. have:
+  . exists: s is \module.homomorphism:over{R}:from{C}:to{B}
+    suchThat: (g \.compose./ s) = \identity.map:on{\module.set{R}{C}}
+  iff:
+  . exists: phi is \module.isomorphism:over{R}:from{B}:to{\module.direct.sum:over{R}:of{A}:and{C}}
+    suchThat:
+    . allOf:
+      . forAll: a "in" \module.set{R}{A}
+        then: phi(f(a)) = (a, \module.zero{R}{C})
+      . forAll:
+        . b "in" \module.set{R}{B}
+        . a "in" \module.set{R}{A}
+        . c "in" \module.set{R}{C}
+        where: phi(b) = (a, c)
+        then: g(b) = c
+Proof: "Given a retraction $r$ with $r \circ f = \operatorname{id}_A$, every
+        $b \in B$ decomposes uniquely as $f(r(b)) + (b - f(r(b)))$, and $g$
+        restricts to an isomorphism $\ker r \xrightarrow{\sim} C$ whose inverse
+        is a section $s$. Conversely, a section $s$ yields the isomorphism
+        $A \oplus C \xrightarrow{\sim} B$, $(a, c) \mapsto f(a) + s(c)$, with
+        inverse $b \mapsto (f^{-1}(b - s(g(b))), g(b))$ intertwining $f$ with
+        $a \mapsto (a, 0)$ and $g$ with $(a, c) \mapsto c$."
+Appendix:
+. called: "Splitting Lemma"
+. description: "For a short exact sequence
+                $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ of
+                $R$-modules, admitting a retraction $r$, admitting a section
+                $s$, and splitting as $B \cong A \oplus C$ compatibly with $f$
+                and $g$ are all equivalent."
+. references:
+  . $dummit.foote.2004:section{10.5}
+  . $lang.2002:chapter{III}:section{3}
+Id: "cde0aa7f-dc42-4379-8351-8560ee641b71"
 
-       1. *There exists a retraction $r : B \to A$ with
-          $r \circ f = \operatorname{id}_A$;*
-       2. *There exists a section $s : C \to B$ with
-          $g \circ s = \operatorname{id}_C$;*
-       3. *There is an isomorphism $B \cong A \oplus C$ intertwining $f$ with
-          $a \mapsto (a, 0)$ and $g$ with $(a, c) \mapsto c$.*
 
-       *References:* [Dummit–Foote 2004, §10.5]; [Lang 2002, Ch. III, §3]."
-Id: "07e8a920-f170-4552-a078-e1350acfb102"
+[\bilinear.map:over{R}:from{M, N}:to{P}]
+Declares: beta(m_, n_) ::= p_
+when:
+. R is? \(commutative)::ring
+. M, N, P is? \module:over{R}
+specifies:
+. m_ "in" \module.set{R}{M}
+. n_ "in" \module.set{R}{N}
+. p_ "in" \module.set{R}{P}
+satisfies:
+. forAll:
+  . r, s "in" \ring.set{R}
+  . m1, m2 "in" \module.set{R}{M}
+  . n "in" \module.set{R}{N}
+  then: beta(\module.add{R}{M}{\module.smul{R}{M}{r, m1}, \module.smul{R}{M}{s, m2}}, n) = \module.add{R}{P}{\module.smul{R}{P}{r, beta(m1, n)}, \module.smul{R}{P}{s, beta(m2, n)}}
+. forAll:
+  . r, s "in" \ring.set{R}
+  . m "in" \module.set{R}{M}
+  . n1, n2 "in" \module.set{R}{N}
+  then: beta(m, \module.add{R}{N}{\module.smul{R}{N}{r, n1}, \module.smul{R}{N}{s, n2}}) = \module.add{R}{P}{\module.smul{R}{P}{r, beta(m, n1)}, \module.smul{R}{P}{s, beta(m, n2)}}
+Appendix:
+. called: "$R?$-bilinear map from $M? \times N?$ to $P?$"
+. description: "An *$R$-bilinear map* $\beta : M \times N \to P$ is $R$-linear
+                separately in each argument."
+. references:
+  . $dummit.foote.2004:section{10.4}
+  . $lang.2002:chapter{XVI}:section{1}
+Id: "67a57cf4-14a1-45f1-a395-abd58ddd2ab6"
 
 
-Text: "**Definition 10.5 (Tensor Product of Modules).** *Let $R$ be a
-       commutative unital ring and $M, N$ be $R$-modules. The **tensor product**
-       $M \otimes_R N$ is the $R$-module constructed as the quotient of the free
-       $R$-module on $M \times N$ by the submodule generated by all bilinearity
-       relations $(m_1+m_2, n) - (m_1, n) - (m_2, n)$,
-       $(m, n_1+n_2) - (m, n_1) - (m, n_2)$, $(rm, n) - r(m, n)$, and
-       $(m, rn) - r(m, n)$, writing $m \otimes n$ for the coset of $(m, n)$. It
-       satisfies the **universal property**: for every $R$-bilinear map
-       $\beta : M \times N \to P$ into an $R$-module $P$, there exists a unique
-       $R$-linear map $\tilde{\beta} : M \otimes_R N \to P$ with
-       $\tilde{\beta}(m \otimes n) = \beta(m, n)$.*
-
-       *References:* [Dummit–Foote 2004, §10.4, Theorem 10]; [Lang 2002, Ch.
-       XVI, §1]; [Bourbaki 1989, Ch. II, §3]."
-Id: "d883ac64-48bd-4509-b4db-7ede2fcadb5e"
+[\tensor.product.existence]
+Theorem:
+given:
+. R is \(commutative)::ring
+. M, N is \module:over{R}
+then:
+. exists:
+  . T is \module:over{R}
+  . iota is \bilinear.map:over{R}:from{M, N}:to{T}
+  suchThat:
+  . forAll:
+    . P is \module:over{R}
+    . beta is \bilinear.map:over{R}:from{M, N}:to{P}
+    then:
+    . existsUnique: tilde is \module.homomorphism:over{R}:from{T}:to{P}
+      suchThat:
+      . forAll:
+        . m "in" \module.set{R}{M}
+        . n "in" \module.set{R}{N}
+        then: tilde(iota(m, n)) = beta(m, n)
+Proof: "Construct $T := F(M \times N) / K$ as the quotient of the free
+        $R$-module on $M \times N$ by the submodule $K$ generated by all
+        bilinearity relations $(m_1 + m_2, n) - (m_1, n) - (m_2, n)$,
+        $(m, n_1 + n_2) - (m, n_1) - (m, n_2)$, $(rm, n) - r(m, n)$, and
+        $(m, rn) - r(m, n)$, and set $\iota(m, n) := (m, n) + K =: m \otimes n$.
+        By the universal property of free modules and the First Isomorphism
+        Theorem for Modules ({:\isomorphism.theorems.modules:}), every
+        $R$-bilinear map $\beta : M \times N \to P$ factors uniquely through a
+        linear map $\tilde{\beta} : T \to P$."
+Appendix:
+. called: "Existence and Universal Property of the Tensor Product"
+. description: "For any modules $M, N$ over a commutative unital ring $R$, the
+                *tensor product* $M \otimes_R N$—constructed by quotienting the
+                free $R$-module on $M \times N$ by the bilinearity
+                relations—turns $R$-bilinear maps out of $M \times N$ into
+                $R$-linear maps out of $M \otimes_R N$."
+. references:
+  . $dummit.foote.2004:section{10.4}
+  . $lang.2002:chapter{XVI}:section{1}
+  . $bourbaki.1989:chapter{II}:section{3}
+Id: "293b5396-7aa0-4b30-a0bb-c145f2356cb9"

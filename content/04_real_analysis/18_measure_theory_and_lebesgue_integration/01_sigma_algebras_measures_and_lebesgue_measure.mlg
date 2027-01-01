@@ -2,122 +2,971 @@ Title: "$\sigma$-Algebras, Measures, and Lebesgue Measure"
 Id: "8c15f836-3b7a-4f77-a160-7b33b1b189c6"
 
 
-Text: "**Definition 18.1 ($\sigma$-Algebra, Borel Sets, Measure Space).** *Let
-       $X$ be a set.*
-
-       1. *A collection $\mathcal{M} \subseteq \mathcal{P}(X)$ is a
-          **$\sigma$-algebra** on $X$ if: (i) $\emptyset \in \mathcal{M}$; (ii)
-          $E \in \mathcal{M} \implies X \setminus E \in \mathcal{M}$; (iii)
-          $\{E_n\}_{n=1}^\infty \subseteq \mathcal{M} \implies \bigcup_{n=1}^\infty E_n \in \mathcal{M}$.
-          The pair $(X, \mathcal{M})$ is a **measurable space**. For a
-          metric/topological space $X$, the **Borel $\sigma$-algebra**
-          $\mathcal{B}(X)$ is the smallest $\sigma$-algebra containing all open
-          subsets of $X$.*
-       2. *A **(positive) measure** on $(X, \mathcal{M})$ is a map
-          $\mu : \mathcal{M} \to [0, \infty]$ such that $\mu(\emptyset) = 0$ and
-          $\mu$ is **countably additive**: for any sequence
-          $\{E_n\}_{n=1}^\infty \subseteq \mathcal{M}$ of pairwise disjoint
-          sets,
-          $\mu\!\left(\bigcup_{n=1}^\infty E_n\right) = \sum_{n=1}^\infty \mu(E_n)$.
-          The triple $(X, \mathcal{M}, \mu)$ is a **measure space**.*
-       3. *$\mu$ is **finite** if $\mu(X) < \infty$, **$\sigma$-finite** if
-          $X = \bigcup_{n=1}^\infty E_n$ with $\mu(E_n) < \infty$, and
-          **complete** if every subset of a null set ($N \in \mathcal{M}$ with
-          $\mu(N) = 0$) belongs to $\mathcal{M}$.*
-
-       *References:* [Folland 1999, Ch. 1, §§1.2–1.3]; [Rudin 1987, Ch. 1,
-       §1.16]; [Stein–Shakarchi 2005, Ch. 6]."
-Id: "58a99828-45cc-4aa8-8f88-82bb95bac283"
+[\ext.nonneg.reals]
+Defines: RbarPlus is \set
+expresses:
+. forAll: x is \set
+  then:
+  . have: x "in"? RbarPlus
+    iff: (x "in"? \extended.reals) \.and./ (\real.zero \.ext.le./ x)
+Appendix:
+. called: "nonnegative extended reals $[0, \infty]$"
+. written: "[0, \infty]"
+. description: "The set
+                $[0, \infty] := \{x \in \overline{\mathbb{R}} : 0 \le x\}$ of
+                nonnegative extended real numbers."
+. references:
+  . $folland.1999:chapter{1}
+Id: "0fe648d3-c0d5-43ad-911c-63b3654566b1"
 
 
-Text: "Every measure satisfies monotonicity, countable subadditivity, continuity
-       from below ($\mu(\bigcup E_n) = \lim \mu(E_n)$ for
-       $E_1 \subseteq E_2 \subseteq \dots$), and continuity from above
-       ($\mu(\bigcap E_n) = \lim \mu(E_n)$ for
-       $E_1 \supseteq E_2 \supseteq \dots$ provided $\mu(E_1) < \infty$)."
-Id: "e48a2868-1e55-4989-8b15-65c76636ffd7"
+[\ext.nonneg.mul{a, b}]
+Defines: p "in" \ext.nonneg.reals
+when: a, b is? \\anything
+expresses:
+. if: (a = \real.zero) \.or./ (b = \real.zero)
+  then: p = \real.zero
+. forAll: ar, br is \(positive)::real
+  where:
+  . ar = a
+  . br = b
+  then: p = (ar \.real.*./ br)
+. if: ((a = \ext.pos.inf) \.and./ (b != \real.zero)) \.or./ ((b = \ext.pos.inf) \.and./ (a != \real.zero))
+  then: p = \ext.pos.inf
+Appendix:
+. called: "extended nonnegative product $a? \cdot b?$"
+. written: "a? \cdot b?"
+. description: "Multiplication on $[0, \infty]$ following the measure-theoretic
+                convention $0 \cdot \infty = \infty \cdot 0 := 0$."
+. references:
+  . $folland.1999:chapter{1}
+  . $rudin.1987:chapter{1}
+Id: "b8697db3-1c63-4603-a0b6-e660f29564b1"
 
 
-Text: "**Definition 18.2 (Outer Measure and Carathéodory Measurability).** *An
-       **outer measure** on $X$ is a map
-       $\mu^* : \mathcal{P}(X) \to [0, \infty]$ satisfying
-       $\mu^*(\emptyset) = 0$, monotonicity
-       ($A \subseteq B \implies \mu^*(A) \le \mu^*(B)$), and countable
-       subadditivity
-       ($\mu^*(\bigcup_{n=1}^\infty A_n) \le \sum_{n=1}^\infty \mu^*(A_n)$). A
-       subset $E \subseteq X$ is **$\mu^*$-measurable** (in the sense of
-       Carathéodory) if for every test set $A \subseteq X$,*
-
-       $$
-       \mu^*(A) = \mu^*(A \cap E) + \mu^*(A \setminus E).
-       $$
-
-       *References:* [Folland 1999, Ch. 1, §1.4]; [Stein–Shakarchi 2005, Ch. 6]."
-Id: "7b2ef53a-8e85-4999-a824-5d956f55f630"
-
-
-Text: "**Theorem 18.3 (Carathéodory Extension Theorem).**
-
-       1. *For any outer measure $\mu^*$ on $X$, the collection $\mathcal{M}$ of
-          all $\mu^*$-measurable sets is a $\sigma$-algebra, and the restriction
-          $\mu := \mu^*|_{\mathcal{M}}$ is a complete measure.*
-       2. *If $\mathcal{A} \subseteq \mathcal{P}(X)$ is an algebra of sets and
-          $\mu_0 : \mathcal{A} \to [0, \infty]$ is a countably additive
-          **premeasure**, then
-          $\mu^*(E) := \inf\bigl\{\sum_{n=1}^\infty \mu_0(A_n) : A_n \in \mathcal{A},\, E \subseteq \bigcup_{n=1}^\infty A_n\bigr\}$
-          defines an outer measure whose restriction $\mu$ to
-          $\mathcal{M} \supseteq \sigma(\mathcal{A})$ extends $\mu_0$. If
-          $\mu_0$ is $\sigma$-finite, the extension to $\sigma(\mathcal{A})$ is
-          unique.*
-
-       *References:* [Folland 1999, Ch. 1, Theorems 1.11 & 1.14];
-       [Stein–Shakarchi 2005, Ch. 6, Theorem 1.1]."
-Id: "ce500fd9-bf6e-419c-a0cb-027d7702094f"
+[\ext.nonneg.series.sum{a}]
+Defines: s "in" \ext.nonneg.reals
+when: a is? \function:on{\naturals}:to{\ext.nonneg.reals}
+expresses:
+. if:
+  . exists: n is \natural
+    suchThat: a(n) = \ext.pos.inf
+  then: s = \ext.pos.inf
+. if:
+  . forAll: n is \natural
+    then: a(n) != \ext.pos.inf
+  then:
+  . exists: ar is \function:on{\naturals}:to{\reals}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then: ar(n) = a(n)
+      . if: \real.series.convergent{ar}
+        then: s = \real.series.sum{ar}
+      . if:
+        . not: \real.series.convergent{ar}
+        then: s = \ext.pos.inf
+Appendix:
+. called: "extended sum $\sum_{n=0}^\infty a?(n)$ in $[0, \infty]$"
+. written: "\sum_{n=0}^{\infty} a?(n)"
+. description: "The sum in $[0, \infty]$ of any sequence $(a_n)$ of nonnegative
+                extended real numbers (which always exists, possibly equal to
+                $+\infty$)."
+. references:
+  . $folland.1999:chapter{1}
+Id: "7e30b1f1-ee1a-48e3-b60b-9d8fe9281aef"
 
 
-Text: "**Theorem 18.4 (Lebesgue Measure on $\mathbb{R}^n$).** *Define Lebesgue
-       outer measure on $\mathbb{R}^n$ by covering $E \subseteq \mathbb{R}^n$
-       with countable families of open (or closed) boxes
-       $Q_k = \prod_{i=1}^n (a_{k,i}, b_{k,i})$ of volume
-       $|Q_k| := \prod_{i=1}^n (b_{k,i} - a_{k,i})$:*
+[\sigma.algebra:on{X}]
+Declares: Mc \:subset:/ \powerset:of{X}
+when: X is? \set
+satisfies:
+. \empty.set "in"? Mc
+. forAll: E \:subset:/ X
+  where: E "in"? Mc
+  then: (X \.set.minus./ E) "in"? Mc
+. forAll: Es is \function:on{\naturals}:to{Mc}
+  then:
+  . exists: Un \:subset:/ X
+    suchThat:
+    . allOf:
+      . forAll: x "in" X
+        then:
+        . have: x "in"? Un
+          iff:
+          . exists:
+            . n is \natural
+            . En is \set
+            suchThat: (En = Es(n)) \.and./ (x "in"? En)
+      . Un "in"? Mc
+Appendix:
+. called: "$\sigma$-algebra on $X?$"
+. description: "A *$\sigma$-algebra* on a set $X$ is a family
+                $\mathcal{M} \subseteq \mathcal{P}(X)$ containing $\emptyset$
+                and closed under complements and countable unions. The pair
+                $(X, \mathcal{M})$ is a *measurable space*."
+. references:
+  . $folland.1999:chapter{1}:section{1.2}
+  . $rudin.1987:chapter{1}
+  . $stein.shakarchi.2005:chapter{6}
+Id: "7d43041a-dcd6-42c2-b2c4-8b84ca78bae3"
 
-       $$
-       m^*(E) := \inf\left\{\sum_{k=1}^{\infty} |Q_k| : E \subseteq \bigcup_{k=1}^{\infty} Q_k\right\}.
-       $$
 
-       *By Theorem 18.3, $m^*$ restricts to a complete, $\sigma$-finite,
-       translation-invariant measure $m$ (**Lebesgue measure**) on the
-       $\sigma$-algebra
-       $\mathcal{L}(\mathbb{R}^n) \supseteq \mathcal{B}(\mathbb{R}^n)$ of
-       **Lebesgue measurable sets**, satisfying:*
-
-       1. *$m(Q) = |Q|$ for every box $Q$, and $m(T(E)) = |\det T|\, m(E)$ for
-          every linear transformation $T : \mathbb{R}^n \to \mathbb{R}^n$;*
-       2. *(Regularity)* *For every $E \in \mathcal{L}(\mathbb{R}^n)$,
-          $m(E) = \inf\{m(U) : E \subseteq U \text{ open}\} = \sup\{m(K) : K \subseteq E \text{ compact}\}$;*
-       3. *Up to a positive constant factor, $m$ is the unique
-          translation-invariant Borel measure on $\mathbb{R}^n$ that is finite
-          on compact sets.*
-
-       *References:* [Folland 1999, Ch. 1, §1.5 & Ch. 2, Theorem 2.44];
-       [Stein–Shakarchi 2005, Ch. 1, §§1–3]; [Rudin 1987, Ch. 2, Theorem 2.20]."
-Id: "d4e93b25-2e54-4000-8ed6-6138dd3d32e1"
+[\generated.sigma.algebra:on{X}:by{Gc}]
+Defines: Mc is \sigma.algebra:on{X}
+when:
+. X is? \set
+. Gc \:subset?:/ \powerset:of{X}
+expresses:
+. Gc \:subset?:/ Mc
+. forAll: Nc is \sigma.algebra:on{X}
+  where: Gc \:subset?:/ Nc
+  then: Mc \:subset?:/ Nc
+Appendix:
+. called: "$\sigma$-algebra on $X?$ generated by $Gc?$"
+. written: "\sigma(Gc?)"
+. description: "The smallest $\sigma$-algebra on $X$ containing a given
+                collection $\mathcal{G} \subseteq \mathcal{P}(X)$."
+. references:
+  . $folland.1999:chapter{1}:section{1.2}
+Id: "e50d61ae-e3ce-4da7-9677-adb756bee444"
 
 
-Text: "**Theorem 18.5 (Vitali's Non-Measurable Set).** *(Assuming $\mathsf{AC}$)
-       There exist subsets of $\mathbb{R}$ that are not Lebesgue measurable:
-       $\mathcal{L}(\mathbb{R}) \subsetneq \mathcal{P}(\mathbb{R})$.*
+[\borel.sigma.algebra:of{M}]
+Defines: Bc is \sigma.algebra:on{\metric.set{M}}
+when: M is? \metric.space
+expresses:
+. exists: OpenSets \:subset:/ \powerset:of{\metric.set{M}}
+  suchThat:
+  . allOf:
+    . forAll: U \:subset:/ \metric.set{M}
+      then:
+      . have: U "in"? OpenSets
+        iff: \metric.open:in{M}{U}
+    . Bc = \generated.sigma.algebra:on{\metric.set{M}}:by{OpenSets}
+Appendix:
+. called: "Borel $\sigma$-algebra of $M?$"
+. written: "\mathcal{B}(M?)"
+. description: "For a metric space $M$, the *Borel $\sigma$-algebra*
+                $\mathcal{B}(M)$ is the smallest $\sigma$-algebra containing all
+                open subsets of $M$."
+. references:
+  . $folland.1999:chapter{1}:section{1.2}
+  . $rudin.1987:chapter{1}
+Id: "5bbdd849-5fab-435e-b4a8-c2aab2d30802"
 
-       *Proof.* Define $x \sim y \iff x - y \in \mathbb{Q}$ on $[0, 1]$. Using
-       $\mathsf{AC}$ (Axiom 1.12), choose one representative from each
-       equivalence class to form $V \subseteq [0, 1]$. Let
-       $\{q_k\}_{k=1}^\infty$ enumerate $\mathbb{Q} \cap [-1, 1]$. The
-       translates $V + q_k$ are pairwise disjoint and satisfy
-       $[0, 1] \subseteq \bigcup_{k=1}^\infty (V + q_k) \subseteq [-1, 2]$. If
-       $V \in \mathcal{L}(\mathbb{R})$, countable additivity and translation
-       invariance would give $1 \le \sum_{k=1}^\infty m(V) \le 3$, impossible
-       whether $m(V) = 0$ (sum $= 0$) or $m(V) > 0$ (sum $= \infty$). $\square$
 
-       *References:* [Folland 1999, Ch. 1, §1.1]; [Stein–Shakarchi 2005, Ch. 1,
-       §5]; [Rudin 1987, Ch. 2]."
-Id: "5349af77-aded-45e5-b206-2adc2a646ab4"
+[\positive.measure:on{X}:sigma{Mc}]
+Declares: mu(E_) ::= v_
+when:
+. X is? \set
+. Mc is? \sigma.algebra:on{X}
+specifies:
+. E_ "in" Mc
+. v_ "in" \ext.nonneg.reals
+satisfies:
+. forAll: E "in" Mc
+  where: E = \empty.set
+  then: mu(E) = \real.zero
+. forAll: Es is \function:on{\naturals}:to{Mc}
+  where:
+  . forAll: m, n is \natural
+    where: m != n
+    then:
+    . exists: Em, En is \set
+      suchThat: (Em = Es(m)) \.and./ ((En = Es(n)) \.and./ (Em \.disjoint.from./ En))
+  then:
+  . exists:
+    . Un \:subset:/ X
+    . vals is \function:on{\naturals}:to{\ext.nonneg.reals}
+    suchThat:
+    . allOf:
+      . forAll: x "in" X
+        then:
+        . have: x "in"? Un
+          iff:
+          . exists:
+            . n is \natural
+            . En is \set
+            suchThat: (En = Es(n)) \.and./ (x "in"? En)
+      . Un "in"? Mc
+      . forAll: n is \natural
+        then: vals(n) = mu(Es(n))
+      . mu(Un) = \ext.nonneg.series.sum{vals}
+Appendix:
+. called: "positive measure on $(X?, Mc?)$"
+. description: "A *(positive) measure* on $(X, \mathcal{M})$ is a function
+                $\mu : \mathcal{M} \to [0, \infty]$ with $\mu(\emptyset) = 0$
+                that is countably additive on pairwise disjoint measurable
+                sequences."
+. references:
+  . $folland.1999:chapter{1}:section{1.3}
+  . $rudin.1987:chapter{1}
+  . $stein.shakarchi.2005:chapter{6}
+Id: "52bf00c3-0c79-4e53-bab1-0856fee2f500"
+
+
+[\measure.space]
+Declares: Mu ::= (X, Mc, mu)
+specifies:
+. X is \set
+. Mc is \sigma.algebra:on{X}
+. mu is \positive.measure:on{X}:sigma{Mc}
+Appendix:
+. called: "measure space"
+. description: "A *measure space* is a triple $(X, \mathcal{M}, \mu)$ consisting
+                of a set $X$, a $\sigma$-algebra $\mathcal{M}$ on $X$, and a
+                positive measure $\mu$ on $(X, \mathcal{M})$."
+. references:
+  . $folland.1999:chapter{1}:section{1.3}
+  . $rudin.1987:chapter{1}
+Id: "46e30386-e463-4ada-846e-ccf45615e0ed"
+
+
+[\measure.set{Mu}]
+Defines: S is \set
+when: Mu is? \measure.space
+expresses:
+. exists:
+  . X is \set
+  . Mc is \sigma.algebra:on{X}
+  . mu is \positive.measure:on{X}:sigma{Mc}
+  suchThat: (Mu = (X, Mc, mu)) \.and./ (S = X)
+Appendix:
+. called: "underlying set of measure space $Mu?$"
+. written: "X_{Mu?}"
+. description: "Extracts the underlying point set $X$ of a measure space
+                $(X, \mathcal{M}, \mu)$."
+. references:
+  . $folland.1999:chapter{1}:section{1.3}
+Id: "88a454b3-60f9-42e5-a93a-16f2e1347647"
+
+
+[\measure.sigma{Mu}]
+Defines: S is \sigma.algebra:on{\measure.set{Mu}}
+when: Mu is? \measure.space
+expresses:
+. exists:
+  . X is \set
+  . Mc is \sigma.algebra:on{X}
+  . mu is \positive.measure:on{X}:sigma{Mc}
+  suchThat: (Mu = (X, Mc, mu)) \.and./ (S = Mc)
+Appendix:
+. called: "$\sigma$-algebra of measure space $Mu?$"
+. written: "\mathcal{M}_{Mu?}"
+. description: "Extracts the $\sigma$-algebra $\mathcal{M}$ of a measure space
+                $(X, \mathcal{M}, \mu)$."
+. references:
+  . $folland.1999:chapter{1}:section{1.3}
+Id: "efedbb81-d83d-486b-865a-64e44b6be025"
+
+
+[\measure.val{Mu}{E}]
+Defines: v "in" \ext.nonneg.reals
+when:
+. Mu is? \measure.space
+. E is? \\anything
+expresses:
+. exists:
+  . X is \set
+  . Mc is \sigma.algebra:on{X}
+  . mu is \positive.measure:on{X}:sigma{Mc}
+  suchThat:
+  . allOf:
+    . Mu = (X, Mc, mu)
+    . if: E "in"? Mc
+      then: v = mu(E)
+Appendix:
+. called: "measure of $E?$ in $Mu?$"
+. written: "\mu_{Mu?}(E?)"
+. description: "Evaluates the measure $\mu(E) \in [0, \infty]$ of a measurable
+                set $E \in \mathcal{M}$."
+. references:
+  . $folland.1999:chapter{1}:section{1.3}
+Id: "3b0455f5-adb3-404e-82fb-56778ab43874"
+
+
+[\finite.measure.space{Mu}]
+States:
+when: Mu is? \measure.space
+that: \measure.val{Mu}{\measure.set{Mu}} \.ext.lt./ \ext.pos.inf
+Appendix:
+. called: "$Mu?$ is a finite measure space"
+. description: "A measure space $(X, \mathcal{M}, \mu)$ is *finite* if
+                $\mu(X) < \infty$."
+. references:
+  . $folland.1999:chapter{1}:section{1.3}
+Id: "63160f9c-95ac-44ab-befb-ed4a1e09eb4b"
+
+
+[\sigma.finite.measure.space{Mu}]
+States:
+when: Mu is? \measure.space
+that:
+. exists: Es is \function:on{\naturals}:to{\measure.sigma{Mu}}
+  suchThat:
+  . allOf:
+    . forAll: n is \natural
+      then: \measure.val{Mu}{Es(n)} \.ext.lt./ \ext.pos.inf
+    . forAll: x "in" \measure.set{Mu}
+      then:
+      . exists:
+        . n is \natural
+        . En is \set
+        suchThat: (En = Es(n)) \.and./ (x "in"? En)
+Appendix:
+. called: "$Mu?$ is a $\sigma$-finite measure space"
+. description: "A measure space $(X, \mathcal{M}, \mu)$ is *$\sigma$-finite* if
+                $X = \bigcup_{n=0}^\infty E_n$ for measurable sets $E_n$ with
+                $\mu(E_n) < \infty$."
+. references:
+  . $folland.1999:chapter{1}:section{1.3}
+Id: "ad109d07-decf-4261-904d-796e771de0e6"
+
+
+[\complete.measure.space{Mu}]
+States:
+when: Mu is? \measure.space
+that:
+. forAll:
+  . N "in" \measure.sigma{Mu}
+  . S \:subset:/ \measure.set{Mu}
+  where:
+  . \measure.val{Mu}{N} = \real.zero
+  . exists: Nset is \set
+    suchThat: (Nset = N) \.and./ (S \:subset?:/ Nset)
+  then: S "in"? \measure.sigma{Mu}
+Appendix:
+. called: "$Mu?$ is a complete measure space"
+. description: "A measure space $(X, \mathcal{M}, \mu)$ is *complete* if every
+                subset of a measurable null set ($\mu(N) = 0$) is itself
+                measurable."
+. references:
+  . $folland.1999:chapter{1}:section{1.3}
+Id: "d7ceb44d-1c8c-4170-b570-6edadce35b2a"
+
+
+[\measure.basic.properties]
+Theorem:
+given: Mu is \measure.space
+then:
+. forAll: E, F \:subset:/ \measure.set{Mu}
+  where:
+  . E "in"? \measure.sigma{Mu}
+  . F "in"? \measure.sigma{Mu}
+  . E \:subset?:/ F
+  then: \measure.val{Mu}{E} \.ext.le./ \measure.val{Mu}{F}
+. forAll: Es is \function:on{\naturals}:to{\measure.sigma{Mu}}
+  then:
+  . exists:
+    . Un \:subset:/ \measure.set{Mu}
+    . vals is \function:on{\naturals}:to{\ext.nonneg.reals}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \measure.set{Mu}
+        then:
+        . have: x "in"? Un
+          iff:
+          . exists:
+            . n is \natural
+            . En is \set
+            suchThat: (En = Es(n)) \.and./ (x "in"? En)
+      . Un "in"? \measure.sigma{Mu}
+      . forAll: n is \natural
+        then: vals(n) = \measure.val{Mu}{Es(n)}
+      . \measure.val{Mu}{Un} \.ext.le./ \ext.nonneg.series.sum{vals}
+. forAll: Es is \function:on{\naturals}:to{\measure.sigma{Mu}}
+  where:
+  . forAll: n is \natural
+    then:
+    . exists: En, Enext is \set
+      suchThat: (En = Es(n)) \.and./ ((Enext = Es(\nat.succ{n})) \.and./ (En \:subset?:/ Enext))
+  then:
+  . exists:
+    . Un \:subset:/ \measure.set{Mu}
+    . seq is \function:on{\naturals}:to{\extended.reals}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \measure.set{Mu}
+        then:
+        . have: x "in"? Un
+          iff:
+          . exists:
+            . n is \natural
+            . En is \set
+            suchThat: (En = Es(n)) \.and./ (x "in"? En)
+      . Un "in"? \measure.sigma{Mu}
+      . forAll: n is \natural
+        then: seq(n) = \measure.val{Mu}{Es(n)}
+      . \ext.seq.converges:of{seq}:to{\measure.val{Mu}{Un}}
+. forAll: Es is \function:on{\naturals}:to{\measure.sigma{Mu}}
+  where:
+  . \measure.val{Mu}{Es(\nat.zero)} \.ext.lt./ \ext.pos.inf
+  . forAll: n is \natural
+    then:
+    . exists: En, Enext is \set
+      suchThat: (En = Es(n)) \.and./ ((Enext = Es(\nat.succ{n})) \.and./ (Enext \:subset?:/ En))
+  then:
+  . exists:
+    . Inter \:subset:/ \measure.set{Mu}
+    . seq is \function:on{\naturals}:to{\extended.reals}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \measure.set{Mu}
+        then:
+        . have: x "in"? Inter
+          iff:
+          . forAll: n is \natural
+            then:
+            . exists: En is \set
+              suchThat: (En = Es(n)) \.and./ (x "in"? En)
+      . Inter "in"? \measure.sigma{Mu}
+      . forAll: n is \natural
+        then: seq(n) = \measure.val{Mu}{Es(n)}
+      . \ext.seq.converges:of{seq}:to{\measure.val{Mu}{Inter}}
+Proof: "Monotonicity follows from $F = E \sqcup (F \setminus E)$. Countable
+        subadditivity and continuity from below follow by disjointifying
+        $F_n := E_n \setminus \bigcup_{k < n} E_k$ and applying countable
+        additivity. Continuity from above follows by applying continuity from
+        below to the increasing sequence $E_0 \setminus E_n$ and subtracting
+        from the finite value $\mu(E_0) < \infty$."
+Appendix:
+. called: "Basic Properties of Measures"
+. description: "Every positive measure satisfies monotonicity, countable
+                subadditivity, continuity from below along increasing sequences,
+                and continuity from above along decreasing sequences starting
+                from a set of finite measure."
+. references:
+  . $folland.1999:chapter{1}:section{1.3}
+  . $rudin.1987:chapter{1}
+Id: "bba108b4-763d-417d-a440-93905322d530"
+
+
+[\outer.measure:on{X}]
+Declares: mustar(A_) ::= v_
+when: X is? \set
+specifies:
+. A_ \:subset:/ X
+. v_ "in" \ext.nonneg.reals
+satisfies:
+. mustar(\empty.set) = \real.zero
+. forAll: A, B \:subset:/ X
+  where: A \:subset?:/ B
+  then: mustar(A) \.ext.le./ mustar(B)
+. forAll: As is \function:on{\naturals}:to{\powerset:of{X}}
+  then:
+  . exists:
+    . Un \:subset:/ X
+    . vals is \function:on{\naturals}:to{\ext.nonneg.reals}
+    suchThat:
+    . allOf:
+      . forAll: x "in" X
+        then:
+        . have: x "in"? Un
+          iff:
+          . exists:
+            . n is \natural
+            . An is \set
+            suchThat: (An = As(n)) \.and./ (x "in"? An)
+      . forAll: n is \natural
+        then:
+        . exists: An \:subset:/ X
+          suchThat: (An = As(n)) \.and./ (vals(n) = mustar(An))
+      . mustar(Un) \.ext.le./ \ext.nonneg.series.sum{vals}
+Appendix:
+. called: "outer measure on $X?$"
+. description: "An *outer measure* on $X$ is a function
+                $\mu^* : \mathcal{P}(X) \to [0, \infty]$ satisfying
+                $\mu^*(\emptyset) = 0$, monotonicity, and countable
+                subadditivity."
+. references:
+  . $folland.1999:chapter{1}:section{1.4}
+  . $stein.shakarchi.2005:chapter{6}
+Id: "0cabc1c3-958f-4f24-998b-c20bd2636f5d"
+
+
+[\caratheodory.measurable:on{X}:outer{mustar}{E}]
+States:
+when:
+. X is? \set
+. mustar is? \outer.measure:on{X}
+. E \:subset?:/ X
+that:
+. forAll: A \:subset:/ X
+  then:
+  . exists: AE, AmE \:subset:/ X
+    suchThat:
+    . allOf:
+      . AE = (A \.set.intersect./ E)
+      . AmE = (A \.set.minus./ E)
+      . mustar(A) = \ext.add{mustar(AE), mustar(AmE)}
+Appendix:
+. called: "$E?$ is Carathéodory $mustar?$-measurable"
+. description: "A subset $E \subseteq X$ is *$\mu^*$-measurable* (in the sense
+                of Carathéodory) if
+                $\mu^*(A) = \mu^*(A \cap E) + \mu^*(A \setminus E)$ for every
+                test set $A \subseteq X$."
+. references:
+  . $folland.1999:chapter{1}:section{1.4}
+  . $stein.shakarchi.2005:chapter{6}
+Id: "01f9babe-dda1-4dcc-b60f-994b7ab402e4"
+
+
+[\set.algebra:on{X}]
+Declares: Ac \:subset:/ \powerset:of{X}
+when: X is? \set
+satisfies:
+. \empty.set "in"? Ac
+. forAll: E \:subset:/ X
+  where: E "in"? Ac
+  then: (X \.set.minus./ E) "in"? Ac
+. forAll: E, F \:subset:/ X
+  where:
+  . E "in"? Ac
+  . F "in"? Ac
+  then: (E \.set.union./ F) "in"? Ac
+Appendix:
+. called: "algebra of sets on $X?$"
+. description: "An *algebra of sets* on $X$ is a family
+                $\mathcal{A} \subseteq \mathcal{P}(X)$ containing $\emptyset$
+                and closed under complements and finite unions."
+. references:
+  . $folland.1999:chapter{1}:section{1.2}
+Id: "21731a72-13a6-44d8-84ca-b6f72ca77060"
+
+
+[\premeasure:on{X}:alg{Ac}]
+Declares: mu0(A_) ::= v_
+when:
+. X is? \set
+. Ac is? \set.algebra:on{X}
+specifies:
+. A_ "in" Ac
+. v_ "in" \ext.nonneg.reals
+satisfies:
+. forAll: A "in" Ac
+  where: A = \empty.set
+  then: mu0(A) = \real.zero
+. forAll:
+  . As is \function:on{\naturals}:to{Ac}
+  . Un \:subset:/ X
+  where:
+  . Un "in"? Ac
+  . forAll: m, n is \natural
+    where: m != n
+    then:
+    . exists: Am, An is \set
+      suchThat: (Am = As(m)) \.and./ ((An = As(n)) \.and./ (Am \.disjoint.from./ An))
+  . forAll: x "in" X
+    then:
+    . have: x "in"? Un
+      iff:
+      . exists:
+        . n is \natural
+        . An is \set
+        suchThat: (An = As(n)) \.and./ (x "in"? An)
+  then:
+  . exists: vals is \function:on{\naturals}:to{\ext.nonneg.reals}
+    suchThat:
+    . allOf:
+      . forAll: n is \natural
+        then: vals(n) = mu0(As(n))
+      . mu0(Un) = \ext.nonneg.series.sum{vals}
+Appendix:
+. called: "premeasure on $(X?, Ac?)$"
+. description: "A *premeasure* on an algebra
+                $\mathcal{A} \subseteq \mathcal{P}(X)$ is a map
+                $\mu_0 : \mathcal{A} \to [0, \infty]$ with
+                $\mu_0(\emptyset) = 0$ that is countably additive whenever a
+                countable disjoint union of sets in $\mathcal{A}$ belongs to
+                $\mathcal{A}$."
+. references:
+  . $folland.1999:chapter{1}:section{1.4}
+Id: "24ceffe9-3b6b-43be-86a1-89f69d0efa6a"
+
+
+[\caratheodory.extension.theorem]
+Theorem:
+given: X is \set
+then:
+. forAll: mustar is \outer.measure:on{X}
+  then:
+  . exists: Mu is \measure.space
+    suchThat:
+    . allOf:
+      . \measure.set{Mu} = X
+      . forAll: E \:subset:/ X
+        then:
+        . have: E "in"? \measure.sigma{Mu}
+          iff: \caratheodory.measurable:on{X}:outer{mustar}{E}
+      . forAll: E \:subset:/ X
+        where: E "in"? \measure.sigma{Mu}
+        then: \measure.val{Mu}{E} = mustar(E)
+      . \complete.measure.space{Mu}
+. forAll:
+  . Ac is \set.algebra:on{X}
+  . mu0 is \premeasure:on{X}:alg{Ac}
+  then:
+  . exists:
+    . mustar is \outer.measure:on{X}
+    . Mu is \measure.space
+    suchThat:
+    . allOf:
+      . forAll: E \:subset:/ X
+        then:
+        . exists: CovSums \:subset:/ \extended.reals
+          suchThat:
+          . allOf:
+            . forAll: s "in" \extended.reals
+              then:
+              . have: s "in"? CovSums
+                iff:
+                . exists:
+                  . As is \function:on{\naturals}:to{Ac}
+                  . vals is \function:on{\naturals}:to{\ext.nonneg.reals}
+                  suchThat:
+                  . allOf:
+                    . forAll: x "in" E
+                      then:
+                      . exists:
+                        . n is \natural
+                        . An is \set
+                        suchThat: (An = As(n)) \.and./ (x "in"? An)
+                    . forAll: n is \natural
+                      then: vals(n) = mu0(As(n))
+                    . s = \ext.nonneg.series.sum{vals}
+            . mustar(E) = \ext.inf{CovSums}
+      . \measure.set{Mu} = X
+      . \generated.sigma.algebra:on{X}:by{Ac} \:subset?:/ \measure.sigma{Mu}
+      . forAll: A "in" Ac
+        then: \measure.val{Mu}{A} = mu0(A)
+      . \complete.measure.space{Mu}
+      . if:
+        . exists: Es is \function:on{\naturals}:to{Ac}
+          suchThat:
+          . allOf:
+            . forAll: n is \natural
+              then: mu0(Es(n)) \.ext.lt./ \ext.pos.inf
+            . forAll: x "in" X
+              then:
+              . exists:
+                . n is \natural
+                . En is \set
+                suchThat: (En = Es(n)) \.and./ (x "in"? En)
+        then:
+        . forAll: Nu is \measure.space
+          where:
+          . \measure.set{Nu} = X
+          . \measure.sigma{Nu} = \generated.sigma.algebra:on{X}:by{Ac}
+          . forAll: A "in" Ac
+            then: \measure.val{Nu}{A} = mu0(A)
+          then:
+          . forAll: E "in" \generated.sigma.algebra:on{X}:by{Ac}
+            then: \measure.val{Nu}{E} = \measure.val{Mu}{E}
+Proof: "(1) Closure under complements is immediate from symmetry of the Carathéodory condition. For measurable $E_1, E_2$, splitting $A$ by $E_1$ then $E_2$ shows $E_1 \cup E_2$ is measurable and $\mu^*(A \cap (E_1 \sqcup E_2)) = \mu^*(A \cap E_1) + \mu^*(A \cap E_2)$; induction and countable subadditivity then yield $\sigma$-algebra closure, countable additivity, and completeness (any set $S$ with $\mu^*(S) = 0$ trivially satisfies the Carathéodory condition). (2) Covering by countable sequences in $\mathcal{A}$ defines an outer measure agreeing with $\mu_0$ on $\mathcal{A}$ and making every $A \in \mathcal{A}$ Carathéodory measurable, hence $\mathcal{M} \supseteq \sigma(\mathcal{A})$; when $\mu_0$ is $\sigma$-finite, uniqueness on $\sigma(\mathcal{A})$ follows by approximating any measurable set within $\varepsilon$ by a countable union from $\mathcal{A}$ on each finite-measure piece."
+Appendix:
+. called: "Carathéodory Extension Theorem"
+. description: "The Carathéodory measurable sets of any outer measure $\mu^*$
+                form a $\sigma$-algebra on which $\mu^*$ restricts to a complete
+                measure; in particular, every premeasure $\mu_0$ on an algebra
+                $\mathcal{A}$ extends to a complete measure on
+                $\mathcal{M} \supseteq \sigma(\mathcal{A})$, uniquely on
+                $\sigma(\mathcal{A})$ when $\mu_0$ is $\sigma$-finite."
+. references:
+  . $folland.1999:chapter{1}
+  . $stein.shakarchi.2005:chapter{6}
+Id: "38fee033-92c7-47bf-aaed-1a7062c44d98"
+
+
+[\rn.open.box{n}{a, b}]
+Defines: Q \:subset:/ \metric.set{\euclidean.space{n}}
+when:
+. n is? \(positive)::natural
+. a, b is? \function:on{n}:to{\reals}
+. forAll: i "in" n
+  then: a(i) \.real.lt./ b(i)
+expresses:
+. forAll: x is \function:on{n}:to{\reals}
+  then:
+  . have: x "in"? Q
+    iff:
+    . forAll: i "in" n
+      then: (a(i) \.real.lt./ x(i)) \.and./ (x(i) \.real.lt./ b(i))
+Appendix:
+. called: "open box $\prod (a_i, b_i)$ in $\mathbb{R}^{n?}$"
+. written: "\prod_{i=0}^{n?-1} (a?(i), b?(i))"
+. description: "The open coordinate rectangle (box)
+                $\prod_{i=0}^{n-1} (a_i, b_i) \subseteq \mathbb{R}^n$."
+. references:
+  . $folland.1999:chapter{1}:section{1.5}
+  . $stein.shakarchi.2005:chapter{1}
+Id: "e0cd4b25-9a46-43de-b685-34d14fb727a6"
+
+
+[\rn.box.vol{n}{a, b}]
+Defines: vol is \(positive)::real
+when:
+. n is? \(positive)::natural
+. a, b is? \function:on{n}:to{\reals}
+. forAll: i "in" n
+  then: a(i) \.real.lt./ b(i)
+expresses:
+. existsUnique: g is \function:on{\naturals}:to{\reals}
+  suchThat:
+  . allOf:
+    . g(\nat.zero) = \real.one
+    . forAll: i is \natural
+      where: i \.nat.lt./ n
+      then: g(\nat.succ{i}) = (g(i) \.real.*./ (b(i) \.real.-./ a(i)))
+    . vol = g(n)
+Appendix:
+. called: "volume of box $\prod (a_i, b_i)$"
+. written: "\prod_{i=0}^{n?-1} (b?(i) - a?(i))"
+. description: "The $n$-dimensional Euclidean volume
+                $|Q| := \prod_{i=0}^{n-1} (b_i - a_i)$ of a box
+                $Q \subseteq \mathbb{R}^n$."
+. references:
+  . $folland.1999:chapter{1}:section{1.5}
+  . $stein.shakarchi.2005:chapter{1}
+Id: "4d566a7e-f151-403d-91eb-cc144806f621"
+
+
+[\lebesgue.outer.measure{n}]
+Defines: mstar is \outer.measure:on{\metric.set{\euclidean.space{n}}}
+when: n is? \(positive)::natural
+expresses:
+. forAll: E \:subset:/ \metric.set{\euclidean.space{n}}
+  then:
+  . exists: CovSums \:subset:/ \extended.reals
+    suchThat:
+    . allOf:
+      . forAll: s "in" \extended.reals
+        then:
+        . have: s "in"? CovSums
+          iff:
+          . exists:
+            . ak, bk is \function:on{\naturals}:to{\function.space:from{n}:to{\reals}}
+            . vols is \function:on{\naturals}:to{\ext.nonneg.reals}
+            suchThat:
+            . allOf:
+              . forAll: k is \natural
+                then:
+                . exists: a, b is \function:on{n}:to{\reals}
+                  suchThat:
+                  . allOf:
+                    . a = ak(k)
+                    . b = bk(k)
+                    . forAll: i "in" n
+                      then: a(i) \.real.lt./ b(i)
+                    . vols(k) = \rn.box.vol{n}{a, b}
+              . forAll: x "in" E
+                then:
+                . exists:
+                  . k is \natural
+                  . a, b is \function:on{n}:to{\reals}
+                  suchThat:
+                  . allOf:
+                    . a = ak(k)
+                    . b = bk(k)
+                    . forAll: i "in" n
+                      then: a(i) \.real.lt./ b(i)
+                    . x "in"? \rn.open.box{n}{a, b}
+              . s = \ext.nonneg.series.sum{vols}
+      . mstar(E) = \ext.inf{CovSums}
+Appendix:
+. called: "Lebesgue outer measure on $\mathbb{R}^{n?}$"
+. written: "m^*"
+. description: "Defines *Lebesgue outer measure* $m^*(E) := \inf\{\sum_{k=0}^\infty |Q_k| : E \subseteq \bigcup_{k=0}^\infty Q_k\}$ via countable coverings by open boxes $Q_k \subseteq \mathbb{R}^n$."
+. references:
+  . $folland.1999:chapter{1}:section{1.5}
+  . $stein.shakarchi.2005:chapter{1}
+Id: "ac693940-dd99-4f6d-a034-68da8d87a16e"
+
+
+[\lebesgue.measure.space{n}]
+Defines: Lm is \measure.space
+when: n is? \(positive)::natural
+expresses:
+. \measure.set{Lm} = \metric.set{\euclidean.space{n}}
+. forAll: E \:subset:/ \metric.set{\euclidean.space{n}}
+  then:
+  . have: E "in"? \measure.sigma{Lm}
+    iff: \caratheodory.measurable:on{\metric.set{\euclidean.space{n}}}:outer{\lebesgue.outer.measure{n}}{E}
+. forAll: E \:subset:/ \metric.set{\euclidean.space{n}}
+  where: E "in"? \measure.sigma{Lm}
+  then:
+  . exists: mstar is \outer.measure:on{\metric.set{\euclidean.space{n}}}
+    suchThat: (mstar = \lebesgue.outer.measure{n}) \.and./ (\measure.val{Lm}{E} = mstar(E))
+Appendix:
+. called: "Lebesgue measure space on $\mathbb{R}^{n?}$"
+. written: "(\mathbb{R}^{n?}, \mathcal{L}(\mathbb{R}^{n?}), m)"
+. description: "The *Lebesgue measure space*
+                $(\mathbb{R}^n, \mathcal{L}(\mathbb{R}^n), m)$ obtained by
+                restricting Lebesgue outer measure $m^*$ to its $\sigma$-algebra
+                of Carathéodory measurable sets."
+. references:
+  . $folland.1999:chapter{1}:section{1.5}
+  . $stein.shakarchi.2005:chapter{1}
+  . $rudin.1987:chapter{2}
+Id: "1949caf3-84e5-4591-9822-0ff5f32140c7"
+
+
+[\lebesgue.measure.theorem]
+Theorem:
+given: n is \(positive)::natural
+then:
+. exists: Lm is \measure.space
+  suchThat:
+  . allOf:
+    . Lm = \lebesgue.measure.space{n}
+    . \complete.measure.space{Lm}
+    . \sigma.finite.measure.space{Lm}
+    . \borel.sigma.algebra:of{\euclidean.space{n}} \:subset?:/ \measure.sigma{Lm}
+    . forAll: a, b is \function:on{n}:to{\reals}
+      where:
+      . forAll: i "in" n
+        then: a(i) \.real.lt./ b(i)
+      then:
+      . allOf:
+        . \rn.open.box{n}{a, b} "in"? \measure.sigma{Lm}
+        . \measure.val{Lm}{\rn.open.box{n}{a, b}} = \rn.box.vol{n}{a, b}
+    . forAll:
+      . E \:subset:/ \metric.set{\euclidean.space{n}}
+      . h "in" \metric.set{\euclidean.space{n}}
+      where: E "in"? \measure.sigma{Lm}
+      then:
+      . exists: Eh \:subset:/ \metric.set{\euclidean.space{n}}
+        suchThat:
+        . allOf:
+          . forAll: x "in" \metric.set{\euclidean.space{n}}
+            then:
+            . have: x "in"? Eh
+              iff: \rn.sub{n}{x, h} "in"? E
+          . Eh "in"? \measure.sigma{Lm}
+          . \measure.val{Lm}{Eh} = \measure.val{Lm}{E}
+    . forAll:
+      . T is \module.homomorphism:over{\reals.field}:from{\rn.vector.space{n}}:to{\rn.vector.space{n}}
+      . E \:subset:/ \metric.set{\euclidean.space{n}}
+      where: E "in"? \measure.sigma{Lm}
+      then:
+      . exists:
+        . pT is \polynomial:over{\reals.field}
+        . Tfn is \function:on{\metric.set{\euclidean.space{n}}}:to{\metric.set{\euclidean.space{n}}}
+        . detVal is \real
+        . TE \:subset:/ \metric.set{\euclidean.space{n}}
+        suchThat:
+        . allOf:
+          . pT = \operator.characteristic.polynomial:over{\reals.field}:on{\rn.vector.space{n}}{T}
+          . Tfn = T
+          . detVal = pT(\nat.zero)
+          . TE = \direct.image:of{E}:under{Tfn}
+          . TE "in"? \measure.sigma{Lm}
+          . \measure.val{Lm}{TE} = \ext.nonneg.mul{\real.abs{detVal}, \measure.val{Lm}{E}}
+    . forAll: E \:subset:/ \metric.set{\euclidean.space{n}}
+      where: E "in"? \measure.sigma{Lm}
+      then:
+      . exists: OpenVals, CompVals \:subset:/ \extended.reals
+        suchThat:
+        . allOf:
+          . forAll: v "in" \extended.reals
+            then:
+            . have: v "in"? OpenVals
+              iff:
+              . exists: U \:subset:/ \metric.set{\euclidean.space{n}}
+                suchThat:
+                . allOf:
+                  . E \:subset?:/ U
+                  . \metric.open:in{\euclidean.space{n}}{U}
+                  . v = \measure.val{Lm}{U}
+          . forAll: v "in" \extended.reals
+            then:
+            . have: v "in"? CompVals
+              iff:
+              . exists: K \:subset:/ \metric.set{\euclidean.space{n}}
+                suchThat:
+                . allOf:
+                  . K \:subset?:/ E
+                  . \metric.compact:in{\euclidean.space{n}}{K}
+                  . v = \measure.val{Lm}{K}
+          . \measure.val{Lm}{E} = \ext.inf{OpenVals}
+          . \measure.val{Lm}{E} = \ext.sup{CompVals}
+    . forAll: Nu is \measure.space
+      where:
+      . \measure.set{Nu} = \metric.set{\euclidean.space{n}}
+      . \measure.sigma{Nu} = \borel.sigma.algebra:of{\euclidean.space{n}}
+      . forAll: K \:subset:/ \metric.set{\euclidean.space{n}}
+        where: \metric.compact:in{\euclidean.space{n}}{K}
+        then: \measure.val{Nu}{K} \.ext.lt./ \ext.pos.inf
+      . forAll:
+        . E \:subset:/ \metric.set{\euclidean.space{n}}
+        . h "in" \metric.set{\euclidean.space{n}}
+        where: E "in"? \borel.sigma.algebra:of{\euclidean.space{n}}
+        then:
+        . exists: Eh \:subset:/ \metric.set{\euclidean.space{n}}
+          suchThat:
+          . allOf:
+            . forAll: x "in" \metric.set{\euclidean.space{n}}
+              then:
+              . have: x "in"? Eh
+                iff: \rn.sub{n}{x, h} "in"? E
+            . \measure.val{Nu}{Eh} = \measure.val{Nu}{E}
+      then:
+      . exists: c is \(nonnegative)::real
+        suchThat:
+        . forAll: E "in" \borel.sigma.algebra:of{\euclidean.space{n}}
+          then: \measure.val{Nu}{E} = \ext.nonneg.mul{c, \measure.val{Lm}{E}}
+Proof: "By {:\caratheodory.extension.theorem:}, $m$ is a complete measure on
+        $\mathcal{L}(\mathbb{R}^n) \supseteq \mathcal{B}(\mathbb{R}^n)$ that
+        agrees with box volume on open boxes (hence $\sigma$-finite by covering
+        $\mathbb{R}^n$ with boxes $[-k, k]^n$) and inherits translation
+        invariance from box volumes. Decomposition of any linear map $T$ into
+        elementary matrices verifies $m(T(E)) = |\det T|\,m(E)$ (where
+        $|\det T| = |p_T(0)|$ via the characteristic polynomial $p_T$). Outer
+        open regularity follows from the infimum definition of $m^*$, and inner
+        compact regularity follows by applying outer regularity to complements
+        inside $[-k, k]^n$. Any translation-invariant Borel measure $\nu$ finite
+        on compact sets scales the unit cube by $c := \nu([0, 1)^n)$, hence
+        agrees with $c \cdot m$ on dyadic cubes and therefore on all Borel sets."
+Appendix:
+. called: "Lebesgue Measure on $\mathbb{R}^n$"
+. description: "Lebesgue measure $m$ on
+                $(\mathbb{R}^n, \mathcal{L}(\mathbb{R}^n))$ is complete,
+                $\sigma$-finite, translation-invariant, extends
+                $\mathcal{B}(\mathbb{R}^n)$, assigns every box its volume,
+                transforms by $m(T(E)) = |\det T|\,m(E)$ under linear maps,
+                satisfies outer open and inner compact regularity, and is unique
+                up to a nonnegative scalar among translation-invariant locally
+                finite Borel measures."
+. references:
+  . $folland.1999:chapter{1}:section{1.5}
+  . $folland.1999:chapter{2}
+  . $stein.shakarchi.2005:chapter{1}
+  . $rudin.1987:chapter{2}
+Id: "bdb8a377-7df3-4994-9c83-328ccdc55d9d"
+
+
+[\vitalis.non.measurable.set]
+Theorem:
+then:
+. exists: V \:subset:/ \metric.set{\euclidean.space{\nat.one}}
+  suchThat:
+  . not: V "in"? \measure.sigma{\lebesgue.measure.space{\nat.one}}
+Proof: "Define $x \sim y \iff x - y \in \mathbb{Q}$ on $[0, 1]$. Using the
+        {:\axiom.of.choice:}, choose one representative from each equivalence
+        class to form $V \subseteq [0, 1]$. Let $\{q_k\}_{k=0}^\infty$ enumerate
+        $\mathbb{Q} \cap [-1, 1]$. The translates $V + q_k$ are pairwise
+        disjoint and satisfy
+        $[0, 1] \subseteq \bigcup_{k=0}^\infty (V + q_k) \subseteq [-1, 2]$. If
+        $V \in \mathcal{L}(\mathbb{R})$, countable additivity and translation
+        invariance would give $1 \le \sum_{k=0}^\infty m(V) \le 3$, impossible
+        whether $m(V) = 0$ (sum $= 0$) or $m(V) > 0$ (sum $= \infty$)."
+Appendix:
+. called: "Vitali's Non-Measurable Set"
+. description: "Assuming the Axiom of Choice, there exists a subset of
+                $\mathbb{R}$ that is not Lebesgue measurable
+                ($\mathcal{L}(\mathbb{R}) \subsetneq \mathcal{P}(\mathbb{R})$)."
+. references:
+  . $folland.1999:chapter{1}:section{1.1}
+  . $stein.shakarchi.2005:chapter{1}:section{5}
+  . $rudin.1987:chapter{2}
+Id: "c857cb4b-8c59-4cc7-9ef2-7488289adec0"

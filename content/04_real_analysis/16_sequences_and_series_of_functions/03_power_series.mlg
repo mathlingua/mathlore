@@ -2,58 +2,335 @@ Title: "Power Series"
 Id: "8c7d61bf-e516-4d63-812a-a3d5b229a016"
 
 
-Text: "**Theorem 16.8 (Cauchy–Hadamard Theorem and Analyticity of Power
-       Series).** *Consider a formal power series
-       $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ ($c_n, z_0 \in \mathbb{C}$) and
-       define its **radius of convergence** $R \in [0, \infty]$ by*
+[\power.series.radius{c}]
+Defines: R "in" \extended.reals
+when: c is? \function:on{\naturals}:to{\complexes}
+expresses:
+. exists:
+  . roots is \function:on{\naturals}:to{\reals}
+  . alpha "in" \extended.reals
+  suchThat:
+  . allOf:
+    . forAll: n is \natural
+      then:
+      . exists: n1 is \(positive)::natural
+        suchThat:
+        . allOf:
+          . n1 = \nat.succ{n}
+          . roots(n) = \real.nth.root{n1}:of{\complex.abs{c(n1)}}
+    . alpha = \real.limsup{roots}
+    . if: alpha = \real.zero
+      then: R = \ext.pos.inf
+    . if: alpha = \ext.pos.inf
+      then: R = \real.zero
+    . forAll: ar is \(positive)::real
+      where: ar = alpha
+      then: R = (\real.one \.real.div./ ar)
+Appendix:
+. called: "radius of convergence of power series $\sum c_n (z - z_0)^n$"
+. written: "R(c?)"
+. description: "The *radius of convergence* $R \in [0, \infty]$ of a formal
+                power series $\sum_{n=0}^\infty c_n(z - z_0)^n$, determined by
+                the Cauchy–Hadamard formula
+                $1/R := \limsup_{n \to \infty} |c_n|^{1/n}$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{9}
+  . $ahlfors.1979:chapter{2}:section{2.1}
+Id: "646932e7-0439-4346-a6c8-118e0d5da498"
 
-       $$
-       \frac{1}{R} := \limsup_{n \to \infty} |c_n|^{1/n}
-       $$
 
-       *(with $1/0 := \infty$ and $1/\infty := 0$). Then:*
+[\cauchy.hadamard.and.analyticity]
+Theorem:
+given:
+. c is \function:on{\naturals}:to{\complexes}
+. z0 is \complex
+then:
+. exists: R "in" \extended.reals
+  suchThat:
+  . allOf:
+    . R = \power.series.radius{c}
+    . forAll: z is \complex
+      then:
+      . exists: termz is \function:on{\naturals}:to{\complexes}
+        suchThat:
+        . allOf:
+          . forAll: n is \natural
+            then: termz(n) = (c(n) \.complex.*./ ((z \.complex.-./ z0) \.complex.nat.pow./ n))
+          . if: \complex.abs{z \.complex.-./ z0} \.ext.lt./ R
+            then: \complex.series.abs.convergent{termz}
+          . if: R \.ext.lt./ \complex.abs{z \.complex.-./ z0}
+            then:
+            . not: \complex.series.convergent{termz}
+    . forAll: r is \(positive)::real
+      where: r \.ext.lt./ R
+      then:
+      . exists:
+        . D \:subset:/ \complexes
+        . S is \function:on{D}:to{\metric.set{\complexes.metric.space}}
+        . psums is \function:on{\naturals}:to{\function.space:from{D}:to{\metric.set{\complexes.metric.space}}}
+        suchThat:
+        . allOf:
+          . forAll: z is \complex
+            then:
+            . have: z "in"? D
+              iff: \complex.abs{z \.complex.-./ z0} \.real.le./ r
+          . forAll: N is \natural
+            then:
+            . exists: sN is \function:on{D}:to{\metric.set{\complexes.metric.space}}
+              suchThat:
+              . allOf:
+                . sN = psums(N)
+                . forAll: z is \complex
+                  where: z "in"? D
+                  then:
+                  . exists: prefix is \function:on{\nat.succ{N}}:to{\complexes}
+                    suchThat:
+                    . allOf:
+                      . forAll: k is \natural
+                        where: k \.nat.le./ N
+                        then: prefix(k) = (c(k) \.complex.*./ ((z \.complex.-./ z0) \.complex.nat.pow./ k))
+                      . sN(z) = \complex.fin.sum:length{\nat.succ{N}}:of{prefix}
+          . \fn.uniformly.converges:on{D}:to{\complexes.metric.space}:seq{psums}:lim{S}
+. forAll:
+  . cr is \function:on{\naturals}:to{\reals}
+  . cc is \function:on{\naturals}:to{\complexes}
+  . x0 is \real
+  . lo, hi "in" \extended.reals
+  where:
+  . forAll: n is \natural
+    then: cc(n) = \real.to.complex{cr(n)}
+  . \real.zero \.ext.lt./ \power.series.radius{cc}
+  . anyOf:
+    . allOf:
+      . \power.series.radius{cc} = \ext.pos.inf
+      . lo = \ext.neg.inf
+      . hi = \ext.pos.inf
+    . exists: Rr is \(positive)::real
+      suchThat:
+      . allOf:
+        . Rr = \power.series.radius{cc}
+        . lo = (x0 \.real.-./ Rr)
+        . hi = (x0 \.real.+./ Rr)
+  then:
+  . exists:
+    . I \:subset:/ \reals
+    . f is \function:on{I}:to{\reals}
+    . dc is \function:on{\naturals}:to{\complexes}
+    suchThat:
+    . allOf:
+      . I = \ext.open.interval:from{lo}:to{hi}
+      . \real.interval{I}
+      . forAll: x "in" \ext.open.interval:from{lo}:to{hi}
+        then:
+        . exists: tx is \function:on{\naturals}:to{\reals}
+          suchThat:
+          . allOf:
+            . forAll: n is \natural
+              then: tx(n) = (cr(n) \.real.*./ ((x \.real.-./ x0) \.real.nat.pow./ n))
+            . \real.series.converges:of{tx}:to{f(x)}
+      . \real.smooth.on{I}{f}
+      . forAll: n is \natural
+        then: dc(n) = (\real.to.complex{\nat.to.real{\nat.succ{n}}} \.complex.*./ cc(\nat.succ{n}))
+      . \power.series.radius{dc} = \power.series.radius{cc}
+      . forAll: x "in" \ext.open.interval:from{lo}:to{hi}
+        then:
+        . exists: dtx is \function:on{\naturals}:to{\reals}
+          suchThat:
+          . allOf:
+            . forAll: n is \natural
+              then: dtx(n) = ((\nat.to.real{\nat.succ{n}} \.real.*./ cr(\nat.succ{n})) \.real.*./ ((x \.real.-./ x0) \.real.nat.pow./ n))
+            . \real.series.converges:of{dtx}:to{\real.deriv.at:on{I}:at{x}{f}}
+      . forAll: n is \natural
+        then:
+        . exists:
+          . fn is \function:on{I}:to{\reals}
+          . nfact is \(nonzero)::real
+          suchThat:
+          . allOf:
+            . fn = \real.nth.deriv:on{I}:order{n}{f}
+            . nfact = \nat.to.real{\nat.factorial{n}}
+            . cr(n) = (fn(x0) \.real.div./ nfact)
+. forAll:
+  . a, b is \function:on{\naturals}:to{\reals}
+  . x0 is \real
+  . S \:subset:/ \metric.set{\reals.metric.space}
+  where:
+  . \metric.limit.point:in{\reals.metric.space}:of{S}{x0}
+  . forAll: x is \real
+    where: x "in"? S
+    then:
+    . exists:
+      . ta, tb is \function:on{\naturals}:to{\reals}
+      . val is \real
+      suchThat:
+      . allOf:
+        . forAll: n is \natural
+          then:
+          . allOf:
+            . ta(n) = (a(n) \.real.*./ ((x \.real.-./ x0) \.real.nat.pow./ n))
+            . tb(n) = (b(n) \.real.*./ ((x \.real.-./ x0) \.real.nat.pow./ n))
+        . \real.series.converges:of{ta}:to{val}
+        . \real.series.converges:of{tb}:to{val}
+  then:
+  . forAll: n is \natural
+    then: a(n) = b(n)
+Proof: "(1) Direct application of Cauchy's Root Test
+        ({:\classical.series.convergence.tests:}) and the Weierstrass $M$-Test
+        ({:\uniform.cauchy.and.weierstrass.m.test:}). (2) Since $n^{1/n} \to 1$,
+        $\limsup |n c_n|^{1/n} = 1/R$, so term-by-term differentiation
+        ({:\uniform.convergence.interchange.theorems:}) applies inductively on
+        every compact subinterval
+        $[x_0 - r, x_0 + r] \subset (x_0 - R, x_0 + R)$, giving $f \in C^\infty$
+        and $f^{(n)}(x_0) = n! c_n$. (3) If
+        $\sum a_n(x - x_0)^n = \sum b_n(x - x_0)^n$ on a set $S$ with limit
+        point $x_0$, continuity at $x_0$ forces $a_0 = b_0$, and dividing by
+        $(x - x_0)$ inductively forces $a_n = b_n$ for all $n$."
+Appendix:
+. called: "Cauchy–Hadamard Theorem and Analyticity of Power Series"
+. description: "A power series $\sum c_n(z - z_0)^n$ with Cauchy–Hadamard radius
+                $R$ converges absolutely inside $|z - z_0| < R$, uniformly on
+                closed subdisks $|z - z_0| \le r < R$, and diverges for
+                $|z - z_0| > R$; real power series define $C^\infty$ functions
+                differentiated term-by-term with $c_n = f^{(n)}(x_0)/n!$ and are
+                uniquely determined by their values on any set having $x_0$ as a
+                limit point."
+. references:
+  . $rudin.1976:chapter{3}
+  . $rudin.1976:chapter{8}
+  . $apostol.1974:chapter{9}
+  . $ahlfors.1979:chapter{2}:section{2.1}
+Id: "8d0b1fd6-2e48-4017-826f-579eb5b29a58"
 
-       1. *The series converges absolutely for $|z - z_0| < R$, diverges for
-          $|z - z_0| > R$, and converges uniformly on every closed disk
-          $\overline{B}_r(z_0)$ with $0 < r < R$.*
-       2. *On the open interval $(x_0 - R, x_0 + R)$ (for real $c_n, x_0$),
-          $f(x) := \sum_{n=0}^{\infty} c_n(x - x_0)^n$ is infinitely
-          differentiable ($C^\infty$), its term-by-term derivative
-          $f'(x) = \sum_{n=1}^{\infty} n c_n(x - x_0)^{n-1}$ has the exact same
-          radius of convergence $R$, and $c_n = f^{(n)}(x_0)/n!$.*
-       3. *(Identity Theorem for Power Series)* *If
-          $\sum a_n(x - x_0)^n = \sum b_n(x - x_0)^n$ on a set having $x_0$ as a
-          limit point, then $a_n = b_n$ for all $n \ge 0$.*
 
-       *Proof outline.* (1) Direct application of Cauchy's Root Test (Theorem
-       13.5(3)) and the Weierstrass $M$-Test (Theorem 16.2(2)). (2) Since
-       $n^{1/n} \to 1$, $\limsup |n c_n|^{1/n} = 1/R$, so Theorem 16.3(3)
-       applies inductively on every compact subinterval $[x_0 - r, x_0 + r]$.
-       $\square$
+[\abels.limit.theorem]
+Theorem:
+given:
+. c is \function:on{\naturals}:to{\complexes}
+. s is \complex
+where: \complex.series.converges:of{c}:to{s}
+then:
+. exists:
+  . UnitI \:subset:/ \reals
+  . f is \function:on{UnitI}:to{\metric.set{\complexes.metric.space}}
+  . psums is \function:on{\naturals}:to{\function.space:from{UnitI}:to{\metric.set{\complexes.metric.space}}}
+  suchThat:
+  . allOf:
+    . UnitI = \real.closed.interval:from{\real.zero}:to{\real.one}
+    . forAll: N is \natural
+      then:
+      . exists: sN is \function:on{UnitI}:to{\metric.set{\complexes.metric.space}}
+        suchThat:
+        . allOf:
+          . sN = psums(N)
+          . forAll: x "in" \real.closed.interval:from{\real.zero}:to{\real.one}
+            then:
+            . exists: prefix is \function:on{\nat.succ{N}}:to{\complexes}
+              suchThat:
+              . allOf:
+                . forAll: k is \natural
+                  where: k \.nat.le./ N
+                  then: prefix(k) = (c(k) \.complex.*./ \real.to.complex{x \.real.nat.pow./ k})
+                . sN(x) = \complex.fin.sum:length{\nat.succ{N}}:of{prefix}
+    . \fn.uniformly.converges:on{UnitI}:to{\complexes.metric.space}:seq{psums}:lim{f}
+    . f(\real.one) = s
+    . forAll: eps is \(positive)::real
+      then:
+      . exists: delta is \(positive)::real
+        suchThat:
+        . forAll: x "in" \real.closed.interval:from{\real.zero}:to{\real.one}
+          where:
+          . x \.real.lt./ \real.one
+          . (\real.one \.real.-./ x) \.real.lt./ delta
+          then: \metric.dist{\complexes.metric.space}{f(x), s} \.real.lt./ eps
+Proof: "Set $s_{-1} := 0$ and $s_n := \sum_{k=0}^n c_k$. For $0 \le x < 1$,
+        summation by parts gives
+        $\sum_{n=0}^{\infty} c_n x^n = (1 - x) \sum_{n=0}^{\infty} s_n x^n$.
+        Since $(1 - x)\sum_{n=0}^\infty x^n = 1$, we have
+        $f(x) - s = (1 - x)\sum_{n=0}^\infty (s_n - s)x^n$. Choosing $N$ so
+        $|s_n - s| < \varepsilon/2$ for $n > N$, the tail is bounded by
+        $\varepsilon/2$ while the finite sum $\sum_{n=0}^N |s_n - s|$ is
+        multiplied by $(1 - x) \to 0$ as $x \to 1^-$, establishing uniform
+        convergence on $[0, 1]$ and $\lim_{x \to 1^-} f(x) = s$."
+Appendix:
+. called: "Abel's Limit Theorem"
+. description: "If $\sum_{n=0}^\infty c_n = s \in \mathbb{C}$ converges, then
+                $f(x) := \sum_{n=0}^\infty c_n x^n$ converges uniformly on
+                $[0, 1]$ and satisfies $\lim_{x \to 1^-} f(x) = s$."
+. references:
+  . $rudin.1976:chapter{8}
+  . $apostol.1974:chapter{9}
+Id: "6bbc2585-9a7c-4062-8d66-c881c60cd3e5"
 
-       *References:* [Rudin 1976, Ch. 3, Theorem 3.39 & Ch. 8, Theorems 8.1,
-       8.5]; [Apostol 1974, Ch. 9]; [Ahlfors 1979, Ch. 2, §2.1]."
-Id: "7bb2087e-3e97-4a59-b13d-aa53ccacac77"
+
+[\complex.exp{z}]
+Defines: w is \complex
+when: z is? \complex
+expresses:
+. exists: terms is \function:on{\naturals}:to{\complexes}
+  suchThat:
+  . allOf:
+    . forAll: n is \natural
+      then:
+      . exists: nfact is \(nonzero)::complex
+        suchThat:
+        . allOf:
+          . nfact = \real.to.complex{\nat.to.real{\nat.factorial{n}}}
+          . terms(n) = ((z \.complex.nat.pow./ n) \.complex.div./ nfact)
+    . \complex.series.converges:of{terms}:to{w}
+Appendix:
+. called: "complex exponential $\exp(z?)$"
+. written: "e^{z?}"
+. description: "The *complex exponential*
+                $\exp(z) := \sum_{n=0}^\infty \frac{z^n}{n!}$, defined for all
+                $z \in \mathbb{C}$ by its everywhere-convergent power series
+                ({:\cauchy.hadamard.and.analyticity:})."
+. references:
+  . $rudin.1976:chapter{8}
+  . $ahlfors.1979:chapter{2}:section{3}
+Id: "88cb325a-a356-40b7-a57b-2fa60d725896"
 
 
-Text: "**Theorem 16.9 (Abel's Limit Theorem).** *If $\sum_{n=0}^{\infty} c_n$
-       converges (to $s \in \mathbb{C}$), then
-       $f(x) := \sum_{n=0}^{\infty} c_n x^n$ converges uniformly on $[0, 1]$; in
-       particular,*
+[\real.cos{theta}]
+Defines: c := \complex.re{\complex.exp{\complex.i \.complex.*./ \real.to.complex{theta}}}
+when: theta is? \real
+Appendix:
+. called: "cosine of $theta?$"
+. written: "\cos(theta?)"
+. description: "The *cosine function* $\cos\theta := \operatorname{Re}(e^{i\theta}) = \sum_{n=0}^\infty (-1)^n \frac{\theta^{2n}}{(2n)!}$."
+. references:
+  . $rudin.1976:chapter{8}
+Id: "5f078997-ed5a-4df8-a3d9-c1534744274e"
 
-       $$
-       \lim_{x \to 1^-} \sum_{n=0}^{\infty} c_n x^n = \sum_{n=0}^{\infty} c_n.
-       $$
 
-       *Proof.* Set $s_{-1} := 0$ and $s_n := \sum_{k=0}^n c_k$. For
-       $0 \le x < 1$, summation by parts gives
-       $\sum_{n=0}^{\infty} c_n x^n = (1 - x) \sum_{n=0}^{\infty} s_n x^n$.
-       Since $(1 - x)\sum_{n=0}^\infty x^n = 1$, we have
-       $f(x) - s = (1 - x)\sum_{n=0}^\infty (s_n - s)x^n$. Choosing $N$ so
-       $|s_n - s| < \varepsilon/2$ for $n > N$, the tail is bounded by
-       $\varepsilon/2$ while the finite sum $\sum_{n=0}^N |s_n - s|$ is
-       multiplied by $(1 - x) \to 0$ as $x \to 1^-$. $\square$
+[\real.sin{theta}]
+Defines: s := \complex.im{\complex.exp{\complex.i \.complex.*./ \real.to.complex{theta}}}
+when: theta is? \real
+Appendix:
+. called: "sine of $theta?$"
+. written: "\sin(theta?)"
+. description: "The *sine function* $\sin\theta := \operatorname{Im}(e^{i\theta}) = \sum_{n=0}^\infty (-1)^n \frac{\theta^{2n+1}}{(2n+1)!}$."
+. references:
+  . $rudin.1976:chapter{8}
+Id: "6c2bf2a3-a31b-4c4a-a64f-be561d1606de"
 
-       *References:* [Rudin 1976, Ch. 8, Theorem 8.2]; [Apostol 1974, Ch. 9,
-       Theorem 9.21]."
-Id: "deb74810-7b27-4827-9a60-2885ad0133e1"
+
+[\real.pi]
+Defines: pi is \(positive)::real
+expresses:
+. exists: half is \(positive)::real
+  suchThat:
+  . allOf:
+    . pi = (\real.two \.real.*./ half)
+    . \real.cos{half} = \real.zero
+    . forAll: t is \(positive)::real
+      where: t \.real.lt./ half
+      then: \real.zero \.real.lt./ \real.cos{t}
+Appendix:
+. called: "Archimedes' constant $\pi$"
+. written: "\pi"
+. description: "Defines $\pi$ analytically as twice the smallest positive zero
+                of $\cos(t)$."
+. references:
+  . $rudin.1976:chapter{8}
+Id: "4cb5a542-780a-41e8-aa66-50be07d4408a"

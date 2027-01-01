@@ -2,93 +2,149 @@ Title: "Fundamental Theorems of Calculus"
 Id: "e846e204-8965-43eb-bcf3-a2e820a666f6"
 
 
-Text: "**Theorem 15.5 (Mean Value Theorem for Integrals).** *If
-       $f \in C([a, b])$ and $g \in \mathcal{R}([a, b])$ satisfies $g \ge 0$ on
-       $[a, b]$, then there exists $c \in [a, b]$ such that*
-
-       $$
-       \int_a^b f(x)g(x)\,dx = f(c) \int_a^b g(x)\,dx.
-       $$
-
-       *In particular (taking $g \equiv 1$),
-       $\frac{1}{b - a} \int_a^b f(x)\,dx = f(c)$ for some $c \in [a, b]$.*
-
-       *Proof.* Let $m = \min_{[a,b]} f$ and $M = \max_{[a,b]} f$. Then
-       $m \int_a^b g \le \int_a^b fg \le M \int_a^b g$; if $\int_a^b g = 0$ any
-       $c$ works, and otherwise apply the Intermediate Value Theorem (Theorem
-       13.11) to $\bigl(\int_a^b fg\bigr) / \bigl(\int_a^b g\bigr) \in [m, M]$.
-       $\square$
-
-       *References:* [Apostol 1974, Ch. 7, Theorem 7.30]; [Rudin 1976, Ch. 6]."
-Id: "66fdf20d-0779-4c2a-928f-08f008abb83b"
-
-
-Text: "**Theorem 15.6 (Fundamental Theorem of Calculus).**
-
-       1. *(First FTC — Differentiation of the Indefinite Integral)* *Let
-          $f \in \mathcal{R}([a, b])$ and define $F(x) := \int_a^x f(t)\,dt$ for
-          $x \in [a, b]$. Then $F$ is Lipschitz continuous on $[a, b]$.
-          Moreover, at every point $x_0 \in [a, b]$ where $f$ is continuous, $F$
-          is differentiable at $x_0$ and*
-
-       $$
-       F'(x_0) = f(x_0).
-       $$
-
-       2. *(Second FTC — Newton–Leibniz Evaluation Formula)* *Let
-          $f \in \mathcal{R}([a, b])$, and suppose $G : [a, b] \to \mathbb{R}$
-          is continuous on $[a, b]$, differentiable on $(a, b)$ (or $[a, b]$),
-          and satisfies $G'(x) = f(x)$ for all $x \in (a, b)$. Then*
-
-       $$
-       \int_a^b f(x)\,dx = G(b) - G(a).
-       $$
-
-       *Proof.* (1) For $|f| \le M$,
-       $|F(y) - F(x)| = \bigl|\int_x^y f\bigr| \le M|y - x|$. If $f$ is
-       continuous at $x_0$, given $\varepsilon > 0$ pick $\delta > 0$ so
-       $|f(t) - f(x_0)| < \varepsilon$ for $|t - x_0| < \delta$; then for
-       $0 < |h| < \delta$,
-
-       $$
-       \left|\frac{F(x_0 + h) - F(x_0)}{h} - f(x_0)\right| = \left|\frac{1}{h}\int_{x_0}^{x_0+h} \bigl(f(t) - f(x_0)\bigr)\,dt\right| \le \varepsilon.
-       $$
-
-       (2) For any partition $P = \{x_0, \dots, x_n\}$ of $[a, b]$, Lagrange's
-       Mean Value Theorem (Theorem 14.7(2)) yields $t_i \in (x_{i-1}, x_i)$ with
-       $G(x_i) - G(x_{i-1}) = G'(t_i)\Delta x_i = f(t_i)\Delta x_i$. Summing
-       over $i$ gives $G(b) - G(a) = \sum_{i=1}^n f(t_i)\Delta x_i$, whence
-       $L(P, f) \le G(b) - G(a) \le U(P, f)$ for every $P$. Since
-       $f \in \mathcal{R}([a, b])$, $\int_a^b f = G(b) - G(a)$. $\square$
-
-       *References:* [Rudin 1976, Ch. 6, Theorems 6.20–6.21]; [Apostol 1974, Ch.
-       7, Theorems 7.32–7.34]."
-Id: "a1d44a4e-0947-44e6-b189-b6e09dfaf792"
+[\mvt.for.integrals]
+Theorem:
+given:
+. a, b is \real
+. f, g, fg is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+where:
+. a \.real.lt./ b
+. \real.continuous.on{\real.closed.interval:from{a}:to{b}}{f}
+. \riemann.integrable:on{a, b}{g}
+. forAll: x "in" \real.closed.interval:from{a}:to{b}
+  then:
+  . allOf:
+    . \real.zero \.real.le./ g(x)
+    . fg(x) = (f(x) \.real.*./ g(x))
+then:
+. \riemann.integrable:on{a, b}{fg}
+. exists: c "in" \real.closed.interval:from{a}:to{b}
+  suchThat: \riemann.integral:on{a, b}{fg} = (f(c) \.real.*./ \riemann.integral:on{a, b}{g})
+. exists: c "in" \real.closed.interval:from{a}:to{b}
+  suchThat: \riemann.integral:on{a, b}{f} = (f(c) \.real.*./ (b \.real.-./ a))
+Proof: "Let $m = \min_{[a,b]} f$ and $M = \max_{[a,b]} f$
+        ({:\extreme.value.theorem:}). Since $g \ge 0$, monotonicity gives
+        $m \int_a^b g \le \int_a^b fg \le M \int_a^b g$; if $\int_a^b g = 0$ any
+        $c \in [a, b]$ works, and otherwise apply the
+        {:\intermediate.value.theorem:} to
+        $\bigl(\int_a^b fg\bigr) / \bigl(\int_a^b g\bigr) \in [m, M]$. Taking
+        $g \equiv 1$ gives the average value identity
+        $\int_a^b f = f(c)(b - a)$."
+Appendix:
+. called: "Mean Value Theorem for Integrals"
+. description: "If $f \in C([a, b])$ and $g \in \mathcal{R}([a, b])$ with
+                $g \ge 0$, then $\int_a^b f(x)g(x)\,dx = f(c)\int_a^b g(x)\,dx$
+                for some $c \in [a, b]$; in particular,
+                $\int_a^b f(x)\,dx = f(c)(b - a)$."
+. references:
+  . $apostol.1974:chapter{7}
+  . $rudin.1976:chapter{6}
+Id: "5e7074d7-fa5e-4686-b13d-a7351e15b4b9"
 
 
-Text: "**Theorem 15.7 (Integration by Parts and Change of Variables).**
+[\fundamental.theorem.of.calculus]
+Theorem:
+given:
+. a, b is \real
+. f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+where:
+. a \.real.lt./ b
+. \riemann.integrable:on{a, b}{f}
+then:
+. exists:
+  . F is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+  . L is \(nonnegative)::real
+  suchThat:
+  . allOf:
+    . forAll: x "in" \real.closed.interval:from{a}:to{b}
+      then: F(x) = \riemann.integral.signed:on{a, b}:from{a}:to{x}{f}
+    . forAll: x, y "in" \real.closed.interval:from{a}:to{b}
+      then: \real.abs{F(x) \.real.-./ F(y)} \.real.le./ (L \.real.*./ \real.abs{x \.real.-./ y})
+    . forAll: x0 "in" \real.closed.interval:from{a}:to{b}
+      where:
+      . forAll: eps is \(positive)::real
+        then:
+        . exists: delta is \(positive)::real
+          suchThat:
+          . forAll: t "in" \real.closed.interval:from{a}:to{b}
+            where: \real.abs{t \.real.-./ x0} \.real.lt./ delta
+            then: \real.abs{f(t) \.real.-./ f(x0)} \.real.lt./ eps
+      then: \real.has.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{x0}:val{f(x0)}{F}
+. forAll: G is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+  where:
+  . \real.continuous.on{\real.closed.interval:from{a}:to{b}}{G}
+  . forAll: x "in" \real.open.interval:from{a}:to{b}
+    then: \real.has.deriv.at:on{\real.closed.interval:from{a}:to{b}}:at{x}:val{f(x)}{G}
+  then: \riemann.integral:on{a, b}{f} = (G(b) \.real.-./ G(a))
+Proof: "(1) For $|f| \le M$, $|F(y) - F(x)| = |\int_x^y f| \le M|y - x|$. If $f$ is continuous at $x_0$, given $\varepsilon > 0$ pick $\delta > 0$ so $|f(t) - f(x_0)| < \varepsilon$ for $|t - x_0| < \delta$; then for $0 < |h| < \delta$, $\bigl|\frac{F(x_0+h) - F(x_0)}{h} - f(x_0)\bigr| = \bigl|\frac{1}{h}\int_{x_0}^{x_0+h} (f(t) - f(x_0))\,dt\bigr| \le \varepsilon$. (2) For any partition $P = \{x_0, \dots, x_n\}$ of $[a, b]$, Lagrange's MVT ({:\cauchy.and.lagrange.mvt:}) yields $t_i \in (x_{i-1}, x_i)$ with $G(x_i) - G(x_{i-1}) = G'(t_i)\Delta x_i = f(t_i)\Delta x_i$. Summing over $i$ gives $L(P, f) \le G(b) - G(a) \le U(P, f)$ for every $P$, forcing $\int_a^b f = G(b) - G(a)$."
+Appendix:
+. called: "Fundamental Theorem of Calculus"
+. description: "Links differentiation and integration as inverse operations: the
+                indefinite integral $F(x) := \int_a^x f(t)\,dt$ of
+                $f \in \mathcal{R}([a, b])$ is Lipschitz continuous with
+                $F'(x_0) = f(x_0)$ at every continuity point of $f$, and
+                whenever $G$ is continuous on $[a, b]$ with $G' = f$ on
+                $(a, b)$, $\int_a^b f(x)\,dx = G(b) - G(a)$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "a0491333-78a3-466e-969c-3425845fc4a9"
 
-       1. *(Integration by Parts)* *If $F, G \in C^1([a, b])$ (more generally,
-          $F, G$ differentiable with $F', G' \in \mathcal{R}([a, b])$), then*
 
-       $$
-       \int_a^b F(x)G'(x)\,dx = \bigl[F(x)G(x)\bigr]_a^b - \int_a^b F'(x)G(x)\,dx.
-       $$
-
-       2. *(Change of Variables / Substitution)* *Let
-          $\varphi : [a, b] \to [c, d]$ be continuously differentiable (or
-          differentiable with $\varphi' \in \mathcal{R}([a, b])$) and let
-          $f : [c, d] \to \mathbb{R}$ be continuous. Then*
-
-       $$
-       \int_a^b f(\varphi(t))\varphi'(t)\,dt = \int_{\varphi(a)}^{\varphi(b)} f(u)\,du.
-       $$
-
-       *Proof.* (1) Apply Theorem 15.6(2) to $(FG)' = F'G + FG'$. (2) Let
-       $F(u) := \int_c^u f(s)\,ds$; by Theorem 15.6(1) and the Chain Rule
-       (Theorem 14.3), $(F \circ \varphi)'(t) = f(\varphi(t))\varphi'(t)$, and
-       applying Theorem 15.6(2) yields the identity. $\square$
-
-       *References:* [Rudin 1976, Ch. 6, Theorems 6.19 & 6.22]; [Apostol 1974,
-       Ch. 7, Theorems 7.36–7.37]."
-Id: "66945f64-8b09-4b9a-adda-15aa18eb4dca"
+[\integration.by.parts.and.substitution]
+Theorem:
+given: a, b is \real
+where: a \.real.lt./ b
+then:
+. forAll:
+  . F, G, FGp, FpG is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+  where:
+  . \real.differentiable.on{\real.closed.interval:from{a}:to{b}}{F}
+  . \real.differentiable.on{\real.closed.interval:from{a}:to{b}}{G}
+  . \riemann.integrable:on{a, b}{\real.deriv:on{\real.closed.interval:from{a}:to{b}}{F}}
+  . \riemann.integrable:on{a, b}{\real.deriv:on{\real.closed.interval:from{a}:to{b}}{G}}
+  . exists: dF, dG is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+    suchThat:
+    . allOf:
+      . dF = \real.deriv:on{\real.closed.interval:from{a}:to{b}}{F}
+      . dG = \real.deriv:on{\real.closed.interval:from{a}:to{b}}{G}
+      . forAll: x "in" \real.closed.interval:from{a}:to{b}
+        then:
+        . allOf:
+          . FGp(x) = (F(x) \.real.*./ dG(x))
+          . FpG(x) = (dF(x) \.real.*./ G(x))
+  then:
+  . allOf:
+    . \riemann.integrable:on{a, b}{FGp}
+    . \riemann.integrable:on{a, b}{FpG}
+    . \riemann.integral:on{a, b}{FGp} = (((F(b) \.real.*./ G(b)) \.real.-./ (F(a) \.real.*./ G(a))) \.real.-./ \riemann.integral:on{a, b}{FpG})
+. forAll:
+  . c, d is \real
+  . phi is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+  . f is \function:on{\real.closed.interval:from{c}:to{d}}:to{\reals}
+  . integrand is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+  where:
+  . c \.real.lt./ d
+  . \real.differentiable.on{\real.closed.interval:from{a}:to{b}}{phi}
+  . \riemann.integrable:on{a, b}{\real.deriv:on{\real.closed.interval:from{a}:to{b}}{phi}}
+  . \real.continuous.on{\real.closed.interval:from{c}:to{d}}{f}
+  . forAll: t "in" \real.closed.interval:from{a}:to{b}
+    then: phi(t) "in"? \real.closed.interval:from{c}:to{d}
+  . exists: dphi is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+    suchThat:
+    . allOf:
+      . dphi = \real.deriv:on{\real.closed.interval:from{a}:to{b}}{phi}
+      . forAll: t "in" \real.closed.interval:from{a}:to{b}
+        then: integrand(t) = (f(phi(t)) \.real.*./ dphi(t))
+  then:
+  . allOf:
+    . \riemann.integrable:on{a, b}{integrand}
+    . \riemann.integral:on{a, b}{integrand} = \riemann.integral.signed:on{c, d}:from{phi(a)}:to{phi(b)}{f}
+Proof: "(1) Apply {:\fundamental.theorem.of.calculus:}(2) to the product rule $(FG)' = F'G + FG'$ ({:\differentiation.algebraic.rules:}). (2) Set $F(u) := \int_c^u f(s)\,ds$; by {:\fundamental.theorem.of.calculus:}(1) and {:\chain.rule.1d:}, $(F \circ \varphi)'(t) = f(\varphi(t))\varphi'(t)$, and applying {:\fundamental.theorem.of.calculus:}(2) gives $\int_a^b f(\varphi(t))\varphi'(t)\,dt = F(\varphi(b)) - F(\varphi(a)) = \int_{\varphi(a)}^{\varphi(b)} f(u)\,du$."
+Appendix:
+. called: "Integration by Parts and Change of Variables"
+. description: "Combines the Fundamental Theorem of Calculus with the product and chain rules to yield integration by parts $\int_a^b FG' = [FG]_a^b - \int_a^b F'G$ and change of variables $\int_a^b f(\varphi(t))\varphi'(t)\,dt = \int_{\varphi(a)}^{\varphi(b)} f(u)\,du$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "cec0a4e8-b4ae-4303-b604-94ec67cd672d"

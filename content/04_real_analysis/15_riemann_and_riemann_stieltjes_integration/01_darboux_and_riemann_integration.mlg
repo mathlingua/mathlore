@@ -2,110 +2,538 @@ Title: "Darboux and Riemann Integration"
 Id: "92e58678-4f9f-40d1-88f1-8066639af39b"
 
 
-Text: "**Definition 15.1 (Partitions, Darboux Sums, and Riemann
-       Integrability).** *A **partition** of a compact interval $[a, b]$
-       ($a < b$) is a finite set $P = \{x_0, x_1, \dots, x_n\}$ with
-       $a = x_0 < x_1 < \dots < x_n = b$; we write $\Delta x_i := x_i - x_{i-1}$
-       and the **mesh** $\|P\| := \max_{1 \le i \le n} \Delta x_i$. For a
-       bounded function $f : [a, b] \to \mathbb{R}$, set
-       $M_i := \sup_{x \in [x_{i-1}, x_i]} f(x)$ and
-       $m_i := \inf_{x \in [x_{i-1}, x_i]} f(x)$, and define the **upper and
-       lower Darboux sums***
-
-       $$
-       U(P, f) := \sum_{i=1}^{n} M_i \Delta x_i, \qquad L(P, f) := \sum_{i=1}^{n} m_i \Delta x_i.
-       $$
-
-       *The **upper and lower Riemann integrals** are*
-
-       $$
-       \overline{\int_a^b} f(x)\,dx := \inf_P U(P, f), \qquad \underline{\int_a^b} f(x)\,dx := \sup_P L(P, f).
-       $$
-
-       *Always $\underline{\int_a^b} f \le \overline{\int_a^b} f$. We say $f$ is
-       **Riemann integrable** on $[a, b]$, written $f \in \mathcal{R}([a, b])$,
-       if $\underline{\int_a^b} f = \overline{\int_a^b} f$, and denote their
-       common value by $\int_a^b f(x)\,dx$. Equivalently (Darboux's theorem on
-       Riemann sums), $f \in \mathcal{R}([a, b])$ with integral $I$ iff
-       $\forall \varepsilon > 0\,\exists \delta > 0$ such that every tagged
-       Riemann sum $\sum_{i=1}^n f(t_i)\Delta x_i$ ($t_i \in [x_{i-1}, x_i]$)
-       with $\|P\| < \delta$ lies within $\varepsilon$ of $I$.*
-
-       *References:* [Rudin 1976, Ch. 6, Definitions 6.1–6.2]; [Apostol 1974,
-       Ch. 7]."
-Id: "356c6cf4-b6a6-4859-af9d-79f1899963f0"
+[\interval.partition:of{a, b}:steps{n}]
+Declares: P is \function:on{\nat.succ{n}}:to{\reals}
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. n is? \(positive)::natural
+satisfies:
+. P(\nat.zero) = a
+. P(n) = b
+. forAll: i is \natural
+  where: i \.nat.lt./ n
+  then: P(i) \.real.lt./ P(\nat.succ{i})
+Appendix:
+. called: "$n?$-step partition of $[a?, b?]$"
+. description: "A *partition* of a compact interval $[a, b]$ ($a < b$) is a
+                strictly increasing finite sequence
+                $a = x_0 < x_1 < \dots < x_n = b$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "e15e2668-0347-4d3f-86b0-3afd2fea5f03"
 
 
-Text: "**Theorem 15.2 (Riemann's Integrability Criterion).** *A bounded function
-       $f : [a, b] \to \mathbb{R}$ belongs to $\mathcal{R}([a, b])$ if and only
-       if for every $\varepsilon > 0$ there exists a partition $P$ of $[a, b]$
-       such that*
-
-       $$
-       U(P, f) - L(P, f) < \varepsilon.
-       $$
-
-       *Proof.* ($\Leftarrow$)
-       $0 \le \overline{\int} f - \underline{\int} f \le U(P, f) - L(P, f) < \varepsilon$
-       for every $\varepsilon > 0$. ($\Rightarrow$) Given $\varepsilon > 0$,
-       choose $P_1, P_2$ with $U(P_1, f) < \int f + \varepsilon/2$ and
-       $L(P_2, f) > \int f - \varepsilon/2$; their common refinement
-       $P := P_1 \cup P_2$ satisfies
-       $L(P_2, f) \le L(P, f) \le U(P, f) \le U(P_1, f)$, giving
-       $U(P, f) - L(P, f) < \varepsilon$. $\square$
-
-       *References:* [Rudin 1976, Ch. 6, Theorem 6.6]; [Apostol 1974, Ch. 7,
-       Theorem 7.19]."
-Id: "9d837e63-61ab-40be-ae55-3405193ef415"
-
-
-Text: "**Theorem 15.3 (Classes of Riemann Integrable Functions and Basic
-       Properties).**
-
-       1. *Every continuous function $f : [a, b] \to \mathbb{R}$ and every
-          monotone function $f : [a, b] \to \mathbb{R}$ belongs to
-          $\mathcal{R}([a, b])$.*
-       2. *$\mathcal{R}([a, b])$ is an $\mathbb{R}$-algebra (closed under linear
-          combinations and products) and a lattice (closed under
-          $|f|, \max(f, g), \min(f, g)$); if $f \in \mathcal{R}([a, b])$ and
-          $\Phi$ is continuous on the closed range of $f$, then
-          $\Phi \circ f \in \mathcal{R}([a, b])$.*
-       3. *The integral $\int_a^b : \mathcal{R}([a, b]) \to \mathbb{R}$ is
-          linear, monotone ($f \le g \implies \int_a^b f \le \int_a^b g$),
-          satisfies $\bigl|\int_a^b f\bigr| \le \int_a^b |f|$, and is additive
-          over intervals: for $a < c < b$,
-          $f \in \mathcal{R}([a, b]) \iff f \in \mathcal{R}([a, c]) \cap \mathcal{R}([c, b])$,
-          with $\int_a^b f = \int_a^c f + \int_c^b f$.*
-
-       *Proof outline.* For continuous $f$, uniform continuity (Theorem 13.13)
-       gives $M_i - m_i < \frac{\varepsilon}{b - a}$ on a sufficiently fine
-       partition, so $U(P, f) - L(P, f) < \varepsilon$. For increasing $f$, on a
-       uniform partition of mesh $\delta$,
-       $U(P, f) - L(P, f) = \delta \sum (f(x_i) - f(x_{i-1})) = \delta(f(b) - f(a)) \to 0$.
-       $\square$
-
-       *References:* [Rudin 1976, Ch. 6, Theorems 6.8, 6.9, 6.11–6.13]; [Apostol
-       1974, Ch. 7]."
-Id: "363c2370-36d7-4cc3-bcfe-eb90a07d78b0"
+[\partition.mesh:of{a, b}:steps{n}{P}]
+Defines: m is \(positive)::real
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. n is? \(positive)::natural
+. P is? \interval.partition:of{a, b}:steps{n}
+expresses:
+. forAll: i is \natural
+  where: i \.nat.lt./ n
+  then: (P(\nat.succ{i}) \.real.-./ P(i)) \.real.le./ m
+. exists: i is \natural
+  suchThat: (i \.nat.lt./ n) \.and./ (m = (P(\nat.succ{i}) \.real.-./ P(i)))
+Appendix:
+. called: "mesh of partition $P?$"
+. written: "\|P?\|"
+. description: "The *mesh* $\|P\| := \max_{1 \le i \le n} (x_i - x_{i-1})$
+                measures the widest subinterval of a partition $P$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "0101dbe8-9ed3-4cb4-b38b-e4db2764f84e"
 
 
-Text: "**Theorem 15.4 (Lebesgue's Criterion for Riemann Integrability).** *A
-       bounded function $f : [a, b] \to \mathbb{R}$ is Riemann integrable on
-       $[a, b]$ if and only if the set
-       $D_f := \{x \in [a, b] : f \text{ is discontinuous at } x\}$ has
-       **Lebesgue measure zero** (equivalently, for every $\varepsilon > 0$,
-       $D_f$ can be covered by a countable collection of open intervals of total
-       length $< \varepsilon$; see Chapter 18).*
+[\real.bounded.on{I}{f}]
+States:
+when:
+. I \:subset?:/ \reals
+. f is? \function:on{I}:to{\reals}
+that:
+. exists: M is \(nonnegative)::real
+  suchThat:
+  . forAll: x is \real
+    where: x "in"? I
+    then: \real.abs{f(x)} \.real.le./ M
+Appendix:
+. called: "$f?$ is bounded on $I?$"
+. description: "A function $f : I \to \mathbb{R}$ is *bounded* on $I$ if there
+                exists $M \ge 0$ with $|f(x)| \le M$ for all $x \in I$."
+. references:
+  . $rudin.1976:chapter{6}
+Id: "77944488-326a-4465-9926-db24eed82211"
 
-       *Proof outline.* Define the *oscillation* of $f$ at $x$ by
-       $\omega_f(x) := \inf_{\delta > 0} \bigl(\sup_{B_\delta(x)} f - \inf_{B_\delta(x)} f\bigr)$.
-       Then $D_f = \bigcup_{k=1}^{\infty} D_{1/k}$ where each
-       $D_\eta := \{x \in [a, b] : \omega_f(x) \ge \eta\}$ is closed (hence
-       compact). Using Theorem 15.2, one verifies that
-       $f \in \mathcal{R}([a, b])$ iff every compact $D_\eta$ can be covered by
-       finitely many open intervals of arbitrarily small total length—precisely
-       iff $m(D_\eta) = 0$ for all $\eta > 0$, iff $m(D_f) = 0$. $\square$
 
-       *References:* [Apostol 1974, Ch. 7, Theorem 7.48]; [Folland 1999, Ch. 2,
-       Theorem 2.28]; [Stein–Shakarchi 2005, Ch. 2]."
-Id: "35bfb5bd-1a7d-4d8b-a01b-e896ad991e1d"
+[\upper.darboux.sum:on{a, b}:of{f}:steps{n}:part{P}]
+Defines: U is \real
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+. n is? \(positive)::natural
+. P is? \interval.partition:of{a, b}:steps{n}
+expresses:
+. exists: terms is \function:on{n}:to{\reals}
+  suchThat:
+  . allOf:
+    . forAll: i is \natural
+      where: i \.nat.lt./ n
+      then:
+      . exists: Mi is \real
+        suchThat:
+        . allOf:
+          . forAll: x "in" \real.closed.interval:from{P(i)}:to{P(\nat.succ{i})}
+            then: f(x) \.real.le./ Mi
+          . forAll: u is \real
+            where:
+            . forAll: x "in" \real.closed.interval:from{P(i)}:to{P(\nat.succ{i})}
+              then: f(x) \.real.le./ u
+            then: Mi \.real.le./ u
+          . terms(i) = (Mi \.real.*./ (P(\nat.succ{i}) \.real.-./ P(i)))
+    . U = \real.fin.sum:length{n}:of{terms}
+Appendix:
+. called: "upper Darboux sum $U(P?, f?)$"
+. written: "U(P?, f?)"
+. description: "The *upper Darboux sum*
+                $U(P, f) := \sum_{i=1}^n M_i \Delta x_i$, where
+                $M_i := \sup_{x \in [x_{i-1}, x_i]} f(x)$ and
+                $\Delta x_i := x_i - x_{i-1}$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "dbc38965-78dc-46c1-ad25-1aa6a1578782"
+
+
+[\lower.darboux.sum:on{a, b}:of{f}:steps{n}:part{P}]
+Defines: L is \real
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+. n is? \(positive)::natural
+. P is? \interval.partition:of{a, b}:steps{n}
+expresses:
+. exists: terms is \function:on{n}:to{\reals}
+  suchThat:
+  . allOf:
+    . forAll: i is \natural
+      where: i \.nat.lt./ n
+      then:
+      . exists: mi is \real
+        suchThat:
+        . allOf:
+          . forAll: x "in" \real.closed.interval:from{P(i)}:to{P(\nat.succ{i})}
+            then: mi \.real.le./ f(x)
+          . forAll: l is \real
+            where:
+            . forAll: x "in" \real.closed.interval:from{P(i)}:to{P(\nat.succ{i})}
+              then: l \.real.le./ f(x)
+            then: l \.real.le./ mi
+          . terms(i) = (mi \.real.*./ (P(\nat.succ{i}) \.real.-./ P(i)))
+    . L = \real.fin.sum:length{n}:of{terms}
+Appendix:
+. called: "lower Darboux sum $L(P?, f?)$"
+. written: "L(P?, f?)"
+. description: "The *lower Darboux sum*
+                $L(P, f) := \sum_{i=1}^n m_i \Delta x_i$, where
+                $m_i := \inf_{x \in [x_{i-1}, x_i]} f(x)$ and
+                $\Delta x_i := x_i - x_{i-1}$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "2e0c35e9-31a0-4d93-ba35-0bf95715d016"
+
+
+[\upper.riemann.integral:on{a, b}{f}]
+Defines: val is \real
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+expresses:
+. forAll:
+  . n is \(positive)::natural
+  . P is \interval.partition:of{a, b}:steps{n}
+  then: val \.real.le./ \upper.darboux.sum:on{a, b}:of{f}:steps{n}:part{P}
+. forAll: l is \real
+  where:
+  . forAll:
+    . n is \(positive)::natural
+    . P is \interval.partition:of{a, b}:steps{n}
+    then: l \.real.le./ \upper.darboux.sum:on{a, b}:of{f}:steps{n}:part{P}
+  then: l \.real.le./ val
+Appendix:
+. called: "upper Riemann integral of $f?$ on $[a?, b?]$"
+. written: "\overline{\int_{a?}^{b?}} f?(x)\,dx"
+. description: "The *upper Riemann integral*
+                $\overline{\int_a^b} f(x)\,dx := \inf_P U(P, f)$ taken over all
+                partitions $P$ of $[a, b]$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "60e83a63-7d1d-4fdc-84c9-5d9e990030dd"
+
+
+[\lower.riemann.integral:on{a, b}{f}]
+Defines: val is \real
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+expresses:
+. forAll:
+  . n is \(positive)::natural
+  . P is \interval.partition:of{a, b}:steps{n}
+  then: \lower.darboux.sum:on{a, b}:of{f}:steps{n}:part{P} \.real.le./ val
+. forAll: u is \real
+  where:
+  . forAll:
+    . n is \(positive)::natural
+    . P is \interval.partition:of{a, b}:steps{n}
+    then: \lower.darboux.sum:on{a, b}:of{f}:steps{n}:part{P} \.real.le./ u
+  then: val \.real.le./ u
+Appendix:
+. called: "lower Riemann integral of $f?$ on $[a?, b?]$"
+. written: "\underline{\int_{a?}^{b?}} f?(x)\,dx"
+. description: "The *lower Riemann integral*
+                $\underline{\int_a^b} f(x)\,dx := \sup_P L(P, f)$ taken over all
+                partitions $P$ of $[a, b]$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "9d639bdd-3272-4dea-ba53-44bf874ae91f"
+
+
+[\riemann.integrable:on{a, b}{f}]
+States:
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+that:
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+. \lower.riemann.integral:on{a, b}{f} = \upper.riemann.integral:on{a, b}{f}
+Appendix:
+. called: "$f?$ is Riemann integrable on $[a?, b?]$"
+. written: "f? \in \mathcal{R}([a?, b?])"
+. description: "A bounded function $f : [a, b] \to \mathbb{R}$ is *Riemann
+                integrable* on $[a, b]$ if its lower and upper Riemann integrals
+                coincide."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "f033f4da-fa20-4a74-a541-31d44b02bb7d"
+
+
+[\riemann.integral:on{a, b}{f}]
+Defines: val is \real
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. \riemann.integrable:on{a, b}{f}
+expresses: val = \upper.riemann.integral:on{a, b}{f}
+Appendix:
+. called: "Riemann integral of $f?$ on $[a?, b?]$"
+. written: "\int_{a?}^{b?} f?(x)\,dx"
+. description: "The *Riemann integral* $\int_a^b f(x)\,dx$ is the common value
+                of the upper and lower Riemann integrals when
+                $f \in \mathcal{R}([a, b])$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "9521ef16-5c32-4535-b809-fcb6eaa76efc"
+
+
+[\riemann.integral.signed:on{a, b}:from{u}:to{v}{f}]
+Defines: val is \real
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. u, v is? \real
+. f is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. \riemann.integrable:on{a, b}{f}
+expresses:
+. if: u = v
+  then: val = \real.zero
+. if: u \.real.lt./ v
+  then:
+  . exists: g is \function:on{\real.closed.interval:from{u}:to{v}}:to{\reals}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \real.closed.interval:from{u}:to{v}
+        then: g(x) = f(x)
+      . \riemann.integrable:on{u, v}{g}
+      . val = \riemann.integral:on{u, v}{g}
+. if: v \.real.lt./ u
+  then:
+  . exists: g is \function:on{\real.closed.interval:from{v}:to{u}}:to{\reals}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \real.closed.interval:from{v}:to{u}
+        then: g(x) = f(x)
+      . \riemann.integrable:on{v, u}{g}
+      . val = \real.neg{\riemann.integral:on{v, u}{g}}
+Appendix:
+. called: "oriented Riemann integral $\int_{u?}^{v?} f?$"
+. written: "\int_{u?}^{v?} f?(t)\,dt"
+. description: "Oriented Riemann integral $\int_u^v f(t)\,dt$ for any
+                $u, v \in [a, b]$, setting $\int_u^u f := 0$ and
+                $\int_u^v f := -\int_v^u f$ when $v < u$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "7d732595-940f-42a3-8afc-84abe18de3da"
+
+
+[\darboux.riemann.sum.equivalence]
+Theorem:
+given:
+. a, b is \real
+. f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. val is \real
+where:
+. a \.real.lt./ b
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+then:
+. \lower.riemann.integral:on{a, b}{f} \.real.le./ \upper.riemann.integral:on{a, b}{f}
+. have: \riemann.integrable:on{a, b}{f} \.and./ (\riemann.integral:on{a, b}{f} = val)
+  iff:
+  . forAll: eps is \(positive)::real
+    then:
+    . exists: delta is \(positive)::real
+      suchThat:
+      . forAll:
+        . n is \(positive)::natural
+        . P is \interval.partition:of{a, b}:steps{n}
+        . tags is \function:on{n}:to{\reals}
+        . terms is \function:on{n}:to{\reals}
+        where:
+        . \partition.mesh:of{a, b}:steps{n}{P} \.real.lt./ delta
+        . forAll: i is \natural
+          where: i \.nat.lt./ n
+          then:
+          . allOf:
+            . tags(i) "in"? \real.closed.interval:from{P(i)}:to{P(\nat.succ{i})}
+            . terms(i) = (f(tags(i)) \.real.*./ (P(\nat.succ{i}) \.real.-./ P(i)))
+        then: \real.abs{\real.fin.sum:length{n}:of{terms} \.real.-./ val} \.real.lt./ eps
+Proof: "For any two partitions $P_1, P_2$, passing to their common refinement
+        $P_1 \cup P_2$ shows
+        $L(P_1, f) \le L(P_1 \cup P_2, f) \le U(P_1 \cup P_2, f) \le U(P_2, f)$,
+        whence $\underline{\int_a^b} f \le \overline{\int_a^b} f$. Darboux's
+        Theorem on Riemann sums follows because every tagged sum is sandwiched
+        between $L(P, f)$ and $U(P, f)$, while choosing tags near the local
+        suprema/infima realizes sums arbitrarily close to $U(P, f)$ and
+        $L(P, f)$."
+Appendix:
+. called: "Darboux's Equivalence with Tagged Riemann Sums"
+. description: "Always $\underline{\int_a^b} f \le \overline{\int_a^b} f$, and
+                $f \in \mathcal{R}([a, b])$ with integral $I$ if and only if
+                every tagged Riemann sum $\sum f(t_i)\Delta x_i$ with
+                sufficiently small mesh $\|P\| < \delta$ lies within
+                $\varepsilon$ of $I$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "81dcc8a0-20b9-4031-a6f6-669983bb905a"
+
+
+[\riemann.integrability.criterion]
+Theorem:
+given:
+. a, b is \real
+. f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+where:
+. a \.real.lt./ b
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+then:
+. have: \riemann.integrable:on{a, b}{f}
+  iff:
+  . forAll: eps is \(positive)::real
+    then:
+    . exists:
+      . n is \(positive)::natural
+      . P is \interval.partition:of{a, b}:steps{n}
+      suchThat: (\upper.darboux.sum:on{a, b}:of{f}:steps{n}:part{P} \.real.-./ \lower.darboux.sum:on{a, b}:of{f}:steps{n}:part{P}) \.real.lt./ eps
+Proof: "($\Leftarrow$) $0 \le \overline{\int} f - \underline{\int} f \le U(P, f) - L(P, f) < \varepsilon$ for every $\varepsilon > 0$. ($\Rightarrow$) Given $\varepsilon > 0$, choose $P_1, P_2$ with $U(P_1, f) < \int f + \varepsilon/2$ and $L(P_2, f) > \int f - \varepsilon/2$; their common refinement $P := P_1 \cup P_2$ satisfies $L(P_2, f) \le L(P, f) \le U(P, f) \le U(P_1, f)$, giving $U(P, f) - L(P, f) < \varepsilon$."
+Appendix:
+. called: "Riemann's Integrability Criterion"
+. description: "A bounded function $f : [a, b] \to \mathbb{R}$ is Riemann
+                integrable if and only if for every $\varepsilon > 0$ there is a
+                partition $P$ with $U(P, f) - L(P, f) < \varepsilon$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "7ce539e2-ecd4-4636-a3c4-a4ce193192f9"
+
+
+[\riemann.integrable.classes.and.properties]
+Theorem:
+given:
+. a, b is \real
+. f, g is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. alpha, beta is \real
+where: a \.real.lt./ b
+then:
+. if: \real.continuous.on{\real.closed.interval:from{a}:to{b}}{f}
+  then: \riemann.integrable:on{a, b}{f}
+. if:
+  . anyOf:
+    . forAll: x, y "in" \real.closed.interval:from{a}:to{b}
+      where: x \.real.le./ y
+      then: f(x) \.real.le./ f(y)
+    . forAll: x, y "in" \real.closed.interval:from{a}:to{b}
+      where: x \.real.le./ y
+      then: f(y) \.real.le./ f(x)
+  then: \riemann.integrable:on{a, b}{f}
+. if:
+  . allOf:
+    . \riemann.integrable:on{a, b}{f}
+    . \riemann.integrable:on{a, b}{g}
+  then:
+  . allOf:
+    . forAll: lin is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+      where:
+      . forAll: x "in" \real.closed.interval:from{a}:to{b}
+        then: lin(x) = ((alpha \.real.*./ f(x)) \.real.+./ (beta \.real.*./ g(x)))
+      then:
+      . allOf:
+        . \riemann.integrable:on{a, b}{lin}
+        . \riemann.integral:on{a, b}{lin} = ((alpha \.real.*./ \riemann.integral:on{a, b}{f}) \.real.+./ (beta \.real.*./ \riemann.integral:on{a, b}{g}))
+    . forAll: prod is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+      where:
+      . forAll: x "in" \real.closed.interval:from{a}:to{b}
+        then: prod(x) = (f(x) \.real.*./ g(x))
+      then: \riemann.integrable:on{a, b}{prod}
+    . forAll: absf is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+      where:
+      . forAll: x "in" \real.closed.interval:from{a}:to{b}
+        then: absf(x) = \real.abs{f(x)}
+      then:
+      . allOf:
+        . \riemann.integrable:on{a, b}{absf}
+        . \real.abs{\riemann.integral:on{a, b}{f}} \.real.le./ \riemann.integral:on{a, b}{absf}
+    . forAll: mx, mn is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+      where:
+      . forAll: x "in" \real.closed.interval:from{a}:to{b}
+        then:
+        . allOf:
+          . mx(x) = \real.max{f(x), g(x)}
+          . mn(x) = \real.min{f(x), g(x)}
+      then:
+      . allOf:
+        . \riemann.integrable:on{a, b}{mx}
+        . \riemann.integrable:on{a, b}{mn}
+    . if:
+      . forAll: x "in" \real.closed.interval:from{a}:to{b}
+        then: f(x) \.real.le./ g(x)
+      then: \riemann.integral:on{a, b}{f} \.real.le./ \riemann.integral:on{a, b}{g}
+. if: \riemann.integrable:on{a, b}{f}
+  then:
+  . forAll:
+    . m, M is \real
+    . Phi is \function:on{\real.closed.interval:from{m}:to{M}}:to{\reals}
+    . comp is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+    where:
+    . m \.real.le./ M
+    . \real.continuous.on{\real.closed.interval:from{m}:to{M}}{Phi}
+    . forAll: x "in" \real.closed.interval:from{a}:to{b}
+      then:
+      . allOf:
+        . f(x) "in"? \real.closed.interval:from{m}:to{M}
+        . comp(x) = Phi(f(x))
+    then: \riemann.integrable:on{a, b}{comp}
+. forAll:
+  . c is \real
+  . fL is \function:on{\real.closed.interval:from{a}:to{c}}:to{\reals}
+  . fR is \function:on{\real.closed.interval:from{c}:to{b}}:to{\reals}
+  where:
+  . a \.real.lt./ c
+  . c \.real.lt./ b
+  . forAll: x "in" \real.closed.interval:from{a}:to{c}
+    then: fL(x) = f(x)
+  . forAll: x "in" \real.closed.interval:from{c}:to{b}
+    then: fR(x) = f(x)
+  then:
+  . allOf:
+    . have: \riemann.integrable:on{a, b}{f}
+      iff: \riemann.integrable:on{a, c}{fL} \.and./ \riemann.integrable:on{c, b}{fR}
+    . if: \riemann.integrable:on{a, b}{f}
+      then: \riemann.integral:on{a, b}{f} = (\riemann.integral:on{a, c}{fL} \.real.+./ \riemann.integral:on{c, b}{fR})
+Proof: "For continuous $f$, uniform continuity ({:\heine.cantor.theorem:}) gives $M_i - m_i < \frac{\varepsilon}{b - a}$ on a sufficiently fine partition, so $U(P, f) - L(P, f) < \varepsilon$. For increasing $f$, on a uniform partition of mesh $\delta$, $U(P, f) - L(P, f) = \delta \sum (f(x_i) - f(x_{i-1})) = \delta(f(b) - f(a)) \to 0$. Algebraic, lattice, composition, monotonicity, triangle inequality, and interval-additivity properties follow directly from {:\riemann.integrability.criterion:} (using uniform continuity of $\Phi$ on $[m, M]$ and decomposing subintervals by oscillation)."
+Appendix:
+. called: "Classes of Riemann Integrable Functions and Basic Properties"
+. description: "Continuous and monotone functions are Riemann integrable;
+                $\mathcal{R}([a, b])$ is an $\mathbb{R}$-algebra and lattice
+                closed under post-composition with continuous functions; and
+                $\int_a^b$ is linear, monotone, satisfies
+                $|\int_a^b f| \le \int_a^b |f|$, and is additive over
+                subintervals."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "89651707-c77b-4bb6-aa41-933fdc63057a"
+
+
+[\lebesgue.criterion.riemann.integrability]
+Theorem:
+given:
+. a, b is \real
+. f is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+where:
+. a \.real.lt./ b
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+then:
+. exists:
+  . I \:subset:/ \metric.set{\reals.metric.space}
+  . fm is \function:on{\metric.set{\subspace.metric:of{\reals.metric.space}:on{I}}}:to{\metric.set{\reals.metric.space}}
+  . Disc \:subset:/ \real.closed.interval:from{a}:to{b}
+  suchThat:
+  . allOf:
+    . I = \real.closed.interval:from{a}:to{b}
+    . fm = f
+    . forAll: x "in" I
+      then:
+      . have: x "in"? Disc
+        iff:
+        . not: \continuous.at:from{\subspace.metric:of{\reals.metric.space}:on{I}}:to{\reals.metric.space}:at{x}{fm}
+    . have: \riemann.integrable:on{a, b}{f}
+      iff:
+      . forAll: eps is \(positive)::real
+        then:
+        . exists:
+          . ak, bk, lens is \function:on{\naturals}:to{\reals}
+          suchThat:
+          . allOf:
+            . forAll: k is \natural
+              then:
+              . allOf:
+                . ak(k) \.real.lt./ bk(k)
+                . lens(k) = (bk(k) \.real.-./ ak(k))
+            . forAll: x "in" Disc
+              then:
+              . exists: k is \natural
+                suchThat: x "in"? \real.open.interval:from{ak(k)}:to{bk(k)}
+            . \real.series.convergent{lens}
+            . \real.series.sum{lens} \.real.lt./ eps
+Proof: "Define the oscillation of $f$ at $x$ by $\omega_f(x) := \inf_{\delta > 0} \bigl(\sup_{B_\delta(x)} f - \inf_{B_\delta(x)} f\bigr)$. Then $D_f = \bigcup_{k=1}^{\infty} D_{1/k}$ where each $D_\eta := \{x \in [a, b] : \omega_f(x) \ge \eta\}$ is closed (hence compact). Using {:\riemann.integrability.criterion:}, one verifies that $f \in \mathcal{R}([a, b])$ iff every compact $D_\eta$ can be covered by finitely many open intervals of arbitrarily small total length—precisely iff $D_f$ has Lebesgue measure zero (can be covered by countably many open intervals of total length $< \varepsilon$ for every $\varepsilon > 0$)."
+Appendix:
+. called: "Lebesgue's Criterion for Riemann Integrability"
+. description: "A bounded function $f : [a, b] \to \mathbb{R}$ is Riemann
+                integrable if and only if its set of discontinuities has
+                Lebesgue measure zero (can be covered by countably many open
+                intervals of arbitrarily small total length)."
+. references:
+  . $apostol.1974:chapter{7}
+  . $folland.1999:chapter{2}
+  . $stein.shakarchi.2005:chapter{2}
+Id: "6d56ace0-2817-4365-9107-f904a7bcd3be"

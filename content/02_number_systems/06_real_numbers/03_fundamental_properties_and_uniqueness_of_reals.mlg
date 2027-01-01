@@ -2,117 +2,402 @@ Title: "Fundamental Properties and Uniqueness of $\mathbb{R}$"
 Id: "9e658174-fc34-4715-af41-3d35e944e858"
 
 
-Text: "Henceforth we identify $\mathbb{Q}$ with
-       $\iota_{\mathbb{Q}}(\mathbb{Q}) \subseteq \mathbb{R}$, and define
-       $|x| := \max\{x, -x\}$ for $x \in \mathbb{R}$."
-Id: "57c90470-123c-47f8-97dc-9b6cc40e8944"
+[\real.abs{x}]
+Defines: a is \(nonnegative)::real
+when: x is? \real
+expresses:
+. piecewise:
+  if: \real.zero \.real.le./ x
+  then: a = x
+  else: a = \real.neg{x}
+Appendix:
+. called: "absolute value of real number $x?$"
+. written: "|x?|"
+. description: "Henceforth identifying $\mathbb{Q}$ with
+                $\iota_{\mathbb{Q}}(\mathbb{Q}) \subseteq \mathbb{R}$, we define
+                the *absolute value* $|x| := \max\{x, -x\}$ for any real number
+                $x \in \mathbb{R}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $apostol.1974:chapter{1}
+Id: "5cf48a3d-6534-4585-a6d1-a9fccbb74568"
 
 
-Text: "**Theorem 6.10 (Archimedean Property, Density, and Existence of $n$-th
-       Roots).**
-
-       1. *(Archimedean Property)* *For all $x, y \in \mathbb{R}$ with $x > 0$,
-          there exists $n \in \mathbb{N}$ such that $nx > y$.*
-       2. *(Density of $\mathbb{Q}$ and $\mathbb{R} \setminus \mathbb{Q}$)* *For
-          all $x, y \in \mathbb{R}$ with $x < y$, there exist $q \in \mathbb{Q}$
-          and $\xi \in \mathbb{R} \setminus \mathbb{Q}$ such that $x < q < y$
-          and $x < \xi < y$.*
-       3. *(Existence of $n$-th Roots)* *For every real number $x > 0$ and every
-          integer $n \ge 1$, there exists a unique real number $y > 0$ (denoted
-          $x^{1/n}$ or $\sqrt[n]{x}$) such that $y^n = x$.*
-
-       *Proof.* (1) If $A := \{nx : n \in \mathbb{N}\}$ were bounded above by
-       $y$, then $\alpha := \sup A \in \mathbb{R}$ would exist; since $x > 0$,
-       $\alpha - x < \alpha$, so $mx > \alpha - x$ for some $m \in \mathbb{N}$,
-       giving $(m+1)x > \alpha$, a contradiction. (2) By (1), pick
-       $n \in \mathbb{N}_{>0}$ with $n(y - x) > 1$. Let $m$ be the least integer
-       exceeding $nx$ (by Well-Ordering and (1)); then $m - 1 \le nx < m$, so
-       $nx < m \le nx + 1 < ny$, giving $x < m/n < y$. For an irrational, apply
-       density of $\mathbb{Q}$ to $x/\sqrt{2} < y/\sqrt{2}$ (using
-       $\sqrt{2} \notin \mathbb{Q}$ from Theorem 5.6 and existence of $\sqrt{2}$
-       from (3)) to get nonzero $r \in \mathbb{Q}$ with $x < r\sqrt{2} < y$. (3)
-       Let $E := \{t \in \mathbb{R}_{>0} : t^n < x\}$. Choosing
-       $t_1 = \frac{x}{1+x} \in E$ and noting $1 + x$ is an upper bound of $E$,
-       set $y := \sup E > 0$. Using the identity
-       $b^n - a^n = (b - a)\sum_{k=0}^{n-1} b^{n-1-k}a^k < (b - a)nb^{n-1}$ for
-       $0 < a < b$, one rules out both $y^n < x$ (by finding $h > 0$ with
-       $(y+h)^n < x$) and $y^n > x$ (by finding $k > 0$ with $(y-k)^n > x$).
-       Hence $y^n = x$. Uniqueness follows from strict monotonicity of
-       $t \mapsto t^n$ on $\mathbb{R}_{>0}$. $\square$
-
-       *References:* [Rudin 1976, Ch. 1, Theorems 1.20–1.21]; [Apostol 1974, Ch.
-       1]."
-Id: "e297c7ec-2da0-443d-8b3b-33e48be5da6b"
+[\real.max{x, y}]
+Defines: m is \real
+when: x, y is? \real
+expresses:
+. piecewise:
+  if: y \.real.le./ x
+  then: m = x
+  else: m = y
+Appendix:
+. called: "maximum of $x?$ and $y?$"
+. written: "\max(x?, y?)"
+. description: "The *maximum* $\max(x, y)$ of two real numbers is the larger of
+                $x$ and $y$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "9b05a179-0a14-4fb6-94f3-e5bd9495606b"
 
 
-Text: "**Theorem 6.11 (Nested Intervals Theorem).** *Let $(I_n)_{n=1}^{\infty}$
-       be a sequence of nonempty closed bounded intervals
-       $I_n = [a_n, b_n] \subseteq \mathbb{R}$ such that $I_{n+1} \subseteq I_n$
-       for all $n \ge 1$. Then $\bigcap_{n=1}^{\infty} I_n \neq \emptyset$. If
-       in addition $\inf_{n \ge 1}(b_n - a_n) = 0$, then
-       $\bigcap_{n=1}^{\infty} I_n$ consists of a single point.*
-
-       *Proof.* For all $m, n \ge 1$,
-       $a_m \le a_{\max(m,n)} \le b_{\max(m,n)} \le b_n$, so $\{a_m\}$ is
-       bounded above by every $b_n$. Set $\alpha := \sup\{a_m : m \ge 1\}$ and
-       $\beta := \inf\{b_n : n \ge 1\}$. Then $a_n \le \alpha \le \beta \le b_n$
-       for every $n$, so
-       $[\alpha, \beta] = \bigcap_{n=1}^{\infty} I_n \neq \emptyset$. If
-       $\inf_n(b_n - a_n) = 0$, then $0 \le \beta - \alpha \le b_n - a_n$ for
-       all $n$, forcing $\alpha = \beta$. $\square$
-
-       *References:* [Rudin 1976, Ch. 2, Theorem 2.38]; [Apostol 1974, Ch. 3]."
-Id: "2bada93d-32b2-44ec-9adc-82dcf211cc02"
+[\real.min{x, y}]
+Defines: m is \real
+when: x, y is? \real
+expresses:
+. piecewise:
+  if: x \.real.le./ y
+  then: m = x
+  else: m = y
+Appendix:
+. called: "minimum of $x?$ and $y?$"
+. written: "\min(x?, y?)"
+. description: "The *minimum* $\min(x, y)$ of two real numbers is the smaller of
+                $x$ and $y$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "454d11ad-3652-48b7-9066-37e354614c52"
 
 
-Text: "**Theorem 6.12 (Uniqueness / Categoricity of Complete Ordered Fields).**
-       *Let $(F, +_F, \cdot_F, \le_F)$ and $(K, +_K, \cdot_K, \le_K)$ be any two
-       complete ordered fields. Then there exists a unique order-preserving
-       field isomorphism $\Phi : F \to K$.*
-
-       *Proof.* Any ordered field contains a unique copy of $\mathbb{Q}$ (its
-       prime subfield), and any field homomorphism fixes $\mathbb{Q}$ pointwise.
-       Thus there is a unique order-preserving field isomorphism
-       $\varphi_0 : \mathbb{Q}_F \to \mathbb{Q}_K$. Because both $F$ and $K$
-       satisfy the Archimedean property and density of $\mathbb{Q}$ (Theorem
-       6.10, which used only the complete ordered field axioms), for each
-       $x \in F$ the set
-       $L_x := \{\varphi_0(q) : q \in \mathbb{Q}_F,\; q < x\} \subseteq K$ is
-       nonempty and bounded above in $K$. Define $\Phi(x) := \sup_K L_x$.
-       Density of $\mathbb{Q}$ ensures $\Phi$ is strictly increasing (hence
-       injective) and surjective (with inverse defined symmetrically via
-       $\varphi_0^{-1}$). For any $x, y \in F$, $L_{x+y} = L_x + L_y$, giving
-       $\Phi(x + y) = \Phi(x) + \Phi(y)$, and similarly
-       $\Phi(xy) = \Phi(x)\Phi(y)$ for $x, y > 0$ and thence for all
-       $x, y \in F$. Any order-preserving field isomorphism $\Psi : F \to K$
-       must agree with $\varphi_0$ on $\mathbb{Q}_F$ and preserve suprema,
-       forcing $\Psi(x) = \sup_K L_x = \Phi(x)$. $\square$
-
-       *References:* [Enderton 1977, Ch. 5]; [Apostol 1974, Ch. 1]; [Rudin 1976,
-       Ch. 1]."
-Id: "20053b15-c35b-4efb-8f42-465957ac7059"
+[x \.real.nat.pow./ n]
+Defines: p is \real
+when:
+. x is? \real
+. n is? \natural
+expresses:
+. existsUnique: E is \function:on{\naturals}:to{\reals}
+  suchThat:
+  . allOf:
+    . E(\nat.zero) = \real.one
+    . forAll: k is \natural
+      then: E(\nat.succ{k}) = (E(k) \.real.*./ x)
+    . p = E(n)
+Appendix:
+. called: "$x?$ to the $n?$-th power"
+. written: "{x?}^{n?}"
+. description: "For any real number $x \in \mathbb{R}$ and natural number
+                $n \in \mathbb{N}$, the $n$-th power $x^n$ is defined
+                recursively by $x^0 := 1_{\mathbb{R}}$ and
+                $x^{S(k)} := x^k \cdot x$ via the
+                {:\recursion.theorem.on.naturals:}."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "9855a6f1-daff-4ac0-9f2c-f5f2620aebc7"
 
 
-Text: "**Theorem 6.13 (Uncountability of $\mathbb{R}$).** *The set $\mathbb{R}$
-       is uncountable. More precisely,
-       $|\mathbb{R}| = |\mathcal{P}(\mathbb{N})| = 2^{\aleph_0} > |\mathbb{N}|$.*
+[\real.closed.interval:from{a}:to{b}]
+Defines: I \:subset:/ \reals
+when: a, b is? \real
+expresses:
+. forAll: x is \set
+  then:
+  . have: x "in"? I
+    iff:
+    . exists: xr is \real
+      suchThat:
+      . allOf:
+        . xr = x
+        . a \.real.le./ xr
+        . xr \.real.le./ b
+Enables:
+. capability: x_ "in" I :-> x_ is \real
+Appendix:
+. called: "closed interval $[a?, b?]$"
+. written: "[a?, b?]"
+. description: "For $a, b \in \mathbb{R}$, the *closed interval*
+                $[a, b] := \{x \in \mathbb{R} : a \le x \le b\}$ consists of all
+                real numbers between $a$ and $b$ inclusive."
+. references:
+  . $rudin.1976:chapter{2}
+Id: "e3c6362c-8bf9-4049-86ff-29240cf34767"
 
-       *Proof.* Suppose for contradiction that $\mathbb{R}$ is countable, and
-       enumerate $\mathbb{R} = \{x_1, x_2, x_3, \dots\}$. Construct nested
-       closed intervals $I_n = [a_n, b_n]$ inductively with $a_n < b_n$ and
-       $x_n \notin I_n$: start with any $[a_1, b_1]$ not containing $x_1$; given
-       $I_n = [a_n, b_n]$, partition $I_n$ into three closed subintervals of
-       equal length and let $I_{n+1}$ be one of them not containing $x_{n+1}$.
-       By the Nested Intervals Theorem (Theorem 6.11), there exists
-       $x \in \bigcap_{n=1}^{\infty} I_n$. Then $x \neq x_n$ for every
-       $n \ge 1$, contradicting surjectivity of the enumeration. Furthermore,
-       the map $\alpha \mapsto \alpha$ embeds
-       $\mathbb{R} \hookrightarrow \mathcal{P}(\mathbb{Q})$ so
-       $|\mathbb{R}| \le |\mathcal{P}(\mathbb{Q})| = |\mathcal{P}(\mathbb{N})|$,
-       while $S \mapsto \sum_{n \in S} 3^{-n-1}$ injects
-       $\mathcal{P}(\mathbb{N}) \hookrightarrow \mathbb{R}$, giving
-       $|\mathbb{R}| = |\mathcal{P}(\mathbb{N})|$ by Theorem 2.17. $\square$
 
-       *References:* [Rudin 1976, Ch. 2, Theorems 2.14 & 2.43]; [Enderton 1977,
-       Ch. 6]; [Jech 2003, Ch. 4]."
-Id: "880befab-322b-48c2-81ba-c7cbc6fd20a1"
+[\real.open.interval:from{a}:to{b}]
+Defines: I \:subset:/ \reals
+when: a, b is? \real
+expresses:
+. forAll: x is \set
+  then:
+  . have: x "in"? I
+    iff:
+    . exists: xr is \real
+      suchThat:
+      . allOf:
+        . xr = x
+        . a \.real.lt./ xr
+        . xr \.real.lt./ b
+Enables:
+. capability: x_ "in" I :-> x_ is \real
+Appendix:
+. called: "open interval $(a?, b?)$"
+. written: "(a?, b?)"
+. description: "For $a, b \in \mathbb{R}$, the *open interval*
+                $(a, b) := \{x \in \mathbb{R} : a < x < b\}$ consists of all
+                real numbers strictly between $a$ and $b$."
+. references:
+  . $rudin.1976:chapter{2}
+Id: "f1aa8b65-946e-4cd6-8ec4-ab7fbeaba658"
+
+
+[\archimedean.density.and.nth.roots]
+Theorem:
+then:
+. forAll:
+  . x is \(positive)::real
+  . y is \real
+  then:
+  . exists: n is \natural
+    suchThat: y \.real.lt./ (\rat.to.real{\int.to.rat{\nat.to.int{n}}} \.real.*./ x)
+. forAll: x, y is \real
+  where: x \.real.lt./ y
+  then:
+  . allOf:
+    . exists: q is \rational
+      suchThat: (x \.real.lt./ \rat.to.real{q}) \.and./ (\rat.to.real{q} \.real.lt./ y)
+    . exists: xi is \real
+      suchThat:
+      . allOf:
+        . not:
+          . exists: q is \rational
+            suchThat: xi = \rat.to.real{q}
+        . x \.real.lt./ xi
+        . xi \.real.lt./ y
+. forAll:
+  . x is \(positive)::real
+  . n is \(positive)::natural
+  then:
+  . existsUnique: y is \(positive)::real
+    suchThat: (y \.real.nat.pow./ n) = x
+Proof: "(1) If $A := \{nx : n \in \mathbb{N}\}$ were bounded above by $y$, then
+        $\alpha := \sup A \in \mathbb{R}$ would exist by
+        {:\reals.least.upper.bound.property:}; since $x > 0$,
+        $\alpha - x < \alpha$, so $mx > \alpha - x$ for some $m \in \mathbb{N}$,
+        giving $(m+1)x > \alpha$, a contradiction. (2) By (1), pick
+        $n \in \mathbb{N}_{>0}$ with $n(y - x) > 1$. Let $m$ be the least
+        integer exceeding $nx$ (by {:\well.ordering.of.naturals:} and (1)); then
+        $m - 1 \le nx < m$, so $nx < m \le nx + 1 < ny$, giving $x < m/n < y$.
+        For an irrational, apply density of $\mathbb{Q}$ to
+        $x/\sqrt{2} < y/\sqrt{2}$ (using $\sqrt{2} \notin \mathbb{Q}$ from
+        {:\incompleteness.of.rationals:} and existence of $\sqrt{2}$ from (3))
+        to get nonzero $r \in \mathbb{Q}$ with $x < r\sqrt{2} < y$. (3) Let
+        $E := \{t \in \mathbb{R}_{>0} : t^n < x\}$. Choosing
+        $t_1 = \frac{x}{1+x} \in E$ and noting $1 + x$ is an upper bound of $E$,
+        set $y := \sup E > 0$. Using
+        $b^n - a^n = (b - a)\sum_{k=0}^{n-1} b^{n-1-k}a^k < (b - a)nb^{n-1}$ for
+        $0 < a < b$, one rules out both $y^n < x$ (by finding $h > 0$ with
+        $(y+h)^n < x$) and $y^n > x$ (by finding $k > 0$ with $(y-k)^n > x$).
+        Hence $y^n = x$. Uniqueness follows from strict monotonicity of
+        $t \mapsto t^n$ on $\mathbb{R}_{>0}$."
+Appendix:
+. called: "Archimedean Property, Density, and Existence of $n$-th Roots"
+. description: "Order-completeness of $\mathbb{R}$ immediately yields three
+                fundamental consequences: the Archimedean property, the density
+                of both $\mathbb{Q}$ and $\mathbb{R} \setminus \mathbb{Q}$ in
+                $\mathbb{R}$, and the existence and uniqueness of positive
+                $n$-th roots $x^{1/n}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $apostol.1974:chapter{1}
+Id: "d12d49c7-96f5-4272-9b06-f836839e5db0"
+
+
+[\real.nth.root{n}:of{x}]
+Defines: y is \(nonnegative)::real
+when:
+. x is? \(nonnegative)::real
+. n is? \(positive)::natural
+expresses: (y \.real.nat.pow./ n) = x
+Appendix:
+. called: "$n?$-th root of $x?$"
+. written: "\sqrt[n?]{x?}"
+. description: "For any nonnegative real $x \ge 0$ and positive integer
+                $n \ge 1$, {:\archimedean.density.and.nth.roots:} guarantees a
+                unique nonnegative real number $\sqrt[n]{x}$ (or $x^{1/n}$)
+                satisfying $(\sqrt[n]{x})^n = x$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "792ecf68-6806-466d-a50b-5dd9143a412a"
+
+
+[\real.sqrt{x}]
+Defines: y := \real.nth.root{\nat.two}:of{x}
+when: x is? \(nonnegative)::real
+Appendix:
+. called: "square root of $x?$"
+. written: "\sqrt{x?}"
+. description: "For any nonnegative real number $x \ge 0$, its nonnegative
+                *square root* is $\sqrt{x} := \sqrt[2]{x}$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "8881b790-bea8-47e6-8af3-50a1909387e6"
+
+
+[\nested.intervals.theorem]
+Theorem:
+given: a, b is \function:on{\naturals}:to{\reals}
+where:
+. forAll: n is \natural
+  then: a(n) \.real.le./ b(n)
+. forAll: n is \natural
+  then: \real.closed.interval:from{a(\nat.succ{n})}:to{b(\nat.succ{n})} \:subset?:/ \real.closed.interval:from{a(n)}:to{b(n)}
+then:
+. exists: x is \real
+  suchThat:
+  . forAll: n is \natural
+    then: x "in"? \real.closed.interval:from{a(n)}:to{b(n)}
+. if:
+  . forAll: eps is \(positive)::real
+    then:
+    . exists: n is \natural
+      suchThat: (b(n) \.real.-./ a(n)) \.real.lt./ eps
+  then:
+  . existsUnique: x is \real
+    suchThat:
+    . forAll: n is \natural
+      then: x "in"? \real.closed.interval:from{a(n)}:to{b(n)}
+Proof: "For all $m, n \in \mathbb{N}$,
+        $a_m \le a_{\max(m,n)} \le b_{\max(m,n)} \le b_n$, so $\{a_m\}$ is
+        bounded above by every $b_n$. Set
+        $\alpha := \sup\{a_m : m \in \mathbb{N}\}$ and
+        $\beta := \inf\{b_n : n \in \mathbb{N}\}$. Then
+        $a_n \le \alpha \le \beta \le b_n$ for every $n$, so
+        $[\alpha, \beta] = \bigcap_{n=0}^{\infty} I_n \neq \emptyset$. If
+        $\inf_n(b_n - a_n) = 0$, then $0 \le \beta - \alpha \le b_n - a_n$ for
+        all $n$, forcing $\alpha = \beta$."
+Appendix:
+. called: "Nested Intervals Theorem"
+. description: "Every nested descending sequence of nonempty closed bounded
+                intervals $I_0 \supseteq I_1 \supseteq \dots$ in $\mathbb{R}$
+                has a nonempty intersection, and if the lengths $b_n - a_n$
+                approach $0$, the intersection consists of a unique point."
+. references:
+  . $rudin.1976:chapter{2}
+  . $apostol.1974:chapter{3}
+Id: "ab39f27d-546f-4d77-b65b-4fb412d0d00b"
+
+
+[\ordered.field]
+Declares: F ::= (X, add, mul, zero, one, R)
+specifies:
+. X is \set
+. add, mul is \function:on{X \.cartesian.product./ X}:to{X}
+. zero, one "in" X
+. R is \(total)::partial.order:on{X}
+satisfies:
+. one != zero
+. forAll: x, y, z "in" X
+  then:
+  . allOf:
+    . add(add(x, y), z) = add(x, add(y, z))
+    . add(x, y) = add(y, x)
+    . add(x, zero) = x
+    . exists: neg "in" X
+      suchThat: add(x, neg) = zero
+    . mul(mul(x, y), z) = mul(x, mul(y, z))
+    . mul(x, y) = mul(y, x)
+    . mul(x, one) = x
+    . mul(x, add(y, z)) = add(mul(x, y), mul(x, z))
+    . if: x != zero
+      then:
+      . exists: inv "in" X
+        suchThat: mul(x, inv) = one
+    . if: x \.related.by{R}./ y
+      then: add(x, z) \.related.by{R}./ add(y, z)
+    . if:
+      . allOf:
+        . x \.related.by{R}./ y
+        . zero \.related.by{R}./ z
+      then: mul(x, z) \.related.by{R}./ mul(y, z)
+Appendix:
+. called: "ordered field"
+. description: "An *ordered field* $(X, +, \cdot, 0, 1, \le)$ is a field
+                equipped with a total order $\le$ compatible with addition and
+                multiplication by nonnegative elements."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "84926946-d44e-46c3-a73b-fd2f6e52c9c5"
+
+
+[\(complete)::ordered.field]
+Refines: F ::= (X, add, mul, zero, one, R)
+satisfies:
+. forAll: A \:(nonempty)::subset:/ X
+  where:
+  . exists: b "in" X
+    suchThat: b \.upper.bound.of{A}:under{R}./ X
+  then:
+  . exists: s "in" X
+    suchThat: s \.supremum.of{A}:under{R}./ X
+Appendix:
+. adjective: "complete"
+. description: "An ordered field is *complete* (or *Dedekind complete*) if every
+                nonempty bounded-above subset possesses a supremum."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "5e0452f6-69f7-4e3a-a35e-a01c3c3bff39"
+
+
+[\categoricity.of.complete.ordered.fields]
+Theorem:
+given:
+. F ::= (X, addF, mulF, zeroF, oneF, RF) is \(complete)::ordered.field
+. K ::= (Y, addK, mulK, zeroK, oneK, RK) is \(complete)::ordered.field
+then:
+. existsUnique: Phi is \(bijective)::function:on{X}:to{Y}
+  suchThat:
+  . forAll: x, y "in" X
+    then:
+    . allOf:
+      . Phi(addF(x, y)) = addK(Phi(x), Phi(y))
+      . Phi(mulF(x, y)) = mulK(Phi(x), Phi(y))
+      . have: x \.related.by{RF}./ y
+        iff: Phi(x) \.related.by{RK}./ Phi(y)
+Proof: "Any ordered field contains a unique copy of $\mathbb{Q}$ (its prime
+        subfield), and any field homomorphism fixes $\mathbb{Q}$ pointwise. Thus
+        there is a unique order-preserving field isomorphism
+        $\varphi_0 : \mathbb{Q}_F \to \mathbb{Q}_K$. Because both $F$ and $K$
+        satisfy the Archimedean property and density of $\mathbb{Q}$
+        ({:\archimedean.density.and.nth.roots:}, which used only the complete
+        ordered field axioms), for each $x \in F$ the set
+        $L_x := \{\varphi_0(q) : q \in \mathbb{Q}_F,\; q < x\} \subseteq K$ is
+        nonempty and bounded above in $K$. Define $\Phi(x) := \sup_K L_x$.
+        Density of $\mathbb{Q}$ ensures $\Phi$ is strictly increasing (hence
+        injective) and surjective (with inverse defined symmetrically via
+        $\varphi_0^{-1}$). For any $x, y \in F$, $L_{x+y} = L_x + L_y$, giving
+        $\Phi(x + y) = \Phi(x) + \Phi(y)$, and similarly
+        $\Phi(xy) = \Phi(x)\Phi(y)$ for $x, y > 0$ and thence for all
+        $x, y \in F$. Any order-preserving field isomorphism $\Psi : F \to K$
+        must agree with $\varphi_0$ on $\mathbb{Q}_F$ and preserve suprema,
+        forcing $\Psi(x) = \sup_K L_x = \Phi(x)$."
+Appendix:
+. called: "Uniqueness / Categoricity of Complete Ordered Fields"
+. description: "Whether one constructs the real numbers via Dedekind cuts or
+                Cauchy sequences makes no structural difference: any two
+                complete ordered fields admit a unique order-preserving field
+                isomorphism between them."
+. references:
+  . $enderton.1977:chapter{5}
+  . $apostol.1974:chapter{1}
+  . $rudin.1976:chapter{1}
+Id: "973553f5-bd05-4145-b955-c2e3c928ffbb"
+
+
+[\uncountability.of.reals]
+Theorem:
+then:
+. \reals is? \(uncountable)::set
+. \reals \.equinumerous./ \powerset:of{\naturals}
+Proof: "Suppose for contradiction that $\mathbb{R}$ is countable, and enumerate $\mathbb{R} = \{x_1, x_2, x_3, \dots\}$. Construct nested closed intervals $I_n = [a_n, b_n]$ inductively with $a_n < b_n$ and $x_n \notin I_n$: start with any $[a_1, b_1]$ not containing $x_1$; given $I_n = [a_n, b_n]$, partition $I_n$ into three closed subintervals of equal length and let $I_{n+1}$ be one of them not containing $x_{n+1}$. By the {:\nested.intervals.theorem:}, there exists $x \in \bigcap_{n=1}^{\infty} I_n$. Then $x \neq x_n$ for every $n \ge 1$, contradicting surjectivity of the enumeration. Furthermore, the map $\alpha \mapsto \alpha$ embeds $\mathbb{R} \hookrightarrow \mathcal{P}(\mathbb{Q})$ so $|\mathbb{R}| \le |\mathcal{P}(\mathbb{Q})| = |\mathcal{P}(\mathbb{N})|$, while $S \mapsto \sum_{n \in S} 3^{-n-1}$ injects $\mathcal{P}(\mathbb{N}) \hookrightarrow \mathbb{R}$, giving $|\mathbb{R}| = |\mathcal{P}(\mathbb{N})|$ by the {:\cantor.schroder.bernstein:}."
+Appendix:
+. called: "Uncountability of $\mathbb{R}$"
+. description: "Unlike $\mathbb{N}$, $\mathbb{Z}$, and $\mathbb{Q}$, the real
+                continuum is strictly larger than countable: $\mathbb{R}$ is
+                uncountable, with cardinality
+                $|\mathbb{R}| = |\mathcal{P}(\mathbb{N})| = 2^{\aleph_0}$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $enderton.1977:chapter{6}
+  . $jech.2003:chapter{4}
+Id: "7a5c5396-d0dc-4aca-a7b6-e124e4ecdd98"

@@ -2,74 +2,146 @@ Title: "Order, Countability, and Incompleteness of $\mathbb{Q}$"
 Id: "428b64a0-adfe-494a-8c5f-c5e958985fdb"
 
 
-Text: "Identifying $\mathbb{Z}$ with
-       $\iota_{\mathbb{Z}}(\mathbb{Z}) \subseteq \mathbb{Q}$, every
-       $x \in \mathbb{Q}$ has a unique reduced representation $x = p/q$ with
-       $q > 0$ and $\gcd(|p|, q) = 1$."
-Id: "9fbbd1cb-209a-456a-9e00-7255abd5d357"
+[\rat.reduced.form]
+Theorem:
+given: x is \rational
+then:
+. existsUnique: p is \integer
+  suchThat:
+  . existsUnique: q is \(positive)::integer
+    suchThat:
+    . allOf:
+      . x = \rat.class:of{p, q}
+      . \nat.to.int{\int.abs{p}} \.coprime.to./ q
+Proof: "Pick any representative $(a, b)$ of $x$ with $b > 0$. Setting
+        $d := \gcd(|a|, b) > 0$ (which exists by {:\bezouts.identity:}) and
+        dividing both $a$ and $b$ by $d$ yields $p, q$ with $q > 0$,
+        $x = [(p, q)]$, and $\gcd(|p|, q) = 1$. If $[(p, q)] = [(p', q')]$ are
+        two such reduced representations, then $pq' = qp'$, so by
+        {:\euclids.lemma:} (and {:\fundamental.theorem.of.arithmetic:})
+        $q \mid q'$ and $q' \mid q$, forcing $q = q'$ and hence $p = p'$."
+Appendix:
+. called: "Unique Reduced Representation of Rationals"
+. description: "Identifying $\mathbb{Z}$ with
+                $\iota_{\mathbb{Z}}(\mathbb{Z}) \subseteq \mathbb{Q}$, every
+                rational number $x \in \mathbb{Q}$ admits a unique lowest-terms
+                representation $x = p/q$ with $q > 0$ and $\gcd(|p|, q) = 1$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $dummit.foote.2004:section{0.2}
+Id: "e7ef6fe5-dbeb-4a77-93e7-4fbf0831d93a"
 
 
-Text: "**Proposition 5.4 (Archimedean Property and Order-Density of
-       $\mathbb{Q}$).**
-
-       1. *(Archimedean Property)* *For every $x \in \mathbb{Q}$, there exists
-          $n \in \mathbb{N}$ such that $n > x$. Equivalently, for all
-          $x, y \in \mathbb{Q}$ with $x > 0$, there exists $n \in \mathbb{N}$
-          with $nx > y$.*
-       2. *(Density)* *For all $x, y \in \mathbb{Q}$ with $x < y$, there exists
-          $z \in \mathbb{Q}$ such that $x < z < y$ (for instance,
-          $z = (x + y)/2$).*
-
-       *Proof.* (1) Write $x = p/q$ with $q \ge 1$; if $p \le 0$, take $n = 1$,
-       and if $p > 0$, take $n = p + 1 > p \ge p/q$. (2) Since $x < y$,
-       $2x < x + y < 2y$, and multiplying by $1/2 > 0$ gives $x < (x+y)/2 < y$.
-       $\square$
-
-       *References:* [Enderton 1977, Ch. 5]; [Rudin 1976, Ch. 1]."
-Id: "cef33f15-e666-49b5-a7dc-5a4647a64963"
-
-
-Text: "**Theorem 5.5 (Countability of $\mathbb{Q}$).** *The set $\mathbb{Q}$ is
-       countably infinite: $|\mathbb{Q}| = |\mathbb{N}|$.*
-
-       *Proof.* The embedding $\mathbb{N} \hookrightarrow \mathbb{Q}$ gives
-       $|\mathbb{N}| \le |\mathbb{Q}|$. Conversely, sending each
-       $x \in \mathbb{Q}$ to the unique reduced pair
-       $(p, q) \in \mathbb{Z} \times \mathbb{N}_{>0}$ with $x = p/q$, $q > 0$,
-       and $\gcd(|p|, q) = 1$ defines an injection
-       $\mathbb{Q} \hookrightarrow \mathbb{Z} \times \mathbb{N}_{>0}$. Since
-       $|\mathbb{Z}| = |\mathbb{N}|$ and
-       $|\mathbb{N} \times \mathbb{N}| = |\mathbb{N}|$ (Proposition 2.20), we
-       have $|\mathbb{Q}| \le |\mathbb{N}|$. By the Cantor–Schröder–Bernstein
-       Theorem (Theorem 2.17), $|\mathbb{Q}| = |\mathbb{N}|$. $\square$
-
-       *References:* [Enderton 1977, Ch. 6]; [Rudin 1976, Ch. 2, Theorem 2.13 &
-       Corollary]."
-Id: "3b32b00e-5594-4fee-8916-f12bb055c615"
+[\archimedean.and.density.of.rationals]
+Theorem:
+then:
+. allOf:
+  . forAll: x is \rational
+    then:
+    . exists: n is \natural
+      suchThat: x \.rat.lt./ \int.to.rat{\nat.to.int{n}}
+  . forAll:
+    . x is \(positive)::rational
+    . y is \rational
+    then:
+    . exists: n is \natural
+      suchThat: y \.rat.lt./ (\int.to.rat{\nat.to.int{n}} \.rat.*./ x)
+  . forAll: x, y is \rational
+    where: x \.rat.lt./ y
+    then:
+    . exists: z is \rational
+      suchThat: (x \.rat.lt./ z) \.and./ (z \.rat.lt./ y)
+Proof: "(1) Write $x = p/q$ with $q \ge 1$; if $p \le 0$, take $n = 1$, and if
+        $p > 0$, take $n = p + 1 > p \ge p/q$. The two-variable Archimedean
+        statement follows by applying this to $y x^{-1}$. (2) Since $x < y$,
+        $2x < x + y < 2y$, and multiplying by $1/2 > 0$ gives
+        $x < (x + y)/2 < y$."
+Appendix:
+. called: "Archimedean Property and Order-Density of $\mathbb{Q}$"
+. description: "Unlike the integers, the rational numbers are
+                *order-dense*—between any two distinct rationals lies another
+                rational—and they satisfy the *Archimedean property*, meaning no
+                rational number is infinitely large compared to $\mathbb{N}$."
+. references:
+  . $enderton.1977:chapter{5}
+  . $rudin.1976:chapter{1}
+Id: "39b01aa7-16d3-443f-ad3e-6a66a1392fd2"
 
 
-Text: "**Theorem 5.6 (Order-Incompleteness of $\mathbb{Q}$).** *There is no
-       $r \in \mathbb{Q}$ satisfying $r^2 = 2$. Moreover, the nonempty subset
-       $S := \{q \in \mathbb{Q} : q > 0 \land q^2 < 2\}$ is bounded above in
-       $\mathbb{Q}$ (e.g., by $2$), yet has no least upper bound in
-       $\mathbb{Q}$.*
+[\countability.of.rationals]
+Theorem:
+then: \rationals is? \(countably.infinite)::set
+Proof: "The canonical embedding $\mathbb{N} \hookrightarrow \mathbb{Q}$ gives
+        $|\mathbb{N}| \le |\mathbb{Q}|$. Conversely, by {:\rat.reduced.form:},
+        sending each $x \in \mathbb{Q}$ to its unique reduced pair
+        $(p, q) \in \mathbb{Z} \times \mathbb{N}_{>0}$ defines an injection
+        $\mathbb{Q} \hookrightarrow \mathbb{Z} \times \mathbb{N}_{>0}$. Since
+        $|\mathbb{Z}| = |\mathbb{N}|$ and
+        $|\mathbb{N} \times \mathbb{N}| = |\mathbb{N}|$ by
+        {:\countable.unions:}, we have $|\mathbb{Q}| \le |\mathbb{N}|$. By the
+        {:\cantor.schroder.bernstein:}, $|\mathbb{Q}| = |\mathbb{N}|$."
+Appendix:
+. called: "Countability of $\mathbb{Q}$"
+. description: "Despite being densely packed along the line, the rational
+                numbers are still no more numerous than the natural numbers:
+                $\mathbb{Q}$ is countably infinite."
+. references:
+  . $enderton.1977:chapter{6}
+  . $rudin.1976:chapter{2}
+Id: "2016fca1-3dad-4621-890f-db1abcf04738"
 
-       *Proof.* Suppose $r = p/q \in \mathbb{Q}$ with $\gcd(|p|, q) = 1$
-       satisfies $r^2 = 2$. Then $p^2 = 2q^2$, so $2 \mid p^2$, hence $2 \mid p$
-       by Euclid's Lemma (Lemma 4.8). Writing $p = 2k$ gives $4k^2 = 2q^2$,
-       i.e., $q^2 = 2k^2$, so $2 \mid q$, contradicting $\gcd(|p|, q) = 1$.
 
-       Now let $p \in \mathbb{Q}$ be positive, and define
-
-       $$
-       q := p - \frac{p^2 - 2}{p + 2} = \frac{2p + 2}{p + 2} \in \mathbb{Q}, \qquad \text{so} \qquad q^2 - 2 = \frac{2(p^2 - 2)}{(p + 2)^2}.
-       $$
-
-       If $p \in S$, then $p^2 < 2$, so $q > p$ and $q^2 < 2$, hence $q \in S$
-       and $p$ is not an upper bound of $S$. If $p > 0$ is an upper bound of
-       $S$, then $p^2 > 2$ (as $p^2 \neq 2$), so $0 < q < p$ and $q^2 > 2$;
-       hence $q$ is a strictly smaller upper bound of $S$. Thus
-       $\sup_{\mathbb{Q}} S$ does not exist. $\square$
-
-       *References:* [Rudin 1976, Ch. 1, Example 1.1]; [Apostol 1974, Ch. 1]."
-Id: "8b59b4aa-7c40-456b-a70e-b7b3f70b05cb"
+[\incompleteness.of.rationals]
+Theorem:
+then:
+. allOf:
+  . not:
+    . exists: r is \rational
+      suchThat: (r \.rat.*./ r) = \int.to.rat{\nat.to.int{\nat.two}}
+  . let: S := \set@{q_ : q_ "in" \rationals | (\rat.zero \.rat.lt./ q_) \.and./ ((q_ \.rat.*./ q_) \.rat.lt./ \int.to.rat{\nat.to.int{\nat.two}})}
+    then:
+    . allOf:
+      . S is? \(nonempty)::set
+      . exists: u is \rational
+        suchThat:
+        . forAll: q is \rational
+          where: q "in"? S
+          then: q \.rat.le./ u
+      . not:
+        . exists: s is \rational
+          suchThat:
+          . allOf:
+            . forAll: q is \rational
+              where: q "in"? S
+              then: q \.rat.le./ s
+            . forAll: v is \rational
+              where:
+              . forAll: q is \rational
+                where: q "in"? S
+                then: q \.rat.le./ v
+              then: s \.rat.le./ v
+Proof: "Suppose $r = p/q \in \mathbb{Q}$ with $\gcd(|p|, q) = 1$ satisfies
+        $r^2 = 2$. Then $p^2 = 2q^2$, so $2 \mid p^2$, hence $2 \mid p$ by
+        {:\euclids.lemma:}. Writing $p = 2k$ gives $4k^2 = 2q^2$, i.e.,
+        $q^2 = 2k^2$, so $2 \mid q$, contradicting $\gcd(|p|, q) = 1$. Now let
+        $p \in \mathbb{Q}$ be positive, and set
+        $q := p - \frac{p^2 - 2}{p + 2} = \frac{2p + 2}{p + 2} \in \mathbb{Q}$,
+        so $q^2 - 2 = \frac{2(p^2 - 2)}{(p + 2)^2}$. If $p \in S$, then
+        $p^2 < 2$, so $q > p$ and $q^2 < 2$, hence $q \in S$ and $p$ is not an
+        upper bound of $S$. If $p > 0$ is an upper bound of $S$, then $p^2 > 2$
+        (as $p^2 \neq 2$), so $0 < q < p$ and $q^2 > 2$; hence $q$ is a strictly
+        smaller upper bound of $S$. Thus $S$ has no least upper bound in
+        $\mathbb{Q}$."
+Appendix:
+. called: "Order-Incompleteness of $\mathbb{Q}$"
+. description: "Although $\mathbb{Q}$ is a dense ordered field, it still
+                contains order-theoretic gaps: there is no rational number whose
+                square is $2$, and the nonempty bounded-above subset
+                $S := \{q \in \mathbb{Q} : q > 0 \land q^2 < 2\}$ has no least
+                upper bound in $\mathbb{Q}$. Filling these gaps is the
+                motivation for constructing the real numbers $\mathbb{R}$ in the
+                next chapter."
+. references:
+  . $rudin.1976:chapter{1}
+  . $apostol.1974:chapter{1}
+Id: "83ae0fb8-c332-46fb-b3b7-b11116ea1313"

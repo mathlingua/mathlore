@@ -2,67 +2,517 @@ Title: "Metric Spaces, Open Sets, and Closed Sets"
 Id: "dbe094d6-aa53-4d80-a0d7-e154c0c63c68"
 
 
-Text: "**Definition 12.1 (Metric Space and Open Balls).** *A **metric space** is
-       a pair $(X, d)$ consisting of a set $X$ and a function
-       $d : X \times X \to \mathbb{R}_{\ge 0}$ (a **metric**) satisfying, for
-       all $x, y, z \in X$:*
-
-       1. *(Positive-Definiteness)* $d(x, y) = 0 \iff x = y$;
-       2. *(Symmetry)* $d(x, y) = d(y, x)$;
-       3. *(Triangle Inequality)* $d(x, z) \le d(x, y) + d(y, z)$.
-
-       *For $x \in X$ and $r > 0$, the **open ball** of radius $r$ centered at
-       $x$ is $B_r(x) := \{y \in X : d(x, y) < r\}$, and the **closed ball** is
-       $\overline{B}_r(x) := \{y \in X : d(x, y) \le r\}$. On $\mathbb{R}^n$,
-       the standard **Euclidean metric** is
-       $d_2(x, y) := \|x - y\|_2 = \bigl(\sum_{i=1}^n (x_i - y_i)^2\bigr)^{1/2}$.*
-
-       *References:* [Rudin 1976, Ch. 2, Definition 2.15]; [Folland 1999, Ch. 0,
-       §0.6]; [Apostol 1974, Ch. 3]."
-Id: "79a7d699-71fc-4239-a257-2338ad4fef14"
-
-
-Text: "**Definition 12.2 (Open Sets, Closed Sets, Interior, Closure, Limit
-       Points, Separability).** *Let $(X, d)$ be a metric space and
-       $E \subseteq X$.*
-
-       1. *$E$ is **open** if
-          $\forall x \in E\,\exists r > 0\,(B_r(x) \subseteq E)$.*
-       2. *$E$ is **closed** if its complement $X \setminus E$ is open.*
-       3. *A point $x \in X$ is a **limit point** (or **accumulation point**) of
-          $E$ if
-          $\forall r > 0\,((B_r(x) \setminus \{x\}) \cap E \neq \emptyset)$; the
-          set of all limit points of $E$ is denoted $E'$.*
-       4. *The **interior**
-          $E^\circ := \bigcup \{U \subseteq E : U \text{ open}\}$ is the largest
-          open subset of $E$; the **closure**
-          $\overline{E} := E \cup E' = \bigcap \{F \supseteq E : F \text{ closed}\}$
-          is the smallest closed superset of $E$; and the **boundary** is
-          $\partial E := \overline{E} \setminus E^\circ = \overline{E} \cap \overline{X \setminus E}$.*
-       5. *$E$ is **dense** in $X$ if $\overline{E} = X$. The space $X$ is
-          **separable** if it contains a countable dense subset (e.g.,
-          $\mathbb{Q}^n$ is countable and dense in $\mathbb{R}^n$).*
-
-       *References:* [Rudin 1976, Ch. 2, Definitions 2.18 & 2.26]; [Folland
-       1999, Ch. 0, §0.6]."
-Id: "9e326371-56fd-42e0-9653-b5dbf310e930"
+[\metric:on{X}]
+Declares: d(x_, y_) ::= r_
+when: X is? \set
+specifies:
+. x_, y_ "in" X
+. r_ is \real
+satisfies:
+. forAll: x, y "in" X
+  then: \real.zero \.real.le./ d(x, y)
+. forAll: x, y "in" X
+  then:
+  . have: d(x, y) = \real.zero
+    iff: x = y
+. forAll: x, y "in" X
+  then: d(x, y) = d(y, x)
+. forAll: x, y, z "in" X
+  then: d(x, z) \.real.le./ (d(x, y) \.real.+./ d(y, z))
+Appendix:
+. called: "metric on $X?$"
+. description: "A *metric* (or *distance function*) on a set $X$ is a
+                nonnegative real-valued function
+                $d : X \times X \to \mathbb{R}_{\ge 0}$ that is
+                positive-definite ($d(x, y) = 0 \iff x = y$), symmetric
+                ($d(x, y) = d(y, x)$), and satisfies the triangle inequality
+                $d(x, z) \le d(x, y) + d(y, z)$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+  . $apostol.1974:chapter{3}
+Id: "ca42e5d7-be37-40c5-b476-21b24fb682a0"
 
 
-Text: "**Proposition 12.3 (Topological Axioms for Metric Spaces).** *In any
-       metric space $(X, d)$:*
+[\metric.space]
+Declares: M ::= (X, d)
+specifies:
+. X is \set
+. d is \metric:on{X}
+Appendix:
+. called: "metric space"
+. description: "A *metric space* is a pair $(X, d)$ consisting of a set $X$
+                equipped with a metric $d$ on $X$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+  . $apostol.1974:chapter{3}
+Id: "fbe4df77-ccd6-493e-8a0c-8072e5ad2a3e"
 
-       1. *$\emptyset$ and $X$ are both open and closed.*
-       2. *Arbitrary unions of open sets are open, and finite intersections of
-          open sets are open.*
-       3. *Arbitrary intersections of closed sets are closed, and finite unions
-          of closed sets are closed.*
-       4. *$E \subseteq X$ is closed if and only if $E' \subseteq E$.*
 
-       *Proof.* Immediate from Definition 12.2 and De Morgan's Laws (Proposition
-       1.14(2)): for a finite intersection $\bigcap_{i=1}^k U_i$ containing $x$,
-       choose $r_i > 0$ with $B_{r_i}(x) \subseteq U_i$ and set
-       $r := \min_{1 \le i \le k} r_i > 0$. $\square$
+[\metric.set{M}]
+Defines: S is \set
+when: M is? \metric.space
+expresses:
+. exists:
+  . X is \set
+  . d is \metric:on{X}
+  suchThat:
+  . allOf:
+    . M = (X, d)
+    . S = X
+Appendix:
+. called: "underlying set of metric space $M?$"
+. written: "M?"
+. description: "Extracts the underlying point set $X$ of a metric space
+                $M = (X, d)$."
+. references:
+  . $rudin.1976:chapter{2}
+Id: "795a4466-b166-4e78-91be-a88c04a31bd6"
 
-       *References:* [Rudin 1976, Ch. 2, Theorems 2.20, 2.24, 2.27]; [Apostol
-       1974, Ch. 3]."
-Id: "aba63547-1e9d-4b55-bcbd-d0aaecc8405d"
+
+[\metric.dist{M}{x, y}]
+Defines: r is \(nonnegative)::real
+when:
+. M is? \metric.space
+. x, y is? \\anything
+expresses:
+. exists:
+  . X is \set
+  . d is \metric:on{X}
+  suchThat:
+  . allOf:
+    . M = (X, d)
+    . if: (x "in"? X) \.and./ (y "in"? X)
+      then: r = d(x, y)
+Appendix:
+. called: "distance between $x?$ and $y?$ in $M?$"
+. written: "d_{M?}(x?, y?)"
+. description: "Evaluates the metric distance $d(x, y)$ between two points
+                $x, y$ in a metric space $M = (X, d)$."
+. references:
+  . $rudin.1976:chapter{2}
+Id: "89cab8a5-7d0f-4621-bca0-00117d8c8038"
+
+
+[\subspace.metric:of{M}:on{E}]
+Defines: ME is \metric.space
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+expresses:
+. \metric.set{ME} = E
+. forAll: x, y "in" E
+  then: \metric.dist{ME}{x, y} = \metric.dist{M}{x, y}
+Appendix:
+. called: "metric subspace $E?$ of $M?$"
+. written: "(E?, d_{M?}|_{E?})"
+. description: "Restricting the metric of $M$ to any subset $E \subseteq M$
+                equips $E$ with the *subspace metric*."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "fdbcacac-b3cb-4079-9b63-ca5afd4181eb"
+
+
+[\open.ball:in{M}:at{x}:radius{r}]
+Defines: B \:subset:/ \metric.set{M}
+when:
+. M is? \metric.space
+. x is? \\anything
+. r is? \(positive)::real
+expresses:
+. forAll: y "in" \metric.set{M}
+  then:
+  . have: y "in"? B
+    iff: \metric.dist{M}{x, y} \.real.lt./ r
+Appendix:
+. called: "open ball of radius $r?$ centered at $x?$ in $M?$"
+. written: "B_{r?}(x?)"
+. description: "The *open ball* $B_r(x) := \{y \in X : d(x, y) < r\}$ collects
+                all points strictly within distance $r > 0$ of $x$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+  . $apostol.1974:chapter{3}
+Id: "3a983fab-7fc9-4fda-b6c4-b5016e775b80"
+
+
+[\closed.ball:in{M}:at{x}:radius{r}]
+Defines: B \:subset:/ \metric.set{M}
+when:
+. M is? \metric.space
+. x is? \\anything
+. r is? \(positive)::real
+expresses:
+. forAll: y "in" \metric.set{M}
+  then:
+  . have: y "in"? B
+    iff: \metric.dist{M}{x, y} \.real.le./ r
+Appendix:
+. called: "closed ball of radius $r?$ centered at $x?$ in $M?$"
+. written: "\overline{B}_{r?}(x?)"
+. description: "The *closed ball*
+                $\overline{B}_r(x) := \{y \in X : d(x, y) \le r\}$ collects all
+                points at distance at most $r > 0$ from $x$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "f5ebc385-854e-48e5-ac52-2ba58ef2c5a6"
+
+
+[\reals.metric.space]
+Defines: Rm is \metric.space
+expresses:
+. \metric.set{Rm} = \reals
+. forAll: x, y is \real
+  then: \metric.dist{Rm}{x, y} = \real.abs{x \.real.-./ y}
+Appendix:
+. called: "standard metric space on $\mathbb{R}$"
+. written: "(\mathbb{R}, |\cdot|)"
+. description: "The real line $\mathbb{R}$ equipped with its standard Euclidean
+                metric $d(x, y) := |x - y|$."
+. references:
+  . $rudin.1976:chapter{2}
+Id: "40351a36-421b-49d5-ad8c-dcfb0cd605f0"
+
+
+[\complexes.metric.space]
+Defines: Cm is \metric.space
+expresses:
+. \metric.set{Cm} = \complexes
+. forAll: z, w is \complex
+  then: \metric.dist{Cm}{z, w} = \complex.abs{z \.complex.-./ w}
+Appendix:
+. called: "standard metric space on $\mathbb{C}$"
+. written: "(\mathbb{C}, |\cdot|)"
+. description: "The complex plane $\mathbb{C}$ equipped with its standard
+                Euclidean metric $d(z, w) := |z - w|$."
+. references:
+  . $rudin.1976:chapter{2}
+Id: "18ac9abf-d46d-4737-bd30-3f4d8f4b6167"
+
+
+[\euclidean.space{n}]
+Defines: Rn is \metric.space
+when: n is? \(positive)::natural
+expresses:
+. \metric.set{Rn} = \function.space:from{n}:to{\reals}
+. forAll: x, y is \function:on{n}:to{\reals}
+  then:
+  . exists:
+    . sqs is \function:on{n}:to{\reals}
+    . sumSq is \(nonnegative)::real
+    suchThat:
+    . allOf:
+      . forAll: i "in" n
+        then: sqs(i) = ((x(i) \.real.-./ y(i)) \.real.*./ (x(i) \.real.-./ y(i)))
+      . sumSq = \real.fin.sum:length{n}:of{sqs}
+      . \metric.dist{Rn}{x, y} = \real.sqrt{sumSq}
+Appendix:
+. called: "$n?$-dimensional Euclidean space $\mathbb{R}^{n?}$"
+. written: "\mathbb{R}^{n?}"
+. description: "Euclidean $n$-space $\mathbb{R}^n$ equipped with the standard Euclidean metric $d_2(x, y) := \|x - y\|_2 = \bigl(\sum_{i=0}^{n-1} (x_i - y_i)^2\bigr)^{1/2}$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+  . $apostol.1974:chapter{3}
+Id: "b6d59455-d602-4443-9fa9-ec588d35dc66"
+
+
+[\metric.open:in{M}{E}]
+States:
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+that:
+. forAll: x "in" E
+  then:
+  . exists: r is \(positive)::real
+    suchThat: \open.ball:in{M}:at{x}:radius{r} \:subset?:/ E
+Appendix:
+. called: "$E?$ is open in $M?$"
+. description: "A subset $E \subseteq X$ of a metric space $(X, d)$ is *open* if
+                every point $x \in E$ admits a radius $r > 0$ with
+                $B_r(x) \subseteq E$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "6261783d-b11e-4079-810d-0fe5e4d76282"
+
+
+[\metric.closed:in{M}{E}]
+States:
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+that:
+. exists: Comp \:subset:/ \metric.set{M}
+  suchThat:
+  . allOf:
+    . Comp = (\metric.set{M} \.set.minus./ E)
+    . \metric.open:in{M}{Comp}
+Appendix:
+. called: "$E?$ is closed in $M?$"
+. description: "A subset $E \subseteq X$ of a metric space $(X, d)$ is *closed*
+                if its complement $X \setminus E$ is open in $X$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "3dcdb650-dc83-4c25-8959-745a9e5fe57f"
+
+
+[\metric.limit.point:in{M}:of{E}{x}]
+States:
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+. x is? \\anything
+that:
+. forAll: r is \(positive)::real
+  then:
+  . exists: y "in" E
+    suchThat: (y != x) \.and./ (y "in"? \open.ball:in{M}:at{x}:radius{r})
+Appendix:
+. called: "$x?$ is a limit point of $E?$ in $M?$"
+. description: "A point $x \in X$ is a *limit point* (or *accumulation point*)
+                of $E \subseteq X$ if every open ball $B_r(x)$ contains a point
+                of $E$ distinct from $x$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "df162d33-5e9e-4d8a-8bf4-b0a25af08185"
+
+
+[\metric.derived.set:in{M}:of{E}]
+Defines: D \:subset:/ \metric.set{M}
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+expresses:
+. forAll: x "in" \metric.set{M}
+  then:
+  . have: x "in"? D
+    iff: \metric.limit.point:in{M}:of{E}{x}
+Appendix:
+. called: "derived set $E?'$ in $M?$"
+. written: "{E?}'"
+. description: "The *derived set* $E'$ of $E \subseteq X$ consists of all limit
+                points of $E$ in $X$."
+. references:
+  . $rudin.1976:chapter{2}
+Id: "383bec6f-a7cb-4e26-b4eb-81bcb0de2116"
+
+
+[\metric.interior:in{M}:of{E}]
+Defines: Int \:subset:/ \metric.set{M}
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+expresses:
+. forAll: x "in" \metric.set{M}
+  then:
+  . have: x "in"? Int
+    iff:
+    . exists: U \:subset:/ \metric.set{M}
+      suchThat:
+      . allOf:
+        . U \:subset?:/ E
+        . \metric.open:in{M}{U}
+        . x "in"? U
+Appendix:
+. called: "interior of $E?$ in $M?$"
+. written: "{E?}^{\circ}"
+. description: "The *interior*
+                $E^\circ := \bigcup \{U \subseteq E : U \text{ open}\}$ is the
+                largest open subset of $M$ contained in $E$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "540b0ecc-55ec-4a4a-aa67-069edda7ccba"
+
+
+[\metric.closure:in{M}:of{E}]
+Defines: Cl \:subset:/ \metric.set{M}
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+expresses:
+. forAll: x "in" \metric.set{M}
+  then:
+  . have: x "in"? Cl
+    iff: (x "in"? E) \.or./ \metric.limit.point:in{M}:of{E}{x}
+Appendix:
+. called: "closure of $E?$ in $M?$"
+. written: "\overline{E?}"
+. description: "The *closure* $\overline{E} := E \cup E' = \bigcap \{F \supseteq E : F \text{ closed}\}$ is the smallest closed subset of $M$ containing $E$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "249c77a9-ff82-47ec-8cbf-52814273b1bf"
+
+
+[\metric.boundary:in{M}:of{E}]
+Defines: Bd \:subset:/ \metric.set{M}
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+expresses: Bd = (\metric.closure:in{M}:of{E} \.set.minus./ \metric.interior:in{M}:of{E})
+Appendix:
+. called: "boundary of $E?$ in $M?$"
+. written: "\partial E?"
+. description: "The *boundary* $\partial E := \overline{E} \setminus E^\circ = \overline{E} \cap \overline{X \setminus E}$ consists of points whose every neighborhood meets both $E$ and $X \setminus E$."
+. references:
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "ee220e35-1839-4f34-8288-60c433bcb06d"
+
+
+[\metric.dense:in{M}{E}]
+States:
+when:
+. M is? \metric.space
+. E \:subset?:/ \metric.set{M}
+that: \metric.closure:in{M}:of{E} = \metric.set{M}
+Appendix:
+. called: "$E?$ is dense in $M?$"
+. description: "A subset $E \subseteq X$ is *dense* in $X$ if
+                $\overline{E} = X$, meaning every nonempty open set in $X$ meets
+                $E$."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "5e5d2799-b826-4c2b-8e9d-c136c4172629"
+
+
+[\(separable)::metric.space]
+Refines: M
+satisfies:
+. exists: D \:subset:/ \metric.set{M}
+  suchThat:
+  . allOf:
+    . D is? \(countable)::set
+    . \metric.dense:in{M}{D}
+Appendix:
+. adjective: "separable"
+. description: "A metric space $(X, d)$ is *separable* if it contains a
+                countable dense subset (for instance, $\mathbb{Q}^n$ is
+                countable and dense in $\mathbb{R}^n$)."
+. references:
+  . $rudin.1976:chapter{2}
+  . $folland.1999:chapter{0}:section{0.6}
+Id: "e2dcb68d-81d1-4bcb-a229-dc71fbbc5d2b"
+
+
+[\metric.topological.axioms]
+Theorem:
+given: M is \metric.space
+then:
+. exists: Emp, All \:subset:/ \metric.set{M}
+  suchThat:
+  . allOf:
+    . Emp = \empty.set
+    . All = \metric.set{M}
+    . \metric.open:in{M}{Emp}
+    . \metric.closed:in{M}{Emp}
+    . \metric.open:in{M}{All}
+    . \metric.closed:in{M}{All}
+. forAll: Fc is \(nonempty)::set.of.sets
+  where:
+  . forAll: U "in" Fc
+    then:
+    . exists: Us \:subset:/ \metric.set{M}
+      suchThat:
+      . allOf:
+        . Us = U
+        . \metric.open:in{M}{Us}
+  then:
+  . exists: Un \:subset:/ \metric.set{M}
+    suchThat:
+    . allOf:
+      . Un = \set.union:over{Fc}
+      . \metric.open:in{M}{Un}
+. forAll:
+  . k is \(positive)::natural
+  . Us is \function:on{k}:to{\powerset:of{\metric.set{M}}}
+  where:
+  . forAll: i "in" k
+    then:
+    . exists: Ui \:subset:/ \metric.set{M}
+      suchThat:
+      . allOf:
+        . Ui = Us(i)
+        . \metric.open:in{M}{Ui}
+  then:
+  . exists: Inter \:subset:/ \metric.set{M}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \metric.set{M}
+        then:
+        . have: x "in"? Inter
+          iff:
+          . forAll: i "in" k
+            then:
+            . exists: Ui is \set
+              suchThat: (Ui = Us(i)) \.and./ (x "in"? Ui)
+      . \metric.open:in{M}{Inter}
+. forAll: Fc is \(nonempty)::set.of.sets
+  where:
+  . forAll: F "in" Fc
+    then:
+    . exists: Fs \:subset:/ \metric.set{M}
+      suchThat:
+      . allOf:
+        . Fs = F
+        . \metric.closed:in{M}{Fs}
+  then:
+  . exists: Inter \:subset:/ \metric.set{M}
+    suchThat:
+    . allOf:
+      . Inter = \set.intersection:over{Fc}
+      . \metric.closed:in{M}{Inter}
+. forAll:
+  . k is \(positive)::natural
+  . Fs is \function:on{k}:to{\powerset:of{\metric.set{M}}}
+  where:
+  . forAll: i "in" k
+    then:
+    . exists: Fi \:subset:/ \metric.set{M}
+      suchThat:
+      . allOf:
+        . Fi = Fs(i)
+        . \metric.closed:in{M}{Fi}
+  then:
+  . exists: Un \:subset:/ \metric.set{M}
+    suchThat:
+    . allOf:
+      . forAll: x "in" \metric.set{M}
+        then:
+        . have: x "in"? Un
+          iff:
+          . exists:
+            . i "in" k
+            . Fi is \set
+            suchThat: (Fi = Fs(i)) \.and./ (x "in"? Fi)
+      . \metric.closed:in{M}{Un}
+. forAll: E \:subset:/ \metric.set{M}
+  then:
+  . have: \metric.closed:in{M}{E}
+    iff: \metric.derived.set:in{M}:of{E} \:subset?:/ E
+Proof: "Immediate from the definitions of open and closed sets and
+        {:\generalized.de.morgans.laws:}: for a finite intersection
+        $\bigcap_{i=0}^{k-1} U_i$ containing $x$, choose $r_i > 0$ with
+        $B_{r_i}(x) \subseteq U_i$ and set $r := \min_{0 \le i < k} r_i > 0$ so
+        $B_r(x) \subseteq \bigcap U_i$. Closedness of $E$ means $X \setminus E$
+        is open, i.e., every $x \notin E$ has a ball disjoint from $E$, which is
+        equivalent to $x \notin E'$, hence $E' \subseteq E$."
+Appendix:
+. called: "Topological Axioms for Metric Spaces"
+. description: "In any metric space, $\emptyset$ and $X$ are both open and
+                closed; arbitrary unions and finite intersections of open sets
+                are open; arbitrary intersections and finite unions of closed
+                sets are closed; and a subset $E$ is closed if and only if it
+                contains all its limit points ($E' \subseteq E$)."
+. references:
+  . $rudin.1976:chapter{2}
+  . $apostol.1974:chapter{3}
+Id: "27ce8516-78b3-44fd-9815-af44a9bc1413"

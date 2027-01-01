@@ -2,48 +2,312 @@ Title: "Orderings, Well-Orderings, and Equivalences of Choice"
 Id: "7dd5985d-d27c-4de8-b11c-98b3c5a7760a"
 
 
-Text: "**Definition 2.12 (Partial Order, Total Order, Well-Order).** *Let $\le$
-       be a binary relation on a set $P$.*
+[\partial.order:on{P}]
+Declares: R is \binary.relation:on{P}
+when: P is? \set
+satisfies:
+. [refl]
+  forAll: x "in" P
+  then: x \.related.by{R}./ x
+. [antisym]
+  forAll: x, y "in" P
+  where:
+  . x \.related.by{R}./ y
+  . y \.related.by{R}./ x
+  then: x = y
+. [trans]
+  forAll: x, y, z "in" P
+  where:
+  . x \.related.by{R}./ y
+  . y \.related.by{R}./ z
+  then: x \.related.by{R}./ z
+Appendix:
+. called: "partial order on $P?$"
+. description: "Equivalence relations generalize equality; we now introduce the
+                relations that generalize size comparison. A binary relation
+                $\le$ on a set $P$ is a *partial order* when it is reflexive
+                ($x \le x$), antisymmetric
+                ($x \le y \land y \le x \implies x = y$), and transitive
+                ($x \le y \land y \le z \implies x \le z$) for all
+                $x, y, z \in P$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{14}
+  . $jech.2003:chapter{2}
+Id: "3a7459d0-87fa-4ebf-bdd3-765ce3295eae"
 
-       1. *$\le$ is a **partial order** (making $(P, \le)$ a **poset**) if it is
-          reflexive, **antisymmetric** ($x \le y \land y \le x \implies x = y$),
-          and transitive. Its associated strict order is
-          $x < y \iff (x \le y \land x \neq y)$.*
-       2. *$\le$ is a **total** (or **linear**) **order** if it is a partial
-          order such that $\forall x, y \in P\,(x \le y \lor y \le x)$.*
-       3. *A **chain** in a poset $(P, \le)$ is a totally ordered subset
-          $C \subseteq P$.*
-       4. *An element $u \in P$ is an **upper bound** of $S \subseteq P$ if
-          $\forall s \in S\,(s \le u)$. It is the **least upper bound** (or
-          **supremum**, $\sup S$) if $u$ is an upper bound of $S$ and $u \le v$
-          for every upper bound $v$ of $S$. Lower bounds and **infimum**
-          ($\inf S$) are defined dually.*
-       5. *An element $m \in P$ is **maximal** if
-          $\forall x \in P\,(m \le x \implies x = m)$.*
-       6. *A total order $\le$ on $W$ is a **well-ordering** if every nonempty
-          subset $S \subseteq W$ has a least element $\min S \in S$.*
 
-       *References:* [Enderton 1977, Ch. 3 & Ch. 7]; [Halmos 1960, §§14, 17];
-       [Jech 2003, Ch. 2]."
-Id: "aa52aebc-1105-450b-b5a6-ff33b7eeb23a"
+[\poset]
+Declares: Po ::= (P, R)
+specifies:
+. P is \set
+. R is \partial.order:on{P}
+Appendix:
+. called: "partially ordered set"
+. description: "A set $P$ equipped with a partial order $\le$ is called a
+                *partially ordered set*, or *poset*, written $(P, \le)$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{14}
+  . $jech.2003:chapter{2}
+Id: "3722305f-05b2-4145-b604-66e2083873e9"
 
 
-Text: "**Theorem 2.13 (Principle of Transfinite Induction).** *Let $(W, \le)$ be
-       a well-ordered set and let $S \subseteq W$. If for every $w \in W$,*
+[x \.strict.order{R}./ y]
+States:
+using: P is \set
+when:
+. R is? \partial.order:on{P}
+. x, y "in"? P
+that: (x \.related.by{R}./ y) \.and./ (x != y)
+Appendix:
+. called: "$x?$ strictly precedes $y?$ under $R?$"
+. written: "x? <_{R?} y?"
+. description: "Every partial order $\le$ on $P$ induces an associated *strict
+                order* $<$ defined by $x < y \iff (x \le y \land x \neq y)$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{14}
+Id: "e5b87bd4-dc99-46f9-a860-6bd271f58439"
 
-       $$
-       \bigl(\forall v \in W\,(v < w \implies v \in S)\bigr) \implies w \in S,
-       $$
 
-       *then $S = W$.*
+[\(total)::partial.order:on{P}]
+Refines: R
+when: P is? \set
+satisfies:
+. forAll: x, y "in" P
+  then: (x \.related.by{R}./ y) \.or./ (y \.related.by{R}./ x)
+Appendix:
+. adjective: "total"
+. description: "A partial order allows incomparable elements—for example, two
+                sets neither of which is a subset of the other. When every pair
+                of elements $x, y \in P$ *is* comparable ($x \le y$ or
+                $y \le x$), we call the partial order *total* (or *linear*)."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{14}
+  . $jech.2003:chapter{2}
+Id: "1ccbd3b5-4b23-48a1-95f0-2a04a66fe0d8"
 
-       *Proof.* If $W \setminus S \neq \emptyset$, it has a least element $w_0$.
-       Every $v < w_0$ lies in $S$, so by hypothesis $w_0 \in S$, a
-       contradiction. $\square$
 
-       *References:* [Enderton 1977, Ch. 7]; [Halmos 1960, §17]; [Jech 2003,
-       Theorem 2.14]."
-Id: "bd7ebcf1-9996-4e16-be00-e4ac0f08b74f"
+[\chain:in{P}:under{R}]
+Declares: C \:subset:/ P
+when:
+. P is? \set
+. R is? \partial.order:on{P}
+satisfies:
+. forAll: x, y "in" C
+  then: (x \.related.by{R}./ y) \.or./ (y \.related.by{R}./ x)
+Appendix:
+. called: "chain in $(P?, R?)$"
+. description: "Even when a partial order on $P$ is not total as a whole, we
+                frequently look at subsets along which elements are linearly
+                comparable. A *chain* in $(P, \le)$ is a subset $C \subseteq P$
+                whose elements are pairwise comparable under $\le$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{14}
+  . $jech.2003:chapter{2}
+Id: "1e78c506-adac-4a09-bfe5-8974b21ccd03"
+
+
+[u \.upper.bound.of{S}:under{R}./ P]
+States:
+when:
+. P is? \set
+. R is? \partial.order:on{P}
+. S \:subset?:/ P
+. u "in"? P
+that:
+. forAll: s "in" S
+  then: s \.related.by{R}./ u
+Appendix:
+. called: "$u?$ is an upper bound of $S?$ in $(P?, R?)$"
+. description: "Given a subset $S \subseteq P$ of a poset $(P, \le)$, an element
+                $u \in P$ is an *upper bound* of $S$ if every $s \in S$
+                satisfies $s \le u$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{14}
+  . $jech.2003:chapter{2}
+Id: "8715ac3d-53ce-4672-b4b7-1b678c543ff5"
+
+
+[u \.supremum.of{S}:under{R}./ P]
+States:
+when:
+. P is? \set
+. R is? \partial.order:on{P}
+. S \:subset?:/ P
+. u "in"? P
+that:
+. allOf:
+  . u \.upper.bound.of{S}:under{R}./ P
+  . forAll: v "in" P
+    where: v \.upper.bound.of{S}:under{R}./ P
+    then: u \.related.by{R}./ v
+Appendix:
+. called: "$u?$ is the supremum of $S?$ in $(P?, R?)$"
+. description: "Among all upper bounds of $S \subseteq P$, there may exist a
+                smallest one: $u \in P$ is the *least upper bound* (or
+                *supremum*, written $\sup S$) if $u$ is an upper bound of $S$
+                and $u \le v$ for every upper bound $v$ of $S$. By antisymmetry,
+                whenever a supremum exists it is unique."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{14}
+  . $jech.2003:chapter{2}
+Id: "3bf05b6c-5c22-4995-b8ed-1c933ef34494"
+
+
+[l \.lower.bound.of{S}:under{R}./ P]
+States:
+when:
+. P is? \set
+. R is? \partial.order:on{P}
+. S \:subset?:/ P
+. l "in"? P
+that:
+. forAll: s "in" S
+  then: l \.related.by{R}./ s
+Appendix:
+. called: "$l?$ is a lower bound of $S?$ in $(P?, R?)$"
+. description: "Dually, an element $l \in P$ is a *lower bound* of
+                $S \subseteq P$ when $l \le s$ for every $s \in S$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{14}
+  . $jech.2003:chapter{2}
+Id: "374bcd7e-f489-4cb9-9b3e-57b3a274ac29"
+
+
+[l \.infimum.of{S}:under{R}./ P]
+States:
+when:
+. P is? \set
+. R is? \partial.order:on{P}
+. S \:subset?:/ P
+. l "in"? P
+that:
+. allOf:
+  . l \.lower.bound.of{S}:under{R}./ P
+  . forAll: v "in" P
+    where: v \.lower.bound.of{S}:under{R}./ P
+    then: v \.related.by{R}./ l
+Appendix:
+. called: "$l?$ is the infimum of $S?$ in $(P?, R?)$"
+. description: "Dually to the supremum, $l \in P$ is the *greatest lower bound*
+                (or *infimum*, written $\inf S$) of $S \subseteq P$ when $l$ is
+                a lower bound of $S$ and $v \le l$ for every lower bound $v$ of
+                $S$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{14}
+  . $jech.2003:chapter{2}
+Id: "31e30e91-9fb1-4ba1-b629-47944e535a30"
+
+
+[m \.maximal.under{R}./ P]
+States:
+when:
+. P is? \set
+. R is? \partial.order:on{P}
+. m "in"? P
+that:
+. forAll: x "in" P
+  where: m \.related.by{R}./ x
+  then: x = m
+Appendix:
+. called: "$m?$ is maximal in $(P?, R?)$"
+. description: "In a general poset there need not be a single largest element
+                above everything else, yet there may still be elements with
+                nothing strictly above them. An element $m \in P$ is *maximal*
+                if whenever $m \le x$ for some $x \in P$, necessarily $x = m$."
+. references:
+  . $enderton.1977:chapter{3}
+  . $halmos.1960:section{14}
+  . $jech.2003:chapter{2}
+Id: "97222f74-e58c-4d0e-ba61-8ac3ec934372"
+
+
+[\(well.order)::partial.order:on{W}]
+Refines: R
+when: W is? \set
+specifies: R is \(total)::partial.order:on{W}
+satisfies:
+. forAll: S \:(nonempty)::subset:/ W
+  then:
+  . exists: m "in" S
+    suchThat:
+    . forAll: x "in" S
+      then: m \.related.by{R}./ x
+Appendix:
+. adjective: "well-ordering"
+. description: "The strongest and most structured kind of order is a
+                *well-ordering*: a total order $\le$ on a set $W$ with the
+                property that every nonempty subset $S \subseteq W$ possesses a
+                least element $\min S \in S$. By antisymmetry, this least
+                element is unique."
+. references:
+  . $enderton.1977:chapter{7}
+  . $halmos.1960:section{17}
+  . $jech.2003:chapter{2}
+Id: "34f7a4c2-8833-4ad5-98c6-2205b7b601ad"
+
+
+[\transfinite.induction]
+Theorem:
+given:
+. W is \set
+. R is \(well.order)::partial.order:on{W}
+. S \:subset:/ W
+where:
+. forAll: w "in" W
+  then:
+  . if:
+    . forAll: v "in" W
+      where: v \.strict.order{R}./ w
+      then: v "in"? S
+    then: w "in"? S
+then: S = W
+Proof: "Suppose for contradiction that $W \setminus S \neq \emptyset$. Because
+        $R$ is a well-ordering on $W$, the nonempty subset $W \setminus S$ has a
+        least element $w_0 \in W \setminus S$. Then every $v \in W$ with
+        $v <_R w_0$ must belong to $S$, so the inductive hypothesis forces
+        $w_0 \in S$, a contradiction. Hence $W \setminus S = \emptyset$, and
+        since $S \subseteq W$, we conclude $S = W$."
+Appendix:
+. called: "Principle of Transfinite Induction"
+. description: "Well-orderings support induction far beyond finite sequences.
+                Whenever a subset $S$ of a well-ordered set $(W, \le)$ has the
+                inductive property that an element $w \in W$ enters $S$ as soon
+                as all strictly smaller elements $v < w$ already lie in $S$,
+                then $S$ must be all of $W$."
+. references:
+  . $enderton.1977:chapter{7}
+  . $halmos.1960:section{17}
+  . $jech.2003:chapter{2}
+Id: "facbf9b8-a445-4b71-ab85-f53af66ac353"
+
+
+[\initial.segment:below{w}:in{W}:under{R}]
+Defines: Seg := \set@{v_ : v_ "in" W | v_ \.strict.order{R}./ w}
+when:
+. W is? \set
+. R is? \(well.order)::partial.order:on{W}
+. w "in"? W
+Appendix:
+. called: "initial segment below $w?$ in $(W?, R?)$"
+. written: "W?_{< w?}"
+. description: "To define functions step by step along a well-ordered set
+                $(W, \le)$, we collect all predecessors of a given element
+                $w \in W$ into the *initial segment*
+                $W_{<w} := \{v \in W : v < w\}$."
+. references:
+  . $enderton.1977:chapter{7}
+  . $halmos.1960:section{18}
+  . $jech.2003:chapter{2}
+Id: "faf4c690-9e8d-453b-a888-9160f4a9de7c"
 
 
 Text: "**Theorem 2.14 (Principle of Transfinite Recursion).** *Let $(W, \le)$ be
@@ -58,29 +322,66 @@ Text: "**Theorem 2.14 (Principle of Transfinite Recursion).** *Let $(W, \le)$ be
 Id: "5367b1c9-3fa4-4c4e-9414-5ebe76104ca6"
 
 
-Text: "**Theorem 2.15 (Equivalences of the Axiom of Choice).** *Over
-       $\mathsf{ZF}$, the following statements are logically equivalent:*
-
-       1. *(Axiom of Choice)* *Every indexed product of nonempty sets is
-          nonempty.*
-       2. *(Zorn's Lemma)* *If $(P, \le)$ is a nonempty poset in which every
-          nonempty chain has an upper bound in $P$, then $P$ possesses at least
-          one maximal element.*
-       3. *(Well-Ordering Theorem, Zermelo)* *Every set admits a well-ordering.*
-       4. *(Hausdorff Maximal Principle)* *Every poset contains a maximal chain
-          (with respect to inclusion).*
-
-       *Proof outline.* $(1) \implies (2)$: Suppose $P$ has no maximal element;
-       $\mathsf{AC}$ selects a strict upper bound $g(C) \in P$ for every chain
-       $C \subseteq P$. By transfinite recursion, one constructs an injective
-       strictly increasing sequence from the class of ordinals into $P$,
-       contradicting Hartogs' Lemma / Replacement. $(2) \implies (3)$: Apply
-       Zorn's Lemma to the poset of well-orderings on subsets of $A$, ordered by
-       initial-segment extension. $(3) \implies (1)$: Well-order
-       $\bigcup_{i \in I} A_i$ and choose the least element of each $A_i$.
-       Equivalence with (4) follows directly from Zorn's Lemma applied to the
-       poset of chains ordered by $\subseteq$. $\square$
-
-       *References:* [Enderton 1977, Ch. 6 & Ch. 7]; [Halmos 1960, §§15–17];
-       [Jech 2003, Theorem 5.1]; [Lang 2002, Appendix 2, §2]."
-Id: "c6c15638-d69d-492c-a308-653ca9bea9da"
+[\equivalences.of.axiom.of.choice]
+Theorem:
+then:
+. equivalently:
+  . forAll:
+    . I is \set
+    . F is \set.family:indexed.by{I}
+    where:
+    . forAll: i "in" I
+      then: F(i) is? \(nonempty)::set
+    then: \indexed.product:over{I}:of{F} is? \(nonempty)::set
+  . forAll:
+    . P is \(nonempty)::set
+    . R is \partial.order:on{P}
+    where:
+    . forAll: C is \chain:in{P}:under{R}
+      where: C is? \(nonempty)::set
+      then:
+      . exists: u "in" P
+        suchThat: u \.upper.bound.of{C}:under{R}./ P
+    then:
+    . exists: m "in" P
+      suchThat: m \.maximal.under{R}./ P
+  . forAll: A is \set
+    then:
+    . exists: R is \(well.order)::partial.order:on{A}
+      suchThat: R = R
+  . forAll:
+    . P is \set
+    . R is \partial.order:on{P}
+    then:
+    . exists: M is \chain:in{P}:under{R}
+      suchThat:
+      . forAll: C is \chain:in{P}:under{R}
+        where: M \:subset?:/ C
+        then: C = M
+Proof: "$(1) \implies (2)$: Suppose $P$ has no maximal element; the
+        {:\axiom.of.choice:} selects a strict upper bound $g(C) \in P$ for every
+        chain $C \subseteq P$. By transfinite recursion, one constructs an
+        injective strictly increasing sequence from the class of ordinals into
+        $P$, contradicting Hartogs' Lemma / the {:\axiom.of.replacement:}.
+        $(2) \implies (3)$: Apply Zorn's Lemma to the poset of well-orderings on
+        subsets of $A$, ordered by initial-segment extension.
+        $(3) \implies (1)$: Well-order $\bigcup \mathcal{U}$ and choose the
+        least element of each $F(i)$. Equivalence with (4) follows directly from
+        Zorn's Lemma applied to the poset of chains in $(P, R)$ ordered by
+        $\subseteq$."
+Appendix:
+. called: "Equivalences of the Axiom of Choice"
+. description: "Over $\mathsf{ZF}$, four celebrated principles of set theory are
+                logically equivalent: the {:\axiom.of.choice:} (expressed via
+                nonempty indexed products), *Zorn's Lemma*, *Zermelo's
+                Well-Ordering Theorem*, and the *Hausdorff Maximal Principle*.
+                In algebra and analysis, Zorn's Lemma is the form most
+                frequently invoked to produce maximal ideals, bases, and
+                extensions."
+. references:
+  . $enderton.1977:chapter{6}
+  . $enderton.1977:chapter{7}
+  . $halmos.1960:section{15}
+  . $jech.2003:chapter{5}
+  . $lang.2002
+Id: "28febee0-5342-4568-9652-fb7d7b518d8d"

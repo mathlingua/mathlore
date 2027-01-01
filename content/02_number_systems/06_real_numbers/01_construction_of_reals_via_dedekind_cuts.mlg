@@ -2,183 +2,767 @@ Title: "Construction of $\mathbb{R}$ via Dedekind Cuts"
 Id: "e4f291f0-6313-44d2-a2cb-3ed1e9413683"
 
 
-Text: "**Definition 6.1 (Dedekind Cut and the Set $\mathbb{R}$).** *A subset
-       $\alpha \subseteq \mathbb{Q}$ is a **Dedekind cut** if:*
-
-       1. *(Nontriviality)* $\alpha \neq \emptyset$ *and*
-          $\alpha \neq \mathbb{Q}$;
-       2. *(Downward Closure)* *If $p \in \alpha$ and $q \in \mathbb{Q}$ with
-          $q < p$, then $q \in \alpha$;*
-       3. *(No Greatest Element)* *If $p \in \alpha$, then there exists
-          $r \in \alpha$ such that $p < r$.*
-
-       *The set of **real numbers** is the set of all Dedekind cuts:*
-
-       $$
-       \mathbb{R} := \bigl\{\alpha \in \mathcal{P}(\mathbb{Q}) : \alpha \text{ is a Dedekind cut}\bigr\}.
-       $$
-
-       *References:* [Rudin 1976, Ch. 1, Appendix]; [Enderton 1977, Ch. 5];
-       [Landau 1960, Ch. 3]."
-Id: "b5aa6593-ed16-4934-8a69-c622ff681898"
-
-
-Text: "Notice immediately that if $\alpha \in \mathbb{R}$, $p \in \alpha$, and
-       $q \in \mathbb{Q} \setminus \alpha$, then $p < q$ (otherwise
-       $q \le p \in \alpha$ would force $q \in \alpha$)."
-Id: "ffd92be9-b5ea-4e21-b2ba-d1189cb2e79e"
-
-
-Text: "**Definition 6.2 (Rational Embedding and Order on $\mathbb{R}$).** *For
-       each $q \in \mathbb{Q}$, define the **rational cut**
-       $q^* := \{r \in \mathbb{Q} : r < q\} \in \mathbb{R}$. For
-       $\alpha, \beta \in \mathbb{R}$, define*
-
-       $$
-       \alpha < \beta \iff \alpha \subsetneq \beta, \qquad \alpha \le \beta \iff \alpha \subseteq \beta.
-       $$
-
-       *References:* [Rudin 1976, Ch. 1, Appendix]; [Enderton 1977, Ch. 5]."
-Id: "68dcfce7-5ef7-4c70-97a0-623cb2ba0e5b"
+[\dedekind.cut]
+Declares: alpha \:subset:/ \rationals
+satisfies:
+. alpha is? \(nonempty)::set
+. alpha != \rationals
+. forAll: p, q is \rational
+  where:
+  . p "in"? alpha
+  . q \.rat.lt./ p
+  then: q "in"? alpha
+. forAll: p is \rational
+  where: p "in"? alpha
+  then:
+  . exists: r is \rational
+    suchThat: (r "in"? alpha) \.and./ (p \.rat.lt./ r)
+Appendix:
+. called: "Dedekind cut"
+. description: "Because $\mathbb{Q}$ has order-theoretic gaps such as the
+                missing $\sqrt{2}$ ({:\incompleteness.of.rationals:}), Richard
+                Dedekind constructed each real number by identifying it with the
+                set of all rational numbers strictly to its left. Formally, a
+                subset $\alpha \subseteq \mathbb{Q}$ is a *Dedekind cut* if it
+                is nonempty and proper, closed downward under $<$, and has no
+                greatest element."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{3}
+Id: "c3d0e76c-7c39-4cea-88e9-c20caaa79115"
 
 
-Text: "**Theorem 6.3 (Total Order and Least Upper Bound Property of
-       $\mathbb{R}$).** *$(\mathbb{R}, \le)$ is a totally ordered set satisfying
-       the **Least Upper Bound (Order-Completeness) Property**: every nonempty
-       subset $A \subseteq \mathbb{R}$ that is bounded above in $\mathbb{R}$ has
-       a supremum $\sup A \in \mathbb{R}$, given explicitly by*
-
-       $$
-       \sup A = \bigcup A = \bigcup_{\alpha \in A} \alpha.
-       $$
-
-       *Dually, every nonempty subset bounded below has an infimum in
-       $\mathbb{R}$.*
-
-       *Proof.* Reflexivity, antisymmetry, and transitivity of $\subseteq$ are
-       immediate. For totality, suppose $\alpha \not\subseteq \beta$ and pick
-       $p \in \alpha \setminus \beta$. For any $q \in \beta$, we cannot have
-       $p \le q$ (else $p \in \beta$), so $q < p \in \alpha$, giving
-       $q \in \alpha$; thus $\beta \subsetneq \alpha$.
-
-       Now let $A \subseteq \mathbb{R}$ be nonempty and bounded above by
-       $\beta \in \mathbb{R}$, and set
-       $\gamma := \bigcup A \subseteq \mathbb{Q}$. Since $A \neq \emptyset$,
-       choose $\alpha_0 \in A$; then $\emptyset \neq \alpha_0 \subseteq \gamma$.
-       Since $\alpha \subseteq \beta$ for all $\alpha \in A$, we have
-       $\gamma \subseteq \beta \neq \mathbb{Q}$, so $\gamma \neq \mathbb{Q}$. If
-       $p \in \gamma$, then $p \in \alpha$ for some $\alpha \in A$; hence every
-       $q < p$ lies in $\alpha \subseteq \gamma$, and there exists
-       $r \in \alpha \subseteq \gamma$ with $p < r$. Thus
-       $\gamma \in \mathbb{R}$. Clearly $\alpha \subseteq \gamma$ for all
-       $\alpha \in A$, and if $\delta \in \mathbb{R}$ is any upper bound of $A$
-       ($\alpha \subseteq \delta$ for all $\alpha \in A$), then
-       $\gamma = \bigcup A \subseteq \delta$. Hence $\gamma = \sup A$. The
-       greatest lower bound property follows by considering the set of all lower
-       bounds of a bounded-below set $B$. $\square$
-
-       *References:* [Rudin 1976, Ch. 1, Appendix, Steps 2–3]; [Enderton 1977,
-       Ch. 5]."
-Id: "f64e46c4-db11-4c72-b401-0b228c263ebf"
+[\reals]
+Defines: R is \set
+expresses:
+. forAll: alpha is \set
+  then:
+  . have: alpha "in"? R
+    iff: alpha is? \dedekind.cut
+Enables:
+. capability: x_ "in" R :<->: x_ is \real
+Appendix:
+. called: "set of real numbers"
+. written: "\mathbb{R}"
+. description: "Collecting all Dedekind cuts inside $\mathcal{P}(\mathbb{Q})$ via the {:\axiom.of.separability:} yields the set of *real numbers* $\mathbb{R} := \{\alpha \in \mathcal{P}(\mathbb{Q}) : \alpha \text{ is a Dedekind cut}\}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{3}
+Id: "96a8cf74-5909-4266-85ae-c4c0485a0a36"
 
 
-Text: "**Definition 6.4 (Addition and Negation of Dedekind Cuts).** *For
-       $\alpha, \beta \in \mathbb{R}$, define:*
-
-       $$
-       \alpha + \beta := \{p + q : p \in \alpha,\; q \in \beta\},
-       $$
-
-       $$
-       -\alpha := \bigl\{p \in \mathbb{Q} : \exists r \in \mathbb{Q}\,(r > 0 \land -p - r \notin \alpha)\bigr\}.
-       $$
-
-       *References:* [Rudin 1976, Ch. 1, Appendix, Steps 4–5]; [Enderton 1977,
-       Ch. 5]."
-Id: "c0617d4e-8186-4a2d-8716-c52fb9fa181b"
+[\real]
+Declares: alpha is \dedekind.cut
+satisfies: alpha "in"? \reals
+Appendix:
+. called: "real number"
+. description: "A *real number* is a Dedekind cut $\alpha \in \mathbb{R}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "e44f2de0-6fb1-4157-9257-3ccb71fc48ee"
 
 
-Text: "**Proposition 6.5 (Ordered Abelian Group Structure of
-       $(\mathbb{R}, +, 0^*, \le)$).** *For all $\alpha, \beta \in \mathbb{R}$,
-       both $\alpha + \beta$ and $-\alpha$ belong to $\mathbb{R}$, and
-       $(\mathbb{R}, +, 0^*, \le)$ is a totally ordered abelian group.*
-
-       *Proof.* Check $\alpha + \beta \in \mathbb{R}$: it is nonempty because
-       $\alpha, \beta$ are; picking $r \notin \alpha, s \notin \beta$ ensures
-       $r + s \notin \alpha + \beta$ (since $p \in \alpha \implies p < r$ and
-       $q \in \beta \implies q < s$). Downward closure follows because
-       $t < p + q \implies t - p < q \in \beta \implies t = p + (t - p) \in \alpha + \beta$.
-       Absence of a maximum follows immediately from that of $\alpha$.
-       Associativity and commutativity inherit from $\mathbb{Q}$. That
-       $\alpha + 0^* = \alpha$ follows because
-       $p \in \alpha, q < 0 \implies p + q < p \implies p + q \in \alpha$, while
-       conversely for $p \in \alpha$ choosing $r \in \alpha$ with $p < r$ gives
-       $p = r + (p - r) \in \alpha + 0^*$.
-
-       For $-\alpha$, nontriviality, downward closure, and absence of a maximum
-       (if $-p - r \notin \alpha$, then $p' := p + r/2 > p$ satisfies
-       $-p' - r/2 = -p - r \notin \alpha$) are straightforward. To see
-       $\alpha + (-\alpha) = 0^*$: if $p \in \alpha$ and $q \in -\alpha$ with
-       $-q - r \notin \alpha$ ($r > 0$), then $p < -q - r < -q$, so $p + q < 0$,
-       proving $\alpha + (-\alpha) \subseteq 0^*$. Conversely, let $w \in 0^*$
-       ($w < 0$) and set $r := -w/2 > 0$. By the Archimedean property of
-       $\mathbb{Q}$, there exists $n \in \mathbb{Z}$ such that $nr \in \alpha$
-       and $(n + 1)r \notin \alpha$ (since $\alpha \neq \emptyset, \mathbb{Q}$).
-       Take $p := nr \in \alpha$ and $q := -(n + 2)r$; then
-       $-q - r = (n + 1)r \notin \alpha$, so $q \in -\alpha$, and
-       $p + q = -2r = w \in \alpha + (-\alpha)$. Order compatibility
-       $\alpha \le \beta \implies \alpha + \gamma \le \beta + \gamma$ is
-       immediate from the definition of $+$. $\square$
-
-       *References:* [Rudin 1976, Ch. 1, Appendix, Steps 4–5]; [Enderton 1977,
-       Ch. 5]."
-Id: "ac2728c6-eaa4-4cf9-a82e-33078e794cc8"
+[\dedekind.cut.separation]
+Theorem:
+given:
+. alpha is \real
+. p, q is \rational
+where:
+. p "in"? alpha
+. not: q "in"? alpha
+then: p \.rat.lt./ q
+Proof: "If $q \le p$, then downward closure of the Dedekind cut $\alpha$
+        together with $p \in \alpha$ forces $q \in \alpha$, contradicting
+        $q \notin \alpha$. By trichotomy on $\mathbb{Q}$, $p < q$."
+Appendix:
+. called: "Separation Property of Dedekind Cuts"
+. description: "An immediate consequence of downward closure is that every
+                rational inside a Dedekind cut $\alpha$ lies strictly below
+                every rational outside $\alpha$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "c85c4d74-d823-4af2-a8c4-b5414343141d"
 
 
-Text: "**Definition 6.6 (Multiplication and Multiplicative Inverses of Cuts).**
-       *First, for positive cuts $\alpha > 0^*$ and $\beta > 0^*$, define*
-
-       $$
-       \alpha \cdot \beta := \bigl\{r \in \mathbb{Q} : \exists p \in \alpha\,\exists q \in \beta\,(p > 0 \land q > 0 \land r \le pq)\bigr\},
-       $$
-
-       $$
-       \alpha^{-1} := \{r \in \mathbb{Q} : r \le 0\} \cup \bigl\{r \in \mathbb{Q} : r > 0 \land \exists s \in \mathbb{Q}\,(s > r \land s^{-1} \notin \alpha)\bigr\}.
-       $$
-
-       *Extend multiplication to all of $\mathbb{R}$ by setting
-       $\alpha \cdot 0^* = 0^* \cdot \alpha := 0^*$, and for $\alpha, \beta$ of
-       arbitrary signs:*
-
-       $$
-       \alpha \cdot \beta := \begin{cases} (-\alpha)(-\beta) & \text{if } \alpha < 0^*,\; \beta < 0^*, \\ -\bigl((-\alpha)\beta\bigr) & \text{if } \alpha < 0^*,\; \beta > 0^*, \\ -\bigl(\alpha(-\beta)\bigr) & \text{if } \alpha > 0^*,\; \beta < 0^*. \end{cases}
-       $$
-
-       *For $\alpha < 0^*$, define $\alpha^{-1} := -((-\alpha)^{-1})$.*
-
-       *References:* [Rudin 1976, Ch. 1, Appendix, Steps 6–7]; [Enderton 1977,
-       Ch. 5]."
-Id: "5412f2dd-0018-4e38-b9c3-06c5b96462c9"
+[\rat.to.real{q}]
+Defines: a is \real
+when: q is? \rational
+expresses: a = \set@{r_ : r_ "in" \rationals | r_ \.rat.lt./ q}
+Appendix:
+. called: "rational cut $q?^*$"
+. written: "q?^*"
+. description: "Each rational number $q \in \mathbb{Q}$ corresponds canonically
+                to the *rational cut*
+                $q^* := \{r \in \mathbb{Q} : r < q\} \in \mathbb{R}$, which has
+                no greatest element because $\mathbb{Q}$ is order-dense
+                ({:\archimedean.and.density.of.rationals:})."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "b543d772-931c-4f6d-a1d6-f6515210d2da"
 
 
-Text: "**Theorem 6.7 (Complete Ordered Field Structure of $\mathbb{R}$).** *With
-       the operations of Definitions 6.4 and 6.6 and the order of Definition
-       6.2, $(\mathbb{R}, +, \cdot, 0^*, 1^*, \le)$ is a **complete ordered
-       field** (an ordered field satisfying the Least Upper Bound Property).
-       Moreover, the map $\iota_{\mathbb{Q}} : \mathbb{Q} \to \mathbb{R}$,
-       $q \mapsto q^*$, is an injective, order-preserving field homomorphism.*
+[\rational.as.real]
+Views:
+from: q is \rational
+to: x is \real
+through: x := \rat.to.real{q}
+Appendix:
+. called: "rational number as real number"
+. written: "q?"
+. description: "Via the rational-cut embedding $q \mapsto q^*$, every rational
+                number is canonically viewed as a real number."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "e0ed8cac-be32-43c1-8344-696c41d43440"
 
-       *Proof outline.* For $\alpha, \beta > 0^*$, one checks directly that
-       $\alpha \cdot \beta \in \mathbb{R}$ and $\alpha^{-1} \in \mathbb{R}$,
-       that multiplication is associative, commutative, has identity $1^*$,
-       distributes over addition on $\mathbb{R}_{>0}$, and satisfies
-       $\alpha \cdot \alpha^{-1} = 1^*$ (analogously to Proposition 6.5 using a
-       geometric ladder $(1 + \varepsilon)^n$ via Bernoulli's inequality).
-       Extending associativity and distributivity to all signs is a routine case
-       analysis. Finally, $p < q \iff p^* \subsetneq q^*$,
-       $(p + q)^* = p^* + q^*$, and $(pq)^* = p^* q^*$, showing
-       $\iota_{\mathbb{Q}}$ is an order-preserving field embedding. $\square$
 
-       *References:* [Rudin 1976, Ch. 1, Appendix, Steps 6–8]; [Enderton 1977,
-       Ch. 5]; [Landau 1960, Ch. 3]."
-Id: "02d40222-d7a3-493d-8c52-b1be10d39525"
+[alpha \.real.le./ beta]
+States:
+when: alpha, beta is? \real
+that: alpha \:subset?:/ beta
+Appendix:
+. called: "$alpha?$ is less than or equal to $beta?$"
+. written: "alpha? \le beta?"
+. description: "Remarkably, the order relation on Dedekind cuts is simply set
+                inclusion: $\alpha \le \beta \iff \alpha \subseteq \beta$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "8e97eaa9-f51b-4b77-b6bd-f570ab2f68c1"
+
+
+[alpha \.real.lt./ beta]
+States:
+when: alpha, beta is? \real
+that: (alpha \:subset?:/ beta) \.and./ (alpha != beta)
+Appendix:
+. called: "$alpha?$ is less than $beta?$"
+. written: "alpha? < beta?"
+. description: "Strict inequality on $\mathbb{R}$ is proper inclusion of cuts:
+                $\alpha < \beta \iff \alpha \subsetneq \beta$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "38e01582-8003-4f83-bf42-1210f15d6c96"
+
+
+[\real.zero]
+Defines: z := \rat.to.real{\rat.zero}
+Appendix:
+. called: "real zero"
+. written: "0_{\mathbb{R}}"
+. description: "The real zero $0_{\mathbb{R}} := 0_{\mathbb{Q}}^*$ is the cut of
+                all strictly negative rational numbers."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "9f0c90d0-53e0-484e-adcf-9a635a6f50fa"
+
+
+[\(nonzero)::real]
+Refines: x
+satisfies: x != \real.zero
+Appendix:
+. adjective: "nonzero"
+. description: "A real number $x \in \mathbb{R}$ is *nonzero* when
+                $x \neq 0_{\mathbb{R}}$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "b004ded9-6fc6-4566-8fe2-17ca12b9ace1"
+
+
+[\(positive)::real]
+Refines: x
+satisfies: \real.zero \.real.lt./ x
+Appendix:
+. adjective: "positive"
+. description: "A real number $x \in \mathbb{R}$ is *positive* when
+                $0_{\mathbb{R}} < x$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "df583de0-bed1-4474-9c57-cf1576a9a143"
+
+
+[\(nonnegative)::real]
+Refines: x
+satisfies: \real.zero \.real.le./ x
+Appendix:
+. adjective: "nonnegative"
+. description: "A real number $x \in \mathbb{R}$ is *nonnegative* when
+                $0_{\mathbb{R}} \le x$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "4876ec7b-462c-4bb1-ab66-6ef3e0ebcbdc"
+
+
+[\(negative)::real]
+Refines: x
+satisfies: x \.real.lt./ \real.zero
+Appendix:
+. adjective: "negative"
+. description: "A real number $x \in \mathbb{R}$ is *negative* when
+                $x < 0_{\mathbb{R}}$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "a7c7de89-8a25-419e-8dc7-c812a0ec0d82"
+
+
+[\real.positive.is.nonzero]
+Theorem:
+given: x is \(positive)::real
+then: x is? \(nonzero)::real
+Proof: "Since $0_{\mathbb{R}} < x$ means $0_{\mathbb{R}} \subsetneq x$, in
+        particular $x \neq 0_{\mathbb{R}}$."
+Appendix:
+. called: "Positive Reals Are Nonzero"
+. description: "Every positive real number is nonzero."
+. properties:
+  . automatic:
+. references:
+  . $rudin.1976:chapter{1}
+Id: "fa030aaf-89ee-4f0e-9556-56b5e2115bb2"
+
+
+[\real.positive.is.nonnegative]
+Theorem:
+given: x is \(positive)::real
+then: x is? \(nonnegative)::real
+Proof: "Since $0_{\mathbb{R}} < x$ implies $0_{\mathbb{R}} \subseteq x$, we have
+        $0_{\mathbb{R}} \le x$."
+Appendix:
+. called: "Positive Reals Are Nonnegative"
+. description: "Every positive real number is nonnegative."
+. properties:
+  . automatic:
+. references:
+  . $rudin.1976:chapter{1}
+Id: "b1a99d86-d26d-48f5-b836-4765563bc579"
+
+
+[\real.negative.is.nonzero]
+Theorem:
+given: x is \(negative)::real
+then: x is? \(nonzero)::real
+Proof: "Since $x < 0_{\mathbb{R}}$ means $x \subsetneq 0_{\mathbb{R}}$, in
+        particular $x \neq 0_{\mathbb{R}}$."
+Appendix:
+. called: "Negative Reals Are Nonzero"
+. description: "Every negative real number is nonzero."
+. properties:
+  . automatic:
+. references:
+  . $rudin.1976:chapter{1}
+Id: "471d10d1-1093-4d93-9c86-088c8ea9b079"
+
+
+[\real.one]
+Defines: o is \(positive)::real
+expresses: o = \rat.to.real{\rat.one}
+Appendix:
+. called: "real one"
+. written: "1_{\mathbb{R}}"
+. description: "The real multiplicative identity $1_{\mathbb{R}} := 1_{\mathbb{Q}}^*$ is a positive real number because $0_{\mathbb{Q}} \in 1_{\mathbb{Q}}^* \setminus 0_{\mathbb{Q}}^*$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "051f19cf-c4b9-4dc7-9ee1-29868fc40e8a"
+
+
+[\real.two]
+Defines: t is \(positive)::real
+expresses: t = \rat.to.real{\int.to.rat{\nat.to.int{\nat.two}}}
+Appendix:
+. called: "real two"
+. written: "2_{\mathbb{R}}"
+. description: "The real number $2_{\mathbb{R}}$ is the rational cut associated
+                with the rational number $2$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "fb4d25b6-7893-4f52-9362-8f5fd3c8cdcb"
+
+
+[\reals.least.upper.bound.property]
+Theorem:
+then:
+. forAll: alpha, beta is \real
+  then:
+  . oneOf:
+    . alpha \.real.lt./ beta
+    . alpha = beta
+    . beta \.real.lt./ alpha
+. forAll: A \:(nonempty)::subset:/ \reals
+  where:
+  . exists: beta is \real
+    suchThat:
+    . forAll: alpha is \real
+      where: alpha "in"? A
+      then: alpha \.real.le./ beta
+  then:
+  . existsUnique: gamma is \real
+    suchThat:
+    . allOf:
+      . forAll: q is \rational
+        then:
+        . have: q "in"? gamma
+          iff:
+          . exists: alpha is \real
+            suchThat: (alpha "in"? A) \.and./ (q "in"? alpha)
+      . forAll: alpha is \real
+        where: alpha "in"? A
+        then: alpha \.real.le./ gamma
+      . forAll: delta is \real
+        where:
+        . forAll: alpha is \real
+          where: alpha "in"? A
+          then: alpha \.real.le./ delta
+        then: gamma \.real.le./ delta
+. forAll: B \:(nonempty)::subset:/ \reals
+  where:
+  . exists: lambda is \real
+    suchThat:
+    . forAll: beta is \real
+      where: beta "in"? B
+      then: lambda \.real.le./ beta
+  then:
+  . existsUnique: mu is \real
+    suchThat:
+    . allOf:
+      . forAll: beta is \real
+        where: beta "in"? B
+        then: mu \.real.le./ beta
+      . forAll: delta is \real
+        where:
+        . forAll: beta is \real
+          where: beta "in"? B
+          then: delta \.real.le./ beta
+        then: delta \.real.le./ mu
+Proof: "Reflexivity, antisymmetry, and transitivity of $\subseteq$ are
+        immediate. For totality, suppose $\alpha \not\subseteq \beta$ and pick
+        $p \in \alpha \setminus \beta$. For any $q \in \beta$, we cannot have
+        $p \le q$ (else $p \in \beta$), so $q < p \in \alpha$, giving
+        $q \in \alpha$; thus $\beta \subsetneq \alpha$. Now let
+        $A \subseteq \mathbb{R}$ be nonempty and bounded above by
+        $\beta \in \mathbb{R}$, and set
+        $\gamma := \bigcup A \subseteq \mathbb{Q}$. Since $A \neq \emptyset$,
+        choose $\alpha_0 \in A$; then
+        $\emptyset \neq \alpha_0 \subseteq \gamma$. Since
+        $\alpha \subseteq \beta$ for all $\alpha \in A$, we have
+        $\gamma \subseteq \beta \neq \mathbb{Q}$, so $\gamma \neq \mathbb{Q}$.
+        If $p \in \gamma$, then $p \in \alpha$ for some $\alpha \in A$; hence
+        every $q < p$ lies in $\alpha \subseteq \gamma$, and there exists
+        $r \in \alpha \subseteq \gamma$ with $p < r$. Thus
+        $\gamma \in \mathbb{R}$. Clearly $\alpha \subseteq \gamma$ for all
+        $\alpha \in A$, and if $\delta \in \mathbb{R}$ is any upper bound of $A$
+        ($\alpha \subseteq \delta$ for all $\alpha \in A$), then
+        $\gamma = \bigcup A \subseteq \delta$. Hence $\gamma = \sup A$. The
+        greatest lower bound property follows by considering the set of all
+        lower bounds of a bounded-below set $B$."
+Appendix:
+. called: "Total Order and Least Upper Bound Property of $\mathbb{R}$"
+. description: "Dedekind's construction delivers order-completeness immediately:
+                $(\mathbb{R}, \le)$ is a totally ordered set in which every
+                nonempty bounded-above subset $A \subseteq \mathbb{R}$ has a
+                unique supremum given explicitly by the set union
+                $\sup A = \bigcup_{\alpha \in A} \alpha$, and dually every
+                nonempty bounded-below subset has a unique infimum."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "0d46a9f9-6f6c-48d2-a353-b6c5e82c912c"
+
+
+[\real.bounded.above{A}]
+States:
+when: A \:subset?:/ \reals
+that:
+. exists: b is \real
+  suchThat:
+  . forAll: a is \real
+    where: a "in"? A
+    then: a \.real.le./ b
+Appendix:
+. called: "$A?$ is bounded above in $\mathbb{R}$"
+. description: "A subset $A \subseteq \mathbb{R}$ is *bounded above* if there
+                exists $b \in \mathbb{R}$ such that $a \le b$ for all $a \in A$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "6250ae15-5269-4de2-80db-430f71dbb44b"
+
+
+[\real.bounded.below{A}]
+States:
+when: A \:subset?:/ \reals
+that:
+. exists: l is \real
+  suchThat:
+  . forAll: a is \real
+    where: a "in"? A
+    then: l \.real.le./ a
+Appendix:
+. called: "$A?$ is bounded below in $\mathbb{R}$"
+. description: "A subset $A \subseteq \mathbb{R}$ is *bounded below* if there
+                exists $l \in \mathbb{R}$ such that $l \le a$ for all $a \in A$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "576d278e-c817-4d04-a65c-f81a41e401e7"
+
+
+[\real.sup{A}]
+Defines: s is \real
+when:
+. A \:(nonempty)::subset?:/ \reals
+. \real.bounded.above{A}
+expresses:
+. forAll: a is \real
+  where: a "in"? A
+  then: a \.real.le./ s
+. forAll: b is \real
+  where:
+  . forAll: a is \real
+    where: a "in"? A
+    then: a \.real.le./ b
+  then: s \.real.le./ b
+Appendix:
+. called: "supremum of $A?$"
+. written: "\sup A?"
+. description: "By {:\reals.least.upper.bound.property:}, every nonempty
+                bounded-above subset $A \subseteq \mathbb{R}$ has a unique least
+                upper bound, denoted $\sup A$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "20eb1522-a5f9-4f66-99c8-458528eeb4ec"
+
+
+[\real.inf{A}]
+Defines: m is \real
+when:
+. A \:(nonempty)::subset?:/ \reals
+. \real.bounded.below{A}
+expresses:
+. forAll: a is \real
+  where: a "in"? A
+  then: m \.real.le./ a
+. forAll: l is \real
+  where:
+  . forAll: a is \real
+    where: a "in"? A
+    then: l \.real.le./ a
+  then: l \.real.le./ m
+Appendix:
+. called: "infimum of $A?$"
+. written: "\inf A?"
+. description: "Dually, by {:\reals.least.upper.bound.property:}, every nonempty
+                bounded-below subset $A \subseteq \mathbb{R}$ has a unique
+                greatest lower bound, denoted $\inf A$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "840b1230-a07b-446d-83fb-952d20335991"
+
+
+[alpha \.real.+./ beta]
+Defines: s is \real
+when: alpha, beta is? \real
+expresses:
+. forAll: r is \rational
+  then:
+  . have: r "in"? s
+    iff:
+    . exists: p, q is \rational
+      suchThat:
+      . allOf:
+        . p "in"? alpha
+        . q "in"? beta
+        . r = (p \.rat.+./ q)
+Appendix:
+. called: "sum of real numbers $alpha?$ and $beta?$"
+. written: "alpha? + beta?"
+. description: "We define *addition* of Dedekind cuts pointwise:
+                $\alpha + \beta := \{p + q : p \in \alpha,\; q \in \beta\}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "db4b7238-31eb-40a7-ab2a-9f7e847d91b9"
+
+
+[\real.neg{alpha}]
+Defines: y is \real
+when: alpha is? \real
+expresses:
+. forAll: p is \rational
+  then:
+  . have: p "in"? y
+    iff:
+    . exists: r is \(positive)::rational
+      suchThat:
+      . not: (\rat.neg{p} \.rat.-./ r) "in"? alpha
+Appendix:
+. called: "negation of real number $alpha?$"
+. written: "-alpha?"
+. description: "To obtain a cut without a greatest element representing $-\alpha$, we include a rational $p$ in $-\alpha$ whenever $-p$ stays strictly bounded away from $\alpha$ by some rational margin $r > 0$: $-\alpha := \{p \in \mathbb{Q} : \exists r \in \mathbb{Q}_{>0}\,(-p - r \notin \alpha)\}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "0000f7e7-4c61-49b6-87e8-1f1e946f4302"
+
+
+[alpha \.real.-./ beta]
+Defines: d := alpha \.real.+./ \real.neg{beta}
+when: alpha, beta is? \real
+Appendix:
+. called: "difference of real numbers $alpha?$ and $beta?$"
+. written: "alpha? - beta?"
+. description: "Subtraction on $\mathbb{R}$ is defined by
+                $\alpha - \beta := \alpha + (-\beta)$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "71bb72e2-38f1-4b48-a87b-91e097a049fa"
+
+
+[\real.neg.of.negative.is.positive]
+Theorem:
+given: alpha is \(negative)::real
+then: \real.neg{alpha} is? \(positive)::real
+Proof: "Since $\alpha < 0_{\mathbb{R}}$, choose $q \in 0^* \setminus \alpha$ (so
+        $q < 0$ and $q \notin \alpha$). Setting $r := -q/2 > 0$ gives
+        $-0 - r = q/2 > q$, hence $-r \notin \alpha$ and $0 \in -\alpha$. Thus
+        $0^* \subsetneq -\alpha$."
+Appendix:
+. called: "Negation of Negative Real Is Positive"
+. description: "Negating a negative Dedekind cut produces a positive Dedekind
+                cut."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "07d3051f-bf04-4c59-b910-97a6540de8da"
+
+
+[\reals.ordered.abelian.group]
+Theorem:
+given: alpha, beta, gamma is \real
+then:
+. ((alpha \.real.+./ beta) \.real.+./ gamma) = (alpha \.real.+./ (beta \.real.+./ gamma))
+. (alpha \.real.+./ beta) = (beta \.real.+./ alpha)
+. (alpha \.real.+./ \real.zero) = alpha
+. (alpha \.real.+./ \real.neg{alpha}) = \real.zero
+. if: alpha \.real.le./ beta
+  then: (alpha \.real.+./ gamma) \.real.le./ (beta \.real.+./ gamma)
+Proof: "Check $\alpha + \beta \in \mathbb{R}$: it is nonempty because $\alpha, \beta$ are; picking $r \notin \alpha, s \notin \beta$ ensures $r + s \notin \alpha + \beta$ (since $p \in \alpha \implies p < r$ and $q \in \beta \implies q < s$). Downward closure follows because $t < p + q \implies t - p < q \in \beta \implies t = p + (t - p) \in \alpha + \beta$. Absence of a maximum follows immediately from that of $\alpha$. Associativity and commutativity inherit from $\mathbb{Q}$. That $\alpha + 0^* = \alpha$ follows because $p \in \alpha, q < 0 \implies p + q < p \implies p + q \in \alpha$, while conversely for $p \in \alpha$ choosing $r \in \alpha$ with $p < r$ gives $p = r + (p - r) \in \alpha + 0^*$. For $-\alpha$, nontriviality, downward closure, and absence of a maximum (if $-p - r \notin \alpha$, then $p' := p + r/2 > p$ satisfies $-p' - r/2 = -p - r \notin \alpha$) are straightforward. To see $\alpha + (-\alpha) = 0^*$: if $p \in \alpha$ and $q \in -\alpha$ with $-q - r \notin \alpha$ ($r > 0$), then $p < -q - r < -q$, so $p + q < 0$, proving $\alpha + (-\alpha) \subseteq 0^*$. Conversely, let $w \in 0^*$ ($w < 0$) and set $r := -w/2 > 0$. By {:\archimedean.and.density.of.rationals:}, there exists $n \in \mathbb{Z}$ such that $nr \in \alpha$ and $(n + 1)r \notin \alpha$. Take $p := nr \in \alpha$ and $q := -(n + 2)r$; then $-q - r = (n + 1)r \notin \alpha$, so $q \in -\alpha$, and $p + q = -2r = w \in \alpha + (-\alpha)$. Order compatibility $\alpha \le \beta \implies \alpha + \gamma \le \beta + \gamma$ is immediate from the definition of $+$."
+Appendix:
+. called: "Ordered Abelian Group Structure of $(\mathbb{R}, +, 0^*, \le)$"
+. description: "Under cut addition and negation, $(\mathbb{R}, +, 0^*, \le)$
+                forms a totally ordered abelian group."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "3e9c002e-4be3-48b2-857e-30d87d599092"
+
+
+[alpha \.real.pos.mul./ beta]
+Defines: prod is \(positive)::real
+when: alpha, beta is? \(positive)::real
+expresses:
+. forAll: r is \rational
+  then:
+  . have: r "in"? prod
+    iff:
+    . exists: p, q is \(positive)::rational
+      suchThat:
+      . allOf:
+        . p "in"? alpha
+        . q "in"? beta
+        . r \.rat.le./ (p \.rat.*./ q)
+Appendix:
+. called: "product of positive real numbers $alpha?$ and $beta?$"
+. written: "alpha? \cdot_{+} beta?"
+. description: "Because multiplying arbitrary negative rationals reverses
+                inequalities, multiplication of Dedekind cuts is defined first
+                on positive cuts $\alpha, \beta > 0^*$ by taking all rationals
+                bounded above by products $pq$ with $p \in \alpha, q \in \beta$
+                positive."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "e8b6f1d2-85cb-470b-8834-7e39a01c184e"
+
+
+[\real.pos.inv{alpha}]
+Defines: inv is \(positive)::real
+when: alpha is? \(positive)::real
+expresses:
+. forAll: r is \rational
+  then:
+  . have: r "in"? inv
+    iff:
+    . anyOf:
+      . r \.rat.le./ \rat.zero
+      . allOf:
+        . \rat.zero \.rat.lt./ r
+        . exists: s is \(positive)::rational
+          suchThat:
+          . allOf:
+            . r \.rat.lt./ s
+            . not: \rat.inv{s} "in"? alpha
+Appendix:
+. called: "multiplicative inverse of positive real number $alpha?$"
+. written: "alpha?^{-1}"
+. description: "For a positive cut $\alpha > 0^*$, its multiplicative inverse
+                $\alpha^{-1}$ collects all nonpositive rationals together with
+                those positive rationals $r > 0$ for which some $s > r$
+                satisfies $s^{-1} \notin \alpha$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "8fd180d3-e5ab-4db2-9bce-d533c05e96c5"
+
+
+[alpha \.real.*./ beta]
+Defines: prod is \real
+when: alpha, beta is? \real
+expresses:
+. if: (alpha = \real.zero) \.or./ (beta = \real.zero)
+  then: prod = \real.zero
+. if:
+  . allOf:
+    . alpha is? \(positive)::real
+    . beta is? \(positive)::real
+  then: prod = (alpha \.real.pos.mul./ beta)
+. if:
+  . allOf:
+    . alpha is? \(negative)::real
+    . beta is? \(negative)::real
+  then:
+  . exists: na, nb is \(positive)::real
+    suchThat:
+    . allOf:
+      . na = \real.neg{alpha}
+      . nb = \real.neg{beta}
+      . prod = (na \.real.pos.mul./ nb)
+. if:
+  . allOf:
+    . alpha is? \(negative)::real
+    . beta is? \(positive)::real
+  then:
+  . exists: na is \(positive)::real
+    suchThat:
+    . allOf:
+      . na = \real.neg{alpha}
+      . prod = \real.neg{na \.real.pos.mul./ beta}
+. if:
+  . allOf:
+    . alpha is? \(positive)::real
+    . beta is? \(negative)::real
+  then:
+  . exists: nb is \(positive)::real
+    suchThat:
+    . allOf:
+      . nb = \real.neg{beta}
+      . prod = \real.neg{alpha \.real.pos.mul./ nb}
+Appendix:
+. called: "product of real numbers $alpha?$ and $beta?$"
+. written: "alpha? \cdot beta?"
+. description: "Using the positive-cut product and the rule of signs,
+                multiplication extends uniquely to all of $\mathbb{R}$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "c2d2581f-0540-4bc7-bbd1-f78c844de810"
+
+
+[\real.inv{alpha}]
+Defines: y is \(nonzero)::real
+when: alpha is? \(nonzero)::real
+expresses:
+. if: alpha is? \(positive)::real
+  then: y = \real.pos.inv{alpha}
+. if: alpha is? \(negative)::real
+  then:
+  . exists: na is \(positive)::real
+    suchThat:
+    . allOf:
+      . na = \real.neg{alpha}
+      . y = \real.neg{\real.pos.inv{na}}
+Appendix:
+. called: "multiplicative inverse of real number $alpha?$"
+. written: "alpha?^{-1}"
+. description: "For any nonzero real number $\alpha$, its multiplicative inverse
+                $\alpha^{-1}$ is given by the positive-cut inverse when
+                $\alpha > 0^*$ and by $-((-\alpha)^{-1})$ when $\alpha < 0^*$."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+Id: "ea0a93bc-6719-4509-aa1f-64881da5b67c"
+
+
+[alpha \.real.div./ beta]
+Defines: q := alpha \.real.*./ \real.inv{beta}
+when:
+. alpha is? \real
+. beta is? \(nonzero)::real
+Appendix:
+. called: "quotient of $alpha?$ by $beta?$"
+. written: "\frac{alpha?}{beta?}"
+. description: "Division by any nonzero real number $\beta \neq 0_{\mathbb{R}}$
+                is defined by $\alpha / \beta := \alpha \cdot \beta^{-1}$."
+. references:
+  . $rudin.1976:chapter{1}
+Id: "a57a6fe2-be7d-4229-a3cb-e5a6ea4f4137"
+
+
+[\reals.complete.ordered.field]
+Theorem:
+given: alpha, beta, gamma is \real
+then:
+. ((alpha \.real.+./ beta) \.real.+./ gamma) = (alpha \.real.+./ (beta \.real.+./ gamma))
+. (alpha \.real.+./ beta) = (beta \.real.+./ alpha)
+. (alpha \.real.+./ \real.zero) = alpha
+. (alpha \.real.+./ \real.neg{alpha}) = \real.zero
+. ((alpha \.real.*./ beta) \.real.*./ gamma) = (alpha \.real.*./ (beta \.real.*./ gamma))
+. (alpha \.real.*./ beta) = (beta \.real.*./ alpha)
+. (alpha \.real.*./ \real.one) = alpha
+. \real.one != \real.zero
+. (alpha \.real.*./ (beta \.real.+./ gamma)) = ((alpha \.real.*./ beta) \.real.+./ (alpha \.real.*./ gamma))
+. if: alpha != \real.zero
+  then: (alpha \.real.*./ \real.inv{alpha}) = \real.one
+. if:
+  . allOf:
+    . alpha \.real.le./ beta
+    . \real.zero \.real.le./ gamma
+  then: (alpha \.real.*./ gamma) \.real.le./ (beta \.real.*./ gamma)
+. forAll: p, q is \rational
+  then:
+  . allOf:
+    . \rat.to.real{p \.rat.+./ q} = (\rat.to.real{p} \.real.+./ \rat.to.real{q})
+    . \rat.to.real{p \.rat.*./ q} = (\rat.to.real{p} \.real.*./ \rat.to.real{q})
+    . have: p \.rat.lt./ q
+      iff: \rat.to.real{p} \.real.lt./ \rat.to.real{q}
+Proof: "For $\alpha, \beta > 0^*$, one checks directly that
+        $\alpha \cdot \beta \in \mathbb{R}$ and $\alpha^{-1} \in \mathbb{R}$,
+        that multiplication is associative, commutative, has identity $1^*$,
+        distributes over addition on $\mathbb{R}_{>0}$, and satisfies
+        $\alpha \cdot \alpha^{-1} = 1^*$ (analogously to
+        {:\reals.ordered.abelian.group:} using a geometric ladder
+        $(1 + \varepsilon)^n$ via Bernoulli's inequality). Extending
+        associativity and distributivity to all signs is a routine case
+        analysis. Finally, $p < q \iff p^* \subsetneq q^*$,
+        $(p + q)^* = p^* + q^*$, and $(pq)^* = p^* q^*$, showing
+        $\iota_{\mathbb{Q}}$ is an order-preserving field embedding. Together
+        with {:\reals.least.upper.bound.property:}, this establishes that
+        $(\mathbb{R}, +, \cdot, 0^*, 1^*, \le)$ is a complete ordered field."
+Appendix:
+. called: "Complete Ordered Field Structure of $\mathbb{R}$"
+. description: "Equipped with cut addition, multiplication, and order,
+                $(\mathbb{R}, +, \cdot, 0^*, 1^*, \le)$ is a *complete ordered
+                field*—an ordered field satisfying the Least Upper Bound
+                Property—and the rational-cut map $q \mapsto q^*$ is an
+                injective, order-preserving field homomorphism."
+. references:
+  . $rudin.1976:chapter{1}
+  . $enderton.1977:chapter{5}
+  . $landau.1960:chapter{3}
+Id: "1bb09d93-4214-4a3c-be51-c0c9e730e916"

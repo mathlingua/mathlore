@@ -2,72 +2,334 @@ Title: "Bounded Variation and Riemann–Stieltjes Integration"
 Id: "2c7dd99e-c020-4002-b630-cac058245dfb"
 
 
-Text: "**Definition 15.8 (Bounded Variation).** *For
-       $g : [a, b] \to \mathbb{R}$, the **total variation** of $g$ on $[a, b]$
-       is*
-
-       $$
-       V_a^b(g) := \sup_{P} \sum_{i=1}^{n} \bigl|g(x_i) - g(x_{i-1})\bigr| \in [0, \infty],
-       $$
-
-       *where the supremum runs over all partitions $P = \{x_0, \dots, x_n\}$ of
-       $[a, b]$. We say $g$ is of **bounded variation**, written
-       $g \in BV([a, b])$, if $V_a^b(g) < \infty$.*
-
-       *References:* [Apostol 1974, Ch. 6, Definition 6.3]; [Folland 1999, Ch.
-       3, §3.5]; [Rudin 1976, Ch. 6]."
-Id: "03652df5-d1d4-4695-9982-8fb1e4851edc"
-
-
-Text: "**Theorem 15.9 (Jordan Decomposition Theorem for BV Functions).** *A
-       function $g : [a, b] \to \mathbb{R}$ is of bounded variation on $[a, b]$
-       if and only if $g = g_1 - g_2$ for two monotonically increasing functions
-       $g_1, g_2 : [a, b] \to \mathbb{R}$.*
-
-       *Proof.* Every monotone function satisfies
-       $V_a^b(g) = |g(b) - g(a)| < \infty$, and $BV([a, b])$ is a vector space.
-       Conversely, if $g \in BV([a, b])$, set $v(x) := V_a^x(g)$; for
-       $a \le x < y \le b$,
-       $v(y) - v(x) = V_x^y(g) \ge |g(y) - g(x)| \ge g(y) - g(x)$, so both
-       $g_1(x) := v(x)$ and $g_2(x) := v(x) - g(x)$ are increasing, with
-       $g = g_1 - g_2$. $\square$
-
-       *References:* [Apostol 1974, Ch. 6, Theorem 6.13]; [Folland 1999, Ch. 3,
-       Theorem 3.27]."
-Id: "5a47acc5-1171-4bf2-997e-3dc900199c29"
-
-
-Text: "**Definition 15.10 (Riemann–Stieltjes Integral).** *Let
-       $\alpha : [a, b] \to \mathbb{R}$ be monotonically increasing and
-       $f : [a, b] \to \mathbb{R}$ bounded. Replacing $\Delta x_i$ in Definition
-       15.1 by $\Delta \alpha_i := \alpha(x_i) - \alpha(x_{i-1}) \ge 0$ defines
-       the upper and lower Stieltjes sums $U(P, f, \alpha)$ and
-       $L(P, f, \alpha)$. When
-       $\sup_P L(P, f, \alpha) = \inf_P U(P, f, \alpha)$, we say
-       $f \in \mathcal{R}(\alpha)$ and denote the common value by
-       $\int_a^b f\,d\alpha$ (extending by linearity to $\alpha \in BV([a, b])$
-       via Theorem 15.9).*
-
-       *References:* [Rudin 1976, Ch. 6, Definition 6.2]; [Apostol 1974, Ch. 7]."
-Id: "70006c23-52f7-4316-a94c-dc52a0fb5f74"
+[\total.variation:on{a, b}{g}]
+Defines: V "in" \extended.reals
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. g is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+expresses:
+. exists: VarSums \:subset:/ \extended.reals
+  suchThat:
+  . allOf:
+    . forAll: x "in" \extended.reals
+      then:
+      . have: x "in"? VarSums
+        iff:
+        . exists:
+          . n is \(positive)::natural
+          . P is \interval.partition:of{a, b}:steps{n}
+          . terms is \function:on{n}:to{\reals}
+          suchThat:
+          . allOf:
+            . forAll: i is \natural
+              where: i \.nat.lt./ n
+              then: terms(i) = \real.abs{g(P(\nat.succ{i})) \.real.-./ g(P(i))}
+            . x = \real.fin.sum:length{n}:of{terms}
+    . V = \ext.sup{VarSums}
+Appendix:
+. called: "total variation of $g?$ on $[a?, b?]$"
+. written: "V_{a?}^{b?}(g?)"
+. description: "The *total variation* $V_a^b(g) := \sup_P \sum_{i=1}^n |g(x_i) - g(x_{i-1})| \in [0, \infty]$ over all partitions $P$ of $[a, b]$ measures the total vertical oscillation of $g$."
+. references:
+  . $apostol.1974:chapter{6}
+  . $folland.1999:chapter{3}:section{3.5}
+  . $rudin.1976:chapter{6}
+Id: "09d9cad8-af41-4b6d-af59-349a0a3f47ac"
 
 
-Text: "**Theorem 15.11 (Existence, Reduction, and Integration by Parts for
-       Stieltjes Integrals).** *Let $\alpha : [a, b] \to \mathbb{R}$ be
-       monotonically increasing.*
+[\bounded.variation:on{a, b}{g}]
+States:
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. g is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+that: \total.variation:on{a, b}{g} \.ext.lt./ \ext.pos.inf
+Appendix:
+. called: "$g?$ has bounded variation on $[a?, b?]$"
+. written: "g? \in BV([a?, b?])"
+. description: "A function $g : [a, b] \to \mathbb{R}$ is of *bounded variation*
+                if its total variation $V_a^b(g)$ is finite."
+. references:
+  . $apostol.1974:chapter{6}
+  . $folland.1999:chapter{3}:section{3.5}
+Id: "81808eed-7039-4b3a-812e-7be740b4fba6"
 
-       1. *Every $f \in C([a, b])$ belongs to $\mathcal{R}(\alpha)$.*
-       2. *(Reduction to Riemann Integral)* *If $\alpha \in C^1([a, b])$ and
-          $f \in \mathcal{R}(\alpha)$, then $f\alpha' \in \mathcal{R}([a, b])$
-          and $\int_a^b f\,d\alpha = \int_a^b f(x)\alpha'(x)\,dx$.*
-       3. *(Integration by Parts)* *If $f \in \mathcal{R}(\alpha)$, then
-          $\alpha \in \mathcal{R}(f)$ (in the Riemann–Stieltjes tagged-sum
-          sense) and*
 
-       $$
-       \int_a^b f\,d\alpha + \int_a^b \alpha\,df = f(b)\alpha(b) - f(a)\alpha(a).
-       $$
+[\jordan.decomposition.bv]
+Theorem:
+given:
+. a, b is \real
+. g is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+where: a \.real.lt./ b
+then:
+. have: \bounded.variation:on{a, b}{g}
+  iff:
+  . exists: g1, g2 is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+    suchThat:
+    . allOf:
+      . forAll: x, y "in" \real.closed.interval:from{a}:to{b}
+        where: x \.real.le./ y
+        then:
+        . allOf:
+          . g1(x) \.real.le./ g1(y)
+          . g2(x) \.real.le./ g2(y)
+      . forAll: x "in" \real.closed.interval:from{a}:to{b}
+        then: g(x) = (g1(x) \.real.-./ g2(x))
+Proof: "Every monotone function satisfies $V_a^b(g) = |g(b) - g(a)| < \infty$,
+        and $BV([a, b])$ is a vector space. Conversely, if $g \in BV([a, b])$,
+        set $v(x) := V_a^x(g)$; for $a \le x < y \le b$,
+        $v(y) - v(x) = V_x^y(g) \ge |g(y) - g(x)| \ge g(y) - g(x)$, so both
+        $g_1(x) := v(x)$ and $g_2(x) := v(x) - g(x)$ are increasing, with
+        $g = g_1 - g_2$."
+Appendix:
+. called: "Jordan Decomposition Theorem for BV Functions"
+. description: "A function $g : [a, b] \to \mathbb{R}$ is of bounded variation
+                if and only if it can be expressed as the difference
+                $g = g_1 - g_2$ of two monotonically increasing functions."
+. references:
+  . $apostol.1974:chapter{6}
+  . $folland.1999:chapter{3}
+Id: "bfc32ede-c32c-477a-be6a-43117a3a4d43"
 
-       *References:* [Rudin 1976, Ch. 6, Theorems 6.8 & 6.17]; [Apostol 1974,
-       Ch. 7, Theorems 7.6, 7.8, 7.27]."
-Id: "079e45f5-ec93-4002-9636-f8681aa96de9"
+
+[\upper.stieltjes.sum:on{a, b}:of{f}:wrt{alpha}:steps{n}:part{P}]
+Defines: U is \real
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f, alpha is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+. forAll: x, y "in" \real.closed.interval:from{a}:to{b}
+  where: x \.real.le./ y
+  then: alpha(x) \.real.le./ alpha(y)
+. n is? \(positive)::natural
+. P is? \interval.partition:of{a, b}:steps{n}
+expresses:
+. exists: terms is \function:on{n}:to{\reals}
+  suchThat:
+  . allOf:
+    . forAll: i is \natural
+      where: i \.nat.lt./ n
+      then:
+      . exists: Mi is \real
+        suchThat:
+        . allOf:
+          . forAll: x "in" \real.closed.interval:from{P(i)}:to{P(\nat.succ{i})}
+            then: f(x) \.real.le./ Mi
+          . forAll: u is \real
+            where:
+            . forAll: x "in" \real.closed.interval:from{P(i)}:to{P(\nat.succ{i})}
+              then: f(x) \.real.le./ u
+            then: Mi \.real.le./ u
+          . terms(i) = (Mi \.real.*./ (alpha(P(\nat.succ{i})) \.real.-./ alpha(P(i))))
+    . U = \real.fin.sum:length{n}:of{terms}
+Appendix:
+. called: "upper Stieltjes sum $U(P?, f?, alpha?)$"
+. written: "U(P?, f?, alpha?)"
+. description: "The *upper Stieltjes sum*
+                $U(P, f, \alpha) := \sum_{i=1}^n M_i \Delta\alpha_i$ weighting
+                each subinterval supremum by
+                $\Delta\alpha_i := \alpha(x_i) - \alpha(x_{i-1}) \ge 0$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "68a02886-4059-477c-8eca-aafa0cb6f073"
+
+
+[\lower.stieltjes.sum:on{a, b}:of{f}:wrt{alpha}:steps{n}:part{P}]
+Defines: L is \real
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f, alpha is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+. forAll: x, y "in" \real.closed.interval:from{a}:to{b}
+  where: x \.real.le./ y
+  then: alpha(x) \.real.le./ alpha(y)
+. n is? \(positive)::natural
+. P is? \interval.partition:of{a, b}:steps{n}
+expresses:
+. exists: terms is \function:on{n}:to{\reals}
+  suchThat:
+  . allOf:
+    . forAll: i is \natural
+      where: i \.nat.lt./ n
+      then:
+      . exists: mi is \real
+        suchThat:
+        . allOf:
+          . forAll: x "in" \real.closed.interval:from{P(i)}:to{P(\nat.succ{i})}
+            then: mi \.real.le./ f(x)
+          . forAll: l is \real
+            where:
+            . forAll: x "in" \real.closed.interval:from{P(i)}:to{P(\nat.succ{i})}
+              then: l \.real.le./ f(x)
+            then: l \.real.le./ mi
+          . terms(i) = (mi \.real.*./ (alpha(P(\nat.succ{i})) \.real.-./ alpha(P(i))))
+    . L = \real.fin.sum:length{n}:of{terms}
+Appendix:
+. called: "lower Stieltjes sum $L(P?, f?, alpha?)$"
+. written: "L(P?, f?, alpha?)"
+. description: "The *lower Stieltjes sum*
+                $L(P, f, \alpha) := \sum_{i=1}^n m_i \Delta\alpha_i$ weighting
+                each subinterval infimum by
+                $\Delta\alpha_i := \alpha(x_i) - \alpha(x_{i-1}) \ge 0$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "4246ff36-8d8f-4dde-be15-9005b45ffbcf"
+
+
+[\stieltjes.integrable:on{a, b}:wrt{alpha}{f}]
+States:
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f, alpha is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+that:
+. \real.bounded.on{\real.closed.interval:from{a}:to{b}}{f}
+. forAll: x, y "in" \real.closed.interval:from{a}:to{b}
+  where: x \.real.le./ y
+  then: alpha(x) \.real.le./ alpha(y)
+. exists: val is \real
+  suchThat:
+  . allOf:
+    . forAll:
+      . n is \(positive)::natural
+      . P is \interval.partition:of{a, b}:steps{n}
+      then:
+      . allOf:
+        . \lower.stieltjes.sum:on{a, b}:of{f}:wrt{alpha}:steps{n}:part{P} \.real.le./ val
+        . val \.real.le./ \upper.stieltjes.sum:on{a, b}:of{f}:wrt{alpha}:steps{n}:part{P}
+    . forAll: eps is \(positive)::real
+      then:
+      . exists:
+        . n is \(positive)::natural
+        . P is \interval.partition:of{a, b}:steps{n}
+        suchThat: (\upper.stieltjes.sum:on{a, b}:of{f}:wrt{alpha}:steps{n}:part{P} \.real.-./ \lower.stieltjes.sum:on{a, b}:of{f}:wrt{alpha}:steps{n}:part{P}) \.real.lt./ eps
+Appendix:
+. called: "$f?$ is Riemann–Stieltjes integrable with respect to $alpha?$"
+. written: "f? \in \mathcal{R}(alpha?)"
+. description: "For monotonically increasing $\alpha : [a, b] \to \mathbb{R}$, a
+                bounded function $f$ is *Riemann–Stieltjes integrable* with
+                respect to $\alpha$ when
+                $\sup_P L(P, f, \alpha) = \inf_P U(P, f, \alpha)$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "acde679e-88fb-43d0-b325-859d49d39fd6"
+
+
+[\stieltjes.integral:on{a, b}:wrt{alpha}{f}]
+Defines: val is \real
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f, alpha is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. \stieltjes.integrable:on{a, b}:wrt{alpha}{f}
+expresses:
+. forAll:
+  . n is \(positive)::natural
+  . P is \interval.partition:of{a, b}:steps{n}
+  then:
+  . allOf:
+    . \lower.stieltjes.sum:on{a, b}:of{f}:wrt{alpha}:steps{n}:part{P} \.real.le./ val
+    . val \.real.le./ \upper.stieltjes.sum:on{a, b}:of{f}:wrt{alpha}:steps{n}:part{P}
+Appendix:
+. called: "Riemann–Stieltjes integral $\int_{a?}^{b?} f?\,d alpha?$"
+. written: "\int_{a?}^{b?} f?\,d alpha?"
+. description: "The common value $\int_a^b f\,d\alpha$ of the upper and lower
+                Stieltjes integrals when $f \in \mathcal{R}(\alpha)$ (extending
+                linearly to $\alpha \in BV([a, b])$ via
+                {:\jordan.decomposition.bv:})."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "be0aca26-510b-4e69-b88d-f8b9e86be930"
+
+
+[\rs.tagged.integral:on{a, b}:wrt{alpha}:val{val}{f}]
+States:
+when:
+. a, b is? \real
+. a \.real.lt./ b
+. f, alpha is? \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+. val is? \real
+that:
+. forAll: eps is \(positive)::real
+  then:
+  . exists:
+    . n0 is \(positive)::natural
+    . P0 is \interval.partition:of{a, b}:steps{n0}
+    suchThat:
+    . forAll:
+      . n is \(positive)::natural
+      . P is \interval.partition:of{a, b}:steps{n}
+      . tags is \function:on{n}:to{\reals}
+      . terms is \function:on{n}:to{\reals}
+      where:
+      . \function.image:of{P0} \:subset?:/ \function.image:of{P}
+      . forAll: i is \natural
+        where: i \.nat.lt./ n
+        then:
+        . allOf:
+          . tags(i) "in"? \real.closed.interval:from{P(i)}:to{P(\nat.succ{i})}
+          . terms(i) = (f(tags(i)) \.real.*./ (alpha(P(\nat.succ{i})) \.real.-./ alpha(P(i))))
+      then: \real.abs{\real.fin.sum:length{n}:of{terms} \.real.-./ val} \.real.lt./ eps
+Appendix:
+. called: "$f?$ has tagged Riemann–Stieltjes integral $val?$ with respect to
+           $alpha?$"
+. written: "\int_{a?}^{b?} f?\,d alpha? = val?"
+. description: "General refinement-limit definition of the Riemann–Stieltjes
+                integral $\int_a^b f\,d\alpha = I$ via tagged sums
+                $\sum f(t_i)(\alpha(x_i) - \alpha(x_{i-1}))$, valid without
+                assuming monotonicity of the integrator."
+. references:
+  . $apostol.1974:chapter{7}
+Id: "0982998d-0f9d-4a68-96dd-c343ce0ee7e6"
+
+
+[\riemann.stieltjes.theorems]
+Theorem:
+given:
+. a, b is \real
+. f, alpha is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+where:
+. a \.real.lt./ b
+. forAll: x, y "in" \real.closed.interval:from{a}:to{b}
+  where: x \.real.le./ y
+  then: alpha(x) \.real.le./ alpha(y)
+then:
+. if: \real.continuous.on{\real.closed.interval:from{a}:to{b}}{f}
+  then: \stieltjes.integrable:on{a, b}:wrt{alpha}{f}
+. if:
+  . allOf:
+    . \real.ck.on{\real.closed.interval:from{a}:to{b}}:order{\nat.one}{alpha}
+    . \stieltjes.integrable:on{a, b}:wrt{alpha}{f}
+  then:
+  . exists:
+    . dalpha, prod is \function:on{\real.closed.interval:from{a}:to{b}}:to{\reals}
+    suchThat:
+    . allOf:
+      . dalpha = \real.deriv:on{\real.closed.interval:from{a}:to{b}}{alpha}
+      . forAll: x "in" \real.closed.interval:from{a}:to{b}
+        then: prod(x) = (f(x) \.real.*./ dalpha(x))
+      . \riemann.integrable:on{a, b}{prod}
+      . \stieltjes.integral:on{a, b}:wrt{alpha}{f} = \riemann.integral:on{a, b}{prod}
+. if: \stieltjes.integrable:on{a, b}:wrt{alpha}{f}
+  then:
+  . exists: val2 is \real
+    suchThat:
+    . allOf:
+      . \rs.tagged.integral:on{a, b}:wrt{f}:val{val2}{alpha}
+      . (\stieltjes.integral:on{a, b}:wrt{alpha}{f} \.real.+./ val2) = ((f(b) \.real.*./ alpha(b)) \.real.-./ (f(a) \.real.*./ alpha(a)))
+Proof: "(1) Uniform continuity of $f$ on $[a, b]$ ({:\heine.cantor.theorem:}) yields $U(P, f, \alpha) - L(P, f, \alpha) \le \varepsilon(\alpha(b) - \alpha(a))$ for a sufficiently fine partition. (2) By Lagrange's MVT ({:\cauchy.and.lagrange.mvt:}), $\Delta\alpha_i = \alpha'(s_i)\Delta x_i$ for some $s_i \in (x_{i-1}, x_i)$, and uniform continuity of $\alpha'$ on $[a, b]$ implies Stieltjes sums of $f$ wrt $\alpha$ and Riemann sums of $f\alpha'$ differ by arbitrarily little as $\|P\| \to 0$. (3) Applying Abel's summation by parts to any tagged sum $S(P, \alpha, f)$ expresses it as $f(b)\alpha(b) - f(a)\alpha(a) - S(Q, f, \alpha)$ for the interleaved partition $Q$ formed by the tags of $P$, establishing both $\alpha \in \mathcal{R}(f)$ and $\int_a^b f\,d\alpha + \int_a^b \alpha\,df = f(b)\alpha(b) - f(a)\alpha(a)$."
+Appendix:
+. called: "Existence, Reduction, and Integration by Parts for Stieltjes
+           Integrals"
+. description: "For monotonically increasing $\alpha$, every continuous function belongs to $\mathcal{R}(\alpha)$, $\int_a^b f\,d\alpha = \int_a^b f(x)\alpha'(x)\,dx$ whenever $\alpha \in C^1([a, b])$, and integration by parts $\int_a^b f\,d\alpha + \int_a^b \alpha\,df = f(b)\alpha(b) - f(a)\alpha(a)$ holds for every $f \in \mathcal{R}(\alpha)$."
+. references:
+  . $rudin.1976:chapter{6}
+  . $apostol.1974:chapter{7}
+Id: "27ee2fe4-51a1-4bcd-8e70-2f2c8e581a50"

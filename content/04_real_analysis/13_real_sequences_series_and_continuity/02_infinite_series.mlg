@@ -2,92 +2,478 @@ Title: "Infinite Series"
 Id: "ba3a37f0-3d42-4977-ae28-5fe105017341"
 
 
-Text: "**Definition 13.4 (Infinite Series, Absolute and Conditional
-       Convergence).** *Given a sequence $(a_n)_{n=1}^{\infty}$ in $\mathbb{R}$
-       (or $\mathbb{C}$), the **infinite series** $\sum_{n=1}^{\infty} a_n$ is
-       associated with its sequence of **partial sums**
-       $s_N := \sum_{n=1}^{N} a_n$. The series **converges** to $s$ if
-       $\lim_{N \to \infty} s_N = s$, and **diverges** otherwise. It **converges
-       absolutely** if $\sum_{n=1}^{\infty} |a_n| < \infty$, and **converges
-       conditionally** if it converges while
-       $\sum_{n=1}^{\infty} |a_n| = \infty$. By the Cauchy Criterion, every
-       absolutely convergent series converges, and convergence implies
-       $\lim_{n \to \infty} a_n = 0$.*
-
-       *References:* [Rudin 1976, Ch. 3, Definitions 3.21 & 3.45]; [Apostol
-       1974, Ch. 8]."
-Id: "a110588c-f452-4682-b4bc-c9af78b3e405"
-
-
-Text: "**Theorem 13.5 (Classical Convergence Tests for Series).**
-
-       1. *(Comparison and Limit Comparison)* *If $0 \le |a_n| \le b_n$
-          eventually and $\sum b_n < \infty$, then $\sum a_n$ converges
-          absolutely. If $a_n, b_n > 0$ and
-          $\lim_{n \to \infty} a_n / b_n = c \in (0, \infty)$, then $\sum a_n$
-          converges iff $\sum b_n$ converges.*
-       2. *(Cauchy Condensation Test)* *If $a_1 \ge a_2 \ge \dots \ge 0$, then
-          $\sum_{n=1}^{\infty} a_n < \infty \iff \sum_{k=0}^{\infty} 2^k a_{2^k} < \infty$.
-          (In particular, $\sum n^{-p} < \infty \iff p > 1$.)*
-       3. *(Cauchy's Root Test)* *Set
-          $\alpha := \limsup_{n \to \infty} |a_n|^{1/n}$. Then $\sum a_n$
-          converges absolutely if $\alpha < 1$ and diverges if $\alpha > 1$.*
-       4. *(d'Alembert's Ratio Test)* *If $\limsup |a_{n+1}/a_n| < 1$, then
-          $\sum a_n$ converges absolutely; if $|a_{n+1}/a_n| \ge 1$ eventually,
-          then $\sum a_n$ diverges.*
-       5. *(Dirichlet's and Abel's Tests, via Summation by Parts)* *For
-          sequences $(a_n), (b_n)$ in $\mathbb{C}$ with partial sums
-          $A_N := \sum_{n=1}^N a_n$, **Abel's summation by parts** gives
-          $\sum_{n=p}^q a_n b_n = \sum_{n=p}^{q-1} A_n(b_n - b_{n+1}) + A_q b_q - A_{p-1}b_p$.
-          Consequently:*
-       - *(Dirichlet's Test)* *If $(A_N)$ is bounded and $(b_n)$ decreases
-         monotonically to $0$, then $\sum a_n b_n$ converges.*
-       - *(Leibniz Alternating Series Test)* *If $b_n \downarrow 0$, then
-         $\sum (-1)^{n-1} b_n$ converges (taking $a_n = (-1)^{n-1}$ in
-         Dirichlet's Test).*
-       - *(Abel's Test)* *If $\sum a_n$ converges and $(b_n)$ is real, monotone,
-         and bounded, then $\sum a_n b_n$ converges.*
-
-       *References:* [Rudin 1976, Ch. 3, Theorems 3.25, 3.27, 3.33, 3.34,
-       3.41–3.43]; [Apostol 1974, Ch. 8]."
-Id: "d85dabbe-ec33-4038-9aa3-80710565ec23"
+[\real.partial.sum:of{a}]
+Defines: s is \function:on{\naturals}:to{\reals}
+when: a is? \function:on{\naturals}:to{\reals}
+expresses:
+. forAll: N is \natural
+  then:
+  . exists: prefix is \function:on{\nat.succ{N}}:to{\reals}
+    suchThat:
+    . allOf:
+      . forAll: k "in" \nat.succ{N}
+        then: prefix(k) = a(k)
+      . s(N) = \real.fin.sum:length{\nat.succ{N}}:of{prefix}
+Appendix:
+. called: "sequence of partial sums of $a?$"
+. written: "\bigl(\sum_{k=0}^N a?(k)\bigr)_{N=0}^{\infty}"
+. description: "Associates to a real sequence $(a_k)_{k=0}^\infty$ its sequence
+                of *partial sums* $s_N := \sum_{k=0}^N a_k$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{8}
+Id: "4cc0884d-1557-4358-8327-023ef81e49ff"
 
 
-Text: "**Theorem 13.6 (Riemann Rearrangement Theorem).** *Let
-       $\sum_{n=1}^{\infty} a_n$ be a series of real numbers.*
-
-       1. *If $\sum a_n$ converges absolutely to $s$, then every
-          **rearrangement** $\sum_{n=1}^{\infty} a_{\pi(n)}$ (for any bijection
-          $\pi : \mathbb{N}_{>0} \to \mathbb{N}_{>0}$) converges absolutely to
-          the same sum $s$.*
-       2. *If $\sum a_n$ converges conditionally, then for every
-          $-\infty \le \alpha \le \beta \le +\infty$, there exists a bijection
-          $\pi : \mathbb{N}_{>0} \to \mathbb{N}_{>0}$ whose rearranged partial
-          sums $s_N' := \sum_{n=1}^N a_{\pi(n)}$ satisfy
-          $\liminf_{N \to \infty} s_N' = \alpha$ and
-          $\limsup_{N \to \infty} s_N' = \beta$. In particular, for any
-          $L \in \mathbb{R}$, some rearrangement converges to $L$.*
-
-       *Proof outline.* For (2), split $(a_n)$ into nonnegative terms $(p_k)$
-       and negative terms $(-q_k)$. Conditional convergence implies
-       $\sum p_k = +\infty$ and $\sum q_k = +\infty$ while
-       $p_k \to 0, q_k \to 0$. Choosing sequences $(\alpha_m) \to \alpha$ and
-       $(\beta_m) \to \beta$, greedily add unused $p_k$'s until the partial sum
-       first exceeds $\beta_1$, then subtract unused $q_k$'s until it drops
-       below $\alpha_1$, then exceed $\beta_2$, and so on; since
-       $p_k, q_k \to 0$, the overshoots vanish as $m \to \infty$. $\square$
-
-       *References:* [Rudin 1976, Ch. 3, Theorems 3.54–3.55]; [Apostol 1974, Ch.
-       8, Theorem 8.33]."
-Id: "09a2fe62-3d6b-43f4-97c1-861582a1b6d9"
+[\real.series.converges:of{a}:to{L}]
+States:
+when:
+. a is? \function:on{\naturals}:to{\reals}
+. L is? \real
+that:
+. exists: sm is \function:on{\naturals}:to{\metric.set{\reals.metric.space}}
+  suchThat:
+  . allOf:
+    . sm = \real.partial.sum:of{a}
+    . \metric.seq.converges:in{\reals.metric.space}:of{sm}:to{L}
+Appendix:
+. called: "real series $\sum a?$ converges to $L?$"
+. written: "\sum_{n=0}^{\infty} a?(n) = L?"
+. description: "An infinite real series $\sum_{n=0}^\infty a_n$ *converges* to
+                $L \in \mathbb{R}$ if its sequence of partial sums converges to
+                $L$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{8}
+Id: "391e4df4-c34f-40c6-bc60-6100334c54d8"
 
 
-Text: "**Theorem 13.7 (Mertens' Theorem on Cauchy Products).** *If
-       $\sum_{n=0}^{\infty} a_n = A$ converges absolutely and
-       $\sum_{n=0}^{\infty} b_n = B$ converges, then their **Cauchy product**
-       $\sum_{n=0}^{\infty} c_n$, where $c_n := \sum_{k=0}^n a_k b_{n-k}$,
-       converges to $AB$.*
+[\real.series.convergent{a}]
+States:
+when: a is? \function:on{\naturals}:to{\reals}
+that:
+. exists: L is \real
+  suchThat: \real.series.converges:of{a}:to{L}
+Appendix:
+. called: "real series $\sum a?$ converges"
+. description: "A real series $\sum a_n$ is *convergent* if its partial sums
+                converge to some finite real limit, and *divergent* otherwise."
+. references:
+  . $rudin.1976:chapter{3}
+Id: "2598b8d3-8b2a-4a0e-9eb5-ddf9eb306246"
 
-       *References:* [Rudin 1976, Ch. 3, Theorem 3.50]; [Apostol 1974, Ch. 8,
-       Theorem 8.46]."
-Id: "20d3df98-3b45-465c-8ffe-0609b9aab5ae"
+
+[\real.series.sum{a}]
+Defines: L is \real
+when:
+. a is? \function:on{\naturals}:to{\reals}
+. \real.series.convergent{a}
+expresses: \real.series.converges:of{a}:to{L}
+Appendix:
+. called: "sum of real series $\sum a?$"
+. written: "\sum_{n=0}^{\infty} a?(n)"
+. description: "The unique limit $L \in \mathbb{R}$ of the partial sums of a
+                convergent real series $\sum a_n$."
+. references:
+  . $rudin.1976:chapter{3}
+Id: "82d105be-aad6-4ddb-b094-7aae7a6a56b5"
+
+
+[\real.series.abs.convergent{a}]
+States:
+when: a is? \function:on{\naturals}:to{\reals}
+that:
+. exists: ab is \function:on{\naturals}:to{\reals}
+  suchThat:
+  . allOf:
+    . forAll: n is \natural
+      then: ab(n) = \real.abs{a(n)}
+    . \real.series.convergent{ab}
+Appendix:
+. called: "real series $\sum a?$ converges absolutely"
+. description: "A real series $\sum a_n$ *converges absolutely* if $\sum |a_n|$
+                converges."
+. references:
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{8}
+Id: "74cec62c-7a27-4a8f-a160-bd8af7997198"
+
+
+[\real.series.cond.convergent{a}]
+States:
+when: a is? \function:on{\naturals}:to{\reals}
+that:
+. \real.series.convergent{a}
+. not: \real.series.abs.convergent{a}
+Appendix:
+. called: "real series $\sum a?$ converges conditionally"
+. description: "A real series $\sum a_n$ *converges conditionally* if $\sum a_n$
+                converges while $\sum |a_n|$ diverges."
+. references:
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{8}
+Id: "ef9f3b1d-b34c-40fd-8f39-bbc70076ab92"
+
+
+[\complex.partial.sum:of{a}]
+Defines: s is \function:on{\naturals}:to{\complexes}
+when: a is? \function:on{\naturals}:to{\complexes}
+expresses:
+. forAll: N is \natural
+  then:
+  . exists: prefix is \function:on{\nat.succ{N}}:to{\complexes}
+    suchThat:
+    . allOf:
+      . forAll: k "in" \nat.succ{N}
+        then: prefix(k) = a(k)
+      . s(N) = \complex.fin.sum:length{\nat.succ{N}}:of{prefix}
+Appendix:
+. called: "complex partial sums of $a?$"
+. written: "\bigl(\sum_{k=0}^N a?(k)\bigr)_{N=0}^{\infty}"
+. description: "Associates to a complex sequence $(a_k)_{k=0}^\infty$ its
+                sequence of partial sums
+                $s_N := \sum_{k=0}^N a_k \in \mathbb{C}$."
+. references:
+  . $rudin.1976:chapter{3}
+Id: "d083dccd-1e90-418e-a86a-a088e857ee2e"
+
+
+[\complex.series.converges:of{a}:to{L}]
+States:
+when:
+. a is? \function:on{\naturals}:to{\complexes}
+. L is? \complex
+that:
+. exists: sm is \function:on{\naturals}:to{\metric.set{\complexes.metric.space}}
+  suchThat:
+  . allOf:
+    . sm = \complex.partial.sum:of{a}
+    . \metric.seq.converges:in{\complexes.metric.space}:of{sm}:to{L}
+Appendix:
+. called: "complex series $\sum a?$ converges to $L?$"
+. written: "\sum_{n=0}^{\infty} a?(n) = L?"
+. description: "An infinite complex series $\sum_{n=0}^\infty a_n$ converges to
+                $L \in \mathbb{C}$ when its partial sums converge to $L$ in
+                $\mathbb{C}$."
+. references:
+  . $rudin.1976:chapter{3}
+Id: "90b1aece-3293-47b3-9fdf-3a9fc2eca890"
+
+
+[\complex.series.convergent{a}]
+States:
+when: a is? \function:on{\naturals}:to{\complexes}
+that:
+. exists: L is \complex
+  suchThat: \complex.series.converges:of{a}:to{L}
+Appendix:
+. called: "complex series $\sum a?$ converges"
+. description: "A complex series $\sum a_n$ is *convergent* if its partial sums
+                converge in $\mathbb{C}$."
+. references:
+  . $rudin.1976:chapter{3}
+Id: "5bebb33a-dbd5-4edb-84f9-55cb23f115cf"
+
+
+[\complex.series.abs.convergent{a}]
+States:
+when: a is? \function:on{\naturals}:to{\complexes}
+that:
+. exists: ab is \function:on{\naturals}:to{\reals}
+  suchThat:
+  . allOf:
+    . forAll: n is \natural
+      then: ab(n) = \complex.abs{a(n)}
+    . \real.series.convergent{ab}
+Appendix:
+. called: "complex series $\sum a?$ converges absolutely"
+. description: "A complex series $\sum a_n$ *converges absolutely* if the real
+                series $\sum |a_n|$ converges."
+. references:
+  . $rudin.1976:chapter{3}
+Id: "c26936dd-45a3-4124-8503-e1e08269e43d"
+
+
+[\series.basic.properties]
+Theorem:
+given: a is \function:on{\naturals}:to{\complexes}
+then:
+. if: \complex.series.abs.convergent{a}
+  then: \complex.series.convergent{a}
+. if: \complex.series.convergent{a}
+  then:
+  . exists: am is \function:on{\naturals}:to{\metric.set{\complexes.metric.space}}
+    suchThat:
+    . allOf:
+      . am = a
+      . \metric.seq.converges:in{\complexes.metric.space}:of{am}:to{\complex.zero}
+Proof: "By the triangle inequality,
+        $|s_m - s_n| = |\sum_{k=n+1}^m a_k| \le \sum_{k=n+1}^m |a_k|$, so if
+        $\sum |a_k|$ satisfies the Cauchy criterion then so does $\sum a_k$,
+        yielding convergence by completeness of $\mathbb{C}$
+        ({:\monotone.convergence.and.cauchy.criterion:}). If $s_N \to L$, then
+        $a_N = s_N - s_{N-1} \to L - L = 0$."
+Appendix:
+. called: "Absolute Convergence and Divergence Test"
+. description: "Every absolutely convergent series (real or complex) converges,
+                and the terms of any convergent series necessarily tend to $0$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{8}
+Id: "480f0002-1ac5-4b7e-baf2-6b5bf8b4349e"
+
+
+[\classical.series.convergence.tests]
+Theorem:
+then:
+. forAll:
+  . a is \function:on{\naturals}:to{\complexes}
+  . b is \function:on{\naturals}:to{\reals}
+  . N0 is \natural
+  where:
+  . forAll: n is \natural
+    where: N0 \.nat.le./ n
+    then: \complex.abs{a(n)} \.real.le./ b(n)
+  . \real.series.convergent{b}
+  then: \complex.series.abs.convergent{a}
+. forAll:
+  . a, b is \function:on{\naturals}:to{\reals}
+  . c is \(positive)::real
+  . ratios is \function:on{\naturals}:to{\metric.set{\reals.metric.space}}
+  where:
+  . forAll: n is \natural
+    then:
+    . exists: bn is \(positive)::real
+      suchThat:
+      . allOf:
+        . \real.zero \.real.lt./ a(n)
+        . bn = b(n)
+        . ratios(n) = (a(n) \.real.div./ bn)
+  . \metric.seq.converges:in{\reals.metric.space}:of{ratios}:to{c}
+  then:
+  . have: \real.series.convergent{a}
+    iff: \real.series.convergent{b}
+. forAll:
+  . a, condensed is \function:on{\naturals}:to{\reals}
+  where:
+  . forAll: n is \natural
+    then:
+    . allOf:
+      . \real.zero \.real.le./ a(\nat.succ{n})
+      . a(\nat.succ{n}) \.real.le./ a(n)
+  . forAll: k is \natural
+    then: condensed(k) = ((\real.two \.real.nat.pow./ k) \.real.*./ a(\nat.pred.or.zero.pow.two{k}))
+  then:
+  . have: \real.series.convergent{a}
+    iff: \real.series.convergent{condensed}
+. forAll:
+  . a is \function:on{\naturals}:to{\complexes}
+  . roots is \function:on{\naturals}:to{\reals}
+  where:
+  . forAll: n is \natural
+    then:
+    . exists: n1 is \(positive)::natural
+      suchThat:
+      . allOf:
+        . n1 = \nat.succ{n}
+        . roots(n) = \real.nth.root{n1}:of{\complex.abs{a(n)}}
+  then:
+  . allOf:
+    . if: \real.limsup{roots} \.ext.lt./ \real.one
+      then: \complex.series.abs.convergent{a}
+    . if: \real.one \.ext.lt./ \real.limsup{roots}
+      then:
+      . not: \complex.series.convergent{a}
+. forAll:
+  . a is \function:on{\naturals}:to{\complexes}
+  . ratios is \function:on{\naturals}:to{\reals}
+  where:
+  . forAll: n is \natural
+    then:
+    . exists: anabs is \(positive)::real
+      suchThat:
+      . allOf:
+        . anabs = \complex.abs{a(n)}
+        . ratios(n) = (\complex.abs{a(\nat.succ{n})} \.real.div./ anabs)
+  then:
+  . allOf:
+    . if: \real.limsup{ratios} \.ext.lt./ \real.one
+      then: \complex.series.abs.convergent{a}
+    . if:
+      . exists: N0 is \natural
+        suchThat:
+        . forAll: n is \natural
+          where: N0 \.nat.le./ n
+          then: \real.one \.real.le./ ratios(n)
+      then:
+      . not: \complex.series.convergent{a}
+. forAll:
+  . a is \function:on{\naturals}:to{\complexes}
+  . b is \function:on{\naturals}:to{\reals}
+  . prod is \function:on{\naturals}:to{\complexes}
+  where:
+  . forAll: n is \natural
+    then: prod(n) = (a(n) \.complex.*./ \real.to.complex{b(n)})
+  . exists:
+    . M is \(positive)::real
+    . A is \function:on{\naturals}:to{\complexes}
+    suchThat:
+    . allOf:
+      . A = \complex.partial.sum:of{a}
+      . forAll: N is \natural
+        then: \complex.abs{A(N)} \.real.le./ M
+  . forAll: n is \natural
+    then: b(\nat.succ{n}) \.real.le./ b(n)
+  . exists: bm is \function:on{\naturals}:to{\metric.set{\reals.metric.space}}
+    suchThat:
+    . allOf:
+      . bm = b
+      . \metric.seq.converges:in{\reals.metric.space}:of{bm}:to{\real.zero}
+  then: \complex.series.convergent{prod}
+. forAll:
+  . b is \function:on{\naturals}:to{\reals}
+  . alt is \function:on{\naturals}:to{\reals}
+  where:
+  . forAll: n is \natural
+    then:
+    . allOf:
+      . b(\nat.succ{n}) \.real.le./ b(n)
+      . alt(n) = ((\real.neg{\real.one} \.real.nat.pow./ n) \.real.*./ b(n))
+  . exists: bm is \function:on{\naturals}:to{\metric.set{\reals.metric.space}}
+    suchThat:
+    . allOf:
+      . bm = b
+      . \metric.seq.converges:in{\reals.metric.space}:of{bm}:to{\real.zero}
+  then: \real.series.convergent{alt}
+. forAll:
+  . a is \function:on{\naturals}:to{\complexes}
+  . b is \function:on{\naturals}:to{\reals}
+  . prod is \function:on{\naturals}:to{\complexes}
+  where:
+  . forAll: n is \natural
+    then: prod(n) = (a(n) \.complex.*./ \real.to.complex{b(n)})
+  . \complex.series.convergent{a}
+  . anyOf:
+    . forAll: n is \natural
+      then: b(n) \.real.le./ b(\nat.succ{n})
+    . forAll: n is \natural
+      then: b(\nat.succ{n}) \.real.le./ b(n)
+  . exists: M is \(positive)::real
+    suchThat:
+    . forAll: n is \natural
+      then: \real.abs{b(n)} \.real.le./ M
+  then: \complex.series.convergent{prod}
+Proof: "(1) Comparison and Limit Comparison follow directly from the Cauchy criterion and {:\monotone.convergence.and.cauchy.criterion:}. (2) Grouping dyadic blocks $[2^k - 1, 2^{k+1} - 2]$ bounds partial sums of $\sum a_n$ above and below by constant multiples of partial sums of $\sum 2^k a_{2^k - 1}$ (yielding the $p$-series test $\sum (n+1)^{-p} < \infty \iff p > 1$). (3–4) If $\alpha < 1$, pick $\beta \in (\alpha, 1)$ and compare with the geometric series $\sum \beta^n$; if $\alpha > 1$ (or $|a_{n+1}/a_n| \ge 1$ eventually), $a_n \not\to 0$. (5) Abel's summation by parts identity $\sum_{n=p}^q a_n b_n = \sum_{n=p}^{q-1} A_n(b_n - b_{n+1}) + A_q b_q - A_{p-1} b_p$ (where $A_N := \sum_{n=0}^N a_n$) directly yields the Cauchy criterion for Dirichlet's Test, Leibniz's Alternating Series Test (setting $a_n = (-1)^n$), and Abel's Test (writing $b_n = L \pm (L - b_n)$ with monotone convergence $b_n \to L$)."
+Appendix:
+. called: "Classical Convergence Tests for Series"
+. description: "Collects the core convergence criteria for infinite series:
+                Direct and Limit Comparison, Cauchy Condensation, Cauchy's Root
+                Test, d'Alembert's Ratio Test, and—via Abel's summation by
+                parts—Dirichlet's Test, Leibniz's Alternating Series Test, and
+                Abel's Test."
+. references:
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{8}
+Id: "fd03bbb4-b433-4a7b-a72f-74711d386970"
+
+
+[\nat.pred.or.zero.pow.two{k}]
+Defines: m is \natural
+when: k is? \natural
+expresses: \nat.succ{m} = (\nat.two \.nat.pow./ k)
+Appendix:
+. called: "$2^{k?} - 1$"
+. written: "2^{k?} - 1"
+. description: "The dyadic index $2^k - 1 \in \mathbb{N}$ used to index
+                $0$-based sequences in the Cauchy Condensation Test."
+. references:
+  . $rudin.1976:chapter{3}
+Id: "57e556ea-f8a2-4dd2-a30f-293972ac227d"
+
+
+[\riemann.rearrangement.theorem]
+Theorem:
+given: a is \function:on{\naturals}:to{\reals}
+then:
+. if: \real.series.abs.convergent{a}
+  then:
+  . forAll: pi is \(bijective)::function:on{\naturals}:to{\naturals}
+    then:
+    . exists: ap is \function:on{\naturals}:to{\reals}
+      suchThat:
+      . allOf:
+        . forAll: n is \natural
+          then: ap(n) = a(pi(n))
+        . \real.series.abs.convergent{ap}
+        . \real.series.converges:of{ap}:to{\real.series.sum{a}}
+. if: \real.series.cond.convergent{a}
+  then:
+  . forAll: alpha, beta "in" \extended.reals
+    where: alpha \.ext.le./ beta
+    then:
+    . exists:
+      . pi is \function:on{\naturals}:to{\naturals}
+      . ap is \function:on{\naturals}:to{\reals}
+      suchThat:
+      . allOf:
+        . pi is? \(bijective)::function:on{\naturals}:to{\naturals}
+        . forAll: n is \natural
+          then: ap(n) = a(pi(n))
+        . \real.liminf{\real.partial.sum:of{ap}} = alpha
+        . \real.limsup{\real.partial.sum:of{ap}} = beta
+Proof: "(1) Given $\varepsilon > 0$, choose $N$ with
+        $\sum_{n > N} |a_n| < \varepsilon$; once $M$ is large enough that
+        $\{0, \dots, N\} \subseteq \pi[\{0, \dots, M\}]$, the difference between
+        the rearranged partial sum and the original partial sum is bounded by
+        $\sum_{n > N} |a_n| < \varepsilon$. (2) Split $(a_n)$ into nonnegative
+        terms $(p_k)$ and negative terms $(-q_k)$. Conditional convergence
+        implies $\sum p_k = +\infty$ and $\sum q_k = +\infty$ while
+        $p_k \to 0, q_k \to 0$. Choosing sequences $(\alpha_m) \to \alpha$ and
+        $(\beta_m) \to \beta$, greedily add unused $p_k$'s until the partial sum
+        first exceeds $\beta_1$, then subtract unused $q_k$'s until it drops
+        below $\alpha_1$, then exceed $\beta_2$, and so on; since
+        $p_k, q_k \to 0$, the overshoots vanish as $m \to \infty$."
+Appendix:
+. called: "Riemann Rearrangement Theorem"
+. description: "An absolutely convergent real series has the same sum under
+                every rearrangement, whereas a conditionally convergent real
+                series can be rearranged so that its partial sums have any
+                prescribed $\liminf = \alpha \le \beta = \limsup$ in
+                $\overline{\mathbb{R}}$ (and in particular can converge to any
+                real number $L$)."
+. references:
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{8}
+Id: "26a63cec-7832-47b3-9b04-3edc9e237e24"
+
+
+[\mertens.theorem]
+Theorem:
+given:
+. a, b, c is \function:on{\naturals}:to{\complexes}
+. A, B is \complex
+where:
+. \complex.series.abs.convergent{a}
+. \complex.series.converges:of{a}:to{A}
+. \complex.series.converges:of{b}:to{B}
+. forAll: n is \natural
+  then:
+  . exists: terms is \function:on{\nat.succ{n}}:to{\complexes}
+    suchThat:
+    . allOf:
+      . forAll: k, j is \natural
+        where: (k \.nat.+./ j) = n
+        then: terms(k) = (a(k) \.complex.*./ b(j))
+      . c(n) = \complex.fin.sum:length{\nat.succ{n}}:of{terms}
+then: \complex.series.converges:of{c}:to{A \.complex.*./ B}
+Proof: "Let $A_n := \sum_{k=0}^n a_k$, $B_n := \sum_{k=0}^n b_k$, $\beta_n := B_n - B \to 0$, and $C_n := \sum_{k=0}^n c_k = \sum_{k=0}^n a_k B_{n-k} = A_n B + \sum_{k=0}^n a_k \beta_{n-k}$. Because $\sum |a_k| < \infty$ and $\beta_m \to 0$ (hence is bounded), splitting $\sum_{k=0}^n a_k \beta_{n-k}$ at a large index $N$ shows the error term tends to $0$ as $n \to \infty$, so $C_n \to AB$."
+Appendix:
+. called: "Mertens' Theorem on Cauchy Products"
+. description: "If $\sum_{n=0}^\infty a_n = A$ converges absolutely and
+                $\sum_{n=0}^\infty b_n = B$ converges, then their Cauchy product
+                $\sum_{n=0}^\infty c_n$ (with $c_n := \sum_{k=0}^n a_k b_{n-k}$)
+                converges to $AB$."
+. references:
+  . $rudin.1976:chapter{3}
+  . $apostol.1974:chapter{8}
+Id: "9fbfde43-9b0b-44e2-a06a-8279f1b65afe"

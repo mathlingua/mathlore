@@ -2,68 +2,419 @@ Title: "Field Extensions, Degree, and Algebraic Elements"
 Id: "c2365025-7ae7-47ae-a199-cac7a4654e61"
 
 
-Text: "**Definition 11.1 (Field Extension and Degree).** *A **field extension**
-       $E/F$ consists of fields $F \subseteq E$ (or an embedding
-       $F \hookrightarrow E$). Viewing $E$ as an $F$-vector space, its
-       **degree** is $[E : F] := \dim_F(E)$; the extension is **finite** if
-       $[E : F] < \infty$. For $S \subseteq E$, $F(S)$ denotes the smallest
-       subfield of $E$ containing $F \cup S$. An extension of the form
-       $F(\alpha)$ is called **simple**.*
-
-       *References:* [Dummit–Foote 2004, §13.1]; [Lang 2002, Ch. V, §1]."
-Id: "1b86e5f1-ae7f-4a08-ad74-687862c1d844"
-
-
-Text: "**Theorem 11.2 (Tower Law).** *For a tower of field extensions
-       $F \subseteq K \subseteq E$,*
-
-       $$
-       [E : F] = [E : K] \cdot [K : F]
-       $$
-
-       *(valid both as integers when finite and as cardinalities in general).*
-
-       *Proof.* If $\{u_i\}_{i \in I}$ is an $F$-basis of $K$ and
-       $\{v_j\}_{j \in J}$ is a $K$-basis of $E$, one directly verifies that
-       $\{u_i v_j\}_{(i, j) \in I \times J}$ is an $F$-basis of $E$. $\square$
-
-       *References:* [Dummit–Foote 2004, §13.2, Theorem 14]; [Lang 2002, Ch. V,
-       §1, Proposition 1.2]."
-Id: "cbbd7d7d-c835-4eb6-a02d-cfee07175017"
+[\subfield:of{E}]
+Declares: F \:subset:/ \ring.set{E}
+when: E is? \field
+satisfies:
+. F is? \subring:of{E}
+. forAll: a "in" F
+  where: a != \ring.zero{E}
+  then: \field.inv{E}{a} "in"? F
+Appendix:
+. called: "subfield of $E?$"
+. description: "A *subfield* of a field $E$ is a unital subring $F \subseteq E$
+                closed under multiplicative inverses of nonzero elements."
+. references:
+  . $dummit.foote.2004:section{13.1}
+  . $lang.2002:chapter{V}:section{1}
+Id: "8f315876-6436-43aa-926e-2c5f00016936"
 
 
-Text: "**Definition 11.3 (Algebraic Elements and Minimal Polynomials).** *Let
-       $E/F$ be a field extension and $\alpha \in E$. Then $\alpha$ is
-       **algebraic** over $F$ if there exists a nonzero polynomial $f \in F[x]$
-       with $f(\alpha) = 0$, and **transcendental** otherwise. If $\alpha$ is
-       algebraic over $F$, the **minimal polynomial**
-       $m_{\alpha, F}(x) \in F[x]$ is the unique monic generator of
-       $\ker(\operatorname{ev}_\alpha : F[x] \to E)$ (which is automatically
-       irreducible over $F$). An extension $E/F$ is **algebraic** if every
-       element of $E$ is algebraic over $F$.*
+[\subfield.as.field:of{E}{F}]
+Defines: K is \field
+when:
+. E is? \field
+. F is? \subfield:of{E}
+expresses:
+. \ring.set{K} = F
+. \ring.zero{K} = \ring.zero{E}
+. \ring.one{K} = \ring.one{E}
+. forAll: a, b "in" F
+  then:
+  . allOf:
+    . \ring.add{K}{a, b} = \ring.add{E}{a, b}
+    . \ring.mul{K}{a, b} = \ring.mul{E}{a, b}
+Appendix:
+. called: "subfield $F?$ viewed as a field"
+. written: "F?"
+. description: "Equips a subfield $F \subseteq E$ with the restricted field
+                operations of $E$."
+. references:
+  . $dummit.foote.2004:section{13.1}
+Id: "3924a9a3-b018-40b7-9fc5-89b5b3c9cb47"
 
-       *References:* [Dummit–Foote 2004, §13.2]; [Lang 2002, Ch. V, §1]."
-Id: "1803b6e3-55ba-4c35-8fe3-8fa3a817730c"
+
+[\field.extension:of{F}:by{E}]
+States:
+when: F, E is? \field
+that:
+. \ring.set{F} \:subset?:/ \ring.set{E}
+. \ring.zero{F} = \ring.zero{E}
+. \ring.one{F} = \ring.one{E}
+. forAll: a, b "in" \ring.set{F}
+  then:
+  . allOf:
+    . \ring.add{F}{a, b} = \ring.add{E}{a, b}
+    . \ring.mul{F}{a, b} = \ring.mul{E}{a, b}
+Appendix:
+. called: "$E?$ is a field extension of $F?$"
+. written: "E?/F?"
+. description: "A *field extension* $E/F$ consists of fields $F \subseteq E$
+                where the operations of $F$ are the restrictions of those on $E$
+                (or, equivalently, via an embedding $F \hookrightarrow E$)."
+. references:
+  . $dummit.foote.2004:section{13.1}
+  . $lang.2002:chapter{V}:section{1}
+Id: "e72c06a1-b330-4ad1-9850-4cf356a42d99"
 
 
-Text: "**Proposition 11.4 (Structure of Simple Algebraic Extensions).** *If
-       $\alpha \in E$ is algebraic over $F$ with minimal polynomial $m(x)$ of
-       degree $n$, then the evaluation map induces an $F$-algebra isomorphism*
+[\extension.inclusion:from{F}:to{E}]
+Defines: iota is \ring.homomorphism:from{F}:to{E}
+when:
+. F, E is? \field
+. \field.extension:of{F}:by{E}
+expresses:
+. forAll: a "in" \ring.set{F}
+  then: iota(a) = a
+Appendix:
+. called: "inclusion homomorphism $F? \hookrightarrow E?$"
+. written: "\iota_{E?/F?}"
+. description: "The canonical field embedding sending every element of $F$ to
+                itself inside an extension field $E/F$."
+. references:
+  . $dummit.foote.2004:section{13.1}
+Id: "e7d6b817-af82-421b-b4e6-22f8baf31133"
 
-       $$
-       F[x]/(m(x)) \cong F[\alpha] = F(\alpha),
-       $$
 
-       *so $[F(\alpha) : F] = n$ with $F$-basis
-       $\{1, \alpha, \dots, \alpha^{n-1}\}$. Every finite extension is
-       algebraic, and a composite/tower of algebraic extensions is algebraic.*
+[\extension.as.vector.space:of{E}:over{F}]
+Defines: V is \vector.space:over{F}
+when:
+. F, E is? \field
+. \field.extension:of{F}:by{E}
+expresses:
+. \module.set{F}{V} = \ring.set{E}
+. \module.zero{F}{V} = \ring.zero{E}
+. forAll: x, y "in" \ring.set{E}
+  then: \module.add{F}{V}{x, y} = \ring.add{E}{x, y}
+. forAll:
+  . c "in" \ring.set{F}
+  . x "in" \ring.set{E}
+  then: \module.smul{F}{V}{c, x} = \ring.mul{E}{c, x}
+Appendix:
+. called: "$E?$ viewed as an $F?$-vector space"
+. written: "E?_{F?}"
+. description: "For any field extension $E/F$, addition in $E$ together with
+                scalar multiplication by elements of $F$ endows $E$ with the
+                structure of a vector space over $F$."
+. references:
+  . $dummit.foote.2004:section{13.1}
+  . $lang.2002:chapter{V}:section{1}
+Id: "7c01b491-eeed-4756-bb93-778c8c417359"
 
-       *Proof.* Since $m(x)$ is irreducible in the PID $F[x]$, $(m(x))$ is
-       maximal, so $F[x]/(m(x)) \cong F[\alpha]$ is a field (Proposition 9.6),
-       forcing $F[\alpha] = F(\alpha)$. Every finite extension $E/F$ of degree
-       $n$ is algebraic because $\{1, \alpha, \dots, \alpha^n\}$ is $F$-linearly
-       dependent for any $\alpha \in E$. $\square$
 
-       *References:* [Dummit–Foote 2004, §13.2, Theorems 8, 11, 15, 17]; [Lang
-       2002, Ch. V, §1]."
-Id: "ea20a79e-2e8c-4f81-8333-96bd49ad4744"
+[\finite.field.extension:of{F}:by{E}]
+States:
+when: F, E is? \field
+that:
+. \field.extension:of{F}:by{E}
+. \extension.as.vector.space:of{E}:over{F} is? \(finite.dimensional)::vector.space:over{F}
+Appendix:
+. called: "$E?/F?$ is a finite field extension"
+. description: "A field extension $E/F$ is *finite* if $E$ is finite-dimensional
+                as a vector space over $F$."
+. references:
+  . $dummit.foote.2004:section{13.1}
+  . $lang.2002:chapter{V}:section{1}
+Id: "26d1befd-ba11-4134-b6d3-54c1a92d8d4b"
+
+
+[\extension.degree:of{E}:over{F}]
+Defines: n is \natural
+when:
+. F, E is? \field
+. \finite.field.extension:of{F}:by{E}
+expresses:
+. exists: V is \(finite.dimensional)::vector.space:over{F}
+  suchThat:
+  . allOf:
+    . V = \extension.as.vector.space:of{E}:over{F}
+    . n = \vector.space.dim:over{F}{V}
+Appendix:
+. called: "degree of $E?$ over $F?$"
+. written: "[E? : F?]"
+. description: "The *degree* $[E : F] := \dim_F(E)$ of a finite field extension
+                $E/F$ is its dimension as an $F$-vector space."
+. references:
+  . $dummit.foote.2004:section{13.1}
+  . $lang.2002:chapter{V}:section{1}
+Id: "95cc0746-bc10-4c3c-9dc2-8114f69d71d1"
+
+
+[\generated.subfield:in{E}:over{F}:by{S}]
+Defines: K is \field
+when:
+. F, E is? \field
+. \field.extension:of{F}:by{E}
+. S \:subset?:/ \ring.set{E}
+expresses:
+. \field.extension:of{F}:by{K}
+. \field.extension:of{K}:by{E}
+. S \:subset?:/ \ring.set{K}
+. forAll: L is \field
+  where:
+  . \field.extension:of{F}:by{L}
+  . \field.extension:of{L}:by{E}
+  . S \:subset?:/ \ring.set{L}
+  then: \ring.set{K} \:subset?:/ \ring.set{L}
+Appendix:
+. called: "subfield $F?(S?)$ of $E?$"
+. written: "F?(S?)"
+. description: "For a subset $S \subseteq E$ of a field extension $E/F$, $F(S)$
+                denotes the smallest subfield of $E$ containing $F \cup S$."
+. references:
+  . $dummit.foote.2004:section{13.1}
+  . $lang.2002:chapter{V}:section{1}
+Id: "0e333193-75db-4365-b0fc-56fef8895a53"
+
+
+[\simple.extension.field:in{E}:over{F}:by{alpha}]
+Defines: K is \field
+when:
+. F, E is? \field
+. \field.extension:of{F}:by{E}
+. alpha "in"? \ring.set{E}
+expresses:
+. exists: S \:subset:/ \ring.set{E}
+  suchThat:
+  . allOf:
+    . S = \set.singleton:of{alpha}
+    . K = \generated.subfield:in{E}:over{F}:by{S}
+Appendix:
+. called: "simple subfield $F?(alpha?)$ of $E?$"
+. written: "F?(alpha?)"
+. description: "The subfield $F(\alpha) \subseteq E$ obtained by adjoining a
+                single element $\alpha \in E$ to $F$."
+. references:
+  . $dummit.foote.2004:section{13.1}
+Id: "73a6bcbf-9f61-47f4-b1b0-e66c1ce5a249"
+
+
+[\simple.field.extension:of{F}:by{E}]
+States:
+when: F, E is? \field
+that:
+. \field.extension:of{F}:by{E}
+. exists: alpha "in" \ring.set{E}
+  suchThat: E = \simple.extension.field:in{E}:over{F}:by{alpha}
+Appendix:
+. called: "$E?/F?$ is a simple field extension"
+. description: "An extension of the form $E = F(\alpha)$ generated over $F$ by a
+                single element $\alpha \in E$ is called *simple*."
+. references:
+  . $dummit.foote.2004:section{13.1}
+  . $lang.2002:chapter{V}:section{1}
+Id: "4061d3cc-b213-460c-8437-531c86532353"
+
+
+[\tower.law]
+Theorem:
+given: F, K, E is \field
+where:
+. \field.extension:of{F}:by{K}
+. \field.extension:of{K}:by{E}
+then:
+. have: \finite.field.extension:of{F}:by{E}
+  iff: (\finite.field.extension:of{F}:by{K}) \.and./ (\finite.field.extension:of{K}:by{E})
+. if:
+  . allOf:
+    . \finite.field.extension:of{F}:by{K}
+    . \finite.field.extension:of{K}:by{E}
+  then: \extension.degree:of{E}:over{F} = (\extension.degree:of{E}:over{K} \.nat.*./ \extension.degree:of{K}:over{F})
+. forAll:
+  . B1 is \basis:of{\extension.as.vector.space:of{K}:over{F}}:over{F}
+  . B2 is \basis:of{\extension.as.vector.space:of{E}:over{K}}:over{K}
+  then:
+  . exists:
+    . B is \basis:of{\extension.as.vector.space:of{E}:over{F}}:over{F}
+    . phi is \function:on{(B1 \.cartesian.product./ B2)}:to{B}
+    suchThat:
+    . allOf:
+      . phi is? \(bijective)::function:on{(B1 \.cartesian.product./ B2)}:to{B}
+      . forAll:
+        . u "in" B1
+        . v "in" B2
+        then: phi((u, v)) = \ring.mul{E}{u, v}
+Proof: "If $\{u_i\}_{i \in I}$ is an $F$-basis of $K$ and $\{v_j\}_{j \in J}$ is
+        a $K$-basis of $E$, one directly verifies that
+        $\{u_i v_j\}_{(i, j) \in I \times J}$ is an $F$-basis of $E$: any
+        element of $E$ is a $K$-linear combination of the $v_j$ whose
+        coefficients are $F$-linear combinations of the $u_i$, and linear
+        independence over $F$ follows by grouping coefficients of each $v_j$."
+Appendix:
+. called: "Tower Law"
+. description: "For any tower of field extensions $F \subseteq K \subseteq E$,
+                the degree is multiplicative: $[E : F] = [E : K] \cdot [K : F]$,
+                both as integers in the finite case and as cardinalities via the
+                product basis $\{u_i v_j\}$ in general."
+. references:
+  . $dummit.foote.2004:section{13.2}
+  . $lang.2002:chapter{V}:section{1}
+Id: "ffb28d62-038a-4a22-8613-037aa8b571ed"
+
+
+[\algebraic.element:in{E}:over{F}{alpha}]
+States:
+when:
+. F, E is? \field
+. \field.extension:of{F}:by{E}
+. alpha "in"? \ring.set{E}
+that:
+. exists: f is \polynomial:over{F}
+  suchThat:
+  . allOf:
+    . not: \poly.vanishes:over{F}{f}
+    . \poly.eval:over{F}:in{E}:along{\extension.inclusion:from{F}:to{E}}:at{alpha}{f} = \ring.zero{E}
+Appendix:
+. called: "$alpha?$ is algebraic over $F?$"
+. description: "An element $\alpha \in E$ of a field extension $E/F$ is
+                *algebraic* over $F$ if there exists a nonzero polynomial
+                $f \in F[x]$ with $f(\alpha) = 0$; otherwise $\alpha$ is
+                *transcendental* over $F$."
+. references:
+  . $dummit.foote.2004:section{13.2}
+  . $lang.2002:chapter{V}:section{1}
+Id: "e971b645-27e2-46b0-9d5e-c4f75e5912b0"
+
+
+[\transcendental.element:in{E}:over{F}{alpha}]
+States:
+when:
+. F, E is? \field
+. \field.extension:of{F}:by{E}
+. alpha "in"? \ring.set{E}
+that:
+. not: \algebraic.element:in{E}:over{F}{alpha}
+Appendix:
+. called: "$alpha?$ is transcendental over $F?$"
+. description: "An element $\alpha \in E$ is *transcendental* over $F$ if no
+                nonzero polynomial in $F[x]$ vanishes at $\alpha$."
+. references:
+  . $dummit.foote.2004:section{13.2}
+  . $lang.2002:chapter{V}:section{1}
+Id: "6f39988a-4bb9-4ac4-8b83-4a76fa8ff06c"
+
+
+[\minimal.polynomial:of{alpha}:in{E}:over{F}]
+Defines: m is \polynomial:over{F}
+when:
+. F, E is? \field
+. \field.extension:of{F}:by{E}
+. alpha "in"? \ring.set{E}
+. \algebraic.element:in{E}:over{F}{alpha}
+expresses:
+. not: \poly.vanishes:over{F}{m}
+. m(\poly.degree:over{F}{m}) = \ring.one{F}
+. \poly.eval:over{F}:in{E}:along{\extension.inclusion:from{F}:to{E}}:at{alpha}{m} = \ring.zero{E}
+. \ring.irreducible:in{\polynomial.ring:over{F}}{m}
+. forAll: f is \polynomial:over{F}
+  where: \poly.eval:over{F}:in{E}:along{\extension.inclusion:from{F}:to{E}}:at{alpha}{f} = \ring.zero{E}
+  then: m \.ring.divides{\polynomial.ring:over{F}}./ f
+Appendix:
+. called: "minimal polynomial of $alpha?$ over $F?$"
+. written: "m_{alpha?, F?}(x)"
+. description: "If $\alpha \in E$ is algebraic over $F$, its *minimal
+                polynomial* $m_{\alpha, F}(x) \in F[x]$ is the unique monic
+                generator of $\ker(\operatorname{ev}_\alpha : F[x] \to E)$,
+                which is automatically irreducible over $F$."
+. references:
+  . $dummit.foote.2004:section{13.2}
+  . $lang.2002:chapter{V}:section{1}
+Id: "f0001028-1920-4585-a25e-50b0a6064ec1"
+
+
+[\algebraic.field.extension:of{F}:by{E}]
+States:
+when: F, E is? \field
+that:
+. \field.extension:of{F}:by{E}
+. forAll: alpha "in" \ring.set{E}
+  then: \algebraic.element:in{E}:over{F}{alpha}
+Appendix:
+. called: "$E?/F?$ is an algebraic extension"
+. description: "A field extension $E/F$ is *algebraic* if every element of $E$
+                is algebraic over $F$."
+. references:
+  . $dummit.foote.2004:section{13.2}
+  . $lang.2002:chapter{V}:section{1}
+Id: "66efcac1-bc79-45da-b7da-b1728a628e28"
+
+
+[\simple.algebraic.extension.structure]
+Theorem:
+given: F, E is \field
+where: \field.extension:of{F}:by{E}
+then:
+. forAll: alpha "in" \ring.set{E}
+  where: \algebraic.element:in{E}:over{F}{alpha}
+  then:
+  . exists:
+    . m is \polynomial:over{F}
+    . n is \natural
+    . K is \field
+    . Fx is \(commutative)::ring
+    suchThat:
+    . allOf:
+      . m = \minimal.polynomial:of{alpha}:in{E}:over{F}
+      . not: \poly.vanishes:over{F}{m}
+      . n = \poly.degree:over{F}{m}
+      . K = \simple.extension.field:in{E}:over{F}:by{alpha}
+      . Fx = \polynomial.ring:over{F}
+      . \finite.field.extension:of{F}:by{K}
+      . \extension.degree:of{K}:over{F} = n
+      . exists:
+        . I is \ideal:of{Fx}
+        . phi is \ring.isomorphism:from{\quotient.ring:of{Fx}:by{I}}:to{K}
+        suchThat:
+        . allOf:
+          . I = \principal.ideal:in{Fx}:by{m}
+          . forAll: f is \polynomial:over{F}
+            then: phi(\ring.coset:of{I}:in{Fx}:by{f}) = \poly.eval:over{F}:in{E}:along{\extension.inclusion:from{F}:to{E}}:at{alpha}{f}
+      . exists:
+        . powers is \function:on{n}:to{\ring.set{K}}
+        . B is \basis:of{\extension.as.vector.space:of{K}:over{F}}:over{F}
+        suchThat:
+        . allOf:
+          . forAll: j is \natural
+            where: j \.nat.lt./ n
+            then: powers(j) = \ring.nat.pow{E}{alpha, j}
+          . B = \function.image:of{powers}
+. if: \finite.field.extension:of{F}:by{E}
+  then: \algebraic.field.extension:of{F}:by{E}
+. forAll: K is \field
+  where:
+  . \algebraic.field.extension:of{F}:by{K}
+  . \algebraic.field.extension:of{K}:by{E}
+  then: \algebraic.field.extension:of{F}:by{E}
+Proof: "Since $m(x)$ is irreducible in the PID $F[x]$, $(m(x))$ is maximal, so
+        $F[x]/(m(x)) \cong F[\alpha]$ is a field
+        ({:\prime.and.maximal.ideal.quotients:}), forcing
+        $F[\alpha] = F(\alpha)$ with $F$-basis
+        $\{1, \alpha, \dots, \alpha^{n-1}\}$. Every finite extension $E/F$ of
+        degree $n$ is algebraic because $\{1, \alpha, \dots, \alpha^n\}$ is
+        $F$-linearly dependent for any $\alpha \in E$. Finally, if $E/K$ and
+        $K/F$ are algebraic, any $\alpha \in E$ satisfies a polynomial with
+        finitely many coefficients $c_0, \dots, c_d \in K$, so
+        $F(c_0, \dots, c_d, \alpha)/F$ is finite by {:\tower.law:} and hence
+        algebraic."
+Appendix:
+. called: "Structure of Simple Algebraic Extensions"
+. description: "If $\alpha \in E$ is algebraic over $F$ with minimal polynomial
+                $m(x)$ of degree $n$, evaluation induces an $F$-algebra
+                isomorphism $F[x]/(m(x)) \cong F(\alpha)$ of degree $n$ with
+                basis $\{1, \alpha, \dots, \alpha^{n-1}\}$. Moreover, every
+                finite extension is algebraic, and a tower of algebraic
+                extensions is algebraic."
+. references:
+  . $dummit.foote.2004:section{13.2}
+  . $lang.2002:chapter{V}:section{1}
+Id: "9974ab2c-45aa-4a07-8117-44fe9c089bb6"

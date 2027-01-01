@@ -281,33 +281,52 @@ Appendix:
 Id: "4f6fedb7-0deb-4998-b5ed-d5f1aa1060f8"
 
 
---[\generalized.de.morgans.laws]
---Theorem:
---given:
---. C is \set
---. Fc is \(nonempty)::set.of.sets
---then:
---. (.C \.set.minus./ \set.union:over{Fc}.) = \set.intersection:over{\(nonempty)::set.of.sets@{X_ : X_ is \set | X_ = X_}}
---Id: "cad2c559-ddb8-4115-8887-2585b10ff998"
+[\complement.family:in{C}:of{Fc}]
+Defines: Gc is \(nonempty)::set.of.sets
+when:
+. C is? \set
+. Fc is? \(nonempty)::set.of.sets
+expresses:
+. forAll: B is \set
+  then:
+  . have: B "in"? Gc
+    iff:
+    . exists: A "in" Fc
+      suchThat: B = (C \.set.minus./ A)
+Appendix:
+. called: "family of relative complements of $Fc?$ in $C?$"
+. written: "\left\{ C? \setminus A : A \in Fc? \right\}"
+. description: "To state De Morgan's laws for an arbitrary nonempty family
+                $\mathcal{F}$ of sets inside an ambient set $C$, we first
+                collect the relative complements $C \setminus A$ for all
+                $A \in \mathcal{F}$ into a single nonempty family
+                $\{C \setminus A : A \in \mathcal{F}\}$."
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{5}
+Id: "759dec4b-fbb2-4862-8896-e4664b29dd06"
 
 
-Text: "**Proposition 1.14 (Boolean Algebra Laws and De Morgan's Laws).** *For
-       all sets $A, B, C$ and every nonempty family $\mathcal{F}$:*
-
-       1. *(Distributivity)* $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$
-          *and* $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$.
-       2. *(Generalized De Morgan's Laws)*
-
-       $$
-       C \setminus \bigcup_{A \in \mathcal{F}} A = \bigcap_{A \in \mathcal{F}} (C \setminus A), \qquad C \setminus \bigcap_{A \in \mathcal{F}} A = \bigcup_{A \in \mathcal{F}} (C \setminus A).
-       $$
-
-       *Proof.* Each identity follows directly from Extensionality (Axiom 1.1)
-       and the propositional/first-order tautologies governing $\land$, $\lor$,
-       $\neg$, $\forall$, and $\exists$. $\square$
-
-       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §5]."
-Id: "87d18dec-62a3-4eb2-88f5-f191d33554fb"
+[\generalized.de.morgans.laws]
+Theorem:
+given:
+. C is \set
+. Fc is \(nonempty)::set.of.sets
+then:
+. (C \.set.minus./ \set.union:over{Fc}) = \set.intersection:over{\complement.family:in{C}:of{Fc}}
+. (C \.set.minus./ \set.intersection:over{Fc}) = \set.union:over{\complement.family:in{C}:of{Fc}}
+Proof: "Each identity follows directly from the {:\axiom.of.extensionality:} and the first-order equivalences relating negation to existential and universal quantification: $x \notin \bigcup_{A \in \mathcal{F}} A \iff \forall A \in \mathcal{F}\,(x \notin A)$, and $x \notin \bigcap_{A \in \mathcal{F}} A \iff \exists A \in \mathcal{F}\,(x \notin A)$."
+Appendix:
+. called: "Generalized De Morgan's Laws"
+. description: "The same duality extends effortlessly from two sets to any
+                nonempty family $\mathcal{F}$ of sets: the relative complement
+                in $C$ of the union over $\mathcal{F}$ equals the intersection
+                of the relative complements, and the relative complement of the
+                intersection equals the union of the relative complements."
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{5}
+Id: "4b4d78f9-e8cf-468b-a305-63a63d0abd83"
 
 
 [\powerset:of{X}]

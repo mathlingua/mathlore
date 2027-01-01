@@ -2,42 +2,188 @@ Title: "Finitely Generated Modules over a PID"
 Id: "6f0930fe-4ff0-41d7-ac68-c4652a780982"
 
 
-Text: "**Theorem 10.6 (Structure Theorem for Finitely Generated Modules over a
-       PID).** *Let $R$ be a PID and $M$ a finitely generated $R$-module.*
+[\(finitely.generated)::module:over{R}]
+Refines: M
+when: R is? \ring
+satisfies:
+. exists:
+  . n is \natural
+  . phi is \module.homomorphism:over{R}:from{\free.module:over{R}:rank{n}}:to{M}
+  suchThat: phi is? \(surjective)::function:on{\module.set{R}{\free.module:over{R}:rank{n}}}:to{\module.set{R}{M}}
+Appendix:
+. adjective: "finitely generated"
+. description: "An $R$-module $M$ is *finitely generated* if it is a homomorphic
+                image of $R^n$ for some $n \in \mathbb{N}$—equivalently,
+                generated over $R$ by finitely many elements."
+. references:
+  . $dummit.foote.2004:section{12.1}
+  . $lang.2002:chapter{III}:section{7}
+Id: "b4c65e55-63f5-4c3c-a28b-ee1c9b1e8a62"
 
-       1. *(Invariant Factor Form)* *There exist a unique integer $r \ge 0$ (the
-          **free rank** of $M$) and nonzero non-unit elements
-          $a_1, \dots, a_m \in R$, unique up to associates, satisfying
-          $a_1 \mid a_2 \mid \dots \mid a_m$, such that*
 
-       $$
-       M \cong R^r \oplus R/(a_1) \oplus R/(a_2) \oplus \dots \oplus R/(a_m).
-       $$
+[\ring.as.module{R}]
+Defines: Rm is \module:over{R}
+when: R is? \ring
+expresses:
+. \module.set{R}{Rm} = \ring.set{R}
+. \module.zero{R}{Rm} = \ring.zero{R}
+. forAll: a, b "in" \ring.set{R}
+  then:
+  . allOf:
+    . \module.add{R}{Rm}{a, b} = \ring.add{R}{a, b}
+    . \module.smul{R}{Rm}{a, b} = \ring.mul{R}{a, b}
+Appendix:
+. called: "$R?$ as a left module over itself"
+. written: "{}_{R?}R?"
+. description: "Every unital ring $R$ acts on itself by left multiplication to
+                form a free rank-$1$ $R$-module."
+. references:
+  . $dummit.foote.2004:section{10.1}
+Id: "353326d9-b00a-458d-a5a2-56fa2748f732"
 
-       2. *(Elementary Divisor Form)* *Equivalently, $M$ decomposes uniquely (up
-          to ordering and associates) as*
 
-       $$
-       M \cong R^r \oplus R/(p_1^{\alpha_1}) \oplus \dots \oplus R/(p_t^{\alpha_t}),
-       $$
+[\cyclic.quotient.module:over{R}:by{a}]
+Defines: Q is \module:over{R}
+when:
+. R is? \ring
+. a "in"? \ring.set{R}
+expresses:
+. exists: Ia is \submodule:of{\ring.as.module{R}}:over{R}
+  suchThat:
+  . allOf:
+    . Ia = \principal.ideal:in{R}:by{a}
+    . Q = \quotient.module:of{\ring.as.module{R}}:over{R}:by{Ia}
+Appendix:
+. called: "cyclic quotient module $R?/(a?)$"
+. written: "R?/(a?)"
+. description: "Viewing the principal ideal $(a)$ as a submodule of $R$, the
+                quotient $R/(a)$ is the cyclic $R$-module annihilated by $a$."
+. references:
+  . $dummit.foote.2004:section{12.1}
+Id: "bd50a698-19b4-4d6d-be92-ed14c255ca09"
 
-       *where each $p_i \in R$ is prime (irreducible) and $\alpha_i \ge 1$.*
 
-       *Proof outline.* Since $M$ is finitely generated, there is a surjection
-       $R^n \twoheadrightarrow M$ with kernel $K \le R^n$. Over a PID, any
-       submodule $K$ of a free module $R^n$ is free of rank $k \le n$, and by
-       the **Aligned Basis Theorem** (equivalently, **Smith Normal Form** of a
-       presentation matrix via elementary row/column operations and the
-       Euclidean/PID ideal algorithm), there exist a basis $y_1, \dots, y_n$ of
-       $R^n$ and nonzero $d_1 \mid d_2 \mid \dots \mid d_k$ in $R$ such that
-       $d_1 y_1, \dots, d_k y_k$ is a basis of $K$. Thus
-       $M \cong R^n / K \cong R/(d_1) \oplus \dots \oplus R/(d_k) \oplus R^{n-k}$;
-       discarding unit factors $d_i \in R^\times$ yields (1). Applying the
-       Chinese Remainder Theorem (Theorem 9.4) to the prime factorizations of
-       each $a_j$ gives (2). Uniqueness follows by analyzing the torsion
-       submodule $T(M)$, the $p$-primary components, and the $R/(p)$-vector
-       space dimensions of $p^j M / p^{j+1} M$. $\square$
+[\finite.cyclic.module.sum:over{R}:length{m}:by{ds}]
+Defines: S is \module:over{R}
+when:
+. R is? \ring
+. m is? \natural
+. ds is? \function:on{m}:to{\ring.set{R}}
+expresses:
+. forAll: F is \set.family:indexed.by{m}
+  where:
+  . forAll: i "in" m
+    then: \family.term:of{F}:at{i} = \module.set{R}{\cyclic.quotient.module:over{R}:by{ds(i)}}
+  then:
+  . allOf:
+    . \module.set{R}{S} = \indexed.product:over{m}:of{F}
+    . forAll: u, v "in" \module.set{R}{S}
+      then:
+      . exists: ufn, vfn, sfn is \function:on{m}:to{\indexed.union:over{m}:of{F}}
+        suchThat:
+        . allOf:
+          . ufn = u
+          . vfn = v
+          . sfn = \module.add{R}{S}{u, v}
+          . forAll: i "in" m
+            then: sfn(i) = \module.add{R}{\cyclic.quotient.module:over{R}:by{ds(i)}}{ufn(i), vfn(i)}
+    . forAll:
+      . r "in" \ring.set{R}
+      . u "in" \module.set{R}{S}
+      then:
+      . exists: ufn, pfn is \function:on{m}:to{\indexed.union:over{m}:of{F}}
+        suchThat:
+        . allOf:
+          . ufn = u
+          . pfn = \module.smul{R}{S}{r, u}
+          . forAll: i "in" m
+            then: pfn(i) = \module.smul{R}{\cyclic.quotient.module:over{R}:by{ds(i)}}{r, ufn(i)}
+Appendix:
+. called: "direct sum of cyclic quotient modules $\bigoplus R?/(ds?(i))$"
+. written: "\displaystyle \bigoplus_{i=0}^{m?-1} R?/(ds?(i))"
+. description: "Forms the finite direct sum $\bigoplus_{i=0}^{m-1} R/(a_i)$ of
+                cyclic quotient modules over $R$."
+. references:
+  . $dummit.foote.2004:section{12.1}
+Id: "8aebfacc-d48c-4643-abed-c211928c7036"
 
-       *References:* [Dummit–Foote 2004, §12.1, Theorems 5–6]; [Lang 2002, Ch.
-       III, §7, Theorem 7.3]."
-Id: "8d26310e-c602-4729-a4af-a8d47b400797"
+
+[\structure.theorem.fg.modules.over.pid]
+Theorem:
+given:
+. R is \principal.ideal.domain
+. M is \(finitely.generated)::module:over{R}
+then:
+. exists:
+  . r is \natural
+  . m is \natural
+  . ds is \function:on{m}:to{\ring.set{R}}
+  suchThat:
+  . allOf:
+    . forAll: i "in" m
+      then:
+      . allOf:
+        . ds(i) != \ring.zero{R}
+        . not: ds(i) "in"? \ring.units:of{R}
+    . forAll: i is \natural
+      where: \nat.succ{i} \.nat.lt./ m
+      then: ds(i) \.ring.divides{R}./ ds(\nat.succ{i})
+    . M \.module.isomorphic{R}./ \module.direct.sum:over{R}:of{\free.module:over{R}:rank{r}}:and{\finite.cyclic.module.sum:over{R}:length{m}:by{ds}}
+. forAll:
+  . r1, r2, m1, m2 is \natural
+  . a1 is \function:on{m1}:to{\ring.set{R}}
+  . a2 is \function:on{m2}:to{\ring.set{R}}
+  where:
+  . forAll: i "in" m1
+    then:
+    . allOf:
+      . a1(i) != \ring.zero{R}
+      . not: a1(i) "in"? \ring.units:of{R}
+  . forAll: i "in" m2
+    then:
+    . allOf:
+      . a2(i) != \ring.zero{R}
+      . not: a2(i) "in"? \ring.units:of{R}
+  . forAll: i is \natural
+    where: \nat.succ{i} \.nat.lt./ m1
+    then: a1(i) \.ring.divides{R}./ a1(\nat.succ{i})
+  . forAll: i is \natural
+    where: \nat.succ{i} \.nat.lt./ m2
+    then: a2(i) \.ring.divides{R}./ a2(\nat.succ{i})
+  . M \.module.isomorphic{R}./ \module.direct.sum:over{R}:of{\free.module:over{R}:rank{r1}}:and{\finite.cyclic.module.sum:over{R}:length{m1}:by{a1}}
+  . M \.module.isomorphic{R}./ \module.direct.sum:over{R}:of{\free.module:over{R}:rank{r2}}:and{\finite.cyclic.module.sum:over{R}:length{m2}:by{a2}}
+  then:
+  . allOf:
+    . r1 = r2
+    . m1 = m2
+    . forAll: i "in" m1
+      then: a1(i) \.ring.associate{R}./ a2(i)
+. exists:
+  . r is \natural
+  . t is \natural
+  . qs is \function:on{t}:to{\ring.set{R}}
+  suchThat:
+  . allOf:
+    . forAll: i "in" t
+      then:
+      . exists:
+        . p "in" \ring.set{R}
+        . alpha is \(positive)::natural
+        suchThat:
+        . allOf:
+          . \ring.irreducible:in{R}{p}
+          . qs(i) = \ring.nat.pow{R}{p, alpha}
+    . M \.module.isomorphic{R}./ \module.direct.sum:over{R}:of{\free.module:over{R}:rank{r}}:and{\finite.cyclic.module.sum:over{R}:length{t}:by{qs}}
+Proof: "Since $M$ is finitely generated, there is a surjection $R^n \twoheadrightarrow M$ with kernel $K \le R^n$. Over a PID, any submodule $K$ of a free module $R^n$ is free of rank $k \le n$, and by the Aligned Basis Theorem (equivalently, Smith Normal Form), there exist a basis $y_1, \dots, y_n$ of $R^n$ and nonzero $d_1 \mid d_2 \mid \dots \mid d_k$ in $R$ such that $d_1 y_1, \dots, d_k y_k$ is a basis of $K$. Thus $M \cong R^n / K \cong R/(d_1) \oplus \dots \oplus R/(d_k) \oplus R^{n-k}$; discarding unit factors $d_i \in R^\times$ yields the invariant factor form. Applying the {:\chinese.remainder.theorem:} to the prime factorizations of each $a_j$ gives the elementary divisor form (unique up to reordering and associates). Uniqueness follows by analyzing the torsion submodule $T(M)$, the $p$-primary components, and the $R/(p)$-vector space dimensions of $p^j M / p^{j+1} M$."
+Appendix:
+. called: "Structure Theorem for Finitely Generated Modules over a PID"
+. description: "Unifying the classification of finitely generated abelian groups
+                ($R = \mathbb{Z}$) and canonical forms of linear operators
+                ($R = F[x]$), every finitely generated module over a PID
+                decomposes uniquely into a free part $R^r$ plus cyclic torsion
+                summands—equivalently in invariant factor form or prime-power
+                elementary divisor form."
+. references:
+  . $dummit.foote.2004:section{12.1}
+  . $lang.2002:chapter{III}:section{7}
+Id: "99115ff7-2634-4949-aa0c-338b0e619dbf"

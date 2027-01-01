@@ -255,7 +255,7 @@ Id: "7eee4c0e-eb87-4d8b-97b1-4a24fdd76388"
 
 [\set.pair:of{A, B}]
 Defines: C is \set
-when: A, B is? \set
+when: A, B is? \\anything
 expresses:
 . forAll: X "in" C
   then:
@@ -273,7 +273,7 @@ Id: "4489f4a7-20b8-4012-8a93-e51fa7f0be49"
 
 [\set.singleton:of{A}]
 Defines: C := \set.pair:of{A, A}
-when: A is? \set
+when: A is? \\anything
 Appendix:
 . called: "Single set of $A?$"
 . written: "\left \{ A? \right \}"
@@ -400,91 +400,207 @@ Appendix:
 Id: "22fc2ef5-ebb2-4fc4-98e3-c93a38ff9412"
 
 
-Text: "**Axiom 1.7 (Axiom of Union).** *For every set $\mathcal{F}$, there
-       exists a set whose elements are precisely the elements of elements of
-       $\mathcal{F}$:*
-
-       $$
-       \forall \mathcal{F}\,\exists U\,\forall x\;\bigl(x \in U \iff \exists A\,(A \in \mathcal{F} \land x \in A)\bigr).
-       $$
-
-       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §4]; [Jech 2003, Ch.
-       1, (1.4)]."
-Id: "c868e129-c8e4-4745-8f18-c72317fbc098"
-
-
-Text: "We denote this unique set by $\bigcup \mathcal{F}$. For two sets $A, B$,
-       we define the *binary union* $A \cup B := \bigcup \{A, B\}$."
-Id: "f78bf8b5-d719-4630-9883-bb3ee5acf8bd"
-
-
-Text: "**Axiom 1.8 (Axiom of Power Set).** *For every set $A$, there exists a
-       set whose elements are precisely the subsets of $A$:*
-
-       $$
-       \forall A\,\exists P\,\forall X\;\bigl(X \in P \iff X \subseteq A\bigr).
-       $$
-
-       *References:* [Enderton 1977, Ch. 2]; [Halmos 1960, §5]; [Jech 2003, Ch.
-       1, (1.5)]."
-Id: "e0d113f3-d0b8-4014-bead-81050b57398c"
-
-
-Text: "This unique set is denoted $\mathcal{P}(A)$."
-Id: "49eeeb50-c47c-47f7-ac2f-a4262e27ec93"
-
-
-Text: "**Axiom 1.9 (Axiom of Infinity).** *There exists a set $I$ containing
-       $\emptyset$ and closed under the successor operation
-       $x \mapsto x \cup \{x\}$:*
-
-       $$
-       \exists I\;\bigl(\emptyset \in I \land \forall x\,(x \in I \implies x \cup \{x\} \in I)\bigr).
-       $$
-
-       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §11]; [Jech 2003, Ch.
-       1, (1.6)]."
-Id: "710e2009-6070-4546-be16-2da155f9e9bc"
+[\axiom.of.union]
+Axiom:
+given: Fc is \set
+then:
+. exists: U is \set
+  suchThat:
+  . forAll: x is \set
+    then:
+    . have: x "in"? U
+      iff:
+      . exists: A is \set
+        suchThat:
+        . allOf:
+          . A "in"? Fc
+          . x "in"? A
+Appendix:
+. called: "Axiom of Union"
+. description: "Pairing allows us to assemble two sets at a time, and Separation
+                lets us carve subsets out of an existing set, yet neither lets
+                us merge an arbitrary collection of sets into one. The Axiom of
+                Union supplies this missing operation: for every set
+                $\mathcal{F}$, there exists a set $U$ whose elements are
+                precisely the elements of elements of $\mathcal{F}$. By the
+                {:\axiom.of.extensionality:}, this union is unique; we denote it
+                by $\bigcup \mathcal{F}$ and will formalize the binary union
+                $A \cup B := \bigcup \{A, B\}$ in the next section."
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{4}
+  . $jech.2003:chapter{1}:section{1.4}
+Id: "2b181f9b-9972-4230-8239-e853104520ac"
 
 
-Text: "**Axiom 1.10 (Axiom Schema of Replacement).** *For every formula
-       $\psi(x, y, p_1, \dots, p_n)$ defining a class function on $A$ (with $B$
-       not free in $\psi$):*
-
-       $$
-       \forall A\,\forall p_1\cdots\forall p_n\;\Bigl(\forall x \in A\,\exists! y\,\psi(x, y, \vec{p}) \implies \exists B\,\forall y\,\bigl(y \in B \iff \exists x \in A\,\psi(x, y, \vec{p})\bigr)\Bigr).
-       $$
-
-       *References:* [Enderton 1977, Ch. 7]; [Halmos 1960, §19]; [Jech 2003, Ch.
-       1, (1.7)]; [Kunen 1980, Ch. I, §6]."
-Id: "7ca8e498-fb94-4ce4-a85b-1a0b25a11ddf"
-
-
-Text: "**Axiom 1.11 (Axiom of Foundation / Regularity).** *Every nonempty set
-       contains an element disjoint from itself:*
-
-       $$
-       \forall A\;\bigl(A \neq \emptyset \implies \exists x \in A\,(x \cap A = \emptyset)\bigr).
-       $$
-
-       *References:* [Enderton 1977, Ch. 7]; [Jech 2003, Ch. 1, (1.8)]; [Kunen
-       1980, Ch. I, §4]."
-Id: "e27edff5-5995-4311-8361-04d86b754f88"
-
-
-Text: "As immediate consequences of Foundation, no set satisfies $A \in A$, and
-       there is no infinite descending membership chain
-       $\cdots \in A_2 \in A_1 \in A_0$."
-Id: "7f8614d9-503d-4fdb-b924-077472638695"
+[\axiom.of.power.set]
+Axiom:
+given: A is \set
+then:
+. exists: P is \set
+  suchThat:
+  . forAll: X is \set
+    then:
+    . have: X "in"? P
+      iff: X \:subset?:/ A
+Appendix:
+. called: "Axiom of Power Set"
+. description: "Just as Union flattens a collection of sets by one level, we
+                also need an axiom that climbs upward to collect all subsets of
+                a given set $A$. The Axiom of Power Set guarantees that for
+                every set $A$, there exists a set $P$ whose members are
+                precisely the subsets of $A$. Again by the
+                {:\axiom.of.extensionality:}, this set is unique and is denoted
+                $\mathcal{P}(A)$."
+. references:
+  . $enderton.1977:chapter{2}
+  . $halmos.1960:section{5}
+  . $jech.2003:chapter{1}:section{1.5}
+Id: "e0db4638-bc19-48d9-bb53-29698bd616d4"
 
 
-Text: "**Axiom 1.12 (Axiom of Choice, $\mathsf{AC}$).** *For every family
-       $\mathcal{F}$ of pairwise disjoint nonempty sets, there exists a set $C$
-       (a **choice set**) such that $C \cap A$ is a singleton for every
-       $A \in \mathcal{F}$. Equivalently (using functions defined in Chapter 2),
-       for every set $I$ and every indexed family $\{A_i\}_{i \in I}$ of
-       nonempty sets, the Cartesian product $\prod_{i \in I} A_i$ is nonempty.*
+[\axiom.of.infinity]
+Axiom:
+then:
+. exists: I is \set
+  suchThat:
+  . allOf:
+    . \empty.set "in"? I
+    . forAll: x is \set
+      then:
+      . if: x "in"? I
+        then: (x \.set.union./ \set.singleton:of{x}) "in"? I
+Appendix:
+. called: "Axiom of Infinity"
+. description: "All of the axioms introduced so far—Empty Set, Pairing,
+                Separation, Union, and Power Set—can be satisfied inside a
+                universe containing only finite sets. To obtain infinite sets
+                (and, in particular, to construct the natural numbers inside set
+                theory), we postulate the Axiom of Infinity: there exists a set
+                $I$ containing {.\empty.set.} and closed under the successor
+                operation $x \mapsto x \cup \{x\}$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{11}
+  . $jech.2003:chapter{1}:section{1.6}
+Id: "f10fd5fb-a96f-48f2-ba3f-fcc1e4817b56"
 
-       *References:* [Enderton 1977, Ch. 6]; [Halmos 1960, §15]; [Jech 2003, Ch.
-       1, (1.9) & Ch. 5]; [Kunen 1980, Ch. I, §10]."
-Id: "dcde8536-1ce4-4eca-8b8b-07aa7b62309a"
+
+[\axiom.of.replacement]
+Axiom:
+given:
+. psi(x_, y_, p_[i_ := 1...n]) is \set.theory.formula
+. A is \set
+. p[1...n] is \set
+where:
+. forAll: x "in" A
+  then:
+  . existsUnique: y is \set
+    suchThat: psi(x, y, p[1...n])
+then:
+. exists: B is \set
+  suchThat:
+  . not: \\symbol:for{B} \.free.in./ \\symbolicForm:of{psi}
+  . forAll: y is \set
+    then:
+    . have: y "in"? B
+      iff:
+      . exists: x "in" A
+        suchThat: psi(x, y, p[1...n])
+Appendix:
+. called: "Axiom Schema of Replacement"
+. description: "The Axiom Schema of Replacement strengthens Separation by
+                allowing us to transform every element of a set $A$ via a
+                definable rule and collect the resulting outputs into a new set.
+                Whenever a formula $\psi(x, y, p_1, \dots, p_n)$ assigns to each
+                $x \in A$ a unique set $y$ (so that $\psi$ defines a class
+                function on $A$), there exists a set $B$ (not occurring free in
+                $\psi$) consisting precisely of those images $y$."
+. references:
+  . $enderton.1977:chapter{7}
+  . $halmos.1960:section{19}
+  . $jech.2003:chapter{1}:section{1.7}
+  . $kunen.1980:chapter{I}:section{6}
+Id: "28a6921b-942c-4e00-8f66-3c6821380a3a"
+
+
+[\axiom.of.foundation]
+Axiom:
+given: A is \(nonempty)::set
+then:
+. exists: x is \set
+  suchThat:
+  . allOf:
+    . x "in"? A
+    . (x \.set.intersect./ A) = \empty.set
+Appendix:
+. called: "Axiom of Foundation"
+. description: "The axioms so far do not rule out pathological membership loops
+                such as $A \in A$ or infinite descending chains
+                $\cdots \in A_2 \in A_1 \in A_0$. The Axiom of Foundation (also
+                called Regularity) excludes such pathologies by requiring every
+                nonempty set $A$ to contain an element $x \in A$ that is
+                disjoint from $A$ itself."
+. references:
+  . $enderton.1977:chapter{7}
+  . $jech.2003:chapter{1}:section{1.8}
+  . $kunen.1980:chapter{I}:section{4}
+Id: "04465048-33b8-4577-ae03-9c370ac1fc1a"
+
+
+[\no.self.membership]
+Theorem:
+given: A is \set
+then: A \.not.in./ A
+Proof: "Consider the singleton $\{A\}$, which is nonempty since $A \in \{A\}$.
+        By the {:\axiom.of.foundation:}, its sole element $A$ must satisfy
+        $A \cap \{A\} = \emptyset$. Since $A \in \{A\}$, we cannot have
+        $A \in A$."
+Appendix:
+. called: "No Set Is an Element of Itself"
+. description: "As an immediate consequence of the {:\axiom.of.foundation:}, no
+                set can belong to itself. By the same reasoning (once infinite
+                sequences are available), Foundation also rules out any infinite
+                descending membership chain $\cdots \in A_2 \in A_1 \in A_0$."
+. references:
+  . $enderton.1977:chapter{7}
+  . $jech.2003:chapter{1}:section{1.8}
+  . $kunen.1980:chapter{I}:section{4}
+Id: "06e0a0fb-72cf-4d62-aa1c-df30bf96cd11"
+
+
+[\axiom.of.choice]
+Axiom:
+given: Fc is \set.of.sets
+where:
+. forAll: A "in" Fc
+  then: A is? \(nonempty)::set
+. forAll: A, B "in" Fc
+  where: A != B
+  then: A \.disjoint.from./ B
+then:
+. exists: C is \set
+  suchThat:
+  . forAll: A "in" Fc
+    then:
+    . exists: x is \set
+      suchThat: (C \.set.intersect./ A) = \set.singleton:of{x}
+Appendix:
+. called: "Axiom of Choice"
+. description: "Finally, we adjoin the Axiom of Choice ($\mathsf{AC}$), which
+                asserts the possibility of making arbitrarily many simultaneous
+                selections even without an explicit formula naming which element
+                to pick. For every family $\mathcal{F}$ of pairwise disjoint
+                nonempty sets, there exists a *choice set* $C$ meeting each
+                $A \in \mathcal{F}$ in a unique singleton. Once functions and
+                indexed products are developed in the next section, this
+                statement is equivalent to requiring that the Cartesian product
+                $\prod_{i \in I} A_i$ of any indexed family of nonempty sets is
+                nonempty."
+. references:
+  . $enderton.1977:chapter{6}
+  . $halmos.1960:section{15}
+  . $jech.2003:chapter{1}:section{1.9}
+  . $jech.2003:chapter{5}
+  . $kunen.1980:chapter{I}:section{10}
+Id: "cd14cf9b-eabc-4ef7-903d-01caf5521d1f"

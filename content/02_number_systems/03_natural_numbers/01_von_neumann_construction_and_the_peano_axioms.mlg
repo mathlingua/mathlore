@@ -2,130 +2,308 @@ Title: "Von Neumann Construction and the Peano Axioms"
 Id: "90b6a5b3-8535-431f-a06d-6ad192c5d3b3"
 
 
-Text: "**Definition 3.1 (Successor and Inductive Set).** *For any set $x$, the
-       **successor** of $x$ is the set*
-
-       $$
-       x^+ := x \cup \{x\}.
-       $$
-
-       *A set $I$ is **inductive** if $\emptyset \in I$ and
-       $\forall x\,(x \in I \implies x^+ \in I)$.*
-
-       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §11]; [Jech 2003, Ch.
-       1]."
-Id: "7d92aa0b-b787-4783-bd4e-2aef543f2cde"
-
-
-Text: "By the Axiom of Infinity (Axiom 1.9), at least one inductive set $I_0$
-       exists."
-Id: "e23903cb-0126-479b-9e08-bca4fac24c9f"
-
-
-Text: "**Definition 3.2 (The Set of Natural Numbers $\mathbb{N}$).** *Fix an
-       inductive set $I_0$. The set of **natural numbers** (also denoted
-       $\omega$ in set theory) is the intersection of all inductive subsets of
-       $I_0$:*
-
-       $$
-       \mathbb{N} := \bigl\{n \in I_0 : \forall I\,(I \text{ is inductive} \implies n \in I)\bigr\}.
-       $$
-
-       *This set exists by Separation (Axiom 1.5) and is independent of the
-       choice of $I_0$: for any inductive set $J$, $I_0 \cap J$ is inductive and
-       contained in $I_0$, so $\mathbb{N} \subseteq J$. We denote the initial
-       von Neumann numerals by*
-
-       $$
-       0 := \emptyset, \quad 1 := 0^+ = \{0\}, \quad 2 := 1^+ = \{0, 1\}, \quad 3 := 2^+ = \{0, 1, 2\}, \quad \dots
-       $$
-
-       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §11]; [Kunen 1980,
-       Ch. I, §7]."
-Id: "a3425634-5824-4e25-84b1-1a7231121a49"
+[\set.successor:of{x}]
+Defines: y := x \.set.union./ \set.singleton:of{x}
+when: x is? \set
+Appendix:
+. called: "successor of $x?$"
+. written: "x?^+"
+. description: "With axiomatic set theory established, we now construct the
+                natural numbers entirely inside $\mathsf{ZFC}$ without
+                introducing any new primitive objects. Following John von
+                Neumann, each number will be represented as the set of all
+                preceding numbers. The engine of this construction is the
+                *successor* operation, which adjoins a set $x$ to itself as a
+                new element to form $x^+ := x \cup \{x\}$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{11}
+  . $jech.2003:chapter{1}
+Id: "78502e12-1c80-4900-809c-4bf2c67dae68"
 
 
-Text: "By construction, $\mathbb{N}$ is the unique smallest inductive set: it is
-       inductive, and any inductive subset $S \subseteq \mathbb{N}$ satisfies
-       $S = \mathbb{N}$."
-Id: "c12fa881-162d-42bf-83ad-0cbc74206b62"
+[\(inductive)::set]
+Refines: I
+satisfies:
+. \empty.set "in"? I
+. forAll: x is \set
+  where: x "in"? I
+  then: \set.successor:of{x} "in"? I
+Appendix:
+. adjective: "inductive"
+. description: "A set $I$ is called *inductive* if it contains {.\empty.set.}
+                and is closed under the successor operation $x \mapsto x^+$. By
+                the {:\axiom.of.infinity:}, at least one inductive set $I_0$
+                exists."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{11}
+  . $jech.2003:chapter{1}
+Id: "5fedbd71-28f4-4de2-8e3c-deeab1a54a86"
 
 
-Text: "**Lemma 3.3 (Transitivity of Natural Numbers).** *A set $T$ is
-       **transitive** if
-       $\forall x\,\forall y\,(x \in y \land y \in T \implies x \in T)$
-       (equivalently, $\forall y \in T\,(y \subseteq T)$). Every natural number
-       $n \in \mathbb{N}$ is a transitive set, and $\mathbb{N}$ itself is
-       transitive.*
-
-       *Proof.* Let $S := \{n \in \mathbb{N} : n \text{ is transitive}\}$.
-       Vacuously $0 = \emptyset \in S$. If $n \in S$ and
-       $y \in n^+ = n \cup \{n\}$, then either $y \in n$ (so
-       $y \subseteq n \subseteq n^+$ by hypothesis) or $y = n$ (so
-       $y \subseteq n^+$); hence $n^+ \in S$. Because $S$ is inductive,
-       $S = \mathbb{N}$. Similarly,
-       $\{n \in \mathbb{N} : n \subseteq \mathbb{N}\}$ contains $0$ and is
-       closed under successor, so $\mathbb{N}$ is transitive. $\square$
-
-       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §12]."
-Id: "22b6ffc1-87ee-49f0-92b4-bebb5c7d4fc9"
-
-
-Text: "**Theorem 3.4 (Peano Axioms).** *Let $S : \mathbb{N} \to \mathbb{N}$
-       denote the successor function $S(n) := n^+$. Then the triple
-       $(\mathbb{N}, 0, S)$ satisfies the Peano Axioms:*
-
-       1. *(P1)* $0 \in \mathbb{N}$.
-       2. *(P2)* $\forall n \in \mathbb{N}\,(S(n) \in \mathbb{N})$.
-       3. *(P3)* $\forall n \in \mathbb{N}\,(S(n) \neq 0)$.
-       4. *(P4)* *(Injectivity of Successor)*
-          $\forall m, n \in \mathbb{N}\,(S(m) = S(n) \implies m = n)$.
-       5. *(P5)* *(Principle of Mathematical Induction)* *For every subset
-          $A \subseteq \mathbb{N}$, if $0 \in A$ and
-          $\forall n \in \mathbb{N}\,(n \in A \implies S(n) \in A)$, then
-          $A = \mathbb{N}$.*
-
-       *Proof.* (P1), (P2), and (P5) hold immediately because $\mathbb{N}$ is
-       the smallest inductive set. For (P3), $n \in n \cup \{n\} = S(n)$,
-       whereas $0 = \emptyset$ has no elements. For (P4), suppose
-       $m \cup \{m\} = n \cup \{n\}$. If $m \neq n$, then $m \in n \cup \{n\}$
-       forces $m \in n$, and symmetrically $n \in m$. Then $\{m, n\}$ has no
-       element disjoint from $\{m, n\}$, contradicting the Axiom of Foundation
-       (Axiom 1.11) (alternatively, one proves directly by induction without
-       Foundation that no $n \in \mathbb{N}$ satisfies $n \in n$, and
-       transitivity of $n$ gives $m \in n \in m \implies m \in m$, a
-       contradiction). Hence $m = n$. $\square$
-
-       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §12]; [Landau 1960,
-       Ch. 1, §1]."
-Id: "927166ab-b74f-4f98-921d-42f40295bb59"
+[\naturals]
+Defines: N is \set
+expresses:
+. forArbitrary: I_0 is \(inductive)::set
+  then:
+  . allOf:
+    . N \:subset?:/ I_0
+    . forAll: n "in" I_0
+      then:
+      . have: n "in"? N
+        iff:
+        . forAll: I is \(inductive)::set
+          then: n "in"? I
+Enables:
+. capability: x_ "in" N :<->: x_ is \natural
+Appendix:
+. called: "set of natural numbers"
+. written: "\mathbb{N}"
+. description: "An inductive set $I_0$ guaranteed by the {:\axiom.of.infinity:}
+                may contain extraneous elements beyond the von Neumann numerals
+                $0 := \emptyset$, $1 := \{0\}$, $2 := \{0, 1\}$, and so on. To
+                strip away everything extraneous, we take the intersection of
+                all inductive subsets of $I_0$ using the
+                {:\axiom.of.separability:}. This produces the set of *natural
+                numbers* $\mathbb{N}$ (also denoted $\omega$ in set theory),
+                which is independent of the choice of $I_0$ and is the unique
+                smallest inductive set."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{11}
+  . $kunen.1980:chapter{I}:section{7}
+Id: "a742c7c1-2d9b-4271-913d-501cbc5dc831"
 
 
-Text: "**Theorem 3.5 (Recursion Theorem on $\mathbb{N}$).** *Let $A$ be a set,
-       let $a \in A$, and let $F : A \to A$ be a function. Then there exists a
-       unique function $h : \mathbb{N} \to A$ such that*
+[\natural]
+Declares: n is \set
+satisfies: n "in"? \naturals
+Appendix:
+. called: "natural number"
+. description: "A *natural number* is an element $n \in \mathbb{N}$. Because
+                every element of $\mathbb{N}$ is constructed by iterating the
+                successor operation starting from {.\empty.set.}, every natural
+                number is itself a set."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{11}
+Id: "eaab9b25-873c-43d7-a288-62b196c2c297"
 
-       $$
-       h(0) = a \qquad \text{and} \qquad \forall n \in \mathbb{N},\; h(S(n)) = F(h(n)).
-       $$
 
-       *More generally, given $G : A \times \mathbb{N} \to A$, there exists a
-       unique $h : \mathbb{N} \to A$ such that $h(0) = a$ and
-       $h(S(n)) = G(h(n), n)$ for all $n \in \mathbb{N}$.*
+[\nat.zero]
+Defines: z is \natural
+expresses: z = \empty.set
+Appendix:
+. called: "zero"
+. written: "0"
+. description: "In von Neumann's construction, the natural number $0$ is simply
+                {.\empty.set.}."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{11}
+Id: "75311246-f7b7-4224-89f1-6f256a0b645d"
 
-       *Proof outline.* Call a relation $R \subseteq \mathbb{N} \times A$
-       *closed* if $(0, a) \in R$ and
-       $\forall (n, y) \in R\,((S(n), F(y)) \in R)$. Let $h$ be the intersection
-       of all closed subsets of $\mathbb{N} \times A$ (note
-       $\mathbb{N} \times A$ is closed). Then $h$ is the smallest closed
-       relation. By induction on $n \in \mathbb{N}$, using (P3) and (P4), one
-       verifies that $\{n \in \mathbb{N} : \exists! y \in A\,((n, y) \in h)\}$
-       is inductive and hence equals $\mathbb{N}$; thus $h : \mathbb{N} \to A$
-       is a function satisfying the recursion equations. Uniqueness follows
-       immediately by induction on $n$. The parametric version follows by
-       applying the simple version to $A \times \mathbb{N}$ with initial value
-       $(a, 0)$ and step map $(y, n) \mapsto (G(y, n), S(n))$. $\square$
 
-       *References:* [Enderton 1977, Ch. 4]; [Halmos 1960, §12]; [Jech 2003, Ch.
-       1]."
-Id: "a13245c1-96a6-4148-adbf-376f44d96cb5"
+[\(positive)::natural]
+Refines: n
+satisfies: n != \nat.zero
+Appendix:
+. adjective: "positive"
+. description: "A natural number $n \in \mathbb{N}$ is *positive* when
+                $n \neq 0$."
+. references:
+  . $enderton.1977:chapter{4}
+Id: "7ddc0bb8-99a6-46b4-9ed6-919b2e1f9a67"
+
+
+[\nat.one]
+Defines: o is \(positive)::natural
+expresses: o = \set.successor:of{\nat.zero}
+Appendix:
+. called: "one"
+. written: "1"
+. description: "Applying the successor operation once to $0$ yields
+                $1 := 0^+ = \{0\}$, a positive natural number since $0 \in 1$
+                whereas $0 \notin 0$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{11}
+Id: "e4d575e1-f496-4e75-ba8a-c8e2dce5b89e"
+
+
+[\nat.two]
+Defines: t is \(positive)::natural
+expresses: t = \set.successor:of{\nat.one}
+Appendix:
+. called: "two"
+. written: "2"
+. description: "Applying the successor operation once more gives
+                $2 := 1^+ = \{0, 1\}$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{11}
+Id: "b73a8d1f-c9a7-4c87-bf4a-7cc75c0a2be8"
+
+
+[\(transitive)::set]
+Refines: T
+satisfies:
+. forAll: y is \set
+  where: y "in"? T
+  then: y \:subset?:/ T
+Appendix:
+. adjective: "transitive"
+. description: "A key structural feature of von Neumann numerals is that every
+                element of a numeral is also a subset of it. More generally, a
+                set $T$ is called *transitive* if every set $y \in T$ satisfies
+                $y \subseteq T$—equivalently, whenever $x \in y$ and $y \in T$,
+                we also have $x \in T$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{12}
+Id: "8f95fb78-0386-467a-a879-d652016749b3"
+
+
+[\transitivity.of.natural.numbers]
+Theorem:
+then:
+. allOf:
+  . forAll: n is \natural
+    then: n is? \(transitive)::set
+  . \naturals is? \(transitive)::set
+Proof: "Let $S := \{n \in \mathbb{N} : n \text{ is transitive}\}$. Vacuously
+        $0 = \emptyset \in S$. If $n \in S$ and $y \in n^+ = n \cup \{n\}$, then
+        either $y \in n$ (so $y \subseteq n \subseteq n^+$ by hypothesis) or
+        $y = n$ (so $y \subseteq n^+$); hence $n^+ \in S$. Because $S$ is an
+        inductive subset of $\mathbb{N}$, $S = \mathbb{N}$. Similarly,
+        $\{n \in \mathbb{N} : n \subseteq \mathbb{N}\}$ contains $0$ and is
+        closed under successor, so $\mathbb{N}$ itself is transitive."
+Appendix:
+. called: "Transitivity of Natural Numbers"
+. description: "Using the fact that $\mathbb{N}$ is the smallest inductive set,
+                we verify immediately that every natural number
+                $n \in \mathbb{N}$—as well as $\mathbb{N}$ itself—is a
+                transitive set."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{12}
+Id: "e976533a-2fbc-4598-921c-2abeacfe1fa0"
+
+
+[\nat.succ{n}]
+Defines: y is \natural
+when: n is? \natural
+expresses: y = \set.successor:of{n}
+Appendix:
+. called: "successor of natural number $n?$"
+. written: "S(n?)"
+. description: "Restricting the set-theoretic successor operation
+                $x \mapsto x^+$ to $\mathbb{N}$ gives the *successor*
+                $S(n) := n^+$ of any natural number $n$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{12}
+  . $landau.1960:chapter{1}:section{1}
+Id: "d06587d9-e261-4e5d-b948-3e1f18bfab31"
+
+
+[\nat.succ.fn]
+Defines: S is \function:on{\naturals}:to{\naturals}
+expresses:
+. forAll: n is \natural
+  then: S(n) = \nat.succ{n}
+Appendix:
+. called: "successor function on $\mathbb{N}$"
+. written: "S"
+. description: "Packaging the successor operation $n \mapsto S(n)$ as a map
+                defines the *successor function*
+                $S : \mathbb{N} \to \mathbb{N}$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{12}
+  . $landau.1960:chapter{1}:section{1}
+Id: "bfbb9e7b-d975-422d-bc72-d382b38f3de2"
+
+
+[\peano.axioms]
+Theorem:
+then:
+. allOf:
+  . \nat.zero "in"? \naturals
+  . forAll: n is \natural
+    then: \nat.succ{n} "in"? \naturals
+  . forAll: n is \natural
+    then: \nat.succ{n} != \nat.zero
+  . \nat.succ.fn is? \(injective)::function:on{\naturals}:to{\naturals}
+  . forAll: A \:subset:/ \naturals
+    where:
+    . \nat.zero "in"? A
+    . forAll: n is \natural
+      where: n "in"? A
+      then: \nat.succ{n} "in"? A
+    then: A = \naturals
+Proof: "(P1), (P2), and (P5) hold immediately because $\mathbb{N}$ is the
+        smallest inductive set. For (P3), $n \in n \cup \{n\} = S(n)$, whereas
+        $0 = \emptyset$ has no elements. For (P4), suppose
+        $m \cup \{m\} = n \cup \{n\}$. If $m \neq n$, then $m \in n \cup \{n\}$
+        forces $m \in n$, and symmetrically $n \in m$. Then $\{m, n\}$ has no
+        element disjoint from $\{m, n\}$, contradicting the
+        {:\axiom.of.foundation:} (alternatively, one proves directly by
+        induction without Foundation that no $n \in \mathbb{N}$ satisfies
+        $n \in n$, and {:\transitivity.of.natural.numbers:} gives
+        $m \in n \in m \implies m \in m$, a contradiction). Hence $m = n$."
+Appendix:
+. called: "Peano Axioms"
+. description: "In Giuseppe Peano's axiomatization of arithmetic, the natural
+                numbers are characterized by five axioms governing $0$ and the
+                successor function $S$. Within $\mathsf{ZFC}$, these Peano
+                axioms are no longer postulates—they are theorems proved
+                directly from von Neumann's construction, culminating in the
+                Principle of Mathematical Induction (P5)."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{12}
+  . $landau.1960:chapter{1}:section{1}
+Id: "4c0247bf-5b6b-4caf-8584-7ac0fd76a1f4"
+
+
+[\recursion.theorem.on.naturals]
+Theorem:
+given:
+. A is \set
+. a "in" A
+. F is \function:on{A}:to{A}
+then:
+. existsUnique: h is \function:on{\naturals}:to{A}
+  suchThat:
+  . allOf:
+    . h(\nat.zero) = a
+    . forAll: n is \natural
+      then: h(\nat.succ{n}) = F(h(n))
+Proof: "Call a relation $R \subseteq \mathbb{N} \times A$ *closed* if
+        $(0, a) \in R$ and $\forall (n, y) \in R\,((S(n), F(y)) \in R)$. Let $h$
+        be the intersection of all closed subsets of $\mathbb{N} \times A$ (note
+        $\mathbb{N} \times A$ is closed). Then $h$ is the smallest closed
+        relation. By induction on $n \in \mathbb{N}$, using (P3) and (P4) of the
+        {:\peano.axioms:}, one verifies that
+        $\{n \in \mathbb{N} : \exists! y \in A\,((n, y) \in h)\}$ is inductive
+        and hence equals $\mathbb{N}$; thus $h : \mathbb{N} \to A$ is a function
+        satisfying the recursion equations. Uniqueness follows immediately by
+        induction on $n$. More generally, given $G : A \times \mathbb{N} \to A$,
+        applying this theorem to $A \times \mathbb{N}$ with initial value
+        $(a, 0)$ and step map $(y, n) \mapsto (G(y, n), S(n))$ yields a unique
+        $h : \mathbb{N} \to A$ with $h(0) = a$ and $h(S(n)) = G(h(n), n)$."
+Appendix:
+. called: "Recursion Theorem on $\mathbb{N}$"
+. description: "While induction lets us *prove* properties of every natural
+                number, we also need a theorem justifying *definitions* by
+                recursion. Given any set $A$, an initial value $a \in A$, and a
+                transition map $F : A \to A$, the Recursion Theorem guarantees a
+                unique sequence $h : \mathbb{N} \to A$ starting at $h(0) = a$
+                and advancing by $h(S(n)) = F(h(n))$."
+. references:
+  . $enderton.1977:chapter{4}
+  . $halmos.1960:section{12}
+  . $jech.2003:chapter{1}
+Id: "66c39ad1-9a17-429d-b8c6-ad17c7f11a51"

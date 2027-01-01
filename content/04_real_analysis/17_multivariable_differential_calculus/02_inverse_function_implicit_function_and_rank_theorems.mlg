@@ -2,102 +2,317 @@ Title: "Inverse Function, Implicit Function, and Rank Theorems"
 Id: "1a86f7e6-bcd0-44e1-9ff1-15fc39777c08"
 
 
-Text: "**Theorem 17.8 (Inverse Function Theorem).** *Let
-       $U \subseteq \mathbb{R}^n$ be open, $f \in C^1(U, \mathbb{R}^n)$ (or
-       $C^k$, $1 \le k \le \infty$), and $a \in U$. If the derivative
-       $Df(a) \in \mathcal{L}(\mathbb{R}^n, \mathbb{R}^n)$ is invertible
-       (equivalently, $\det J_f(a) \neq 0$), then there exist open neighborhoods
-       $V \subseteq U$ of $a$ and $W \subseteq \mathbb{R}^n$ of $b := f(a)$ such
-       that:*
-
-       1. *$f|_V : V \to W$ is a bijection with inverse $f^{-1} \in C^1(W, V)$
-          (resp. $C^k(W, V)$);*
-       2. *For every $y = f(x) \in W$, $D(f^{-1})(y) = \bigl(Df(x)\bigr)^{-1}$.*
-
-       *Proof outline.* Set $A := Df(a)$. Replacing $f$ by $A^{-1} \circ f$ if
-       desired (or working directly with $A$), choose a closed ball
-       $\overline{B}_r(a) \subseteq U$ on which
-       $\|I - A^{-1} Df(x)\|_{\mathrm{op}} \le \frac{1}{2}$ (by continuity of
-       $Df$). For each $y$ sufficiently close to $f(a)$, the map
-       $\Phi_y(x) := x + A^{-1}(y - f(x))$ is a contraction on
-       $\overline{B}_r(a)$ with constant $\frac{1}{2}$ (by the Mean Value
-       Inequality, Theorem 17.4(2)). By the Banach Fixed-Point Theorem (Theorem
-       13.14), $\Phi_y$ has a unique fixed point
-       $x = f^{-1}(y) \in \overline{B}_r(a)$. Continuity, differentiability, and
-       the derivative formula follow from the Lipschitz bound
-       $\|x_1 - x_2\| \le 2\|A^{-1}\|\|f(x_1) - f(x_2)\|$ and continuity of
-       matrix inversion on $\mathrm{GL}_n(\mathbb{R})$. $\square$
-
-       *References:* [Rudin 1976, Ch. 9, Theorem 9.24]; [Apostol 1974, Ch. 13,
-       Theorem 13.6]."
-Id: "2b6c0f3d-dce2-49ca-863b-c875ca3056d9"
-
-
-Text: "**Theorem 17.9 (Implicit Function Theorem).** *Let
-       $U \subseteq \mathbb{R}^n \times \mathbb{R}^m$ be open, let
-       $F \in C^1(U, \mathbb{R}^m)$ (or $C^k$), and let $(a, b) \in U$ satisfy
-       $F(a, b) = 0$. Denote by
-       $D_y F(a, b) \in \mathcal{L}(\mathbb{R}^m, \mathbb{R}^m)$ the partial
-       differential with respect to the second variable $y \in \mathbb{R}^m$. If
-       $D_y F(a, b)$ is invertible, then there exist open neighborhoods
-       $V \subseteq \mathbb{R}^n$ of $a$ and $W \subseteq \mathbb{R}^m$ of $b$
-       with $V \times W \subseteq U$, and a unique function $g \in C^1(V, W)$
-       (resp. $C^k$) such that:*
-
-       1. *For all $(x, y) \in V \times W$, $F(x, y) = 0 \iff y = g(x)$ (in
-          particular $g(a) = b$);*
-       2. *For all $x \in V$,
-          $Dg(x) = -\bigl(D_y F(x, g(x))\bigr)^{-1} \circ D_x F(x, g(x))$.*
-
-       *Proof.* Define $\Psi : U \to \mathbb{R}^n \times \mathbb{R}^m$ by
-       $\Psi(x, y) := (x, F(x, y))$. Its Jacobian matrix at $(a, b)$ is block
-       lower-triangular with blocks $I_n$ and $D_y F(a, b)$, hence invertible.
-       Apply the Inverse Function Theorem (Theorem 17.8) to $\Psi$ near
-       $(a, b)$: its local inverse has the form
-       $\Psi^{-1}(x, z) = (x, h(x, z))$, and setting $g(x) := h(x, 0)$ satisfies
-       $F(x, g(x)) = 0$. Differentiating $F(x, g(x)) = 0$ via the Chain Rule
-       yields (2). $\square$
-
-       *References:* [Rudin 1976, Ch. 9, Theorem 9.28]; [Apostol 1974, Ch. 13,
-       Theorem 13.7]."
-Id: "4903c836-2480-4de2-8d86-c4484d414d72"
+[\inverse.function.theorem]
+Theorem:
+given:
+. n is \(positive)::natural
+. U \:subset:/ \metric.set{\euclidean.space{n}}
+. f is \function:on{U}:to{\metric.set{\euclidean.space{n}}}
+. a "in" U
+where:
+. \metric.open:in{\euclidean.space{n}}{U}
+. \rn.c1.map:dim1{n}:dim2{n}:on{U}{f}
+. \frechet.deriv:dim1{n}:dim2{n}:on{U}:at{a}{f} is? \module.isomorphism:over{\reals.field}:from{\rn.vector.space{n}}:to{\rn.vector.space{n}}
+then:
+. exists:
+  . V, W \:subset:/ \metric.set{\euclidean.space{n}}
+  . fV is \function:on{V}:to{W}
+  . g is \function:on{W}:to{\metric.set{\euclidean.space{n}}}
+  suchThat:
+  . allOf:
+    . V \:subset?:/ U
+    . \metric.open:in{\euclidean.space{n}}{V}
+    . \metric.open:in{\euclidean.space{n}}{W}
+    . a "in"? V
+    . f(a) "in"? W
+    . forAll: x "in" V
+      then: fV(x) = f(x)
+    . fV is? \(bijective)::function:on{V}:to{W}
+    . forAll: y "in" W
+      then: (g(y) "in"? V) \.and./ (f(g(y)) = y)
+    . \rn.c1.map:dim1{n}:dim2{n}:on{W}{g}
+    . forAll: x "in" V
+      then:
+      . allOf:
+        . (\frechet.deriv:dim1{n}:dim2{n}:on{W}:at{f(x)}{g} \.compose./ \frechet.deriv:dim1{n}:dim2{n}:on{U}:at{x}{f}) = \identity.map:on{\metric.set{\euclidean.space{n}}}
+        . (\frechet.deriv:dim1{n}:dim2{n}:on{U}:at{x}{f} \.compose./ \frechet.deriv:dim1{n}:dim2{n}:on{W}:at{f(x)}{g}) = \identity.map:on{\metric.set{\euclidean.space{n}}}
+Proof: "Set $A := Df(a)$. Choose a closed ball $\overline{B}_r(a) \subseteq U$
+        on which $\|I - A^{-1} Df(x)\|_{\mathrm{op}} \le \frac{1}{2}$ (by
+        continuity of $Df$). For each $y$ sufficiently close to $f(a)$, the map
+        $\Phi_y(x) := x + A^{-1}(y - f(x))$ is a contraction on
+        $\overline{B}_r(a)$ with constant $\frac{1}{2}$ (by the Mean Value
+        Inequality, {:\multivariable.chain.rule.and.mvi:}). By the
+        {:\banach.fixed.point.theorem:}, $\Phi_y$ has a unique fixed point
+        $x = f^{-1}(y) \in \overline{B}_r(a)$. Openness of $W$, $C^1$ regularity
+        (and $C^k$ regularity inductively when $f \in C^k$), and
+        $D(f^{-1})(y) = (Df(x))^{-1}$ follow from the Lipschitz estimate
+        $\|x_1 - x_2\| \le 2\|A^{-1}\|\|f(x_1) - f(x_2)\|$ and continuity of
+        matrix inversion on $\mathrm{GL}_n(\mathbb{R})$."
+Appendix:
+. called: "Inverse Function Theorem"
+. description: "If $f \in C^1(U, \mathbb{R}^n)$ has invertible derivative
+                $Df(a)$ at $a \in U$, then $f$ restricts to a $C^1$
+                diffeomorphism from an open neighborhood $V \subseteq U$ of $a$
+                onto an open neighborhood $W$ of $f(a)$, with
+                $D(f^{-1})(f(x)) = (Df(x))^{-1}$."
+. references:
+  . $rudin.1976:chapter{9}
+  . $apostol.1974:chapter{13}
+Id: "51763e15-6456-4a8c-a72e-9baaac93d2d8"
 
 
-Text: "**Theorem 17.10 (Constant Rank Theorem).** *Let
-       $U \subseteq \mathbb{R}^n$ be open and $f \in C^1(U, \mathbb{R}^m)$ (or
-       $C^k$). If $\operatorname{rank} Df(x) = r$ is constant for all $x \in U$,
-       then around every $a \in U$ there exist local $C^1$ (resp. $C^k$)
-       diffeomorphisms $\varphi$ near $a$ in $\mathbb{R}^n$ and $\psi$ near
-       $f(a)$ in $\mathbb{R}^m$ such that*
+[\rn.concat{n, m}{x, y}]
+Defines: z is \function:on{n \.nat.+./ m}:to{\reals}
+when:
+. n, m is? \(positive)::natural
+. x is? \function:on{n}:to{\reals}
+. y is? \function:on{m}:to{\reals}
+expresses:
+. forAll: i "in" n
+  then: z(i) = x(i)
+. forAll: j is \natural
+  where: j \.nat.lt./ m
+  then: z(n \.nat.+./ j) = y(j)
+Appendix:
+. called: "concatenation $(x?, y?)$ in $\mathbb{R}^{n? + m?}$"
+. written: "(x?, y?)"
+. description: "Identifies $\mathbb{R}^n \times \mathbb{R}^m$ with
+                $\mathbb{R}^{n+m}$ by concatenating coordinates of
+                $x \in \mathbb{R}^n$ and $y \in \mathbb{R}^m$."
+. references:
+  . $rudin.1976:chapter{9}
+Id: "8752d458-4dd5-4a9e-a8c4-20036e30fb93"
 
-       $$
-       (\psi \circ f \circ \varphi^{-1})(x_1, \dots, x_n) = (x_1, \dots, x_r, 0, \dots, 0).
-       $$
 
-       *References:* [Rudin 1976, Ch. 9, Theorem 9.32]."
-Id: "93828115-bc04-4022-8c8f-a044d1cef354"
+[\implicit.function.theorem]
+Theorem:
+given:
+. n, m, nm is \(positive)::natural
+. U \:subset:/ \metric.set{\euclidean.space{nm}}
+. F is \function:on{U}:to{\metric.set{\euclidean.space{m}}}
+. a is \function:on{n}:to{\reals}
+. b is \function:on{m}:to{\reals}
+. Dy0 is \module.homomorphism:over{\reals.field}:from{\rn.vector.space{m}}:to{\rn.vector.space{m}}
+where:
+. nm = (n \.nat.+./ m)
+. \metric.open:in{\euclidean.space{nm}}{U}
+. \rn.c1.map:dim1{nm}:dim2{m}:on{U}{F}
+. \rn.concat{n, m}{a, b} "in"? U
+. F(\rn.concat{n, m}{a, b}) = \module.zero{\reals.field}{\rn.vector.space{m}}
+. forAll: k is \function:on{m}:to{\reals}
+  then:
+  . exists:
+    . z0 is \function:on{n}:to{\reals}
+    . DF0 is \module.homomorphism:over{\reals.field}:from{\rn.vector.space{nm}}:to{\rn.vector.space{m}}
+    suchThat:
+    . allOf:
+      . z0 = \module.zero{\reals.field}{\rn.vector.space{n}}
+      . DF0 = \frechet.deriv:dim1{nm}:dim2{m}:on{U}:at{\rn.concat{n, m}{a, b}}{F}
+      . Dy0(k) = DF0(\rn.concat{n, m}{z0, k})
+. Dy0 is? \module.isomorphism:over{\reals.field}:from{\rn.vector.space{m}}:to{\rn.vector.space{m}}
+then:
+. exists:
+  . V \:subset:/ \metric.set{\euclidean.space{n}}
+  . W \:subset:/ \metric.set{\euclidean.space{m}}
+  . g is \function:on{V}:to{\metric.set{\euclidean.space{m}}}
+  suchThat:
+  . allOf:
+    . \metric.open:in{\euclidean.space{n}}{V}
+    . \metric.open:in{\euclidean.space{m}}{W}
+    . a "in"? V
+    . b "in"? W
+    . forAll:
+      . x is \function:on{n}:to{\reals}
+      . y is \function:on{m}:to{\reals}
+      where:
+      . x "in"? V
+      . y "in"? W
+      then:
+      . allOf:
+        . \rn.concat{n, m}{x, y} "in"? U
+        . have: F(\rn.concat{n, m}{x, y}) = \module.zero{\reals.field}{\rn.vector.space{m}}
+          iff: y = g(x)
+    . g(a) = b
+    . \rn.c1.map:dim1{n}:dim2{m}:on{V}{g}
+    . forAll:
+      . x is \function:on{n}:to{\reals}
+      . h is \function:on{n}:to{\reals}
+      where: x "in"? V
+      then:
+      . exists:
+        . gx is \function:on{m}:to{\reals}
+        . DFx is \module.homomorphism:over{\reals.field}:from{\rn.vector.space{nm}}:to{\rn.vector.space{m}}
+        . Dgx is \module.homomorphism:over{\reals.field}:from{\rn.vector.space{n}}:to{\rn.vector.space{m}}
+        . dgh is \function:on{m}:to{\reals}
+        suchThat:
+        . allOf:
+          . gx = g(x)
+          . DFx = \frechet.deriv:dim1{nm}:dim2{m}:on{U}:at{\rn.concat{n, m}{x, gx}}{F}
+          . Dgx = \frechet.deriv:dim1{n}:dim2{m}:on{V}:at{x}{g}
+          . dgh = Dgx(h)
+          . DFx(\rn.concat{n, m}{h, dgh}) = \module.zero{\reals.field}{\rn.vector.space{m}}
+Proof: "Define $\Psi : U \to \mathbb{R}^{n+m}$ by $\Psi(x, y) := (x, F(x, y))$.
+        Its Jacobian at $(a, b)$ is block lower-triangular with blocks $I_n$ and
+        $D_y F(a, b)$, hence invertible. Applying the
+        {:\inverse.function.theorem:} to $\Psi$ near $(a, b)$ yields a local
+        $C^1$ inverse $\Psi^{-1}(x, z) = (x, h(x, z))$, and setting
+        $g(x) := h(x, 0)$ satisfies $F(x, g(x)) = 0 \iff y = g(x)$ on
+        $V \times W$. Differentiating $F(x, g(x)) = 0$ via the
+        {:\multivariable.chain.rule.and.mvi:} gives
+        $D_x F(x, g(x))(h) + D_y F(x, g(x))(Dg(x)(h)) = 0$, i.e.,
+        $Dg(x) = -(D_y F(x, g(x)))^{-1} \circ D_x F(x, g(x))$."
+Appendix:
+. called: "Implicit Function Theorem"
+. description: "If $F \in C^1(U, \mathbb{R}^m)$ satisfies $F(a, b) = 0$ and the
+                partial differential $D_y F(a, b)$ is invertible, then near
+                $(a, b)$ the equation $F(x, y) = 0$ is uniquely solved by a
+                $C^1$ function $y = g(x)$ with
+                $Dg(x) = -(D_y F(x, g(x)))^{-1} \circ D_x F(x, g(x))$."
+. references:
+  . $rudin.1976:chapter{9}
+  . $apostol.1974:chapter{13}
+Id: "9db4b671-f831-45dd-a91d-47284742776d"
 
 
-Text: "**Theorem 17.11 (Lagrange Multipliers Theorem).** *Let
-       $U \subseteq \mathbb{R}^n$ be open, $f \in C^1(U, \mathbb{R})$, and
-       $g = (g_1, \dots, g_m) \in C^1(U, \mathbb{R}^m)$ with $m < n$. Suppose
-       $a \in M := \{x \in U : g(x) = 0\}$ is a local extremum of $f|_M$, and
-       $Dg(a) : \mathbb{R}^n \to \mathbb{R}^m$ is surjective (i.e., the
-       gradients $\nabla g_1(a), \dots, \nabla g_m(a)$ are linearly
-       independent). Then there exist unique scalars
-       $\lambda_1, \dots, \lambda_m \in \mathbb{R}$ (the **Lagrange
-       multipliers**) such that*
+[\constant.rank.theorem]
+Theorem:
+given:
+. n, m is \(positive)::natural
+. r is \natural
+. U \:subset:/ \metric.set{\euclidean.space{n}}
+. f is \function:on{U}:to{\metric.set{\euclidean.space{m}}}
+. a "in" U
+where:
+. r \.nat.le./ n
+. r \.nat.le./ m
+. \metric.open:in{\euclidean.space{n}}{U}
+. \rn.c1.map:dim1{n}:dim2{m}:on{U}{f}
+. forAll: x "in" U
+  then:
+  . exists:
+    . ImSub is \submodule:of{\rn.vector.space{m}}:over{\reals.field}
+    . ImV is \(finite.dimensional)::vector.space:over{\reals.field}
+    suchThat:
+    . allOf:
+      . ImSub = \function.image:of{\frechet.deriv:dim1{n}:dim2{m}:on{U}:at{x}{f}}
+      . ImV = \submodule.as.module:of{\rn.vector.space{m}}:over{\reals.field}{ImSub}
+      . \vector.space.dim:over{\reals.field}{ImV} = r
+then:
+. exists:
+  . V, Vp \:subset:/ \metric.set{\euclidean.space{n}}
+  . W, Wp \:subset:/ \metric.set{\euclidean.space{m}}
+  . phi is \function:on{V}:to{\metric.set{\euclidean.space{n}}}
+  . phiInv is \function:on{Vp}:to{\metric.set{\euclidean.space{n}}}
+  . psi is \function:on{W}:to{\metric.set{\euclidean.space{m}}}
+  . psiInv is \function:on{Wp}:to{\metric.set{\euclidean.space{m}}}
+  suchThat:
+  . allOf:
+    . V \:subset?:/ U
+    . \metric.open:in{\euclidean.space{n}}{V}
+    . \metric.open:in{\euclidean.space{n}}{Vp}
+    . \metric.open:in{\euclidean.space{m}}{W}
+    . \metric.open:in{\euclidean.space{m}}{Wp}
+    . a "in"? V
+    . f(a) "in"? W
+    . \rn.c1.map:dim1{n}:dim2{n}:on{V}{phi}
+    . \rn.c1.map:dim1{n}:dim2{n}:on{Vp}{phiInv}
+    . \rn.c1.map:dim1{m}:dim2{m}:on{W}{psi}
+    . \rn.c1.map:dim1{m}:dim2{m}:on{Wp}{psiInv}
+    . forAll: x "in" V
+      then: (phi(x) "in"? Vp) \.and./ ((phiInv(phi(x)) = x) \.and./ (f(x) "in"? W))
+    . forAll: u "in" Vp
+      then: (phiInv(u) "in"? V) \.and./ (phi(phiInv(u)) = u)
+    . forAll: y "in" W
+      then: (psi(y) "in"? Wp) \.and./ (psiInv(psi(y)) = y)
+    . forAll: v "in" Wp
+      then: (psiInv(v) "in"? W) \.and./ (psi(psiInv(v)) = v)
+    . forAll: u is \function:on{n}:to{\reals}
+      where: u "in"? Vp
+      then:
+      . exists: out is \function:on{m}:to{\reals}
+        suchThat:
+        . allOf:
+          . out = psi(f(phiInv(u)))
+          . forAll: i is \natural
+            where: i \.nat.lt./ m
+            then:
+            . piecewise:
+              if: i \.nat.lt./ r
+              then: out(i) = u(i)
+              else: out(i) = \real.zero
+Proof: "After permuting coordinates so that the top-left $r \times r$ minor of $J_f(a)$ is invertible, apply the {:\inverse.function.theorem:} to $\varphi(x_1, \dots, x_n) := (f_1(x), \dots, f_r(x), x_{r+1}, \dots, x_n)$ near $a$. In these coordinates, $f \circ \varphi^{-1}(u_1, \dots, u_n) = (u_1, \dots, u_r, h(u))$, where constant rank $r$ forces $\partial h / \partial u_j \equiv 0$ for all $j > r$, so $h$ depends only on $(u_1, \dots, u_r)$. Setting $\psi(y_1, \dots, y_m) := (y_1, \dots, y_r, y_{r+1} - h_1(y_1, \dots, y_r), \dots, y_m - h_{m-r}(y_1, \dots, y_r))$ yields $(\psi \circ f \circ \varphi^{-1})(u_1, \dots, u_n) = (u_1, \dots, u_r, 0, \dots, 0)$."
+Appendix:
+. called: "Constant Rank Theorem"
+. description: "If $f \in C^1(U, \mathbb{R}^m)$ has constant derivative rank $r$ on an open set $U \subseteq \mathbb{R}^n$, then locally near any $a \in U$ there exist $C^1$ diffeomorphisms $\varphi, \psi$ putting $f$ into canonical linear projection form $(\psi \circ f \circ \varphi^{-1})(u_1, \dots, u_n) = (u_1, \dots, u_r, 0, \dots, 0)$."
+. references:
+  . $rudin.1976:chapter{9}
+Id: "1851d21a-2334-4b78-8031-39b1ea714103"
 
-       $$
-       \nabla f(a) = \sum_{j=1}^{m} \lambda_j \nabla g_j(a).
-       $$
 
-       *Proof outline.* By the Implicit Function Theorem (Theorem 17.9), near
-       $a$ the constraint manifold $M$ is locally the graph of a $C^1$ map whose
-       tangent space at $a$ is $\ker Dg(a)$. Stationarity of $f|_M$ at $a$
-       implies $Df(a)(v) = 0$ for all $v \in \ker Dg(a)$, i.e.,
-       $\nabla f(a) \in (\ker Dg(a))^\perp = \operatorname{span}\{\nabla g_1(a), \dots, \nabla g_m(a)\}$.
-       $\square$
-
-       *References:* [Apostol 1974, Ch. 13]; [Rudin 1976, Ch. 9]."
-Id: "580e6290-974c-4f57-8fce-49e5bb0b5dbc"
+[\lagrange.multipliers.theorem]
+Theorem:
+given:
+. n, m is \(positive)::natural
+. U \:subset:/ \metric.set{\euclidean.space{n}}
+. f is \function:on{U}:to{\reals}
+. g is \function:on{U}:to{\metric.set{\euclidean.space{m}}}
+. a "in" U
+where:
+. m \.nat.lt./ n
+. \metric.open:in{\euclidean.space{n}}{U}
+. exists: f1 is \function:on{U}:to{\metric.set{\euclidean.space{\nat.one}}}
+  suchThat:
+  . allOf:
+    . forAll: x "in" U
+      then:
+      . exists: f1x is \function:on{\nat.one}:to{\reals}
+        suchThat: (f1x = f1(x)) \.and./ (f1x(\nat.zero) = f(x))
+    . \rn.c1.map:dim1{n}:dim2{\nat.one}:on{U}{f1}
+. \rn.c1.map:dim1{n}:dim2{m}:on{U}{g}
+. g(a) = \module.zero{\reals.field}{\rn.vector.space{m}}
+. \frechet.deriv:dim1{n}:dim2{m}:on{U}:at{a}{g} is? \(surjective)::function:on{\metric.set{\euclidean.space{n}}}:to{\metric.set{\euclidean.space{m}}}
+. exists: delta is \(positive)::real
+  suchThat:
+  . anyOf:
+    . forAll: x "in" U
+      where:
+      . \metric.dist{\euclidean.space{n}}{x, a} \.real.lt./ delta
+      . g(x) = \module.zero{\reals.field}{\rn.vector.space{m}}
+      then: f(x) \.real.le./ f(a)
+    . forAll: x "in" U
+      where:
+      . \metric.dist{\euclidean.space{n}}{x, a} \.real.lt./ delta
+      . g(x) = \module.zero{\reals.field}{\rn.vector.space{m}}
+      then: f(a) \.real.le./ f(x)
+then:
+. existsUnique: lams is \function:on{m}:to{\reals}
+  suchThat:
+  . forAll: i "in" n
+    then:
+    . exists: terms is \function:on{m}:to{\reals}
+      suchThat:
+      . allOf:
+        . forAll: j "in" m
+          then:
+          . exists: gj is \function:on{U}:to{\reals}
+            suchThat:
+            . allOf:
+              . forAll: x "in" U
+                then:
+                . exists: gx is \function:on{m}:to{\reals}
+                  suchThat: (gx = g(x)) \.and./ (gj(x) = gx(j))
+              . \partial.differentiable.at:dim{n}:on{U}:at{a}:dir{i}{gj}
+              . terms(j) = (lams(j) \.real.*./ \partial.deriv:dim{n}:on{U}:at{a}:dir{i}{gj})
+        . \partial.has.deriv:dim{n}:on{U}:at{a}:dir{i}:val{\real.fin.sum:length{m}:of{terms}}{f}
+Proof: "By the {:\implicit.function.theorem:}, near $a$ the constraint manifold $M = \{x \in U : g(x) = 0\}$ is locally the graph of a $C^1$ map whose tangent space at $a$ is $\ker Dg(a)$. Stationarity of $f|_M$ at $a$ implies $Df(a)(v) = 0$ for all $v \in \ker Dg(a)$, i.e., $\nabla f(a) \in (\ker Dg(a))^\perp = \operatorname{span}\{\nabla g_0(a), \dots, \nabla g_{m-1}(a)\}$. Linear independence of the constraint gradients (surjectivity of $Dg(a)$) guarantees uniqueness of the multipliers $\lambda_0, \dots, \lambda_{m-1}$."
+Appendix:
+. called: "Lagrange Multipliers Theorem"
+. description: "At any local extremum $a$ of a $C^1$ function $f$ subject to
+                $m < n$ regular $C^1$ constraints $g(x) = 0$ ($Dg(a)$
+                surjective), there exist unique scalars
+                $\lambda_1, \dots, \lambda_m \in \mathbb{R}$ such that
+                $\nabla f(a) = \sum_{j=1}^m \lambda_j \nabla g_j(a)$."
+. references:
+  . $apostol.1974:chapter{13}
+  . $rudin.1976:chapter{9}
+Id: "2be53290-8b3c-4e28-bd13-8ed7369bd462"

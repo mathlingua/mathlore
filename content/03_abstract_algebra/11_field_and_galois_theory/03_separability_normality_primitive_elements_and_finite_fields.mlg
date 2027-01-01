@@ -2,83 +2,263 @@ Title: "Separability, Normality, Primitive Elements, and Finite Fields"
 Id: "20e8f645-8e8e-4ae7-87a2-c73af23db83e"
 
 
-Text: "**Definition 11.10 (Separability and Perfect Fields).** *A polynomial
-       $f \in F[x]$ is **separable** if it has no repeated roots in an algebraic
-       closure $\overline{F}$—equivalently, $\gcd(f, f') = 1$ in $F[x]$ where
-       $f'$ is the formal derivative. An algebraic element $\alpha$ over $F$ is
-       **separable** if $m_{\alpha, F}$ is separable, and an algebraic extension
-       $E/F$ is **separable** if every $\alpha \in E$ is separable over $F$. A
-       field $F$ is **perfect** if every algebraic extension of $F$ is separable
-       (every field of characteristic $0$ and every finite field is perfect; in
-       characteristic $p > 0$, $F$ is perfect iff $F^p = F$).*
-
-       *References:* [Dummit–Foote 2004, §13.5]; [Lang 2002, Ch. V, §§4, 6]."
-Id: "a1a2a15c-a9ff-474b-80d0-f8fcfeac793e"
-
-
-Text: "**Definition 11.11 (Normal Extension).** *An algebraic extension $E/F$ is
-       **normal** if every irreducible polynomial in $F[x]$ having at least one
-       root in $E$ splits completely into linear factors over $E$. A finite
-       extension $E/F$ is normal if and only if $E$ is the splitting field over
-       $F$ of some polynomial $f \in F[x]$.*
-
-       *References:* [Lang 2002, Ch. V, §3, Theorem 3.3]; [Dummit–Foote 2004,
-       §14.9]."
-Id: "907ae9b1-d04c-44e9-9ae9-b7fd0ac105dd"
+[\poly.formal.derivative:over{R}{f}]
+Defines: df is \polynomial:over{R}
+when:
+. R is? \ring
+. f is? \polynomial:over{R}
+expresses:
+. forAll: n is \natural
+  then: df(n) = \ring.nat.mult{R}{\nat.succ{n}, f(\nat.succ{n})}
+Appendix:
+. called: "formal derivative of $f?$"
+. written: "f?'"
+. description: "The *formal derivative* of a polynomial
+                $f(x) = \sum_{k \ge 0} a_k x^k \in R[x]$ is
+                $f'(x) := \sum_{k \ge 0} (k + 1) a_{k+1} x^k \in R[x]$."
+. references:
+  . $dummit.foote.2004:section{13.5}
+  . $lang.2002:chapter{V}:section{4}
+Id: "b3f3d297-4438-4af0-966b-57ec84249895"
 
 
-Text: "**Theorem 11.12 (Primitive Element Theorem).** *Every finite separable
-       field extension $E/F$ is simple: there exists $\gamma \in E$ (a
-       **primitive element**) such that $E = F(\gamma)$. More generally, a
-       finite extension $E/F$ is simple if and only if there are only finitely
-       many intermediate fields $F \subseteq K \subseteq E$.*
-
-       *Proof outline.* If $F$ is finite, $E^\times$ is cyclic (Theorem 11.13
-       below), so any generator of $E^\times$ is a primitive element. If $F$ is
-       infinite, by induction it suffices to show $F(\alpha, \beta) = F(\gamma)$
-       for separable $\alpha, \beta$. Let $\alpha = \alpha_1, \dots, \alpha_r$
-       and $\beta = \beta_1, \dots, \beta_s$ be the distinct roots of
-       $m_{\alpha, F}$ and $m_{\beta, F}$ in $\overline{F}$. Since $F$ is
-       infinite, choose $c \in F$ avoiding the finitely many slopes
-       $(\alpha_i - \alpha_1)/(\beta_1 - \beta_j)$ ($j \ge 2$), and set
-       $\gamma := \alpha + c\beta$. Then $m_{\alpha, F}(\gamma - cx)$ and
-       $m_{\beta, F}(x)$ share $\beta$ as their unique common root in
-       $\overline{F}$, so their $\gcd$ in $F(\gamma)[x]$ is $x - \beta$; hence
-       $\beta \in F(\gamma)$ and $\alpha = \gamma - c\beta \in F(\gamma)$.
-       $\square$
-
-       *References:* [Dummit–Foote 2004, §14.4, Theorem 25]; [Lang 2002, Ch. V,
-       §4, Theorem 4.6]."
-Id: "b1ea975c-9684-4468-a642-7979b07e1a4d"
+[\separable.polynomial:over{F}{f}]
+States:
+when:
+. F is? \field
+. f is? \polynomial:over{F}
+that:
+. not: \poly.vanishes:over{F}{f}
+. exists: u, v is \polynomial:over{F}
+  suchThat: \ring.add{\polynomial.ring:over{F}}{\ring.mul{\polynomial.ring:over{F}}{u, f}, \ring.mul{\polynomial.ring:over{F}}{v, \poly.formal.derivative:over{F}{f}}} = \ring.one{\polynomial.ring:over{F}}
+Appendix:
+. called: "$f?$ is separable over $F?$"
+. description: "A nonzero polynomial $f \in F[x]$ is *separable* if it has no
+                repeated roots in an algebraic closure
+                $\overline{F}$—equivalently, $\gcd(f, f') = 1$ in $F[x]$,
+                meaning $uf + vf' = 1$ for some $u, v \in F[x]$."
+. references:
+  . $dummit.foote.2004:section{13.5}
+  . $lang.2002:chapter{V}:section{4}
+Id: "94130250-d3f3-4208-ba4d-f183ef4c736a"
 
 
-Text: "**Theorem 11.13 (Classification of Finite Fields).**
+[\separable.element:in{E}:over{F}{alpha}]
+States:
+when:
+. F, E is? \field
+. \field.extension:of{F}:by{E}
+. alpha "in"? \ring.set{E}
+that:
+. \algebraic.element:in{E}:over{F}{alpha}
+. \separable.polynomial:over{F}{\minimal.polynomial:of{alpha}:in{E}:over{F}}
+Appendix:
+. called: "$alpha?$ is separable over $F?$"
+. description: "An algebraic element $\alpha \in E$ over $F$ is *separable* over
+                $F$ if its minimal polynomial $m_{\alpha, F}$ is separable."
+. references:
+  . $dummit.foote.2004:section{13.5}
+  . $lang.2002:chapter{V}:section{4}
+Id: "ef9e2c89-e5a3-4472-9b80-10aea9743faa"
 
-       1. *The cardinality of any finite field $F$ is a prime power $p^n$
-          ($p = \operatorname{char}(F)$, $n = [F : \mathbb{F}_p] \ge 1$).*
-       2. *For every prime $p$ and integer $n \ge 1$, there exists a finite
-          field $\mathbb{F}_{p^n}$ of order $p^n$, unique up to isomorphism,
-          realized as the splitting field of $x^{p^n} - x$ over $\mathbb{F}_p$.*
-       3. *The multiplicative group $\mathbb{F}_{p^n}^\times$ is cyclic of order
-          $p^n - 1$.*
-       4. *The subfields of $\mathbb{F}_{p^n}$ are in bijection with the
-          positive divisors $d \mid n$ (each $\mathbb{F}_{p^d}$ unique), and
-          $\operatorname{Aut}(\mathbb{F}_{p^n} / \mathbb{F}_p)$ is cyclic of
-          order $n$ generated by the **Frobenius automorphism**
-          $\operatorname{Frob}_p(x) := x^p$.*
 
-       *Proof outline.* (1) $F$ is a finite-dimensional vector space over its
-       prime subfield $\mathbb{F}_p \cong \mathbb{Z}/p\mathbb{Z}$. (2) The
-       derivative of $f(x) = x^{p^n} - x$ is $-1$, so $f$ has $p^n$ distinct
-       roots in its splitting field, and by Freshman's Dream
-       $(a + b)^p = a^p + b^p$ the roots form a subfield of order $p^n$;
-       conversely, Lagrange's Theorem on $F^\times$ implies every element of a
-       field of order $p^n$ satisfies $x^{p^n} - x = 0$. (3) Any finite subgroup
-       $G$ of the multiplicative group of a field is cyclic, since for each
-       $d \mid |G|$ the polynomial $x^d - 1$ has at most $d$ roots, forcing the
-       invariant factors of $G$ to reduce to a single cyclic factor. (4) Direct
-       verification via the cyclic order of $\operatorname{Frob}_p$. $\square$
+[\separable.field.extension:of{F}:by{E}]
+States:
+when: F, E is? \field
+that:
+. \algebraic.field.extension:of{F}:by{E}
+. forAll: alpha "in" \ring.set{E}
+  then: \separable.element:in{E}:over{F}{alpha}
+Appendix:
+. called: "$E?/F?$ is a separable extension"
+. description: "An algebraic extension $E/F$ is *separable* if every element
+                $\alpha \in E$ is separable over $F$."
+. references:
+  . $dummit.foote.2004:section{13.5}
+  . $lang.2002:chapter{V}:section{4}
+Id: "b79e031b-344b-4828-91b0-2f9b3c2dc782"
 
-       *References:* [Dummit–Foote 2004, §13.5 & §14.3]; [Lang 2002, Ch. V, §5,
-       Theorem 5.1]."
-Id: "f57d1a96-4ec5-42ed-a667-21ce1d7bd3b7"
+
+[\(perfect)::field]
+Refines: F
+satisfies:
+. forAll: E is \field
+  where: \algebraic.field.extension:of{F}:by{E}
+  then: \separable.field.extension:of{F}:by{E}
+Appendix:
+. adjective: "perfect"
+. description: "A field $F$ is *perfect* if every algebraic extension of $F$ is
+                separable. Every field of characteristic $0$ and every finite
+                field is perfect; in characteristic $p > 0$, $F$ is perfect if
+                and only if $F^p = F$."
+. references:
+  . $dummit.foote.2004:section{13.5}
+  . $lang.2002:chapter{V}:section{6}
+Id: "204220b5-f079-4c31-9a67-37933bb809e0"
+
+
+[\normal.field.extension:of{F}:by{E}]
+States:
+when: F, E is? \field
+that:
+. \algebraic.field.extension:of{F}:by{E}
+. forAll: p is \polynomial:over{F}
+  where:
+  . \ring.irreducible:in{\polynomial.ring:over{F}}{p}
+  . exists: alpha "in" \ring.set{E}
+    suchThat: \poly.eval:over{F}:in{E}:along{\extension.inclusion:from{F}:to{E}}:at{alpha}{p} = \ring.zero{E}
+  then: \poly.splits.completely:over{E}:from{F}{p}
+Appendix:
+. called: "$E?/F?$ is a normal extension"
+. description: "An algebraic extension $E/F$ is *normal* if every irreducible
+                polynomial in $F[x]$ having at least one root in $E$ splits
+                completely into linear factors over $E$. A finite extension
+                $E/F$ is normal if and only if $E$ is the splitting field over
+                $F$ of some polynomial $f \in F[x]$."
+. references:
+  . $lang.2002:chapter{V}:section{3}
+  . $dummit.foote.2004:section{14.9}
+Id: "14c9db7c-894f-4b3a-95a1-d77cbff83fe3"
+
+
+[\primitive.element.theorem]
+Theorem:
+given: F, E is \field
+where: \finite.field.extension:of{F}:by{E}
+then:
+. if: \separable.field.extension:of{F}:by{E}
+  then: \simple.field.extension:of{F}:by{E}
+. have: \simple.field.extension:of{F}:by{E}
+  iff: \set.of.sets@{K_ : K_ "in" \powerset:of{\ring.set{E}} | (K_ is? \subfield:of{E}) \.and./ (\ring.set{F} \:subset?:/ K_)} is? \(finite)::set
+Proof: "If $F$ is finite, $E^\times$ is cyclic
+        ({:\classification.of.finite.fields:}), so any generator of $E^\times$
+        is a primitive element. If $F$ is infinite, by induction it suffices to
+        show $F(\alpha, \beta) = F(\gamma)$ for separable $\alpha, \beta$. Let
+        $\alpha = \alpha_1, \dots, \alpha_r$ and
+        $\beta = \beta_1, \dots, \beta_s$ be the distinct roots of
+        $m_{\alpha, F}$ and $m_{\beta, F}$ in $\overline{F}$. Since $F$ is
+        infinite, choose $c \in F$ avoiding the finitely many slopes
+        $(\alpha_i - \alpha_1)/(\beta_1 - \beta_j)$ ($j \ge 2$), and set
+        $\gamma := \alpha + c\beta$. Then $m_{\alpha, F}(\gamma - cx)$ and
+        $m_{\beta, F}(x)$ share $\beta$ as their unique common root in
+        $\overline{F}$, so their $\gcd$ in $F(\gamma)[x]$ is $x - \beta$; hence
+        $\beta \in F(\gamma)$ and $\alpha = \gamma - c\beta \in F(\gamma)$. For
+        the general characterization, if $E = F(\gamma)$, intermediate fields
+        correspond to distinct monic divisors of $m_{\gamma, F}$ in $E[x]$;
+        conversely, over an infinite field $F$, having finitely many
+        intermediate fields forces $F(\alpha + c\beta) = F(\alpha + c'\beta)$
+        for some $c \neq c'$, yielding $F(\alpha, \beta) = F(\alpha + c\beta)$."
+Appendix:
+. called: "Primitive Element Theorem"
+. description: "Every finite separable field extension $E/F$ is simple
+                ($E = F(\gamma)$ for a primitive element $\gamma \in E$); more
+                generally, a finite extension $E/F$ is simple if and only if
+                there are only finitely many intermediate fields
+                $F \subseteq K \subseteq E$."
+. references:
+  . $dummit.foote.2004:section{14.4}
+  . $lang.2002:chapter{V}:section{4}
+Id: "8dbe978d-f7c0-49b6-886e-1b03a62e6e2f"
+
+
+[\classification.of.finite.fields]
+Theorem:
+given:
+. p is \(prime)::integer
+. pn is \(positive)::natural
+. n is \(positive)::natural
+where: \nat.to.int{pn} = p
+then:
+. forAll: F is \field
+  where: \ring.set{F} is? \(finite)::set
+  then:
+  . exists:
+    . q is \(prime)::integer
+    . qn, k is \(positive)::natural
+    suchThat:
+    . allOf:
+      . \nat.to.int{qn} = q
+      . \ring.characteristic{F} = qn
+      . \ring.set{F} \.equinumerous./ (qn \.nat.pow./ k)
+. exists: F is \field
+  suchThat:
+  . allOf:
+    . \ring.set{F} \.equinumerous./ (pn \.nat.pow./ n)
+    . \ring.unit.group:of{F} is? \(cyclic)::group
+    . exists: uord is \natural
+      suchThat:
+      . allOf:
+        . \nat.succ{uord} = (pn \.nat.pow./ n)
+        . \ring.units:of{F} \.equinumerous./ uord
+    . forAll: Fp is \field
+      where: \ring.set{Fp} \.equinumerous./ (pn \.nat.pow./ n)
+      then: F \.ring.isomorphic./ Fp
+    . forAll: d is \(positive)::natural
+      then:
+      . have:
+        . exists: q is \(positive)::natural
+          suchThat: n = (d \.nat.*./ q)
+        iff:
+        . existsUnique: S is \subfield:of{F}
+          suchThat: S \.equinumerous./ (pn \.nat.pow./ d)
+    . exists:
+      . PrimeF is \field
+      . frob "in" \group.set{\field.automorphism.group:of{F}:over{PrimeF}}
+      suchThat:
+      . allOf:
+        . \field.extension:of{PrimeF}:by{F}
+        . \ring.set{PrimeF} \.equinumerous./ pn
+        . exists: fpoly is \polynomial:over{PrimeF}
+          suchThat:
+          . allOf:
+            . not: \poly.vanishes:over{PrimeF}{fpoly}
+            . fpoly(pn \.nat.pow./ n) = \ring.one{PrimeF}
+            . fpoly(\nat.one) = \ring.neg{PrimeF}{\ring.one{PrimeF}}
+            . forAll: k is \natural
+              where:
+              . k != (pn \.nat.pow./ n)
+              . k != \nat.one
+              then: fpoly(k) = \ring.zero{PrimeF}
+            . \splitting.field:of{fpoly}:over{PrimeF}{F}
+        . \field.automorphism.group:of{F}:over{PrimeF} is? \(cyclic)::group
+        . \group.set{\field.automorphism.group:of{F}:over{PrimeF}} \.equinumerous./ n
+        . exists: frobMap is \ring.isomorphism:from{F}:to{F}
+          suchThat:
+          . allOf:
+            . frobMap = frob
+            . forAll: x "in" \ring.set{F}
+              then: frobMap(x) = \ring.nat.pow{F}{x, pn}
+        . exists: genSet \:subset:/ \group.set{\field.automorphism.group:of{F}:over{PrimeF}}
+          suchThat:
+          . allOf:
+            . genSet = \set.singleton:of{frob}
+            . \generated.subgroup:in{\field.automorphism.group:of{F}:over{PrimeF}}:by{genSet} = \group.set{\field.automorphism.group:of{F}:over{PrimeF}}
+Proof: "(1) Any finite field $F$ is a finite-dimensional vector space over its
+        prime subfield $\mathbb{F}_p \cong \mathbb{Z}/p\mathbb{Z}$, so
+        $|F| = p^n$. (2) The derivative of $f(x) = x^{p^n} - x$ is $-1$, so $f$
+        has $p^n$ distinct roots in its splitting field, and by Freshman's Dream
+        $(a + b)^p = a^p + b^p$ the roots form a subfield of order $p^n$;
+        conversely, {:\lagranges.theorem:} on $F^\times$ implies every element
+        of a field of order $p^n$ satisfies $x^{p^n} - x = 0$, giving uniqueness
+        by {:\splitting.field.existence.and.uniqueness:}. (3) Any finite
+        subgroup $G$ of the multiplicative group of a field is cyclic, since for
+        each $d \mid |G|$ the polynomial $x^d - 1$ has at most $d$ roots,
+        forcing the invariant factors of $G$ to reduce to a single cyclic
+        factor. (4) The subfields of order $p^d$ are the root sets of
+        $x^{p^d} - x$ for $d \mid n$, and the Frobenius map
+        $\operatorname{Frob}_p(x) := x^p$ has order $n$ in
+        $\operatorname{Aut}(\mathbb{F}_{p^n}/\mathbb{F}_p)$."
+Appendix:
+. called: "Classification of Finite Fields"
+. description: "Every finite field has prime-power cardinality $p^n$, and for
+                each prime $p$ and $n \ge 1$ there is a unique finite field
+                $\mathbb{F}_{p^n}$ up to isomorphism (the splitting field of
+                $x^{p^n} - x$ over $\mathbb{F}_p$), with cyclic multiplicative
+                group of order $p^n - 1$, unique subfields $\mathbb{F}_{p^d}$
+                for $d \mid n$, and cyclic automorphism group of order $n$
+                generated by the Frobenius automorphism $x \mapsto x^p$."
+. references:
+  . $dummit.foote.2004:section{13.5}
+  . $dummit.foote.2004:section{14.3}
+  . $lang.2002:chapter{V}:section{5}
+Id: "6ae6ae43-5c74-40cb-8c37-7189109fc99b"
